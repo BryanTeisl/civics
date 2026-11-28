@@ -304,6 +304,9 @@ function synthesizeClientFallbackBio(rep, jurName, repVotes) {
 // Modal Helpers
 // ---------------------------------------------------------------------------
 function openModal(id) {
+  if (id === "alertsModal" && typeof window.renderEmailAlertsModal === "function") {
+    window.renderEmailAlertsModal();
+  }
   const el = document.getElementById(id);
   if (el) el.classList.remove("hidden");
 }
@@ -995,8 +998,8 @@ function renderTabReps(container, scopedReps) {
     : "";
   const digestUrl = AppState.siteConfig?.weekly_digest_url || "";
   const digestBtn = digestUrl
-    ? `<a href="${esc(digestUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#c67749] text-[#faf5eb] hover:bg-[#b56638] text-xs font-semibold">Get Weekly Email Alerts &#8599;</a>`
-    : `<button type="button" data-open-modal="alertsModal" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#1b3b4e] text-[#faf5eb] hover:bg-[#366a8a] text-xs font-semibold cursor-pointer">Subscribe to RSS Alerts</button>`;
+    ? `<a href="${esc(digestUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#c67749] text-[#faf5eb] hover:bg-[#b56638] text-xs font-semibold">&#9993;&#65039; Email Alerts for These Jurisdictions</a>`
+    : `<button type="button" data-open-modal="alertsModal" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#1b3b4e] text-[#faf5eb] hover:bg-[#366a8a] text-xs font-semibold cursor-pointer">&#9993;&#65039; Email Alerts for These Jurisdictions</button>`;
 
   container.innerHTML = `
     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2016,36 +2019,123 @@ function populateUtilityModals() {
     fBody.querySelector("[data-close-modal]")?.addEventListener("click", () => closeModal("formulaModal"));
   }
 
-  // 2. RSS Alerts Modal
-  const aBody = document.getElementById("alertsModalBody");
-  if (aBody) {
-    const base = window.location.origin + window.location.pathname.replace(/\/[^/]*$/, "/");
-    const feeds = [
-      { label: "All Colorado Jurisdictions", url: `${base}feeds/all.xml` },
-      ...(AppState.feedsIndex?.jurisdictions || []).slice(0, 14).map((f) => ({
-        label: f.name || f.title,
-        url: `${base}${String(f.path || f.url || "").replace(/^\/+/, "")}`,
-      })),
-    ];
+  // 2. Email Alerts Modal (Per-Jurisdiction Subscription -> POST /api/subscribe)
+  window.renderEmailAlertsModal = function renderEmailAlertsModal() {
+    const aBody = document.getElementById("alertsModalBody");
+    if (!aBody) return;
+    const activeJurs = AppState.jurisdictions
+      .filter((j) => j.status === "active")
+      .sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
+
+    const preChecked = new Set(AppState.selectedJurIds);
+    const checksHtml = activeJurs
+      .map((j) => {
+        const jid = jurIdOf(j);
+        const checked = preChecked.has(jid) ? "checked" : "";
+        return `
+          <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200 hover:bg-[#faf5eb] cursor-pointer text-xs">
+            <input type="checkbox" name="alertJur" value="${esc(jid)}" data-jur-name="${esc(j.name)}" ${checked} class="rounded text-[#1b3b4e]" />
+            <span class="font-medium text-[#142834] truncate">${esc(j.name)}</span>
+          </label>
+        `;
+      })
+      .join("");
+
     aBody.innerHTML = `
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-bold text-[#142834]">RSS &amp; Slack / Teams Feeds</h3>
-        <button type="button" data-close-modal="alertsModal" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 cursor-pointer">✕ Close</button>
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-bold text-[#142834]">Local Government Email Alerts</h3>
+          <p class="text-xs text-slate-600 mt-0.5">
+            Get upcoming agendas before the vote and key roll-call recaps, filtered strictly to the communities you care about. Free, zero spam, 1-click unsubscribe.
+          </p>
+        </div>
+        <button type="button" data-close-modal="alertsModal" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer shrink-0">&#10005; Close</button>
       </div>
-      <p class="text-xs text-slate-600">Subscribe in any RSS reader, Slack, or Teams channel for automated updates whenever new votes publish.</p>
-      <div class="space-y-2">${feeds
-        .map(
-          (f) => `
-          <div class="p-2.5 rounded-xl bg-[#faf5eb] border border-[#1b3b4e]/12 flex items-center justify-between gap-2 text-xs">
-            <span class="font-semibold text-[#142834] truncate">${esc(f.label)}</span>
-            <a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 text-[#366a8a] font-semibold hover:underline">Open XML ↗</a>
+
+      <form id="emailAlertsForm" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="alertEmailInput" class="block text-xs font-bold text-[#1b3b4e] mb-1">Email Address</label>
+            <input
+              id="alertEmailInput"
+              type="email"
+              required
+              placeholder="you@example.com"
+              class="w-full rounded-xl border border-[#1b3b4e]/25 bg-[#faf5eb]/60 px-3 py-2 text-sm text-[#142834] focus:bg-white focus:border-[#c67749] focus:outline-none"
+            />
           </div>
-        `
-        )
-        .join("")}</div>
+          <div>
+            <label for="alertFreqSelect" class="block text-xs font-bold text-[#1b3b4e] mb-1">Alert Cadence</label>
+            <select id="alertFreqSelect" class="w-full rounded-xl border border-[#1b3b4e]/25 bg-white px-3 py-2 text-sm font-medium text-[#142834]">
+              <option value="weekly">Weekly Briefing (Agendas + Key Votes)</option>
+              <option value="before_vote">Before-the-Vote Agenda Alerts Only</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-[#1b3b4e]">Choose Jurisdictions to Follow</span>
+            <span class="text-[11px] text-slate-500">${preChecked.size ? `${preChecked.size} pre-selected from your filter` : "Pick 1 or more"}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">${checksHtml}</div>
+        </div>
+
+        <div id="emailAlertsFeedback" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+          <span class="text-[11px] text-slate-500">Your email is never sold or shared. Unsubscribe in 1 click anytime.</span>
+          <button type="submit" id="emailAlertsSubmitBtn" class="px-4 py-2 rounded-xl bg-[#c67749] hover:bg-[#b56638] text-[#faf5eb] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Subscribe to Alerts
+          </button>
+        </div>
+      </form>
     `;
+
     aBody.querySelector("[data-close-modal]")?.addEventListener("click", () => closeModal("alertsModal"));
-  }
+    aBody.querySelector("#emailAlertsForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = (document.getElementById("alertEmailInput")?.value || "").trim();
+      const frequency = document.getElementById("alertFreqSelect")?.value || "weekly";
+      const boxes = Array.from(aBody.querySelectorAll('input[name="alertJur"]:checked'));
+      const jurisdiction_ids = boxes.map((b) => b.value);
+      const jurisdiction_names = boxes.map((b) => b.dataset.jurName || b.value);
+      const fb = document.getElementById("emailAlertsFeedback");
+      const btn = document.getElementById("emailAlertsSubmitBtn");
+
+      if (!jurisdiction_ids.length) {
+        fb.className = "p-3 rounded-xl text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200";
+        fb.textContent = "Please check at least one jurisdiction above.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Subscribing...";
+
+      try {
+        const res = await fetch("/api/subscribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, jurisdiction_ids, jurisdiction_names, frequency }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          fb.className = "p-3 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200";
+          fb.textContent = data.message || `Subscribed to ${jurisdiction_ids.length} jurisdiction(s)!`;
+        } else {
+          fb.className = "p-3 rounded-xl text-xs font-semibold bg-rose-50 text-rose-900 border border-rose-200";
+          fb.textContent = data.error || "Subscription endpoint is not active on this host yet (deploy on Cloudflare Pages with D1 bound).";
+        }
+      } catch {
+        fb.className = "p-3 rounded-xl text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200";
+        fb.textContent = "Local preview detected — deploy to Cloudflare Pages with your free D1 binding to activate live subscriptions.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Subscribe to Alerts";
+      }
+    });
+  };
+  window.renderEmailAlertsModal();
 
   // 3. Embed Modal
   const eBody = document.getElementById("embedModalBody");
