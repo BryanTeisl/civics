@@ -750,17 +750,46 @@ function getScopedUpcomingItems() {
   const jSet = AppState.selectedJurIds;
   const byDate = new Map();
 
+  function normMeetingKey(title) {
+    return String(title || "")
+      .toLowerCase()
+      .replace(/\b\d{4}-\d{2}-\d{2}\b/g, " ")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+  }
+
   function add(dateStr, entry) {
     const key = (dateStr || "undated").slice(0, 10);
     if (!byDate.has(key)) byDate.set(key, []);
     const arr = byDate.get(key);
-    const dup = arr.some(
+    const normTitle = normMeetingKey(entry.title);
+    const existing = arr.find(
       (x) =>
         x.jurId === entry.jurId &&
-        x.title.toLowerCase() === entry.title.toLowerCase() &&
-        x.kind === entry.kind
+        (normMeetingKey(x.title) === normTitle ||
+          (x.url && entry.url && x.url === entry.url && normTitle.slice(0, 20) === normMeetingKey(x.title).slice(0, 20)))
     );
-    if (!dup) arr.push(entry);
+
+    if (existing) {
+      if (!existing.kinds.includes(entry.kind)) {
+        existing.kinds.push(entry.kind);
+      }
+      if (existing.kinds.includes("Agenda Preview") && existing.kinds.includes("Scheduled Meeting")) {
+        existing.kinds = existing.kinds.filter((k) => k !== "Scheduled Meeting");
+      }
+      if ((entry.items || []).length > (existing.items || []).length) {
+        existing.items = entry.items;
+      }
+      if (!existing.url && entry.url) {
+        existing.url = entry.url;
+      }
+      if ((entry.title || "").length > (existing.title || "").length) {
+        existing.title = entry.title;
+      }
+      return;
+    }
+
+    arr.push({ ...entry, kinds: [entry.kind] });
   }
 
   AppState.upcomingMeetings.forEach((m) => {
@@ -1063,12 +1092,17 @@ function renderTabBeforeTheVote(container, upcomingByDate) {
         .map((m) => {
           const idx = allEntries.length;
           allEntries.push(m);
-          const kindCls =
-            m.kind === "Planning & Zoning Signal"
-              ? "bg-amber-100 text-amber-900"
-              : m.kind === "Agenda Preview"
-              ? "bg-indigo-100 text-indigo-900"
-              : "bg-[#1b3b4e]/10 text-[#1b3b4e]";
+          const kindBadgesHtml = (m.kinds || [m.kind])
+            .map((k) => {
+              const cls =
+                k === "Planning & Zoning Signal"
+                  ? "bg-amber-100 text-amber-900"
+                  : k === "Agenda Preview"
+                  ? "bg-indigo-100 text-indigo-900"
+                  : "bg-[#1b3b4e]/10 text-[#1b3b4e]";
+              return `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${cls}">${esc(k)}</span>`;
+            })
+            .join("");
 
           const bullets = (m.items || [])
             .slice(0, 4)
@@ -1088,7 +1122,7 @@ function renderTabBeforeTheVote(container, upcomingByDate) {
                 <div class="min-w-0 flex-1 space-y-1.5">
                   <div class="flex flex-wrap items-center gap-2">
                     <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-white border border-[#1b3b4e]/15 text-[#1b3b4e]">${esc(m.jurName)}</span>
-                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${kindCls}">${esc(m.kind)}</span>
+                    ${kindBadgesHtml}
                   </div>
                   <h4 class="text-sm sm:text-base font-bold text-[#142834] leading-snug break-words">${esc(m.title)}</h4>
                 </div>
