@@ -41,7 +41,7 @@
       border-radius: 1rem;
     }
     @media print {
-      header, footer, #mapSection, #directorySection, #unclaimedSection, .no-print {
+      header, footer, #mapSection, .no-print {
         display: none !important;
       }
       body {
@@ -211,50 +211,6 @@
       <div id="workspaceTabContent" class="space-y-4"></div>
     </section>
 
-    <!-- SEARCHABLE & PAGINATED UNCLAIMED TERRITORIES (AUTONOMOUS GITHUB REQUEST INTAKE) -->
-    <section id="unclaimedSection" class="cp-card p-5 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <h2 class="text-base font-bold text-[#142834]">Request Coverage for Other Colorado Communities</h2>
-          <p class="text-xs text-[#142834]/70">Requests open a pre-filled intake issue picked up automatically by CivicPulse's daily autonomous onboarding agent.</p>
-        </div>
-        <span id="unclaimedTotalBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#f4ecdc] text-[#1b3b4e] self-start">0 available</span>
-      </div>
-
-      <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
-        <input
-          id="unclaimedSearchInput"
-          type="search"
-          aria-label="Search unclaimed Colorado cities, counties, and school districts"
-          placeholder="Search Colorado cities, counties &amp; school districts (e.g. Loveland, Durango, Mesa County)..."
-          class="flex-1 rounded-xl border border-[#1b3b4e]/25 bg-[#faf5eb]/60 px-3.5 py-2 text-xs sm:text-sm text-[#142834] focus:bg-white focus:border-[#c67749] focus:outline-none"
-        />
-        <div id="unclaimedTierPills" class="flex flex-wrap items-center gap-1.5 shrink-0">
-          <button type="button" data-tier="all" class="unc-tier-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1b3b4e] text-[#faf5eb] cursor-pointer">All</button>
-          <button type="button" data-tier="city" class="unc-tier-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#1b3b4e]/20 text-[#1b3b4e] cursor-pointer">Cities</button>
-          <button type="button" data-tier="county" class="unc-tier-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#1b3b4e]/20 text-[#1b3b4e] cursor-pointer">Counties</button>
-          <button type="button" data-tier="school_district" class="unc-tier-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#1b3b4e]/20 text-[#1b3b4e] cursor-pointer">Schools</button>
-        </div>
-      </div>
-
-      <div id="unclaimedCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
-
-      <div id="unclaimedPaginationBar" class="hidden flex items-center justify-center gap-2 pt-1">
-        <button type="button" id="unclaimedShowMoreBtn" class="px-4 py-2 rounded-xl border border-[#1b3b4e]/25 bg-white hover:bg-[#f4ecdc] text-xs font-semibold text-[#1b3b4e] cursor-pointer">Show More</button>
-        <button type="button" id="unclaimedCollapseBtn" class="hidden px-3.5 py-2 rounded-xl bg-[#f4ecdc] text-xs font-semibold text-[#1b3b4e] cursor-pointer">Collapse</button>
-      </div>
-
-      <div class="rounded-xl bg-[#f4ecdc]/80 border border-[#1b3b4e]/15 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-        <div class="text-[#142834]/85">
-          <strong class="text-[#1b3b4e]">Looking for a Fire, Water, Library, or Metro Special District?</strong>
-          <span class="block sm:inline sm:ml-1">Submit the district name and meeting URL to queue it for automated scouting.</span>
-        </div>
-        <a id="requestSpecialDistrictLink" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center px-3.5 py-1.5 rounded-xl bg-[#1b3b4e] text-[#faf5eb] font-semibold hover:bg-[#366a8a] transition">
-          + Request Special District ↗
-        </a>
-      </div>
-    </section>
-
   </main>
 
   <!-- Footer -->
@@ -348,7 +304,7 @@
             </div>
             <div class="p-3.5 rounded-xl bg-[#faf5eb] border border-[#1b3b4e]/15 space-y-1">
               <div class="text-xs font-bold text-[#1b3b4e]">Step 4: Set Email Alerts or Request a Town</div>
-              <p class="text-xs text-slate-700">Use <strong>Email Alerts</strong> (pre-loaded with your selected jurisdictions) to get upcoming agendas before votes happen. Don&apos;t see your town yet? Search it under <strong>Request Coverage</strong> to queue automated onboarding.</p>
+              <p class="text-xs text-slate-700">Use <strong>Email Alerts</strong> (pre-loaded with your selected jurisdictions) to get upcoming agendas before votes happen. Don&apos;t see your town yet? Click it on the map or search it in the top bar to queue automated onboarding.</p>
             </div>
           </div>
 
