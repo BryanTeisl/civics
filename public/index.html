@@ -89,7 +89,7 @@
         <button type="button" data-open-modal="embedModal" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition cursor-pointer">
           &lt;/&gt; Embed
         </button>
-        <button type="button" data-open-modal="measures101Modal" class="hidden md:inline-flex px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition cursor-pointer">
+        <button type="button" data-open-modal="measures101Modal" class="inline-flex px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition cursor-pointer">
           101 Guide
         </button>
         <button type="button" data-open-modal="patronModal" class="px-3 py-1.5 rounded-lg bg-[#c67749] hover:bg-[#b56638] text-[#faf5eb] text-xs font-semibold transition cursor-pointer">
@@ -264,6 +264,7 @@
         <strong class="text-[#1b3b4e]">CivicPulse</strong> — Free, nonpartisan public-record intelligence for Colorado residents, businesses &amp; journalists.
       </div>
       <div class="flex flex-wrap items-center gap-4 font-medium">
+        <button type="button" data-open-modal="measures101Modal" class="hover:text-[#1b3b4e] cursor-pointer">101 Guide</button>
         <button type="button" data-open-modal="engageModal" class="hover:text-[#1b3b4e] cursor-pointer">How Public Comment Works</button>
         <button type="button" data-open-modal="formulaModal" class="hover:text-[#1b3b4e] cursor-pointer">Impact Formula</button>
         <button type="button" data-open-modal="alertsModal" class="hover:text-[#1b3b4e] cursor-pointer">Email Alerts</button>
@@ -305,18 +306,177 @@
     </div>
   </div>
 
-  <!-- Local Measures 101 Modal -->
-  <div id="measures101Modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-lg w-full p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-bold text-[#142834]">Local Measures 101</h3>
-        <button type="button" data-close-modal="measures101Modal" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 cursor-pointer">✕ Close</button>
+  <!-- Expanded 101 Guide Modal (How to Use CivicPulse + Local Politics 101) -->
+  <div id="measures101Modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 sm:px-6 pt-5 pb-3 border-b border-slate-200 bg-[#faf5eb]/70 flex items-start justify-between gap-3">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-[#366a8a]">CivicPulse Plain-English Guide</div>
+          <h3 class="text-lg sm:text-xl font-bold text-[#142834] mt-0.5">Using CivicPulse &amp; Understanding Local Politics 101</h3>
+          <p class="text-xs text-slate-600 mt-0.5">A practical handbook for navigating this explorer and making sense of Colorado local government.</p>
+        </div>
+        <button type="button" data-close-modal="measures101Modal" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer shrink-0">&#10005; Close</button>
       </div>
-      <div class="space-y-3 text-xs text-slate-700 leading-relaxed">
-        <p><strong>Ordinances:</strong> Binding local laws (zoning codes, utility rates, municipal regulations) that normally require two public readings before taking effect.</p>
-        <p><strong>Resolutions:</strong> Policy directives, contract awards, intergovernmental agreements, and budget transfers typically decided in one session.</p>
-        <p><strong>Pivotal Votes:</strong> Roll-call votes decided by a 1-vote margin (e.g., 4–3 or 5–4) where any single majority vote flipping would have changed the outcome.</p>
-        <p><strong>Impact Score (0–100):</strong> An open, nonpartisan formula weighting budget/fiscal scope, community reach, contested margin, and structural policy change.</p>
+
+      <div id="guide101Tabs" class="px-5 sm:px-6 pt-2.5 bg-white border-b border-slate-200 flex flex-wrap gap-2 sm:gap-5 text-xs font-semibold">
+        <button type="button" data-guide-tab="use" class="guide101-tab pb-2.5 border-b-2 border-[#c67749] text-[#1b3b4e] cursor-pointer">1. How to Use CivicPulse</button>
+        <button type="button" data-guide-tab="layers" class="guide101-tab pb-2.5 border-b-2 border-transparent text-slate-500 hover:text-[#1b3b4e] cursor-pointer">2. Who Runs What</button>
+        <button type="button" data-guide-tab="process" class="guide101-tab pb-2.5 border-b-2 border-transparent text-slate-500 hover:text-[#1b3b4e] cursor-pointer">3. How Local Laws Pass</button>
+        <button type="button" data-guide-tab="impact" class="guide101-tab pb-2.5 border-b-2 border-transparent text-slate-500 hover:text-[#1b3b4e] cursor-pointer">4. Metrics &amp; Taking Action</button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+
+        <!-- TAB 1: HOW TO USE CIVICPULSE -->
+        <div data-guide-panel="use" class="guide101-panel space-y-4">
+          <p class="text-xs sm:text-sm text-slate-600">
+            CivicPulse turns dense municipal agendas, minutes, and roll-call votes into one clean workspace&mdash;<strong>100% free, with no login required</strong>. Follow these four steps:
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-[#faf5eb] border border-[#1b3b4e]/15 space-y-1">
+              <div class="text-xs font-bold text-[#1b3b4e]">Step 1: Find Your Exact Overlapping Governments</div>
+              <p class="text-xs text-slate-700">Click anywhere on the Colorado map, type a street address, or tap <strong>Use My Location</strong>. CivicPulse checks exact boundary polygons to show your overlapping City/Town, County, School Board, and Federal District&mdash;plus your matched <strong>Your Local Reps</strong>.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#faf5eb] border border-[#1b3b4e]/15 space-y-1">
+              <div class="text-xs font-bold text-[#1b3b4e]">Step 2: Build Your Custom Filter (+ / &#10003;)</div>
+              <p class="text-xs text-slate-700">Click the <strong>+</strong> button on one or multiple active governments (for example, your city council <em>and</em> your school board) to add them to your <strong>Active Workspace Filter</strong>. Every tab below updates together.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#faf5eb] border border-[#1b3b4e]/15 space-y-1">
+              <div class="text-xs font-bold text-[#1b3b4e]">Step 3: Explore Your 4 Workspace Tabs</div>
+              <p class="text-xs text-slate-700">Switch between <strong>Representatives</strong> (clickable rep profiles &amp; contact info), <strong>Before the Vote</strong> (date-grouped upcoming agendas &amp; P&amp;Z signals), <strong>Votes &amp; Topic Radar</strong> (searchable past roll calls + CSV export), and <strong>Alignment &amp; Metrics</strong> (split-vote divergence).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#faf5eb] border border-[#1b3b4e]/15 space-y-1">
+              <div class="text-xs font-bold text-[#1b3b4e]">Step 4: Set Email Alerts or Request a Town</div>
+              <p class="text-xs text-slate-700">Use <strong>Email Alerts</strong> (pre-loaded with your selected jurisdictions) to get upcoming agendas before votes happen. Don&apos;t see your town yet? Search it under <strong>Request Coverage</strong> to queue automated onboarding.</p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80 text-xs text-slate-700 space-y-1">
+            <div class="font-bold text-[#1b3b4e]">Pro Tips for Power Users &amp; Local Businesses</div>
+            <ul class="list-disc pl-4 space-y-1">
+              <li>Use the <strong>top search bar</strong> to jump straight to a city, representative, upcoming meeting, or high-impact measure.</li>
+              <li>In <strong>Votes &amp; Topic Radar</strong>, toggle <strong>Commercial / Regulatory Only</strong> to filter for zoning, housing, taxes, permits, and contracts, then click <strong>Export CSV</strong>.</li>
+              <li>Every representative profile and measure modal updates the page URL (<code>#/rep/...</code> or <code>#/bill/...</code>) so you can copy and share direct links.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- TAB 2: WHO RUNS WHAT -->
+        <div data-guide-panel="layers" class="guide101-panel hidden space-y-4">
+          <p class="text-xs sm:text-sm text-slate-600">
+            Every Colorado address sits inside <strong>multiple overlapping local governments</strong>. Knowing which board controls which issue saves hours and ensures your feedback reaches the actual decision-makers.
+          </p>
+
+          <div class="space-y-2.5">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-[#142834]">City or Town Council (Municipal Government)</div>
+              <p class="text-xs text-slate-600 mt-1">Controls decisions inside city limits: <strong>zoning &amp; housing rules, building codes, local streets &amp; transit, municipal water/utilities, city parks, police, business licensing, and local sales taxes</strong>.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-[#142834]">Board of County Commissioners</div>
+              <p class="text-xs text-slate-600 mt-1">Governs countywide services and unincorporated areas outside city limits: <strong>elections, county roads, sheriff, property assessments, public health, human services, and county land use</strong>.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-[#142834]">School Board (Board of Education)</div>
+              <p class="text-xs text-slate-600 mt-1">Sets local K&ndash;12 policy independently from the city: <strong>district budgets, school boundaries, calendars, superintendent hiring, curriculum policies, and school bond / mill levy measures</strong>.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-[#142834]">Special Districts (Fire, Water, Library &amp; Metro Districts)</div>
+              <p class="text-xs text-slate-600 mt-1">Independent taxing bodies with their own elected boards that appear as separate lines on property tax bills. They fund neighborhood infrastructure, fire protection, sanitation, and libraries.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="p-3.5 rounded-xl bg-[#f4ecdc]/70 border border-[#1b3b4e]/15 space-y-1">
+              <div class="text-xs font-bold text-[#1b3b4e]">Council-Manager vs. Strong Mayor</div>
+              <p class="text-xs text-slate-700">Most Colorado cities (such as Fort Collins, Aurora, Boulder, and Greeley) use a <strong>Council-Manager</strong> system: the elected council sets policy and hires a professional City Manager to run daily operations, and the Mayor votes as a member of council. <strong>Strong Mayor</strong> cities (such as Denver) give an independently elected Mayor executive control over departments and veto power over council ordinances.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#f4ecdc]/70 border border-[#1b3b4e]/15 space-y-1">
+              <div class="text-xs font-bold text-[#1b3b4e]">District / Ward vs. At-Large Seats</div>
+              <p class="text-xs text-slate-700"><strong>District or Ward</strong> councilmembers represent one specific geographic area of a city. <strong>At-Large</strong> members (and citywide boards like Boulder, Westminster, and county/school boards) represent every resident across the whole jurisdiction. Most residents have both a neighborhood rep and at-large reps.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: HOW LOCAL LAWS PASS -->
+        <div data-guide-panel="process" class="guide101-panel hidden space-y-4">
+          <p class="text-xs sm:text-sm text-slate-600">
+            Local policies rarely appear out of nowhere&mdash;they move through predictable public stages. Knowing the vocabulary tells you how binding an item is and whether there is still time to shape it.
+          </p>
+
+          <div class="space-y-2.5">
+            <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
+              <div class="font-bold text-amber-950">1. Planning &amp; Zoning / Advisory Commissions (Earliest Signal)</div>
+              <p class="text-xs text-slate-700 mt-1">Before a rezoning, new subdivision, or land-use change reaches City Council, it typically goes to a Planning Commission or Urban Renewal board. Tracking these <strong>Planning &amp; Zoning Signals</strong> in CivicPulse gives you weeks of advance notice.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-[#142834]">2. Study Sessions / Work Sessions</div>
+              <p class="text-xs text-slate-600 mt-1">Public briefings where staff present drafts and councilmembers give informal direction. <strong>No final binding vote</strong> happens at a work session, making it a prime window to email feedback while staff are still editing the proposal.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-[#142834]">3. Ordinance (Binding Local Law &mdash; Typically Two Readings)</div>
+              <p class="text-xs text-slate-600 mt-1">A permanent change to local law (zoning codes, utility rates, municipal regulations, budgets). Ordinances normally require a <strong>First Reading</strong> (public hearing + initial vote) and a <strong>Second Reading</strong> at a later meeting before becoming law.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-[#142834]">4. Resolution (Policy, Contract, or Funding Decision)</div>
+              <p class="text-xs text-slate-600 mt-1">Formal council action approving vendor contracts, intergovernmental agreements, grants, or official policy statements. Resolutions usually pass in a <strong>single vote</strong> without rewriting permanent municipal code.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-[#142834]">5. Consent Calendar &amp; Voice Votes</div>
+              <p class="text-xs text-slate-600 mt-1">Routine, uncontroversial items bundled into one quick approval vote. Any councilmember (and in some cities, a resident) can ask to &ldquo;pull&rdquo; an item off Consent for full debate and an individual roll-call vote.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200">
+              <div class="font-bold text-[#1b3b4e]">6. Colorado Open Meetings Law &amp; Executive Sessions</div>
+              <p class="text-xs text-slate-700 mt-1">Under Colorado&apos;s Sunshine Law (C.R.S. &sect; 24-6-402), local boards must post public meeting notices at least <strong>24 hours in advance</strong> whenever a quorum (or 3+ members) meets to discuss public business. Boards may enter closed <strong>Executive Sessions</strong> only by a two-thirds vote for narrow legal, real-estate, or personnel discussions&mdash;and <strong>no binding ordinance, resolution, or formal policy may be adopted behind closed doors</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: METRICS & TAKING ACTION -->
+        <div data-guide-panel="impact" class="guide101-panel hidden space-y-4">
+          <div class="space-y-2.5">
+            <div class="font-bold text-[#1b3b4e] text-xs uppercase tracking-wider">How to Read CivicPulse Metrics</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                <div class="font-bold text-[#142834]">Impact Score (0&ndash;100)</div>
+                <p class="text-xs text-slate-600">An open, nonpartisan formula measuring <strong>legal weight</strong> (ordinances &amp; budgets score higher than procedural motions), <strong>contested margin</strong> (split votes score higher than unanimous ones), and <strong>turnout</strong>. Purely procedural items are capped low so substantive policy leads.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                <div class="font-bold text-[#142834]">Pivotal Votes &amp; Split Alignment</div>
+                <p class="text-xs text-slate-600">A <strong>Pivotal Vote</strong> occurs when a measure passes or fails by a 1-vote margin (e.g., 4&ndash;3 or 5&ndash;4) where flipping one majority vote changes the outcome. <strong>Alignment</strong> shows how often pairs of members vote together on contested issues.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                <div class="font-bold text-[#142834]">Voice / Consent Vote Badges</div>
+                <p class="text-xs text-slate-600">Some municipalities pass routine items by voice vote without printing individual member names in the minutes. CivicPulse labels these explicitly as <strong>Voice / Consent Vote</strong> rather than guessing individual positions.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                <div class="font-bold text-[#142834]">Auditable Provenance &amp; QA</div>
+                <p class="text-xs text-slate-600">Every measure and representative summary links directly to the <strong>official municipal PDF or portal</strong> so you can verify the source record yourself&mdash;and flag any error in one click.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#f4ecdc]/85 border border-[#1b3b4e]/15 space-y-2">
+            <div class="font-bold text-[#1b3b4e] text-xs uppercase tracking-wider">How to Actually Influence a Local Vote</div>
+            <ol class="list-decimal pl-5 space-y-1.5 text-xs text-slate-800">
+              <li><strong>Show Up Early:</strong> Commenting during a Planning Commission hearing or <strong>before First Reading</strong> is far more effective than speaking minutes before a final vote.</li>
+              <li><strong>Beat the Written Packet Cutoff:</strong> Most Colorado boards close written public comment <strong>2 to 24 hours before the meeting</strong>. Click any rep&apos;s profile or the <strong>Email Council</strong> button on an upcoming agenda to send a concise note with the item title in the subject line.</li>
+              <li><strong>Keep Spoken Testimony Crisp (2&ndash;3 Minutes):</strong> State your <strong>name</strong>, your <strong>neighborhood or district</strong>, the <strong>exact agenda item</strong>, and your <strong>specific ask</strong> (support, oppose, or amend).</li>
+              <li><strong>Follow Up After the Vote:</strong> Check <strong>Votes &amp; Topic Radar</strong> after minutes publish to see the final roll call and hold elected officials accountable.</li>
+            </ol>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button type="button" id="guide101OpenFormulaBtn" class="px-3.5 py-2 rounded-xl border border-[#1b3b4e]/25 bg-white hover:bg-[#f4ecdc] text-xs font-semibold text-[#1b3b4e] cursor-pointer">
+              Inspect Full Scoring Formula &#8594;
+            </button>
+            <button type="button" id="guide101OpenAlertsBtn" class="px-3.5 py-2 rounded-xl bg-[#c67749] hover:bg-[#b56638] text-[#faf5eb] text-xs font-semibold cursor-pointer">
+              Set Up Free Email Alerts &#8594;
+            </button>
+          </div>
+        </div>
+
       </div>
     </div>
   </div>

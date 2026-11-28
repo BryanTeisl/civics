@@ -2557,6 +2557,30 @@ async function boot() {
   initMap();
   wireGlobalSearch();
   populateUtilityModals();
+
+  // Wire interactive tabs & cross-links inside the expanded 101 Guide modal
+  function selectGuide101Tab(tabKey) {
+    document.querySelectorAll(".guide101-tab").forEach((btn) => {
+      const isAct = btn.dataset.guideTab === tabKey;
+      btn.className = isAct
+        ? "guide101-tab pb-2.5 border-b-2 border-[#c67749] text-[#1b3b4e] cursor-pointer"
+        : "guide101-tab pb-2.5 border-b-2 border-transparent text-slate-500 hover:text-[#1b3b4e] cursor-pointer";
+    });
+    document.querySelectorAll(".guide101-panel").forEach((panel) => {
+      panel.classList.toggle("hidden", panel.dataset.guidePanel !== tabKey);
+    });
+  }
+  document.querySelectorAll(".guide101-tab").forEach((btn) => {
+    btn.addEventListener("click", () => selectGuide101Tab(btn.dataset.guideTab));
+  });
+  document.getElementById("guide101OpenFormulaBtn")?.addEventListener("click", () => {
+    closeModal("measures101Modal");
+    openModal("formulaModal");
+  });
+  document.getElementById("guide101OpenAlertsBtn")?.addEventListener("click", () => {
+    closeModal("measures101Modal");
+    openModal("alertsModal");
+  });
   renderActiveDirectory();
   renderUnclaimedDirectory();
   await renderWorkspace();
