@@ -2019,34 +2019,28 @@ function populateUtilityModals() {
     fBody.querySelector("[data-close-modal]")?.addEventListener("click", () => closeModal("formulaModal"));
   }
 
-  // 2. Email Alerts Modal (Per-Jurisdiction Subscription -> POST /api/subscribe)
+  // 2. Email Alerts Modal (Scalable Search + Chips Multi-Select -> POST /api/subscribe)
   window.renderEmailAlertsModal = function renderEmailAlertsModal() {
     const aBody = document.getElementById("alertsModalBody");
     if (!aBody) return;
+
     const activeJurs = AppState.jurisdictions
       .filter((j) => j.status === "active")
       .sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
+    const activeById = new Map(activeJurs.map((j) => [jurIdOf(j), j]));
 
-    const preChecked = new Set(AppState.selectedJurIds);
-    const checksHtml = activeJurs
-      .map((j) => {
-        const jid = jurIdOf(j);
-        const checked = preChecked.has(jid) ? "checked" : "";
-        return `
-          <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200 hover:bg-[#faf5eb] cursor-pointer text-xs">
-            <input type="checkbox" name="alertJur" value="${esc(jid)}" data-jur-name="${esc(j.name)}" ${checked} class="rounded text-[#1b3b4e]" />
-            <span class="font-medium text-[#142834] truncate">${esc(j.name)}</span>
-          </label>
-        `;
-      })
-      .join("");
+    // Pre-populate strictly from the user's current workspace filter
+    const modalSelectedIds = new Set(
+      Array.from(AppState.selectedJurIds).filter((id) => activeById.has(id))
+    );
+    const preselectedCount = modalSelectedIds.size;
 
     aBody.innerHTML = `
       <div class="flex items-start justify-between gap-3">
         <div>
           <h3 class="text-lg font-bold text-[#142834]">Local Government Email Alerts</h3>
           <p class="text-xs text-slate-600 mt-0.5">
-            Get upcoming agendas before the vote and key roll-call recaps, filtered strictly to the communities you care about. Free, zero spam, 1-click unsubscribe.
+            Get upcoming agendas before the vote and key roll-call recaps, filtered strictly to the communities you follow. Free, zero spam, 1-click unsubscribe.
           </p>
         </div>
         <button type="button" data-close-modal="alertsModal" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer shrink-0">&#10005; Close</button>
@@ -2073,12 +2067,29 @@ function populateUtilityModals() {
           </div>
         </div>
 
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-[#1b3b4e]">Choose Jurisdictions to Follow</span>
-            <span class="text-[11px] text-slate-500">${preChecked.size ? `${preChecked.size} pre-selected from your filter` : "Pick 1 or more"}</span>
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="alertJurSearchInput" class="text-xs font-bold text-[#1b3b4e]">Jurisdictions to Follow</label>
+            <span id="alertSelectedMeta" class="text-[11px] text-slate-500"></span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">${checksHtml}</div>
+
+          <!-- Selected Jurisdiction Chips -->
+          <div id="alertSelectedChips" class="flex flex-wrap items-center gap-1.5 min-h-[34px] p-2 rounded-xl bg-[#faf5eb]/80 border border-[#1b3b4e]/15"></div>
+
+          <!-- Scalable Search Bar + Live Picker Dropdown -->
+          <div class="relative">
+            <input
+              id="alertJurSearchInput"
+              type="search"
+              autocomplete="off"
+              placeholder="Search cities, counties, or school boards to add (e.g., Fort Collins, Denver, Boulder)..."
+              class="w-full rounded-xl border border-[#1b3b4e]/25 bg-white px-3.5 py-2 text-xs sm:text-sm text-[#142834] placeholder:text-slate-400 focus:border-[#c67749] focus:outline-none"
+            />
+            <div
+              id="alertJurDropdown"
+              class="hidden absolute left-0 right-0 mt-1 bg-white rounded-xl border border-slate-200 shadow-xl max-h-56 overflow-y-auto z-30 divide-y divide-slate-100"
+            ></div>
+          </div>
         </div>
 
         <div id="emailAlertsFeedback" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
@@ -2092,20 +2103,164 @@ function populateUtilityModals() {
       </form>
     `;
 
+    const chipsEl = aBody.querySelector("#alertSelectedChips");
+    const metaEl = aBody.querySelector("#alertSelectedMeta");
+    const searchInp = aBody.querySelector("#alertJurSearchInput");
+    const dropdownEl = aBody.querySelector("#alertJurDropdown");
+
+    function renderSelectedChips() {
+      const selectedList = Array.from(modalSelectedIds)
+        .map((id) => activeById.get(id))
+        .filter(Boolean);
+
+      if (metaEl) {
+        if (selectedList.length === 0) {
+          metaEl.textContent = "Search below to add 1 or more";
+        } else if (
+          preselectedCount > 0 &&
+          selectedList.length === preselectedCount &&
+          Array.from(modalSelectedIds).every((id) => AppState.selectedJurIds.has(id))
+        ) {
+          metaEl.textContent = `${selectedList.length} pre-selected from your filter`;
+        } else {
+          metaEl.textContent = `${selectedList.length} selected`;
+        }
+      }
+
+      if (!selectedList.length) {
+        chipsEl.innerHTML = `<span class="text-xs text-slate-400 px-1">No jurisdictions selected yet. Search below to add communities.</span>`;
+        return;
+      }
+
+      chipsEl.innerHTML = selectedList
+        .map(
+          (j) => `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1b3b4e] text-[#faf5eb] text-xs font-semibold">
+            <span>${esc(j.name)}</span>
+            <button type="button" data-alert-remove="${esc(jurIdOf(j))}" class="text-[#faf5eb]/75 hover:text-white font-bold cursor-pointer" title="Remove">&times;</button>
+          </span>
+        `
+        )
+        .join("");
+
+      chipsEl.querySelectorAll("[data-alert-remove]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          modalSelectedIds.delete(btn.dataset.alertRemove);
+          renderSelectedChips();
+          if (!dropdownEl.classList.contains("hidden")) renderSearchDropdown();
+        });
+      });
+    }
+
+    function renderSearchDropdown() {
+      const q = (searchInp?.value || "").trim().toLowerCase();
+      const matches = activeJurs
+        .filter((j) => {
+          if (!q) return !modalSelectedIds.has(jurIdOf(j));
+          return `${j.name || ""} ${formatLevelLabel(j.level)}`.toLowerCase().includes(q);
+        })
+        .slice(0, 8);
+
+      const unclaimedMatch =
+        q.length >= 2 && matches.length === 0
+          ? AppState.jurisdictions.find(
+              (j) => j.status !== "active" && String(j.name || "").toLowerCase().includes(q)
+            )
+          : null;
+
+      if (!matches.length) {
+        if (unclaimedMatch) {
+          const reqUrl = buildGithubRequestUrl({
+            name: unclaimedMatch.name,
+            ocdId: jurIdOf(unclaimedMatch),
+            level: normalizeLevel(unclaimedMatch.level),
+            portalUrl: unclaimedMatch.portal_url || "",
+          });
+          dropdownEl.innerHTML = `
+            <div class="p-3 text-xs text-slate-600 flex items-center justify-between gap-2">
+              <span><strong>${esc(unclaimedMatch.name)}</strong> is not tracked yet.</span>
+              <a href="${esc(reqUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 font-semibold text-[#c67749] hover:underline">+ Request Coverage &#8599;</a>
+            </div>
+          `;
+        } else {
+          dropdownEl.innerHTML = `<div class="p-3 text-xs text-slate-500">${q ? `No tracked jurisdictions match "${esc(searchInp.value.trim())}".` : "All active jurisdictions are already added."}</div>`;
+        }
+        dropdownEl.classList.remove("hidden");
+        return;
+      }
+
+      dropdownEl.innerHTML = matches
+        .map((j) => {
+          const jid = jurIdOf(j);
+          const isAdded = modalSelectedIds.has(jid);
+          return `
+            <button
+              type="button"
+              data-alert-toggle="${esc(jid)}"
+              class="w-full text-left px-3.5 py-2 hover:bg-[#faf5eb] transition flex items-center justify-between gap-2 text-xs cursor-pointer"
+            >
+              <div class="min-w-0">
+                <div class="font-bold text-[#142834] truncate">${esc(j.name)}</div>
+                <div class="text-[11px] text-slate-500">${esc(formatLevelLabel(j.level))}</div>
+              </div>
+              <span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                isAdded
+                  ? "bg-emerald-100 text-emerald-800"
+                  : "bg-[#f4ecdc] text-[#1b3b4e]"
+              }">${isAdded ? "&#10003; Added" : "+ Add"}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      dropdownEl.querySelectorAll("[data-alert-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const jid = btn.dataset.alertToggle;
+          if (modalSelectedIds.has(jid)) modalSelectedIds.delete(jid);
+          else modalSelectedIds.add(jid);
+          renderSelectedChips();
+          searchInp.value = "";
+          searchInp.focus();
+          renderSearchDropdown();
+        });
+      });
+
+      dropdownEl.classList.remove("hidden");
+    }
+
+    searchInp?.addEventListener("focus", renderSearchDropdown);
+    searchInp?.addEventListener("input", renderSearchDropdown);
+    searchInp?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const firstBtn = dropdownEl.querySelector("[data-alert-toggle]");
+        if (firstBtn) firstBtn.click();
+      } else if (e.key === "Escape") {
+        dropdownEl.classList.add("hidden");
+      }
+    });
+
+    aBody.addEventListener("click", (e) => {
+      if (!searchInp?.contains(e.target) && !dropdownEl?.contains(e.target)) {
+        dropdownEl?.classList.add("hidden");
+      }
+    });
+
+    renderSelectedChips();
+
     aBody.querySelector("[data-close-modal]")?.addEventListener("click", () => closeModal("alertsModal"));
     aBody.querySelector("#emailAlertsForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = (document.getElementById("alertEmailInput")?.value || "").trim();
       const frequency = document.getElementById("alertFreqSelect")?.value || "weekly";
-      const boxes = Array.from(aBody.querySelectorAll('input[name="alertJur"]:checked'));
-      const jurisdiction_ids = boxes.map((b) => b.value);
-      const jurisdiction_names = boxes.map((b) => b.dataset.jurName || b.value);
+      const jurisdiction_ids = Array.from(modalSelectedIds);
+      const jurisdiction_names = jurisdiction_ids.map((id) => activeById.get(id)?.name || id);
       const fb = document.getElementById("emailAlertsFeedback");
       const btn = document.getElementById("emailAlertsSubmitBtn");
 
       if (!jurisdiction_ids.length) {
         fb.className = "p-3 rounded-xl text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200";
-        fb.textContent = "Please check at least one jurisdiction above.";
+        fb.textContent = "Please search and add at least one jurisdiction above.";
         return;
       }
 
@@ -2128,7 +2283,7 @@ function populateUtilityModals() {
         }
       } catch {
         fb.className = "p-3 rounded-xl text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200";
-        fb.textContent = "Local preview detected — deploy to Cloudflare Pages with your free D1 binding to activate live subscriptions.";
+        fb.textContent = "Local preview detected -- deploy to Cloudflare Pages with your free D1 binding to activate live subscriptions.";
       } finally {
         btn.disabled = false;
         btn.textContent = "Subscribe to Alerts";
