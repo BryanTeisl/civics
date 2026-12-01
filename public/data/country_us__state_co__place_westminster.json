@@ -9,7 +9,7 @@
     "parent_division_id": null,
     "status": "active",
     "docs_since": "2026-01-05",
-    "last_updated": "2026-11-28 19:01:31 UTC",
+    "last_updated": "2026-12-01 01:19:49 UTC",
     "as_of_date": "2026-11-23",
     "stale_days": 8,
     "is_stale": false,
@@ -43,8 +43,8 @@
       "metrics": {
         "attendance_rate": 3,
         "present_votes": 4,
-        "total_votes": 152,
-        "avg_impact_score": 46.9,
+        "total_votes": 147,
+        "avg_impact_score": 42.4,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -59,7 +59,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -143,7 +143,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 50.4,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -227,7 +227,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 42.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -236,18 +236,6 @@
           "meeting_date": "2026-10-26",
           "title": "Consent Item Pulled: Councillor's Bill No. 48 on second reading amending the 2026 budgets of the General; Utility; Utility Capital Project Reserve; Golf Course; General Capital Outlay Replacement; Investigation Recoveries; Parks, Open Space and Trails; and General Capital Improvement Funds and authorizing a supplemental appropriation from the 2025 carryover and 2026 revised revenues",
           "plain_summary": "The council voted to table the budget amendment bill.",
-          "event_type": "motion",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 56.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_6af40582b71d51",
-          "meeting_date": "2026-10-26",
-          "title": "Consent Item Pulled: Councillor\u2019s Bill No. 49 on second reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
-          "plain_summary": "The council voted to table the bill for continuing public business expenses.",
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
@@ -311,7 +299,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -352,18 +340,6 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_60ee33989ff78e",
-          "meeting_date": "2026-10-12",
-          "title": "Pass Councillor's Bill No. 48 on first reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
-          "plain_summary": "The motion to make appropriations for the year 2027 was approved by all present members of the council.",
-          "event_type": "motion",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 37.1,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_1cd8c1501cf4ad",
           "meeting_date": "2026-10-12",
           "title": "Pass Councillor's Bill No. 50 on first reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
@@ -395,7 +371,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 42.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -491,7 +467,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -503,19 +479,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 42.1,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_7a19ad2b6ed200",
-          "meeting_date": "2026-09-14",
-          "title": "Public Hearing - 2040 Comprehensive Plan to Establish a Density Bonus and Revised Definition for Affordable Housing (first reading)",
-          "plain_summary": "The first reading of the bill to establish a density bonus and revised definition for affordable housing was passed.",
-          "event_type": "motion",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 50.4,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -623,7 +587,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 40.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -695,7 +659,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -767,7 +731,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 51.4,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -779,7 +743,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -887,7 +851,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 40.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -971,7 +935,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1055,7 +1019,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1163,7 +1127,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 55.4,
+          "impact_score": 15.0,
           "rationale_summary": "Present and voted in favor of approving the May 11, 2026 minutes.",
           "verbatim_quote": ""
         },
@@ -1187,7 +1151,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1247,7 +1211,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1307,7 +1271,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1427,7 +1391,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1528,30 +1492,6 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_27e4f0d5cefd65",
-          "meeting_date": "2026-03-23",
-          "title": "Authorize the City Manager to execute an agreement for bond counsel services with Butler Snow, LLP for a fee not to exceed $60,000 in connection with the anticipated issuance of tax exempt COPs.",
-          "plain_summary": "The council approved the authorization for bond counsel services.",
-          "event_type": "resolution",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_7ebb6bb966e8cb",
-          "meeting_date": "2026-03-23",
-          "title": "Authorize the City Manager to execute an agreement for continuing disclosure with Kutak Rock, LLP for a fee not to exceed $52,500 in connection with the anticipated issuance of tax exempt COPs.",
-          "plain_summary": "The council approved the authorization for continuing disclosure services.",
-          "event_type": "resolution",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_afea6b83fbc5e2",
           "meeting_date": "2026-03-23",
           "title": "Pass Councillor\u2019s Bill No. 13 amending Chapter 15 of Title V of the Westminster Municipal Code to update the regulation of massage parlors.",
@@ -1583,7 +1523,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1631,7 +1571,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1691,7 +1631,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1739,7 +1679,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1875,9 +1815,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Adam Barajas serves as City Councillor (At-Large) for Westminster City Council, with 147 recorded roll-call votes (4 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Housing & Development, and Zoning & Land Use.",
-      "photo_url": "https://www.westminsterco.gov/ImageRepository/Document?documentID=6164"
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-westminster-amber-hott",
@@ -1897,8 +1835,8 @@
       "metrics": {
         "attendance_rate": 3,
         "present_votes": 4,
-        "total_votes": 152,
-        "avg_impact_score": 46.9,
+        "total_votes": 147,
+        "avg_impact_score": 42.4,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -1913,7 +1851,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1997,7 +1935,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 50.4,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -2081,7 +2019,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 42.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -2090,18 +2028,6 @@
           "meeting_date": "2026-10-26",
           "title": "Consent Item Pulled: Councillor's Bill No. 48 on second reading amending the 2026 budgets of the General; Utility; Utility Capital Project Reserve; Golf Course; General Capital Outlay Replacement; Investigation Recoveries; Parks, Open Space and Trails; and General Capital Improvement Funds and authorizing a supplemental appropriation from the 2025 carryover and 2026 revised revenues",
           "plain_summary": "The council voted to table the budget amendment bill.",
-          "event_type": "motion",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 56.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_6af40582b71d51",
-          "meeting_date": "2026-10-26",
-          "title": "Consent Item Pulled: Councillor\u2019s Bill No. 49 on second reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
-          "plain_summary": "The council voted to table the bill for continuing public business expenses.",
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
@@ -2165,7 +2091,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -2206,18 +2132,6 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_60ee33989ff78e",
-          "meeting_date": "2026-10-12",
-          "title": "Pass Councillor's Bill No. 48 on first reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
-          "plain_summary": "The motion to make appropriations for the year 2027 was approved by all present members of the council.",
-          "event_type": "motion",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 37.1,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_1cd8c1501cf4ad",
           "meeting_date": "2026-10-12",
           "title": "Pass Councillor's Bill No. 50 on first reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
@@ -2249,7 +2163,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 42.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -2345,7 +2259,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -2357,19 +2271,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 42.1,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_7a19ad2b6ed200",
-          "meeting_date": "2026-09-14",
-          "title": "Public Hearing - 2040 Comprehensive Plan to Establish a Density Bonus and Revised Definition for Affordable Housing (first reading)",
-          "plain_summary": "The first reading of the bill to establish a density bonus and revised definition for affordable housing was passed.",
-          "event_type": "motion",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 50.4,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -2477,7 +2379,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 40.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -2549,7 +2451,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -2621,7 +2523,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 51.4,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -2633,7 +2535,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -2741,7 +2643,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 40.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -2825,7 +2727,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -2909,7 +2811,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -3017,7 +2919,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 55.4,
+          "impact_score": 15.0,
           "rationale_summary": "Present and voted in favor of approving the May 11, 2026 minutes.",
           "verbatim_quote": ""
         },
@@ -3041,7 +2943,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -3101,7 +3003,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -3161,7 +3063,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -3281,7 +3183,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -3382,30 +3284,6 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_27e4f0d5cefd65",
-          "meeting_date": "2026-03-23",
-          "title": "Authorize the City Manager to execute an agreement for bond counsel services with Butler Snow, LLP for a fee not to exceed $60,000 in connection with the anticipated issuance of tax exempt COPs.",
-          "plain_summary": "The council approved the authorization for bond counsel services.",
-          "event_type": "resolution",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_7ebb6bb966e8cb",
-          "meeting_date": "2026-03-23",
-          "title": "Authorize the City Manager to execute an agreement for continuing disclosure with Kutak Rock, LLP for a fee not to exceed $52,500 in connection with the anticipated issuance of tax exempt COPs.",
-          "plain_summary": "The council approved the authorization for continuing disclosure services.",
-          "event_type": "resolution",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_afea6b83fbc5e2",
           "meeting_date": "2026-03-23",
           "title": "Pass Councillor\u2019s Bill No. 13 amending Chapter 15 of Title V of the Westminster Municipal Code to update the regulation of massage parlors.",
@@ -3437,7 +3315,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -3485,7 +3363,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -3545,7 +3423,7 @@
           "event_type": "resolution",
           "vote": "No",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -3593,7 +3471,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -3729,9 +3607,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Amber Hott serves as City Councillor (At-Large) for Westminster City Council, with 147 recorded roll-call votes (0 Yes, 4 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Housing & Development, and Zoning & Land Use. Notable dissenting votes include Approval of the Minutes of January 26, 2026.",
-      "photo_url": "https://www.westminsterco.gov/ImageRepository/Document?documentID=6165"
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-westminster-claire-carmelia",
@@ -3751,8 +3627,8 @@
       "metrics": {
         "attendance_rate": 3,
         "present_votes": 4,
-        "total_votes": 152,
-        "avg_impact_score": 46.9,
+        "total_votes": 147,
+        "avg_impact_score": 42.4,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -3767,7 +3643,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -3851,7 +3727,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 50.4,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -3935,7 +3811,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 42.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -3944,18 +3820,6 @@
           "meeting_date": "2026-10-26",
           "title": "Consent Item Pulled: Councillor's Bill No. 48 on second reading amending the 2026 budgets of the General; Utility; Utility Capital Project Reserve; Golf Course; General Capital Outlay Replacement; Investigation Recoveries; Parks, Open Space and Trails; and General Capital Improvement Funds and authorizing a supplemental appropriation from the 2025 carryover and 2026 revised revenues",
           "plain_summary": "The council voted to table the budget amendment bill.",
-          "event_type": "motion",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 56.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_6af40582b71d51",
-          "meeting_date": "2026-10-26",
-          "title": "Consent Item Pulled: Councillor\u2019s Bill No. 49 on second reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
-          "plain_summary": "The council voted to table the bill for continuing public business expenses.",
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
@@ -4019,7 +3883,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -4060,18 +3924,6 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_60ee33989ff78e",
-          "meeting_date": "2026-10-12",
-          "title": "Pass Councillor's Bill No. 48 on first reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
-          "plain_summary": "The motion to make appropriations for the year 2027 was approved by all present members of the council.",
-          "event_type": "motion",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 37.1,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_1cd8c1501cf4ad",
           "meeting_date": "2026-10-12",
           "title": "Pass Councillor's Bill No. 50 on first reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
@@ -4103,7 +3955,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 42.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -4199,7 +4051,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -4211,19 +4063,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 42.1,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_7a19ad2b6ed200",
-          "meeting_date": "2026-09-14",
-          "title": "Public Hearing - 2040 Comprehensive Plan to Establish a Density Bonus and Revised Definition for Affordable Housing (first reading)",
-          "plain_summary": "The first reading of the bill to establish a density bonus and revised definition for affordable housing was passed.",
-          "event_type": "motion",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 50.4,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -4331,7 +4171,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 40.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -4403,7 +4243,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -4475,7 +4315,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 51.4,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -4487,7 +4327,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -4595,7 +4435,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 40.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -4679,7 +4519,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -4763,7 +4603,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -4871,7 +4711,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 55.4,
+          "impact_score": 15.0,
           "rationale_summary": "Excused from the meeting, did not vote.",
           "verbatim_quote": ""
         },
@@ -4895,7 +4735,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -4955,7 +4795,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -5015,7 +4855,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -5135,7 +4975,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -5236,30 +5076,6 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_27e4f0d5cefd65",
-          "meeting_date": "2026-03-23",
-          "title": "Authorize the City Manager to execute an agreement for bond counsel services with Butler Snow, LLP for a fee not to exceed $60,000 in connection with the anticipated issuance of tax exempt COPs.",
-          "plain_summary": "The council approved the authorization for bond counsel services.",
-          "event_type": "resolution",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_7ebb6bb966e8cb",
-          "meeting_date": "2026-03-23",
-          "title": "Authorize the City Manager to execute an agreement for continuing disclosure with Kutak Rock, LLP for a fee not to exceed $52,500 in connection with the anticipated issuance of tax exempt COPs.",
-          "plain_summary": "The council approved the authorization for continuing disclosure services.",
-          "event_type": "resolution",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_afea6b83fbc5e2",
           "meeting_date": "2026-03-23",
           "title": "Pass Councillor\u2019s Bill No. 13 amending Chapter 15 of Title V of the Westminster Municipal Code to update the regulation of massage parlors.",
@@ -5291,7 +5107,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -5339,7 +5155,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -5399,7 +5215,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -5447,7 +5263,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -5583,9 +5399,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Claire Carmelia serves as Mayor (At-Large) for Westminster City Council, with 147 recorded roll-call votes (3 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Housing & Development, and Zoning & Land Use.",
-      "photo_url": "https://www.westminsterco.gov/ImageRepository/Document?documentID=6166"
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-westminster-jack-johnson",
@@ -5605,8 +5419,8 @@
       "metrics": {
         "attendance_rate": 3,
         "present_votes": 4,
-        "total_votes": 150,
-        "avg_impact_score": 46.9,
+        "total_votes": 145,
+        "avg_impact_score": 42.3,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -5621,7 +5435,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -5705,7 +5519,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 50.4,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -5789,7 +5603,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 42.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -5798,18 +5612,6 @@
           "meeting_date": "2026-10-26",
           "title": "Consent Item Pulled: Councillor's Bill No. 48 on second reading amending the 2026 budgets of the General; Utility; Utility Capital Project Reserve; Golf Course; General Capital Outlay Replacement; Investigation Recoveries; Parks, Open Space and Trails; and General Capital Improvement Funds and authorizing a supplemental appropriation from the 2025 carryover and 2026 revised revenues",
           "plain_summary": "The council voted to table the budget amendment bill.",
-          "event_type": "motion",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 56.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_6af40582b71d51",
-          "meeting_date": "2026-10-26",
-          "title": "Consent Item Pulled: Councillor\u2019s Bill No. 49 on second reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
-          "plain_summary": "The council voted to table the bill for continuing public business expenses.",
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
@@ -5873,7 +5675,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -5914,18 +5716,6 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_60ee33989ff78e",
-          "meeting_date": "2026-10-12",
-          "title": "Pass Councillor's Bill No. 48 on first reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
-          "plain_summary": "The motion to make appropriations for the year 2027 was approved by all present members of the council.",
-          "event_type": "motion",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 37.1,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_1cd8c1501cf4ad",
           "meeting_date": "2026-10-12",
           "title": "Pass Councillor's Bill No. 50 on first reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
@@ -5957,7 +5747,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 42.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -6053,7 +5843,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -6065,19 +5855,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 42.1,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_7a19ad2b6ed200",
-          "meeting_date": "2026-09-14",
-          "title": "Public Hearing - 2040 Comprehensive Plan to Establish a Density Bonus and Revised Definition for Affordable Housing (first reading)",
-          "plain_summary": "The first reading of the bill to establish a density bonus and revised definition for affordable housing was passed.",
-          "event_type": "motion",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 50.4,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -6185,7 +5963,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 40.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -6257,7 +6035,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -6329,7 +6107,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 51.4,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -6341,7 +6119,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -6449,7 +6227,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 40.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -6533,7 +6311,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -6617,7 +6395,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -6725,7 +6503,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 55.4,
+          "impact_score": 15.0,
           "rationale_summary": "Present and voted in favor of approving the May 11, 2026 minutes, abstained on the second vote for Mayor Carmelia's absence.",
           "verbatim_quote": ""
         },
@@ -6749,7 +6527,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -6809,7 +6587,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -6869,7 +6647,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -6989,7 +6767,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -7090,30 +6868,6 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_27e4f0d5cefd65",
-          "meeting_date": "2026-03-23",
-          "title": "Authorize the City Manager to execute an agreement for bond counsel services with Butler Snow, LLP for a fee not to exceed $60,000 in connection with the anticipated issuance of tax exempt COPs.",
-          "plain_summary": "The council approved the authorization for bond counsel services.",
-          "event_type": "resolution",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_7ebb6bb966e8cb",
-          "meeting_date": "2026-03-23",
-          "title": "Authorize the City Manager to execute an agreement for continuing disclosure with Kutak Rock, LLP for a fee not to exceed $52,500 in connection with the anticipated issuance of tax exempt COPs.",
-          "plain_summary": "The council approved the authorization for continuing disclosure services.",
-          "event_type": "resolution",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_afea6b83fbc5e2",
           "meeting_date": "2026-03-23",
           "title": "Pass Councillor\u2019s Bill No. 13 amending Chapter 15 of Title V of the Westminster Municipal Code to update the regulation of massage parlors.",
@@ -7145,7 +6899,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -7169,7 +6923,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -7229,7 +6983,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -7277,7 +7031,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -7413,9 +7167,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Jack Johnson serves as City Councillor (At-Large) for Westminster City Council, with 145 recorded roll-call votes (3 Yes, 1 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Housing & Development, and Zoning & Land Use. Notable dissenting votes include First Reading of Councillor\u2019s Bill No. 4 Re: Proposed Economic Development Agreement with RED L.",
-      "photo_url": "https://www.westminsterco.gov/ImageRepository/Document?documentID=6167"
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-westminster-kristine-ireland",
@@ -7435,8 +7187,8 @@
       "metrics": {
         "attendance_rate": 3,
         "present_votes": 4,
-        "total_votes": 151,
-        "avg_impact_score": 46.9,
+        "total_votes": 146,
+        "avg_impact_score": 42.4,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -7451,7 +7203,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -7535,7 +7287,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 50.4,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -7619,7 +7371,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 42.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -7628,18 +7380,6 @@
           "meeting_date": "2026-10-26",
           "title": "Consent Item Pulled: Councillor's Bill No. 48 on second reading amending the 2026 budgets of the General; Utility; Utility Capital Project Reserve; Golf Course; General Capital Outlay Replacement; Investigation Recoveries; Parks, Open Space and Trails; and General Capital Improvement Funds and authorizing a supplemental appropriation from the 2025 carryover and 2026 revised revenues",
           "plain_summary": "The council voted to table the budget amendment bill.",
-          "event_type": "motion",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 56.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_6af40582b71d51",
-          "meeting_date": "2026-10-26",
-          "title": "Consent Item Pulled: Councillor\u2019s Bill No. 49 on second reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
-          "plain_summary": "The council voted to table the bill for continuing public business expenses.",
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
@@ -7703,7 +7443,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -7744,18 +7484,6 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_60ee33989ff78e",
-          "meeting_date": "2026-10-12",
-          "title": "Pass Councillor's Bill No. 48 on first reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
-          "plain_summary": "The motion to make appropriations for the year 2027 was approved by all present members of the council.",
-          "event_type": "motion",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 37.1,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_1cd8c1501cf4ad",
           "meeting_date": "2026-10-12",
           "title": "Pass Councillor's Bill No. 50 on first reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
@@ -7787,7 +7515,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 42.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -7883,7 +7611,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -7895,19 +7623,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 42.1,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_7a19ad2b6ed200",
-          "meeting_date": "2026-09-14",
-          "title": "Public Hearing - 2040 Comprehensive Plan to Establish a Density Bonus and Revised Definition for Affordable Housing (first reading)",
-          "plain_summary": "The first reading of the bill to establish a density bonus and revised definition for affordable housing was passed.",
-          "event_type": "motion",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 50.4,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -8015,7 +7731,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 40.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -8087,7 +7803,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -8159,7 +7875,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 51.4,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -8171,7 +7887,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -8279,7 +7995,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 40.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -8363,7 +8079,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -8447,7 +8163,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -8555,7 +8271,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 55.4,
+          "impact_score": 15.0,
           "rationale_summary": "Present and voted in favor of approving the May 11, 2026 minutes.",
           "verbatim_quote": ""
         },
@@ -8579,7 +8295,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -8639,7 +8355,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -8699,7 +8415,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -8819,7 +8535,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -8920,30 +8636,6 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_27e4f0d5cefd65",
-          "meeting_date": "2026-03-23",
-          "title": "Authorize the City Manager to execute an agreement for bond counsel services with Butler Snow, LLP for a fee not to exceed $60,000 in connection with the anticipated issuance of tax exempt COPs.",
-          "plain_summary": "The council approved the authorization for bond counsel services.",
-          "event_type": "resolution",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_7ebb6bb966e8cb",
-          "meeting_date": "2026-03-23",
-          "title": "Authorize the City Manager to execute an agreement for continuing disclosure with Kutak Rock, LLP for a fee not to exceed $52,500 in connection with the anticipated issuance of tax exempt COPs.",
-          "plain_summary": "The council approved the authorization for continuing disclosure services.",
-          "event_type": "resolution",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_afea6b83fbc5e2",
           "meeting_date": "2026-03-23",
           "title": "Pass Councillor\u2019s Bill No. 13 amending Chapter 15 of Title V of the Westminster Municipal Code to update the regulation of massage parlors.",
@@ -8975,7 +8667,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -9011,7 +8703,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -9071,7 +8763,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -9119,7 +8811,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -9255,9 +8947,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Kristine Ireland serves as City Councillor (At-Large) for Westminster City Council, with 146 recorded roll-call votes (3 Yes, 1 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Housing & Development, and Zoning & Land Use. Notable dissenting votes include Second Reading of Councillor\u2019s Bill No. 2 Re: Comprehensive Plan Amendment for the Former Zerge.",
-      "photo_url": "https://www.westminsterco.gov/ImageRepository/Document?documentID=6168"
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-westminster-obi-ezeadi",
@@ -9277,8 +8967,8 @@
       "metrics": {
         "attendance_rate": 4,
         "present_votes": 6,
-        "total_votes": 152,
-        "avg_impact_score": 46.9,
+        "total_votes": 147,
+        "avg_impact_score": 42.4,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -9293,7 +8983,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -9377,7 +9067,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 50.4,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -9461,7 +9151,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 42.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -9470,18 +9160,6 @@
           "meeting_date": "2026-10-26",
           "title": "Consent Item Pulled: Councillor's Bill No. 48 on second reading amending the 2026 budgets of the General; Utility; Utility Capital Project Reserve; Golf Course; General Capital Outlay Replacement; Investigation Recoveries; Parks, Open Space and Trails; and General Capital Improvement Funds and authorizing a supplemental appropriation from the 2025 carryover and 2026 revised revenues",
           "plain_summary": "The council voted to table the budget amendment bill.",
-          "event_type": "motion",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 56.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_6af40582b71d51",
-          "meeting_date": "2026-10-26",
-          "title": "Consent Item Pulled: Councillor\u2019s Bill No. 49 on second reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
-          "plain_summary": "The council voted to table the bill for continuing public business expenses.",
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
@@ -9545,7 +9223,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -9586,18 +9264,6 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_60ee33989ff78e",
-          "meeting_date": "2026-10-12",
-          "title": "Pass Councillor's Bill No. 48 on first reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
-          "plain_summary": "The motion to make appropriations for the year 2027 was approved by all present members of the council.",
-          "event_type": "motion",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 37.1,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_1cd8c1501cf4ad",
           "meeting_date": "2026-10-12",
           "title": "Pass Councillor's Bill No. 50 on first reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
@@ -9629,7 +9295,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 42.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -9725,7 +9391,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -9737,19 +9403,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 42.1,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_7a19ad2b6ed200",
-          "meeting_date": "2026-09-14",
-          "title": "Public Hearing - 2040 Comprehensive Plan to Establish a Density Bonus and Revised Definition for Affordable Housing (first reading)",
-          "plain_summary": "The first reading of the bill to establish a density bonus and revised definition for affordable housing was passed.",
-          "event_type": "motion",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 50.4,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -9857,7 +9511,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 40.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -9929,7 +9583,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -10001,7 +9655,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 51.4,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -10013,7 +9667,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -10121,7 +9775,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 40.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -10205,7 +9859,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -10289,7 +9943,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -10397,7 +10051,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 55.4,
+          "impact_score": 15.0,
           "rationale_summary": "Present and voted in favor of approving the May 11, 2026 minutes.",
           "verbatim_quote": ""
         },
@@ -10421,7 +10075,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -10481,7 +10135,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -10541,7 +10195,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -10661,7 +10315,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -10762,30 +10416,6 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_27e4f0d5cefd65",
-          "meeting_date": "2026-03-23",
-          "title": "Authorize the City Manager to execute an agreement for bond counsel services with Butler Snow, LLP for a fee not to exceed $60,000 in connection with the anticipated issuance of tax exempt COPs.",
-          "plain_summary": "The council approved the authorization for bond counsel services.",
-          "event_type": "resolution",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_7ebb6bb966e8cb",
-          "meeting_date": "2026-03-23",
-          "title": "Authorize the City Manager to execute an agreement for continuing disclosure with Kutak Rock, LLP for a fee not to exceed $52,500 in connection with the anticipated issuance of tax exempt COPs.",
-          "plain_summary": "The council approved the authorization for continuing disclosure services.",
-          "event_type": "resolution",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_afea6b83fbc5e2",
           "meeting_date": "2026-03-23",
           "title": "Pass Councillor\u2019s Bill No. 13 amending Chapter 15 of Title V of the Westminster Municipal Code to update the regulation of massage parlors.",
@@ -10817,7 +10447,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -10865,7 +10495,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -10925,7 +10555,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -10973,7 +10603,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -11109,9 +10739,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Obi Ezeadi serves as City Councillor (At-Large) for Westminster City Council, with 147 recorded roll-call votes (4 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Housing & Development, and Zoning & Land Use.",
-      "photo_url": "https://www.westminsterco.gov/ImageRepository/Document?documentID=6169"
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-westminster-sarah-nurmela",
@@ -11131,8 +10759,8 @@
       "metrics": {
         "attendance_rate": 3,
         "present_votes": 4,
-        "total_votes": 149,
-        "avg_impact_score": 46.9,
+        "total_votes": 144,
+        "avg_impact_score": 42.2,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -11147,7 +10775,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -11231,7 +10859,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 50.4,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -11315,7 +10943,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 42.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -11324,18 +10952,6 @@
           "meeting_date": "2026-10-26",
           "title": "Consent Item Pulled: Councillor's Bill No. 48 on second reading amending the 2026 budgets of the General; Utility; Utility Capital Project Reserve; Golf Course; General Capital Outlay Replacement; Investigation Recoveries; Parks, Open Space and Trails; and General Capital Improvement Funds and authorizing a supplemental appropriation from the 2025 carryover and 2026 revised revenues",
           "plain_summary": "The council voted to table the budget amendment bill.",
-          "event_type": "motion",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 56.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_6af40582b71d51",
-          "meeting_date": "2026-10-26",
-          "title": "Consent Item Pulled: Councillor\u2019s Bill No. 49 on second reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
-          "plain_summary": "The council voted to table the bill for continuing public business expenses.",
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
@@ -11399,7 +11015,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -11440,18 +11056,6 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_60ee33989ff78e",
-          "meeting_date": "2026-10-12",
-          "title": "Pass Councillor's Bill No. 48 on first reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
-          "plain_summary": "The motion to make appropriations for the year 2027 was approved by all present members of the council.",
-          "event_type": "motion",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 37.1,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_1cd8c1501cf4ad",
           "meeting_date": "2026-10-12",
           "title": "Pass Councillor's Bill No. 50 on first reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
@@ -11483,7 +11087,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 42.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -11579,7 +11183,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -11591,19 +11195,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 42.1,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_7a19ad2b6ed200",
-          "meeting_date": "2026-09-14",
-          "title": "Public Hearing - 2040 Comprehensive Plan to Establish a Density Bonus and Revised Definition for Affordable Housing (first reading)",
-          "plain_summary": "The first reading of the bill to establish a density bonus and revised definition for affordable housing was passed.",
-          "event_type": "motion",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 50.4,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -11711,7 +11303,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 40.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -11783,7 +11375,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -11855,7 +11447,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 51.4,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -11867,7 +11459,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -11975,7 +11567,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 40.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -12059,7 +11651,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -12143,7 +11735,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -12251,7 +11843,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 55.4,
+          "impact_score": 15.0,
           "rationale_summary": "Present and voted in favor of approving the May 11, 2026 minutes.",
           "verbatim_quote": ""
         },
@@ -12275,7 +11867,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -12335,7 +11927,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -12395,7 +11987,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -12515,7 +12107,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -12616,30 +12208,6 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_27e4f0d5cefd65",
-          "meeting_date": "2026-03-23",
-          "title": "Authorize the City Manager to execute an agreement for bond counsel services with Butler Snow, LLP for a fee not to exceed $60,000 in connection with the anticipated issuance of tax exempt COPs.",
-          "plain_summary": "The council approved the authorization for bond counsel services.",
-          "event_type": "resolution",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_7ebb6bb966e8cb",
-          "meeting_date": "2026-03-23",
-          "title": "Authorize the City Manager to execute an agreement for continuing disclosure with Kutak Rock, LLP for a fee not to exceed $52,500 in connection with the anticipated issuance of tax exempt COPs.",
-          "plain_summary": "The council approved the authorization for continuing disclosure services.",
-          "event_type": "resolution",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_afea6b83fbc5e2",
           "meeting_date": "2026-03-23",
           "title": "Pass Councillor\u2019s Bill No. 13 amending Chapter 15 of Title V of the Westminster Municipal Code to update the regulation of massage parlors.",
@@ -12671,7 +12239,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -12683,7 +12251,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -12743,7 +12311,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -12791,7 +12359,7 @@
           "event_type": "resolution",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -12927,9 +12495,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Sarah Nurmela serves as Mayor Pro Tem (At-Large) for Westminster City Council, with 144 recorded roll-call votes (4 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Housing & Development, and Zoning & Land Use.",
-      "photo_url": "https://www.westminsterco.gov/ImageRepository/Document?documentID=6170"
+      ]
     }
   ],
   "events": [
@@ -14644,120 +14210,6 @@
       "capture_method": "ai_minutes_pdf"
     },
     {
-      "event_id": "ev_6af40582b71d51",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:westminster",
-      "meeting_date": "2026-10-26",
-      "title": "Consent Item Pulled: Councillor\u2019s Bill No. 49 on second reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
-      "plain_summary": "The council voted to table the bill for continuing public business expenses.",
-      "diff_summary": "",
-      "qa_status": "verified",
-      "event_type": "motion",
-      "topic": "Governance & Elections",
-      "outcome": "Tabled",
-      "yes_count": 1,
-      "no_count": 4,
-      "abstain_count": 2,
-      "absent_count": 0,
-      "vote_margin": 3,
-      "impact_score": 56.0,
-      "source_url": "https://www.westminsterco.gov/DocumentCenter/View/7790/10262026-Vote-Tracking-PDF",
-      "roster_size": 7,
-      "attendance_count": 7,
-      "attendance_rate": 100,
-      "sponsors": [],
-      "votes": [
-        {
-          "entity_id": "ocd-person/co-westminster-adam-barajas",
-          "name": "Adam Barajas",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-claire-carmelia",
-          "name": "Claire Carmelia",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-obi-ezeadi",
-          "name": "Obi Ezeadi",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-amber-hott",
-          "name": "Amber Hott",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-kristine-ireland",
-          "name": "Kristine Ireland",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-jack-johnson",
-          "name": "Jack Johnson",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-sarah-nurmela",
-          "name": "Sarah Nurmela",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        }
-      ],
-      "business_relevant": false,
-      "outcome_status": "Tabled",
-      "passage_method": "Roll Call",
-      "tally": "1-4-2",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 56.0,
-        "legal_weight": 20.0,
-        "contestedness": 16.0,
-        "turnout": 20.0,
-        "votes_cast": 7,
-        "expected_body_size": 7,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (motion) | Split vote (1-4, +16.0 split pts) | Full-body turnout 7/7 (+20.0 pts) = 56/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
-    },
-    {
       "event_id": "ev_5227bda489848f",
       "jurisdiction_id": "ocd-division/country:us/state:co/place:westminster",
       "meeting_date": "2026-10-26",
@@ -15109,120 +14561,6 @@
       "qa_status": "verified",
       "event_type": "motion",
       "topic": "General",
-      "outcome": "Passed",
-      "yes_count": 6,
-      "no_count": 0,
-      "abstain_count": 0,
-      "absent_count": 0,
-      "vote_margin": 6,
-      "impact_score": 37.1,
-      "source_url": "https://www.westminsterco.gov/DocumentCenter/View/7679/10122026-Vote-Tracking-PDF",
-      "roster_size": 7,
-      "attendance_count": 6,
-      "attendance_rate": 86,
-      "sponsors": [],
-      "votes": [
-        {
-          "entity_id": "ocd-person/co-westminster-adam-barajas",
-          "name": "Adam Barajas",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-claire-carmelia",
-          "name": "Claire Carmelia",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-obi-ezeadi",
-          "name": "Obi Ezeadi",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-amber-hott",
-          "name": "Amber Hott",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-kristine-ireland",
-          "name": "Kristine Ireland",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-jack-johnson",
-          "name": "Jack Johnson",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-sarah-nurmela",
-          "name": "Sarah Nurmela",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        }
-      ],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "6-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 37.1,
-        "legal_weight": 20.0,
-        "contestedness": 0.0,
-        "turnout": 17.1,
-        "votes_cast": 6,
-        "expected_body_size": 7,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (6-0, +0.0 split pts) | Full-body turnout 6/7 (+17.1 pts) = 37.1/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
-    },
-    {
-      "event_id": "ev_60ee33989ff78e",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:westminster",
-      "meeting_date": "2026-10-12",
-      "title": "Pass Councillor's Bill No. 48 on first reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
-      "plain_summary": "The motion to make appropriations for the year 2027 was approved by all present members of the council.",
-      "diff_summary": "",
-      "qa_status": "verified",
-      "event_type": "motion",
-      "topic": "Governance & Elections",
       "outcome": "Passed",
       "yes_count": 6,
       "no_count": 0,
@@ -17945,120 +17283,6 @@
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
         "plain_english": "Legal weight: 20 pts (motion) | Unanimous (6-0, +0.0 split pts) | Full-body turnout 6/7 (+17.1 pts) = 37.1/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
-    },
-    {
-      "event_id": "ev_7a19ad2b6ed200",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:westminster",
-      "meeting_date": "2026-09-14",
-      "title": "Public Hearing - 2040 Comprehensive Plan to Establish a Density Bonus and Revised Definition for Affordable Housing (first reading)",
-      "plain_summary": "The first reading of the bill to establish a density bonus and revised definition for affordable housing was passed.",
-      "diff_summary": "",
-      "qa_status": "verified",
-      "event_type": "motion",
-      "topic": "Housing & Development",
-      "outcome": "Passed",
-      "yes_count": 5,
-      "no_count": 1,
-      "abstain_count": 0,
-      "absent_count": 1,
-      "vote_margin": 4,
-      "impact_score": 50.4,
-      "source_url": "https://www.westminsterco.gov/DocumentCenter/View/7538/09142026-Vote-Tracking-PDF",
-      "roster_size": 7,
-      "attendance_count": 6,
-      "attendance_rate": 86,
-      "sponsors": [],
-      "votes": [
-        {
-          "entity_id": "ocd-person/co-westminster-adam-barajas",
-          "name": "Adam Barajas",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-claire-carmelia",
-          "name": "Claire Carmelia",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-obi-ezeadi",
-          "name": "Obi Ezeadi",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-amber-hott",
-          "name": "Amber Hott",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-kristine-ireland",
-          "name": "Kristine Ireland",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-jack-johnson",
-          "name": "Jack Johnson",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-sarah-nurmela",
-          "name": "Sarah Nurmela",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        }
-      ],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "5-1",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 50.4,
-        "legal_weight": 20.0,
-        "contestedness": 13.3,
-        "turnout": 17.1,
-        "votes_cast": 6,
-        "expected_body_size": 7,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (motion) | Split vote (5-1, +13.3 split pts) | Full-body turnout 6/7 (+17.1 pts) = 50.4/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -26728,120 +25952,6 @@
       "capture_method": "ai_minutes_pdf"
     },
     {
-      "event_id": "ev_7ebb6bb966e8cb",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:westminster",
-      "meeting_date": "2026-03-23",
-      "title": "Authorize the City Manager to execute an agreement for continuing disclosure with Kutak Rock, LLP for a fee not to exceed $52,500 in connection with the anticipated issuance of tax exempt COPs.",
-      "plain_summary": "The council approved the authorization for continuing disclosure services.",
-      "diff_summary": "",
-      "qa_status": "verified",
-      "event_type": "resolution",
-      "topic": "Taxes, Fees & Utilities",
-      "outcome": "Passed",
-      "yes_count": 7,
-      "no_count": 0,
-      "abstain_count": 0,
-      "absent_count": 0,
-      "vote_margin": 7,
-      "impact_score": 45.0,
-      "source_url": "https://www.westminsterco.gov/DocumentCenter/View/6369/03232026-Vote-Tracking-PDF",
-      "roster_size": 7,
-      "attendance_count": 7,
-      "attendance_rate": 100,
-      "sponsors": [],
-      "votes": [
-        {
-          "entity_id": "ocd-person/co-westminster-adam-barajas",
-          "name": "Adam Barajas",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-claire-carmelia",
-          "name": "Claire Carmelia",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-obi-ezeadi",
-          "name": "Obi Ezeadi",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-amber-hott",
-          "name": "Amber Hott",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-kristine-ireland",
-          "name": "Kristine Ireland",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-jack-johnson",
-          "name": "Jack Johnson",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-sarah-nurmela",
-          "name": "Sarah Nurmela",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        }
-      ],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "7-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 45.0,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 7,
-        "expected_body_size": 7,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (7-0, +0.0 split pts) | Full-body turnout 7/7 (+20.0 pts) = 45/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
-    },
-    {
       "event_id": "ev_6aa77faf27418e",
       "jurisdiction_id": "ocd-division/country:us/state:co/place:westminster",
       "meeting_date": "2026-03-23",
@@ -27189,120 +26299,6 @@
       "meeting_date": "2026-03-23",
       "title": "Pass Councillor\u2019s Bill No. 12 on first reading, authorizing the issuance of tax-exempt Certificates of Participation, Series 2026 in a par amount not to exceed $27,975,000 to refund the COPs, Series 2015A, and related Cost of Issuance expenses.",
       "plain_summary": "The council approved the first reading of a bill to issue certificates of participation for infrastructure projects.",
-      "diff_summary": "",
-      "qa_status": "verified",
-      "event_type": "resolution",
-      "topic": "Taxes, Fees & Utilities",
-      "outcome": "Passed",
-      "yes_count": 7,
-      "no_count": 0,
-      "abstain_count": 0,
-      "absent_count": 0,
-      "vote_margin": 7,
-      "impact_score": 45.0,
-      "source_url": "https://www.westminsterco.gov/DocumentCenter/View/6369/03232026-Vote-Tracking-PDF",
-      "roster_size": 7,
-      "attendance_count": 7,
-      "attendance_rate": 100,
-      "sponsors": [],
-      "votes": [
-        {
-          "entity_id": "ocd-person/co-westminster-adam-barajas",
-          "name": "Adam Barajas",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-claire-carmelia",
-          "name": "Claire Carmelia",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-obi-ezeadi",
-          "name": "Obi Ezeadi",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-amber-hott",
-          "name": "Amber Hott",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-kristine-ireland",
-          "name": "Kristine Ireland",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-jack-johnson",
-          "name": "Jack Johnson",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-westminster-sarah-nurmela",
-          "name": "Sarah Nurmela",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        }
-      ],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "7-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 45.0,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 7,
-        "expected_body_size": 7,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (7-0, +0.0 split pts) | Full-body turnout 7/7 (+20.0 pts) = 45/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
-    },
-    {
-      "event_id": "ev_27e4f0d5cefd65",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:westminster",
-      "meeting_date": "2026-03-23",
-      "title": "Authorize the City Manager to execute an agreement for bond counsel services with Butler Snow, LLP for a fee not to exceed $60,000 in connection with the anticipated issuance of tax exempt COPs.",
-      "plain_summary": "The council approved the authorization for bond counsel services.",
       "diff_summary": "",
       "qa_status": "verified",
       "event_type": "resolution",

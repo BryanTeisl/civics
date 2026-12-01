@@ -9,7 +9,7 @@
     "parent_division_id": "ocd-division/country:us/state:co/county:larimer",
     "status": "active",
     "docs_since": "2026-09-21",
-    "last_updated": "2026-11-28 19:01:31 UTC",
+    "last_updated": "2026-12-01 01:19:49 UTC",
     "as_of_date": "2026-11-09",
     "stale_days": 22,
     "is_stale": true,
@@ -44,7 +44,7 @@
         "attendance_rate": 100,
         "present_votes": 5,
         "total_votes": 5,
-        "avg_impact_score": 43.2,
+        "avg_impact_score": 37.2,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -83,7 +83,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "Voted in favor of approving the agenda as written.",
           "verbatim_quote": ""
         },
@@ -111,8 +111,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Julie Cline serves as Mayor (At-Large) for Windsor Town Board, with 5 recorded roll-call votes (5 Yes, 0 No). Their recorded legislative activity has focused most frequently on Zoning & Land Use, Governance & Elections, and Budget & Finance."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-windsor-ron-steinbach",
@@ -133,7 +132,7 @@
         "attendance_rate": 100,
         "present_votes": 7,
         "total_votes": 7,
-        "avg_impact_score": 43.6,
+        "avg_impact_score": 30.9,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -148,7 +147,7 @@
           "event_type": "motion",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "Voted in favor of approving the agenda.",
           "verbatim_quote": ""
         },
@@ -160,7 +159,7 @@
           "event_type": "ordinance",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 52.1,
+          "impact_score": 15.0,
           "rationale_summary": "Voted in favor of the proclamation.",
           "verbatim_quote": ""
         },
@@ -196,7 +195,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "Voted in favor of approving the agenda as written.",
           "verbatim_quote": ""
         },
@@ -224,8 +223,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Ron Steinbach serves as Council Member (District 1) for Windsor Town Board, with 7 recorded roll-call votes (7 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Zoning & Land Use, and Infrastructure & Transit."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-windsor-brian-jones",
@@ -246,7 +244,7 @@
         "attendance_rate": 100,
         "present_votes": 7,
         "total_votes": 7,
-        "avg_impact_score": 43.6,
+        "avg_impact_score": 30.9,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -261,7 +259,7 @@
           "event_type": "motion",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "Voted in favor of approving the agenda.",
           "verbatim_quote": ""
         },
@@ -273,7 +271,7 @@
           "event_type": "ordinance",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 52.1,
+          "impact_score": 15.0,
           "rationale_summary": "Voted in favor of the proclamation.",
           "verbatim_quote": ""
         },
@@ -309,7 +307,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "Voted in favor of approving the agenda as written.",
           "verbatim_quote": ""
         },
@@ -337,8 +335,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Brian Jones serves as Council Member (District 2) for Windsor Town Board, with 7 recorded roll-call votes (7 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Zoning & Land Use, and Infrastructure & Transit."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-windsor-lainie-peltz",
@@ -359,7 +356,7 @@
         "attendance_rate": 100,
         "present_votes": 5,
         "total_votes": 5,
-        "avg_impact_score": 44.8,
+        "avg_impact_score": 27.0,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -374,7 +371,7 @@
           "event_type": "motion",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "Voted in favor of approving the agenda.",
           "verbatim_quote": ""
         },
@@ -386,7 +383,7 @@
           "event_type": "ordinance",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 52.1,
+          "impact_score": 15.0,
           "rationale_summary": "Voted in favor of the proclamation.",
           "verbatim_quote": ""
         },
@@ -398,7 +395,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "Voted in favor of approving the agenda as written.",
           "verbatim_quote": ""
         },
@@ -426,8 +423,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Lainie Peltz serves as Council Member (District 3) for Windsor Town Board, with 5 recorded roll-call votes (5 Yes, 0 No). Their recorded legislative activity has focused most frequently on Zoning & Land Use, Infrastructure & Transit, and Governance & Elections."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-windsor-ken-symsack",
@@ -448,7 +444,7 @@
         "attendance_rate": 100,
         "present_votes": 7,
         "total_votes": 7,
-        "avg_impact_score": 43.6,
+        "avg_impact_score": 30.9,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -463,7 +459,7 @@
           "event_type": "motion",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "Voted in favor of approving the agenda.",
           "verbatim_quote": ""
         },
@@ -475,7 +471,7 @@
           "event_type": "ordinance",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 52.1,
+          "impact_score": 15.0,
           "rationale_summary": "Voted in favor of the proclamation.",
           "verbatim_quote": ""
         },
@@ -511,7 +507,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "Voted in favor of approving the agenda as written.",
           "verbatim_quote": ""
         },
@@ -539,8 +535,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Ken Symsack serves as Council Member (District 4) for Windsor Town Board, with 7 recorded roll-call votes (7 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Zoning & Land Use, and Infrastructure & Transit."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-windsor-rick-klimek",
@@ -561,7 +556,7 @@
         "attendance_rate": 100,
         "present_votes": 7,
         "total_votes": 7,
-        "avg_impact_score": 43.6,
+        "avg_impact_score": 30.9,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -576,7 +571,7 @@
           "event_type": "motion",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "Voted in favor of approving the agenda.",
           "verbatim_quote": ""
         },
@@ -588,7 +583,7 @@
           "event_type": "ordinance",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 52.1,
+          "impact_score": 15.0,
           "rationale_summary": "Voted in favor of the proclamation.",
           "verbatim_quote": ""
         },
@@ -624,7 +619,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "Voted in favor of approving the agenda as written.",
           "verbatim_quote": ""
         },
@@ -652,8 +647,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Rick Klimek serves as Council Member (District 5) for Windsor Town Board, with 7 recorded roll-call votes (7 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Zoning & Land Use, and Infrastructure & Transit."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-windsor-jason-hallett",
@@ -674,7 +668,7 @@
         "attendance_rate": 100,
         "present_votes": 7,
         "total_votes": 7,
-        "avg_impact_score": 43.6,
+        "avg_impact_score": 30.9,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -689,7 +683,7 @@
           "event_type": "motion",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 37.1,
+          "impact_score": 15.0,
           "rationale_summary": "Voted in favor of approving the agenda.",
           "verbatim_quote": ""
         },
@@ -701,7 +695,7 @@
           "event_type": "ordinance",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 52.1,
+          "impact_score": 15.0,
           "rationale_summary": "Voted in favor of the proclamation.",
           "verbatim_quote": ""
         },
@@ -737,7 +731,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 45.0,
+          "impact_score": 15.0,
           "rationale_summary": "Seconded the motion to approve the agenda.",
           "verbatim_quote": ""
         },
@@ -765,8 +759,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Jason Hallett serves as Council Member (District 6) for Windsor Town Board, with 7 recorded roll-call votes (7 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Zoning & Land Use, and Infrastructure & Transit."
+      ]
     }
   ],
   "events": [

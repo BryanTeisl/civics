@@ -9,7 +9,7 @@
     "parent_division_id": "ocd-division/country:us/state:co/county:boulder",
     "status": "active",
     "docs_since": "2026-11-26",
-    "last_updated": "2026-11-28 19:01:31 UTC",
+    "last_updated": "2026-12-01 01:19:49 UTC",
     "as_of_date": "2026-11-26",
     "stale_days": 5,
     "is_stale": false,
@@ -26,191 +26,6 @@
     }
   },
   "entities": [
-    {
-      "ocd_person_id": "ocd-person/co-boulder-valley-re2-jane-doe",
-      "jurisdiction_id": "ocd-division/country:us/state:co/school_district:boulder_valley_re2",
-      "name": "Jane Doe",
-      "entity_type": "legislator",
-      "role": "Mayor",
-      "district": "At-Large",
-      "elected_date": "Active Term",
-      "website_url": "https://www.bvsd.org/about/board-of-education",
-      "portal_url": "https://www.bvsd.org/about/board-of-education",
-      "party": "Nonpartisan",
-      "phone": "",
-      "email": "",
-      "social_links": {},
-      "bio_extra": {},
-      "metrics": {
-        "attendance_rate": 92,
-        "present_votes": 12,
-        "total_votes": 13,
-        "avg_impact_score": 50.3,
-        "pivotal_votes": 0,
-        "pivotal_rate": 0,
-        "sponsored_count": 0
-      },
-      "sponsored_items": [],
-      "votes": [
-        {
-          "event_id": "ev_49a2e6a2c36bcd",
-          "meeting_date": "2026-11-26",
-          "title": "Budget Vote",
-          "plain_summary": "The BVSD Board of Education approved the Fiscal Year 2024 budget, with six board members voting in favor and one against.",
-          "event_type": "budget",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 67.0,
-          "rationale_summary": "Voted in favor of approving the Fiscal Year 2024 budget.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_1590b2a4032fca",
-          "meeting_date": "2026-11-26",
-          "title": "Budget Vote on Public Transportation",
-          "plain_summary": "The board approved a budget increase for public transportation to improve service and reliability.",
-          "event_type": "budget",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 67.8,
-          "rationale_summary": "Improving public transportation will benefit many residents and encourage more people to use it.",
-          "verbatim_quote": "We should invest in our public transportation system for better service and accessibility."
-        },
-        {
-          "event_id": "ev_2d2f648bd04d51",
-          "meeting_date": "2026-11-26",
-          "title": "Motion for Employee Benefits Review",
-          "plain_summary": "The board decided to table a motion for further review regarding employee benefits.",
-          "event_type": "motion",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 57.8,
-          "rationale_summary": "We need more time to gather data and consider various options before making a decision.",
-          "verbatim_quote": "Let's take some time to review this motion."
-        },
-        {
-          "event_id": "ev_5597ad55f700bf",
-          "meeting_date": "2026-11-26",
-          "title": "Resolution to Support Proposition 73",
-          "plain_summary": "The Board of Education passed a resolution supporting Proposition 73, a local ballot measure.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 63.5,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_9c1f8f33f2ec09",
-          "meeting_date": "2026-11-26",
-          "title": "Amendment 73",
-          "plain_summary": "The DAC voted to support Amendment 73, which would raise additional revenue and fix structural issues with funding by the state.",
-          "event_type": "motion",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 37.8,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_a7664d880fd029",
-          "meeting_date": "2026-11-26",
-          "title": "Budget Presentation",
-          "plain_summary": "The district's budget presentation was approved by the DAC with all members voting in favor.",
-          "event_type": "budget",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 57.8,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_02353a17edfa60",
-          "meeting_date": "2026-11-26",
-          "title": "November Meeting minutes approved by acclamation",
-          "plain_summary": "The November meeting minutes were approved unanimously by the DAC members.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 42.8,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_9fc314e16837f4",
-          "meeting_date": "2026-11-26",
-          "title": "Tech Policies",
-          "plain_summary": "The Board of Education decided to table the discussion on tech policies for future consideration.",
-          "event_type": "ordinance",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 35.0,
-          "rationale_summary": "Jane Doe was absent from the vote.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_8bf7940c1d0bb2",
-          "meeting_date": "2026-11-26",
-          "title": "District Reorganization Plan",
-          "plain_summary": "The DAC approved the proposed district reorganization plan, which will create a more flat and efficient structure.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 42.8,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_f750d6f9d0f4a9",
-          "meeting_date": "2026-11-26",
-          "title": "Budget Update",
-          "plain_summary": "The DAC approved the budget update presented by Rob Anderson, including details about full-day kindergarten and other initiatives.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 42.8,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_9d13f939536da1",
-          "meeting_date": "2026-11-26",
-          "title": "Full-day K Approval",
-          "plain_summary": "The DAC approved the full-day kindergarten initiative, which has been approved by the state and will be implemented in May.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 42.8,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_4346d50169889e",
-          "meeting_date": "2026-11-26",
-          "title": "Budget Survey Update",
-          "plain_summary": "The DAC approved changes to the current budget survey, which will be sent out prior to their September meeting.",
-          "event_type": "budget",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_f68f891227dc1f",
-          "meeting_date": "2026-11-26",
-          "title": "Charter School Policy Review",
-          "plain_summary": "The DAC approved a revised charter school policy memo, which will be reviewed by the full committee.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 40.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        }
-      ],
-      "bio_summary": "Jane Doe serves as Mayor (At-Large) for Boulder Valley School District Board of Education, with 13 recorded roll-call votes (12 Yes, 0 No). Their recorded legislative activity has focused most frequently on Budget & Finance, Education & Schools, and Governance & Elections. In official meeting records, they have weighed in on measures noting: \"We should invest in our public transportation system for better service and accessibility.\""
-    },
     {
       "ocd_person_id": "ocd-person/co-bvsd-raj",
       "jurisdiction_id": "ocd-division/country:us/state:co/school_district:boulder_valley_re2",
@@ -381,8 +196,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Nicole Rajpal serves as Board Director (District A) for Boulder Valley School District Board of Education, with 12 recorded roll-call votes (10 Yes, 1 No). Their recorded legislative activity has focused most frequently on Budget & Finance, Education & Schools, and Housing & Development. In official meeting records, they have weighed in on measures noting: \"Absolutely, we should promote community spaces that benefit the community.\""
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-bvsd-harris",
@@ -542,8 +356,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Kitty Sargent serves as Board Director (District B) for Boulder Valley School District Board of Education, with 11 recorded roll-call votes (10 Yes, 0 No). Their recorded legislative activity has focused most frequently on Budget & Finance, Education & Schools, and Governance & Elections."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-bvsd-nielsen",
@@ -727,8 +540,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Alex Medler serves as Board Director (District C) for Boulder Valley School District Board of Education, with 13 recorded roll-call votes (10 Yes, 2 No, including 1 deciding pivotal vote). Their recorded legislative activity has focused most frequently on Budget & Finance, Governance & Elections, and Education & Schools. In official meeting records, they have weighed in on measures noting: \"I think we should be more flexible with zoning regulations.\""
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-bvsd-azad",
@@ -900,8 +712,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Lalenia Quinlan Aweida serves as Board Director (District D) for Boulder Valley School District Board of Education, with 12 recorded roll-call votes (11 Yes, 0 No). Their recorded legislative activity has focused most frequently on Budget & Finance, Education & Schools, and Zoning & Land Use. In official meeting records, they have weighed in on measures noting: \"We need to adapt our zoning laws to better serve the current population.\""
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-bvsd-gebhardt",
@@ -1073,8 +884,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Lisa Sweeney-Miran serves as Board President (District E) for Boulder Valley School District Board of Education, with 12 recorded roll-call votes (11 Yes, 0 No). Their recorded legislative activity has focused most frequently on Budget & Finance, Education & Schools, and Housing & Development. In official meeting records, they have weighed in on measures noting: \"I support this resolution.\""
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-bvsd-garcia",
@@ -1210,8 +1020,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Jorge Chavez serves as Board Director (District F) for Boulder Valley School District Board of Education, with 9 recorded roll-call votes (8 Yes, 0 No). Their recorded legislative activity has focused most frequently on Budget & Finance, Governance & Elections, and Education & Schools."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-bvsd-anderson",
@@ -1383,193 +1192,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Jason Unger serves as Board Director (District G) for Boulder Valley School District Board of Education, with 12 recorded roll-call votes (10 Yes, 1 No). Their recorded legislative activity has focused most frequently on Budget & Finance, Education & Schools, and Governance & Elections. In official meeting records, they have weighed in on measures noting: \"I believe we need to find more cost-saving measures before increasing the budget.\""
-    },
-    {
-      "ocd_person_id": "ocd-person/co-boulder-valley-re2-john-smith",
-      "jurisdiction_id": "ocd-division/country:us/state:co/school_district:boulder_valley_re2",
-      "name": "John Smith",
-      "entity_type": "legislator",
-      "role": "Council Member",
-      "district": "Ward 1",
-      "elected_date": "Active Term",
-      "website_url": "https://www.bvsd.org/about/board-of-education",
-      "portal_url": "https://www.bvsd.org/about/board-of-education",
-      "party": "Nonpartisan",
-      "phone": "",
-      "email": "",
-      "social_links": {},
-      "bio_extra": {},
-      "metrics": {
-        "attendance_rate": 77,
-        "present_votes": 10,
-        "total_votes": 13,
-        "avg_impact_score": 48.4,
-        "pivotal_votes": 1,
-        "pivotal_rate": 8,
-        "sponsored_count": 0
-      },
-      "sponsored_items": [],
-      "votes": [
-        {
-          "event_id": "ev_49a2e6a2c36bcd",
-          "meeting_date": "2026-11-26",
-          "title": "Budget Vote",
-          "plain_summary": "The BVSD Board of Education approved the Fiscal Year 2024 budget, with six board members voting in favor and one against.",
-          "event_type": "budget",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 67.0,
-          "rationale_summary": "Was absent from the vote on the Fiscal Year 2024 budget.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_2d2f648bd04d51",
-          "meeting_date": "2026-11-26",
-          "title": "Motion for Employee Benefits Review",
-          "plain_summary": "The board decided to table a motion for further review regarding employee benefits.",
-          "event_type": "motion",
-          "vote": "No",
-          "is_pivotal": true,
-          "impact_score": 57.8,
-          "rationale_summary": "Immediate action is needed on employee benefits as they are currently inadequate.",
-          "verbatim_quote": "We need to address the current issues with employee benefits now."
-        },
-        {
-          "event_id": "ev_5597ad55f700bf",
-          "meeting_date": "2026-11-26",
-          "title": "Resolution to Support Proposition 73",
-          "plain_summary": "The Board of Education passed a resolution supporting Proposition 73, a local ballot measure.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 63.5,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_9c1f8f33f2ec09",
-          "meeting_date": "2026-11-26",
-          "title": "Amendment 73",
-          "plain_summary": "The DAC voted to support Amendment 73, which would raise additional revenue and fix structural issues with funding by the state.",
-          "event_type": "motion",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 37.8,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_a7664d880fd029",
-          "meeting_date": "2026-11-26",
-          "title": "Budget Presentation",
-          "plain_summary": "The district's budget presentation was approved by the DAC with all members voting in favor.",
-          "event_type": "budget",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 57.8,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_02353a17edfa60",
-          "meeting_date": "2026-11-26",
-          "title": "November Meeting minutes approved by acclamation",
-          "plain_summary": "The November meeting minutes were approved unanimously by the DAC members.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 42.8,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_ea2a7be3ee2dd4",
-          "meeting_date": "2026-11-26",
-          "title": "Unified Improvement Plan (Jonathan Dings, 45 mins)",
-          "plain_summary": "The DAC approved the Unified Improvement Plan, which outlines strategies for improving educational outcomes.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 42.8,
-          "rationale_summary": "Support for the plan's progress update and strategic planning efforts.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_9fc314e16837f4",
-          "meeting_date": "2026-11-26",
-          "title": "Tech Policies",
-          "plain_summary": "The Board of Education decided to table the discussion on tech policies for future consideration.",
-          "event_type": "ordinance",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 35.0,
-          "rationale_summary": "John Smith was absent from the vote.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_8bf7940c1d0bb2",
-          "meeting_date": "2026-11-26",
-          "title": "District Reorganization Plan",
-          "plain_summary": "The DAC approved the proposed district reorganization plan, which will create a more flat and efficient structure.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 42.8,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_f750d6f9d0f4a9",
-          "meeting_date": "2026-11-26",
-          "title": "Budget Update",
-          "plain_summary": "The DAC approved the budget update presented by Rob Anderson, including details about full-day kindergarten and other initiatives.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 42.8,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_9d13f939536da1",
-          "meeting_date": "2026-11-26",
-          "title": "Full-day K Approval",
-          "plain_summary": "The DAC approved the full-day kindergarten initiative, which has been approved by the state and will be implemented in May.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 42.8,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_4346d50169889e",
-          "meeting_date": "2026-11-26",
-          "title": "Budget Survey Update",
-          "plain_summary": "The DAC approved changes to the current budget survey, which will be sent out prior to their September meeting.",
-          "event_type": "budget",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_f68f891227dc1f",
-          "meeting_date": "2026-11-26",
-          "title": "Charter School Policy Review",
-          "plain_summary": "The DAC approved a revised charter school policy memo, which will be reviewed by the full committee.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 40.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        }
-      ],
-      "bio_summary": "John Smith serves as Council Member (Ward 1) for Boulder Valley School District Board of Education, with 13 recorded roll-call votes (9 Yes, 1 No, including 1 deciding pivotal vote). Their recorded legislative activity has focused most frequently on Budget & Finance, Education & Schools, and Governance & Elections. In official meeting records, they have weighed in on measures noting: \"We need to address the current issues with employee benefits now.\""
+      ]
     }
   ],
   "events": [
@@ -1591,9 +1214,9 @@
       "vote_margin": 8,
       "impact_score": 45.0,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/eagxoqzcsn9wrqiy7hjk/2019-04Minutes.pdf",
-      "roster_size": 9,
+      "roster_size": 7,
       "attendance_count": 8,
-      "attendance_rate": 89,
+      "attendance_rate": 114,
       "sponsors": [],
       "votes": [
         {
@@ -1665,26 +1288,6 @@
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-jane-doe",
-          "name": "Jane Doe",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-john-smith",
-          "name": "John Smith",
-          "district": "Ward 1",
-          "elected_date": "Active Term",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
         }
       ],
       "business_relevant": false,
@@ -1725,9 +1328,9 @@
       "vote_margin": 8,
       "impact_score": 45.0,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/rfbcxsv5fcotlshhdqtf/2019-02Minutes.pdf",
-      "roster_size": 9,
+      "roster_size": 7,
       "attendance_count": 8,
-      "attendance_rate": 89,
+      "attendance_rate": 114,
       "sponsors": [],
       "votes": [],
       "business_relevant": false,
@@ -1768,9 +1371,9 @@
       "vote_margin": 5,
       "impact_score": 45.0,
       "source_url": "https://resources.finalsite.net/images/v1564584020/bvsdorg/r1uqihiokc5klzagw4y7/2019-05Minutes.pdf",
-      "roster_size": 9,
+      "roster_size": 7,
       "attendance_count": 7,
-      "attendance_rate": 78,
+      "attendance_rate": 100,
       "sponsors": [],
       "votes": [
         {
@@ -1832,26 +1435,6 @@
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-jane-doe",
-          "name": "Jane Doe",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-john-smith",
-          "name": "John Smith",
-          "district": "Ward 1",
-          "elected_date": "Active Term",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
         }
       ],
       "business_relevant": false,
@@ -1892,22 +1475,11 @@
       "vote_margin": 8,
       "impact_score": 45.0,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/j5cqnixwtwgl3olgtq02/2019-01Minutes.pdf",
-      "roster_size": 9,
+      "roster_size": 7,
       "attendance_count": 8,
-      "attendance_rate": 89,
+      "attendance_rate": 114,
       "sponsors": [],
-      "votes": [
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-john-smith",
-          "name": "John Smith",
-          "district": "Ward 1",
-          "elected_date": "Active Term",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Support for the plan's progress update and strategic planning efforts.",
-          "verbatim_quote": ""
-        }
-      ],
+      "votes": [],
       "business_relevant": false,
       "outcome_status": "Passed",
       "passage_method": "Unanimous",
@@ -1946,9 +1518,9 @@
       "vote_margin": 8,
       "impact_score": 45.0,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/rfbcxsv5fcotlshhdqtf/2019-02Minutes.pdf",
-      "roster_size": 9,
+      "roster_size": 7,
       "attendance_count": 8,
-      "attendance_rate": 89,
+      "attendance_rate": 114,
       "sponsors": [],
       "votes": [],
       "business_relevant": false,
@@ -1989,9 +1561,9 @@
       "vote_margin": 6,
       "impact_score": 65.0,
       "source_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
-      "roster_size": 9,
+      "roster_size": 7,
       "attendance_count": 8,
-      "attendance_rate": 89,
+      "attendance_rate": 114,
       "sponsors": [],
       "votes": [
         {
@@ -2053,9 +1625,9 @@
       "vote_margin": 8,
       "impact_score": 45.0,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/rfbcxsv5fcotlshhdqtf/2019-02Minutes.pdf",
-      "roster_size": 9,
+      "roster_size": 7,
       "attendance_count": 8,
-      "attendance_rate": 89,
+      "attendance_rate": 114,
       "sponsors": [],
       "votes": [],
       "business_relevant": false,
@@ -2096,9 +1668,9 @@
       "vote_margin": 8,
       "impact_score": 60.0,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/cemnv3fieyefgy5izqqx/2018-11-06Minutes.pdf",
-      "roster_size": 9,
+      "roster_size": 7,
       "attendance_count": 8,
-      "attendance_rate": 89,
+      "attendance_rate": 114,
       "sponsors": [],
       "votes": [
         {
@@ -2170,26 +1742,6 @@
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-jane-doe",
-          "name": "Jane Doe",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-john-smith",
-          "name": "John Smith",
-          "district": "Ward 1",
-          "elected_date": "Active Term",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
         }
       ],
       "business_relevant": false,
@@ -2230,7 +1782,7 @@
       "vote_margin": 0,
       "impact_score": 35.0,
       "source_url": "https://resources.finalsite.net/images/v1564584020/bvsdorg/jotcpjldn54inoonhrtx/2019-03Minutes.pdf",
-      "roster_size": 9,
+      "roster_size": 7,
       "attendance_count": 0,
       "attendance_rate": 0,
       "sponsors": [],
@@ -2304,26 +1856,6 @@
           "is_pivotal": false,
           "rationale_summary": "Jason Unger was absent from the vote.",
           "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-jane-doe",
-          "name": "Jane Doe",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "Jane Doe was absent from the vote.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-john-smith",
-          "name": "John Smith",
-          "district": "Ward 1",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "John Smith was absent from the vote.",
-          "verbatim_quote": ""
         }
       ],
       "business_relevant": false,
@@ -2364,9 +1896,9 @@
       "vote_margin": 8,
       "impact_score": 45.0,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/eagxoqzcsn9wrqiy7hjk/2019-04Minutes.pdf",
-      "roster_size": 9,
+      "roster_size": 7,
       "attendance_count": 8,
-      "attendance_rate": 89,
+      "attendance_rate": 114,
       "sponsors": [],
       "votes": [
         {
@@ -2433,26 +1965,6 @@
           "entity_id": "ocd-person/co-bvsd-anderson",
           "name": "Jason Unger",
           "district": "District G",
-          "elected_date": "Active Term",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-jane-doe",
-          "name": "Jane Doe",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-john-smith",
-          "name": "John Smith",
-          "district": "Ward 1",
           "elected_date": "Active Term",
           "vote": "Yes",
           "is_pivotal": false,
@@ -2498,9 +2010,9 @@
       "vote_margin": 8,
       "impact_score": 40.0,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/ce7n56whllpl0mn8dx1x/2018-10-06Minutes.pdf",
-      "roster_size": 9,
+      "roster_size": 7,
       "attendance_count": 8,
-      "attendance_rate": 89,
+      "attendance_rate": 114,
       "sponsors": [],
       "votes": [
         {
@@ -2572,26 +2084,6 @@
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-jane-doe",
-          "name": "Jane Doe",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-john-smith",
-          "name": "John Smith",
-          "district": "Ward 1",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
         }
       ],
       "business_relevant": false,
@@ -2632,9 +2124,9 @@
       "vote_margin": 6,
       "impact_score": 55.0,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/rfbcxsv5fcotlshhdqtf/2019-02Minutes.pdf",
-      "roster_size": 9,
+      "roster_size": 7,
       "attendance_count": 8,
-      "attendance_rate": 89,
+      "attendance_rate": 114,
       "sponsors": [],
       "votes": [],
       "business_relevant": false,
@@ -2675,9 +2167,9 @@
       "vote_margin": 8,
       "impact_score": 45.0,
       "source_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
-      "roster_size": 9,
+      "roster_size": 7,
       "attendance_count": 8,
-      "attendance_rate": 89,
+      "attendance_rate": 114,
       "sponsors": [],
       "votes": [
         {
@@ -2739,9 +2231,9 @@
       "vote_margin": 8,
       "impact_score": 45.0,
       "source_url": "https://resources.finalsite.net/images/v1564584020/bvsdorg/jotcpjldn54inoonhrtx/2019-03Minutes.pdf",
-      "roster_size": 9,
+      "roster_size": 7,
       "attendance_count": 8,
-      "attendance_rate": 89,
+      "attendance_rate": 114,
       "sponsors": [],
       "votes": [
         {
@@ -2808,26 +2300,6 @@
           "entity_id": "ocd-person/co-bvsd-anderson",
           "name": "Jason Unger",
           "district": "District G",
-          "elected_date": "Active Term",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-jane-doe",
-          "name": "Jane Doe",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-john-smith",
-          "name": "John Smith",
-          "district": "Ward 1",
           "elected_date": "Active Term",
           "vote": "Yes",
           "is_pivotal": false,
@@ -2873,9 +2345,9 @@
       "vote_margin": 3,
       "impact_score": 67.9,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/cpr0mz4rvekqqjwty641/2018-09-04Minutes.pdf",
-      "roster_size": 9,
+      "roster_size": 7,
       "attendance_count": 7,
-      "attendance_rate": 78,
+      "attendance_rate": 100,
       "sponsors": [],
       "votes": [
         {
@@ -2947,26 +2419,6 @@
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-jane-doe",
-          "name": "Jane Doe",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-john-smith",
-          "name": "John Smith",
-          "district": "Ward 1",
-          "elected_date": "Active Term",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
         }
       ],
       "business_relevant": false,
@@ -3007,9 +2459,9 @@
       "vote_margin": 5,
       "impact_score": 71.4,
       "source_url": "https://bvsd.community.diligentoneplatform.com/Portal/",
-      "roster_size": 9,
+      "roster_size": 7,
       "attendance_count": 7,
-      "attendance_rate": 78,
+      "attendance_rate": 100,
       "sponsors": [],
       "votes": [
         {
@@ -3081,26 +2533,6 @@
           "is_pivotal": false,
           "rationale_summary": "Voted in favor of approving the Fiscal Year 2024 budget.",
           "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-jane-doe",
-          "name": "Jane Doe",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the Fiscal Year 2024 budget.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-john-smith",
-          "name": "John Smith",
-          "district": "Ward 1",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "Was absent from the vote on the Fiscal Year 2024 budget.",
-          "verbatim_quote": ""
         }
       ],
       "business_relevant": false,
@@ -3141,9 +2573,9 @@
       "vote_margin": 5,
       "impact_score": 60.0,
       "source_url": "https://resources.finalsite.net/images/v1564584020/bvsdorg/r1uqihiokc5klzagw4y7/2019-05Minutes.pdf",
-      "roster_size": 9,
+      "roster_size": 7,
       "attendance_count": 7,
-      "attendance_rate": 78,
+      "attendance_rate": 100,
       "sponsors": [],
       "votes": [
         {
@@ -3205,26 +2637,6 @@
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-jane-doe",
-          "name": "Jane Doe",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-john-smith",
-          "name": "John Smith",
-          "district": "Ward 1",
-          "elected_date": "Active Term",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
         }
       ],
       "business_relevant": false,
@@ -3265,9 +2677,9 @@
       "vote_margin": 6,
       "impact_score": 55.0,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/j5cqnixwtwgl3olgtq02/2019-01Minutes.pdf",
-      "roster_size": 9,
+      "roster_size": 7,
       "attendance_count": 8,
-      "attendance_rate": 89,
+      "attendance_rate": 114,
       "sponsors": [],
       "votes": [
         {
@@ -3319,32 +2731,11 @@
       "vote_margin": 4,
       "impact_score": 60.0,
       "source_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
-      "roster_size": 9,
+      "roster_size": 7,
       "attendance_count": 8,
-      "attendance_rate": 89,
+      "attendance_rate": 114,
       "sponsors": [],
-      "votes": [
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-jane-doe",
-          "name": "Jane Doe",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "We need more time to gather data and consider various options before making a decision.",
-          "verbatim_quote": "Let's take some time to review this motion."
-        },
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-john-smith",
-          "name": "John Smith",
-          "district": "Ward 1",
-          "elected_date": "Active Term",
-          "vote": "No",
-          "is_pivotal": true,
-          "rationale_summary": "Immediate action is needed on employee benefits as they are currently inadequate.",
-          "verbatim_quote": "We need to address the current issues with employee benefits now."
-        }
-      ],
+      "votes": [],
       "business_relevant": false,
       "outcome_status": "Tabled",
       "passage_method": "Tally Only",
@@ -3383,9 +2774,9 @@
       "vote_margin": 8,
       "impact_score": 45.0,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/rfbcxsv5fcotlshhdqtf/2019-02Minutes.pdf",
-      "roster_size": 9,
+      "roster_size": 7,
       "attendance_count": 8,
-      "attendance_rate": 89,
+      "attendance_rate": 114,
       "sponsors": [],
       "votes": [],
       "business_relevant": false,
@@ -3426,9 +2817,9 @@
       "vote_margin": 3,
       "impact_score": 58.1,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/rfbcxsv5fcotlshhdqtf/2019-02Minutes.pdf",
-      "roster_size": 9,
+      "roster_size": 7,
       "attendance_count": 6,
-      "attendance_rate": 67,
+      "attendance_rate": 86,
       "sponsors": [],
       "votes": [],
       "business_relevant": false,
@@ -3469,9 +2860,9 @@
       "vote_margin": 6,
       "impact_score": 70.0,
       "source_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
-      "roster_size": 9,
+      "roster_size": 7,
       "attendance_count": 8,
-      "attendance_rate": 89,
+      "attendance_rate": 114,
       "sponsors": [],
       "votes": [
         {
@@ -3483,16 +2874,6 @@
           "is_pivotal": false,
           "rationale_summary": "The proposed budget increase is too high for our current financial situation.",
           "verbatim_quote": "I believe we need to find more cost-saving measures before increasing the budget."
-        },
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-jane-doe",
-          "name": "Jane Doe",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Improving public transportation will benefit many residents and encourage more people to use it.",
-          "verbatim_quote": "We should invest in our public transportation system for better service and accessibility."
         }
       ],
       "business_relevant": false,
@@ -3533,9 +2914,9 @@
       "vote_margin": 8,
       "impact_score": 45.0,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/h9q7hminrwexsbpjgc13/2018-12-04Minutes1.pdf",
-      "roster_size": 9,
+      "roster_size": 7,
       "attendance_count": 8,
-      "attendance_rate": 89,
+      "attendance_rate": 114,
       "sponsors": [],
       "votes": [
         {
@@ -3602,26 +2983,6 @@
           "entity_id": "ocd-person/co-bvsd-anderson",
           "name": "Jason Unger",
           "district": "District G",
-          "elected_date": "Active Term",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-jane-doe",
-          "name": "Jane Doe",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-boulder-valley-re2-john-smith",
-          "name": "John Smith",
-          "district": "Ward 1",
           "elected_date": "Active Term",
           "vote": "Yes",
           "is_pivotal": false,

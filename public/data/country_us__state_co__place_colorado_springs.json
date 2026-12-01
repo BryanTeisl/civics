@@ -9,7 +9,7 @@
     "parent_division_id": "ocd-division/country:us/state:co/county:el_paso",
     "status": "active",
     "docs_since": "2026-08-11",
-    "last_updated": "2026-11-28 19:01:31 UTC",
+    "last_updated": "2026-12-01 01:19:49 UTC",
     "as_of_date": "2026-11-20",
     "stale_days": 11,
     "is_stale": false,
@@ -40,9 +40,9 @@
       "bio_extra": {},
       "metrics": {
         "attendance_rate": 87,
-        "present_votes": 33,
-        "total_votes": 38,
-        "avg_impact_score": 48.0,
+        "present_votes": 27,
+        "total_votes": 31,
+        "avg_impact_score": 44.9,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -62,46 +62,10 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_702d9e2c7b2d95",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-57",
-          "plain_summary": "The council approved a zoning map amendment for property near East Platte Avenue and Wooten Road.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_8648b72a1c5cb9",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-59",
-          "plain_summary": "The council approved a zoning map amendment for property on South Murray Boulevard.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_2a2c57da16d9be",
           "meeting_date": "2026-10-27",
           "title": "Ordinance No. 26-60",
           "plain_summary": "The council approved a zoning map amendment for property southeast of Tamlin Road and N Marksheffel Road.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_896d2a9ca669d2",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-62",
-          "plain_summary": "The council approved the vacating of a portion of Kettle Creek Road.",
           "event_type": "ordinance",
           "vote": "Yes",
           "is_pivotal": false,
@@ -278,42 +242,6 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_95cbfaf9785505",
-          "meeting_date": "2026-09-22",
-          "title": "Ordinance No. 26-52",
-          "plain_summary": "This ordinance repealed and reorganized the city's business licensing provisions, as well as providing penalties for violations.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 50.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_f8565a9a44d99f",
-          "meeting_date": "2026-09-22",
-          "title": "Ordinance No. 26-53",
-          "plain_summary": "This ordinance amended the city's business licensing provisions, as well as providing penalties for violations.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 50.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_4b1b6e1df80698",
-          "meeting_date": "2026-09-22",
-          "title": "Ordinance No. 26-54",
-          "plain_summary": "This ordinance amended the city's business licensing provisions, as well as providing penalties for violations.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 50.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_fbe859cad6442b",
           "meeting_date": "2026-09-22",
           "title": "Resolution Authorizing the Mayor to Execute a Memorandum of Agreement with the U.S. Army Corps of Engineers for Site Protection",
@@ -333,7 +261,7 @@
           "event_type": "consent",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 39.8,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -354,18 +282,6 @@
           "meeting_date": "2026-09-08",
           "title": "Ordinance No. 26-39 to fill the vacancies on the Briargate Center Business Improvement District's Board of Directors",
           "plain_summary": "This ordinance filled vacancies on the Briargate Center Business Improvement District's Board of Directors.",
-          "event_type": "ordinance",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_091177a5ef2067",
-          "meeting_date": "2026-09-08",
-          "title": "Ordinance No. 26-46 Amending Part 5 (Claims Management), Article 5 (Finance Management Procedures), Chapter 1 (Administration, Personnel and Finance) of the Code of the City of Colorado Springs",
-          "plain_summary": "This ordinance amended the finance management procedures in the city's code.",
           "event_type": "ordinance",
           "vote": "Absent",
           "is_pivotal": false,
@@ -453,7 +369,7 @@
           "event_type": "motion",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 47.8,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -505,8 +421,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Brandy Williams serves as Councilmember (At-Large) for Colorado Springs City Council, with 31 recorded roll-call votes (27 Yes, 0 No). Their recorded legislative activity has focused most frequently on Budget & Finance, Housing & Development, and Zoning & Land Use."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/cos-brian-risley",
@@ -525,9 +440,9 @@
       "bio_extra": {},
       "metrics": {
         "attendance_rate": 100,
-        "present_votes": 39,
-        "total_votes": 39,
-        "avg_impact_score": 48.3,
+        "present_votes": 32,
+        "total_votes": 32,
+        "avg_impact_score": 45.4,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -547,46 +462,10 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_702d9e2c7b2d95",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-57",
-          "plain_summary": "The council approved a zoning map amendment for property near East Platte Avenue and Wooten Road.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_8648b72a1c5cb9",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-59",
-          "plain_summary": "The council approved a zoning map amendment for property on South Murray Boulevard.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_2a2c57da16d9be",
           "meeting_date": "2026-10-27",
           "title": "Ordinance No. 26-60",
           "plain_summary": "The council approved a zoning map amendment for property southeast of Tamlin Road and N Marksheffel Road.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_896d2a9ca669d2",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-62",
-          "plain_summary": "The council approved the vacating of a portion of Kettle Creek Road.",
           "event_type": "ordinance",
           "vote": "Yes",
           "is_pivotal": false,
@@ -755,42 +634,6 @@
           "meeting_date": "2026-09-22",
           "title": "Ordinance No. 26-51",
           "plain_summary": "This ordinance amended the city's utility collection and remedies section, as well as other related provisions.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 50.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_95cbfaf9785505",
-          "meeting_date": "2026-09-22",
-          "title": "Ordinance No. 26-52",
-          "plain_summary": "This ordinance repealed and reorganized the city's business licensing provisions, as well as providing penalties for violations.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 50.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_f8565a9a44d99f",
-          "meeting_date": "2026-09-22",
-          "title": "Ordinance No. 26-53",
-          "plain_summary": "This ordinance amended the city's business licensing provisions, as well as providing penalties for violations.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 50.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_4b1b6e1df80698",
-          "meeting_date": "2026-09-22",
-          "title": "Ordinance No. 26-54",
-          "plain_summary": "This ordinance amended the city's business licensing provisions, as well as providing penalties for violations.",
           "event_type": "ordinance",
           "vote": "Yes",
           "is_pivotal": false,
@@ -830,7 +673,7 @@
           "event_type": "consent",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 39.8,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -851,18 +694,6 @@
           "meeting_date": "2026-09-08",
           "title": "Ordinance No. 26-39 to fill the vacancies on the Briargate Center Business Improvement District's Board of Directors",
           "plain_summary": "This ordinance filled vacancies on the Briargate Center Business Improvement District's Board of Directors.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_091177a5ef2067",
-          "meeting_date": "2026-09-08",
-          "title": "Ordinance No. 26-46 Amending Part 5 (Claims Management), Article 5 (Finance Management Procedures), Chapter 1 (Administration, Personnel and Finance) of the Code of the City of Colorado Springs",
-          "plain_summary": "This ordinance amended the finance management procedures in the city's code.",
           "event_type": "ordinance",
           "vote": "Yes",
           "is_pivotal": false,
@@ -950,7 +781,7 @@
           "event_type": "motion",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 47.8,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1002,8 +833,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Brian Risley serves as President Pro Tem (At-Large) for Colorado Springs City Council, with 32 recorded roll-call votes (32 Yes, 0 No). Their recorded legislative activity has focused most frequently on Budget & Finance, Housing & Development, and Zoning & Land Use."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/cos-dave-donelson",
@@ -1021,10 +851,10 @@
       "social_links": {},
       "bio_extra": {},
       "metrics": {
-        "attendance_rate": 90,
-        "present_votes": 36,
-        "total_votes": 40,
-        "avg_impact_score": 48.2,
+        "attendance_rate": 88,
+        "present_votes": 29,
+        "total_votes": 33,
+        "avg_impact_score": 45.4,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -1044,46 +874,10 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_702d9e2c7b2d95",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-57",
-          "plain_summary": "The council approved a zoning map amendment for property near East Platte Avenue and Wooten Road.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_8648b72a1c5cb9",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-59",
-          "plain_summary": "The council approved a zoning map amendment for property on South Murray Boulevard.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_2a2c57da16d9be",
           "meeting_date": "2026-10-27",
           "title": "Ordinance No. 26-60",
           "plain_summary": "The council approved a zoning map amendment for property southeast of Tamlin Road and N Marksheffel Road.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_896d2a9ca669d2",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-62",
-          "plain_summary": "The council approved the vacating of a portion of Kettle Creek Road.",
           "event_type": "ordinance",
           "vote": "Yes",
           "is_pivotal": false,
@@ -1272,42 +1066,6 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_95cbfaf9785505",
-          "meeting_date": "2026-09-22",
-          "title": "Ordinance No. 26-52",
-          "plain_summary": "This ordinance repealed and reorganized the city's business licensing provisions, as well as providing penalties for violations.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 50.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_f8565a9a44d99f",
-          "meeting_date": "2026-09-22",
-          "title": "Ordinance No. 26-53",
-          "plain_summary": "This ordinance amended the city's business licensing provisions, as well as providing penalties for violations.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 50.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_4b1b6e1df80698",
-          "meeting_date": "2026-09-22",
-          "title": "Ordinance No. 26-54",
-          "plain_summary": "This ordinance amended the city's business licensing provisions, as well as providing penalties for violations.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 50.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_fbe859cad6442b",
           "meeting_date": "2026-09-22",
           "title": "Resolution Authorizing the Mayor to Execute a Memorandum of Agreement with the U.S. Army Corps of Engineers for Site Protection",
@@ -1339,7 +1097,7 @@
           "event_type": "consent",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 39.8,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1360,18 +1118,6 @@
           "meeting_date": "2026-09-08",
           "title": "Ordinance No. 26-39 to fill the vacancies on the Briargate Center Business Improvement District's Board of Directors",
           "plain_summary": "This ordinance filled vacancies on the Briargate Center Business Improvement District's Board of Directors.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_091177a5ef2067",
-          "meeting_date": "2026-09-08",
-          "title": "Ordinance No. 26-46 Amending Part 5 (Claims Management), Article 5 (Finance Management Procedures), Chapter 1 (Administration, Personnel and Finance) of the Code of the City of Colorado Springs",
-          "plain_summary": "This ordinance amended the finance management procedures in the city's code.",
           "event_type": "ordinance",
           "vote": "Yes",
           "is_pivotal": false,
@@ -1459,7 +1205,7 @@
           "event_type": "motion",
           "vote": "No",
           "is_pivotal": false,
-          "impact_score": 47.8,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1511,8 +1257,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Dave Donelson serves as Councilmember (At-Large) for Colorado Springs City Council, with 33 recorded roll-call votes (28 Yes, 1 No). Their recorded legislative activity has focused most frequently on Budget & Finance, Housing & Development, and Zoning & Land Use. In official meeting records, they have weighed in on measures noting: \"Councilmember Donelson stated he supports this item due to longer revenue certainty, greater cumulative cash flow, and higher net present va.\""
+      ]
     },
     {
       "ocd_person_id": "ocd-person/cos-david-leinweber",
@@ -1530,10 +1275,10 @@
       "social_links": {},
       "bio_extra": {},
       "metrics": {
-        "attendance_rate": 80,
-        "present_votes": 12,
-        "total_votes": 15,
-        "avg_impact_score": 48.9,
+        "attendance_rate": 75,
+        "present_votes": 9,
+        "total_votes": 12,
+        "avg_impact_score": 45.3,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -1553,46 +1298,10 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_702d9e2c7b2d95",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-57",
-          "plain_summary": "The council approved a zoning map amendment for property near East Platte Avenue and Wooten Road.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_8648b72a1c5cb9",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-59",
-          "plain_summary": "The council approved a zoning map amendment for property on South Murray Boulevard.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_2a2c57da16d9be",
           "meeting_date": "2026-10-27",
           "title": "Ordinance No. 26-60",
           "plain_summary": "The council approved a zoning map amendment for property southeast of Tamlin Road and N Marksheffel Road.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_896d2a9ca669d2",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-62",
-          "plain_summary": "The council approved the vacating of a portion of Kettle Creek Road.",
           "event_type": "ordinance",
           "vote": "Yes",
           "is_pivotal": false,
@@ -1680,7 +1389,7 @@
           "event_type": "consent",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 39.8,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1720,8 +1429,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "David Leinweber serves as Councilmember (At-Large) for Colorado Springs City Council, with 12 recorded roll-call votes (9 Yes, 0 No). Their recorded legislative activity has focused most frequently on Zoning & Land Use, Permits & Licensing, and Housing & Development."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/cos-ken-casey",
@@ -1740,9 +1448,9 @@
       "bio_extra": {},
       "metrics": {
         "attendance_rate": 100,
-        "present_votes": 15,
-        "total_votes": 15,
-        "avg_impact_score": 46.6,
+        "present_votes": 12,
+        "total_votes": 12,
+        "avg_impact_score": 44.4,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -1762,46 +1470,10 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_702d9e2c7b2d95",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-57",
-          "plain_summary": "The council approved a zoning map amendment for property near East Platte Avenue and Wooten Road.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_8648b72a1c5cb9",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-59",
-          "plain_summary": "The council approved a zoning map amendment for property on South Murray Boulevard.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_2a2c57da16d9be",
           "meeting_date": "2026-10-27",
           "title": "Ordinance No. 26-60",
           "plain_summary": "The council approved a zoning map amendment for property southeast of Tamlin Road and N Marksheffel Road.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_896d2a9ca669d2",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-62",
-          "plain_summary": "The council approved the vacating of a portion of Kettle Creek Road.",
           "event_type": "ordinance",
           "vote": "Yes",
           "is_pivotal": false,
@@ -1929,8 +1601,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Ken Casey serves as Councilmember (At-Large) for Colorado Springs City Council, with 12 recorded roll-call votes (12 Yes, 0 No). Their recorded legislative activity has focused most frequently on Housing & Development, Permits & Licensing, and Public Safety."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/cos-kimberly-gold",
@@ -1948,10 +1619,10 @@
       "social_links": {},
       "bio_extra": {},
       "metrics": {
-        "attendance_rate": 95,
-        "present_votes": 37,
-        "total_votes": 39,
-        "avg_impact_score": 48.4,
+        "attendance_rate": 94,
+        "present_votes": 30,
+        "total_votes": 32,
+        "avg_impact_score": 46.4,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -1971,46 +1642,10 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_702d9e2c7b2d95",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-57",
-          "plain_summary": "The council approved a zoning map amendment for property near East Platte Avenue and Wooten Road.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_8648b72a1c5cb9",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-59",
-          "plain_summary": "The council approved a zoning map amendment for property on South Murray Boulevard.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_2a2c57da16d9be",
           "meeting_date": "2026-10-27",
           "title": "Ordinance No. 26-60",
           "plain_summary": "The council approved a zoning map amendment for property southeast of Tamlin Road and N Marksheffel Road.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_896d2a9ca669d2",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-62",
-          "plain_summary": "The council approved the vacating of a portion of Kettle Creek Road.",
           "event_type": "ordinance",
           "vote": "Yes",
           "is_pivotal": false,
@@ -2199,42 +1834,6 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_95cbfaf9785505",
-          "meeting_date": "2026-09-22",
-          "title": "Ordinance No. 26-52",
-          "plain_summary": "This ordinance repealed and reorganized the city's business licensing provisions, as well as providing penalties for violations.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 50.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_f8565a9a44d99f",
-          "meeting_date": "2026-09-22",
-          "title": "Ordinance No. 26-53",
-          "plain_summary": "This ordinance amended the city's business licensing provisions, as well as providing penalties for violations.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 50.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_4b1b6e1df80698",
-          "meeting_date": "2026-09-22",
-          "title": "Ordinance No. 26-54",
-          "plain_summary": "This ordinance amended the city's business licensing provisions, as well as providing penalties for violations.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 50.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_fbe859cad6442b",
           "meeting_date": "2026-09-22",
           "title": "Resolution Authorizing the Mayor to Execute a Memorandum of Agreement with the U.S. Army Corps of Engineers for Site Protection",
@@ -2283,18 +1882,6 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_091177a5ef2067",
-          "meeting_date": "2026-09-08",
-          "title": "Ordinance No. 26-46 Amending Part 5 (Claims Management), Article 5 (Finance Management Procedures), Chapter 1 (Administration, Personnel and Finance) of the Code of the City of Colorado Springs",
-          "plain_summary": "This ordinance amended the finance management procedures in the city's code.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_c3609cee7cfc7b",
           "meeting_date": "2026-09-08",
           "title": "Ordinance No. 26-47 Amending Part 6 (Workers\u2019 Compensation), Article 5 (Finance Management Procedures), Chapter 1 (Administration, Personnel and Finance) of the Code of the City of Colorado Springs",
@@ -2374,7 +1961,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 47.8,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -2426,8 +2013,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Kimberly Gold serves as Councilmember (At-Large) for Colorado Springs City Council, with 32 recorded roll-call votes (30 Yes, 0 No). Their recorded legislative activity has focused most frequently on Budget & Finance, Housing & Development, and Zoning & Land Use. In official meeting records, they have weighed in on measures noting: \"Seconded by Councilmember Gold.\""
+      ]
     },
     {
       "ocd_person_id": "ocd-person/cos-lynette-crow-iverson",
@@ -2446,9 +2032,9 @@
       "bio_extra": {},
       "metrics": {
         "attendance_rate": 100,
-        "present_votes": 36,
-        "total_votes": 36,
-        "avg_impact_score": 48.7,
+        "present_votes": 29,
+        "total_votes": 29,
+        "avg_impact_score": 45.7,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -2468,46 +2054,10 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_702d9e2c7b2d95",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-57",
-          "plain_summary": "The council approved a zoning map amendment for property near East Platte Avenue and Wooten Road.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_8648b72a1c5cb9",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-59",
-          "plain_summary": "The council approved a zoning map amendment for property on South Murray Boulevard.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_2a2c57da16d9be",
           "meeting_date": "2026-10-27",
           "title": "Ordinance No. 26-60",
           "plain_summary": "The council approved a zoning map amendment for property southeast of Tamlin Road and N Marksheffel Road.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_896d2a9ca669d2",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-62",
-          "plain_summary": "The council approved the vacating of a portion of Kettle Creek Road.",
           "event_type": "ordinance",
           "vote": "Yes",
           "is_pivotal": false,
@@ -2640,42 +2190,6 @@
           "meeting_date": "2026-09-22",
           "title": "Ordinance No. 26-51",
           "plain_summary": "This ordinance amended the city's utility collection and remedies section, as well as other related provisions.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 50.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_95cbfaf9785505",
-          "meeting_date": "2026-09-22",
-          "title": "Ordinance No. 26-52",
-          "plain_summary": "This ordinance repealed and reorganized the city's business licensing provisions, as well as providing penalties for violations.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 50.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_f8565a9a44d99f",
-          "meeting_date": "2026-09-22",
-          "title": "Ordinance No. 26-53",
-          "plain_summary": "This ordinance amended the city's business licensing provisions, as well as providing penalties for violations.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 50.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_4b1b6e1df80698",
-          "meeting_date": "2026-09-22",
-          "title": "Ordinance No. 26-54",
-          "plain_summary": "This ordinance amended the city's business licensing provisions, as well as providing penalties for violations.",
           "event_type": "ordinance",
           "vote": "Yes",
           "is_pivotal": false,
@@ -2715,7 +2229,7 @@
           "event_type": "consent",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 39.8,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -2736,18 +2250,6 @@
           "meeting_date": "2026-09-08",
           "title": "Ordinance No. 26-39 to fill the vacancies on the Briargate Center Business Improvement District's Board of Directors",
           "plain_summary": "This ordinance filled vacancies on the Briargate Center Business Improvement District's Board of Directors.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_091177a5ef2067",
-          "meeting_date": "2026-09-08",
-          "title": "Ordinance No. 26-46 Amending Part 5 (Claims Management), Article 5 (Finance Management Procedures), Chapter 1 (Administration, Personnel and Finance) of the Code of the City of Colorado Springs",
-          "plain_summary": "This ordinance amended the finance management procedures in the city's code.",
           "event_type": "ordinance",
           "vote": "Yes",
           "is_pivotal": false,
@@ -2835,7 +2337,7 @@
           "event_type": "motion",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 47.8,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -2887,8 +2389,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Lynette Crow-Iverson serves as President (At-Large) for Colorado Springs City Council, with 29 recorded roll-call votes (29 Yes, 0 No). Their recorded legislative activity has focused most frequently on Housing & Development, Budget & Finance, and Zoning & Land Use."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/cos-nancy-henjum",
@@ -2907,9 +2408,9 @@
       "bio_extra": {},
       "metrics": {
         "attendance_rate": 97,
-        "present_votes": 37,
-        "total_votes": 38,
-        "avg_impact_score": 48.0,
+        "present_votes": 30,
+        "total_votes": 31,
+        "avg_impact_score": 44.9,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -2929,46 +2430,10 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_702d9e2c7b2d95",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-57",
-          "plain_summary": "The council approved a zoning map amendment for property near East Platte Avenue and Wooten Road.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_8648b72a1c5cb9",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-59",
-          "plain_summary": "The council approved a zoning map amendment for property on South Murray Boulevard.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_2a2c57da16d9be",
           "meeting_date": "2026-10-27",
           "title": "Ordinance No. 26-60",
           "plain_summary": "The council approved a zoning map amendment for property southeast of Tamlin Road and N Marksheffel Road.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_896d2a9ca669d2",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-62",
-          "plain_summary": "The council approved the vacating of a portion of Kettle Creek Road.",
           "event_type": "ordinance",
           "vote": "Yes",
           "is_pivotal": false,
@@ -3145,42 +2610,6 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_95cbfaf9785505",
-          "meeting_date": "2026-09-22",
-          "title": "Ordinance No. 26-52",
-          "plain_summary": "This ordinance repealed and reorganized the city's business licensing provisions, as well as providing penalties for violations.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 50.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_f8565a9a44d99f",
-          "meeting_date": "2026-09-22",
-          "title": "Ordinance No. 26-53",
-          "plain_summary": "This ordinance amended the city's business licensing provisions, as well as providing penalties for violations.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 50.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_4b1b6e1df80698",
-          "meeting_date": "2026-09-22",
-          "title": "Ordinance No. 26-54",
-          "plain_summary": "This ordinance amended the city's business licensing provisions, as well as providing penalties for violations.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 50.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_fbe859cad6442b",
           "meeting_date": "2026-09-22",
           "title": "Resolution Authorizing the Mayor to Execute a Memorandum of Agreement with the U.S. Army Corps of Engineers for Site Protection",
@@ -3200,7 +2629,7 @@
           "event_type": "consent",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 39.8,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -3221,18 +2650,6 @@
           "meeting_date": "2026-09-08",
           "title": "Ordinance No. 26-39 to fill the vacancies on the Briargate Center Business Improvement District's Board of Directors",
           "plain_summary": "This ordinance filled vacancies on the Briargate Center Business Improvement District's Board of Directors.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_091177a5ef2067",
-          "meeting_date": "2026-09-08",
-          "title": "Ordinance No. 26-46 Amending Part 5 (Claims Management), Article 5 (Finance Management Procedures), Chapter 1 (Administration, Personnel and Finance) of the Code of the City of Colorado Springs",
-          "plain_summary": "This ordinance amended the finance management procedures in the city's code.",
           "event_type": "ordinance",
           "vote": "Yes",
           "is_pivotal": false,
@@ -3320,7 +2737,7 @@
           "event_type": "motion",
           "vote": "Absent",
           "is_pivotal": false,
-          "impact_score": 47.8,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -3372,8 +2789,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Nancy Henjum serves as Councilmember (At-Large) for Colorado Springs City Council, with 31 recorded roll-call votes (30 Yes, 0 No). Their recorded legislative activity has focused most frequently on Budget & Finance, Housing & Development, and Zoning & Land Use."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/cos-roland-rainey",
@@ -3392,9 +2808,9 @@
       "bio_extra": {},
       "metrics": {
         "attendance_rate": 100,
-        "present_votes": 37,
-        "total_votes": 37,
-        "avg_impact_score": 48.0,
+        "present_votes": 30,
+        "total_votes": 30,
+        "avg_impact_score": 45.9,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -3414,46 +2830,10 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_702d9e2c7b2d95",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-57",
-          "plain_summary": "The council approved a zoning map amendment for property near East Platte Avenue and Wooten Road.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_8648b72a1c5cb9",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-59",
-          "plain_summary": "The council approved a zoning map amendment for property on South Murray Boulevard.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_2a2c57da16d9be",
           "meeting_date": "2026-10-27",
           "title": "Ordinance No. 26-60",
           "plain_summary": "The council approved a zoning map amendment for property southeast of Tamlin Road and N Marksheffel Road.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_896d2a9ca669d2",
-          "meeting_date": "2026-10-27",
-          "title": "Ordinance No. 26-62",
-          "plain_summary": "The council approved the vacating of a portion of Kettle Creek Road.",
           "event_type": "ordinance",
           "vote": "Yes",
           "is_pivotal": false,
@@ -3630,42 +3010,6 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_95cbfaf9785505",
-          "meeting_date": "2026-09-22",
-          "title": "Ordinance No. 26-52",
-          "plain_summary": "This ordinance repealed and reorganized the city's business licensing provisions, as well as providing penalties for violations.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 50.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_f8565a9a44d99f",
-          "meeting_date": "2026-09-22",
-          "title": "Ordinance No. 26-53",
-          "plain_summary": "This ordinance amended the city's business licensing provisions, as well as providing penalties for violations.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 50.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_4b1b6e1df80698",
-          "meeting_date": "2026-09-22",
-          "title": "Ordinance No. 26-54",
-          "plain_summary": "This ordinance amended the city's business licensing provisions, as well as providing penalties for violations.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 50.6,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_fbe859cad6442b",
           "meeting_date": "2026-09-22",
           "title": "Resolution Authorizing the Mayor to Execute a Memorandum of Agreement with the U.S. Army Corps of Engineers for Site Protection",
@@ -3685,7 +3029,7 @@
           "event_type": "consent",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 39.8,
+          "impact_score": 15.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -3706,18 +3050,6 @@
           "meeting_date": "2026-09-08",
           "title": "Ordinance No. 26-39 to fill the vacancies on the Briargate Center Business Improvement District's Board of Directors",
           "plain_summary": "This ordinance filled vacancies on the Briargate Center Business Improvement District's Board of Directors.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_091177a5ef2067",
-          "meeting_date": "2026-09-08",
-          "title": "Ordinance No. 26-46 Amending Part 5 (Claims Management), Article 5 (Finance Management Procedures), Chapter 1 (Administration, Personnel and Finance) of the Code of the City of Colorado Springs",
-          "plain_summary": "This ordinance amended the finance management procedures in the city's code.",
           "event_type": "ordinance",
           "vote": "Yes",
           "is_pivotal": false,
@@ -3845,8 +3177,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Roland Rainey Jr. serves as Councilmember (At-Large) for Colorado Springs City Council, with 30 recorded roll-call votes (30 Yes, 0 No). Their recorded legislative activity has focused most frequently on Budget & Finance, Housing & Development, and Zoning & Land Use."
+      ]
     }
   ],
   "events": [
@@ -3980,408 +3311,6 @@
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
         "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (9-0, +0.0 split pts) | Full-body turnout 9/9 (+20.0 pts) = 45/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
-    },
-    {
-      "event_id": "ev_896d2a9ca669d2",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
-      "meeting_date": "2026-10-27",
-      "title": "Ordinance No. 26-62",
-      "plain_summary": "The council approved the vacating of a portion of Kettle Creek Road.",
-      "diff_summary": "",
-      "qa_status": "verified",
-      "event_type": "ordinance",
-      "topic": "Zoning & Land Use",
-      "outcome": "Passed",
-      "yes_count": 8,
-      "no_count": 0,
-      "abstain_count": 1,
-      "absent_count": 0,
-      "vote_margin": 8,
-      "impact_score": 55.0,
-      "source_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/10/2803_M_City_Council_26-10-27_Meeting_Minutes.pdf",
-      "roster_size": 9,
-      "attendance_count": 9,
-      "attendance_rate": 100,
-      "sponsors": [],
-      "votes": [
-        {
-          "entity_id": "ocd-person/cos-dave-donelson",
-          "name": "Dave Donelson",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-lynette-crow-iverson",
-          "name": "Lynette Crow-Iverson",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-brandy-williams",
-          "name": "Brandy Williams",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-roland-rainey",
-          "name": "Roland Rainey Jr.",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-brian-risley",
-          "name": "Brian Risley",
-          "district": "At-Large",
-          "elected_date": "Apr 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-david-leinweber",
-          "name": "David Leinweber",
-          "district": "At-Large",
-          "elected_date": "Apr 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-nancy-henjum",
-          "name": "Nancy Henjum",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-kimberly-gold",
-          "name": "Kimberly Gold",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-ken-casey",
-          "name": "Ken Casey",
-          "district": "At-Large",
-          "elected_date": "Apr 2026",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        }
-      ],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0-1",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 55.0,
-        "legal_weight": 35.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 9,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 9/9 (+20.0 pts) = 55/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
-    },
-    {
-      "event_id": "ev_8648b72a1c5cb9",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
-      "meeting_date": "2026-10-27",
-      "title": "Ordinance No. 26-59",
-      "plain_summary": "The council approved a zoning map amendment for property on South Murray Boulevard.",
-      "diff_summary": "",
-      "qa_status": "verified",
-      "event_type": "ordinance",
-      "topic": "Zoning & Land Use",
-      "outcome": "Passed",
-      "yes_count": 8,
-      "no_count": 0,
-      "abstain_count": 1,
-      "absent_count": 0,
-      "vote_margin": 8,
-      "impact_score": 55.0,
-      "source_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/10/2803_M_City_Council_26-10-27_Meeting_Minutes.pdf",
-      "roster_size": 9,
-      "attendance_count": 9,
-      "attendance_rate": 100,
-      "sponsors": [],
-      "votes": [
-        {
-          "entity_id": "ocd-person/cos-dave-donelson",
-          "name": "Dave Donelson",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-lynette-crow-iverson",
-          "name": "Lynette Crow-Iverson",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-brandy-williams",
-          "name": "Brandy Williams",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-roland-rainey",
-          "name": "Roland Rainey Jr.",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-brian-risley",
-          "name": "Brian Risley",
-          "district": "At-Large",
-          "elected_date": "Apr 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-david-leinweber",
-          "name": "David Leinweber",
-          "district": "At-Large",
-          "elected_date": "Apr 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-nancy-henjum",
-          "name": "Nancy Henjum",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-kimberly-gold",
-          "name": "Kimberly Gold",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-ken-casey",
-          "name": "Ken Casey",
-          "district": "At-Large",
-          "elected_date": "Apr 2026",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        }
-      ],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0-1",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 55.0,
-        "legal_weight": 35.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 9,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 9/9 (+20.0 pts) = 55/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
-    },
-    {
-      "event_id": "ev_702d9e2c7b2d95",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
-      "meeting_date": "2026-10-27",
-      "title": "Ordinance No. 26-57",
-      "plain_summary": "The council approved a zoning map amendment for property near East Platte Avenue and Wooten Road.",
-      "diff_summary": "",
-      "qa_status": "verified",
-      "event_type": "ordinance",
-      "topic": "Zoning & Land Use",
-      "outcome": "Passed",
-      "yes_count": 8,
-      "no_count": 0,
-      "abstain_count": 1,
-      "absent_count": 0,
-      "vote_margin": 8,
-      "impact_score": 55.0,
-      "source_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/10/2803_M_City_Council_26-10-27_Meeting_Minutes.pdf",
-      "roster_size": 9,
-      "attendance_count": 9,
-      "attendance_rate": 100,
-      "sponsors": [],
-      "votes": [
-        {
-          "entity_id": "ocd-person/cos-dave-donelson",
-          "name": "Dave Donelson",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-lynette-crow-iverson",
-          "name": "Lynette Crow-Iverson",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-brandy-williams",
-          "name": "Brandy Williams",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-roland-rainey",
-          "name": "Roland Rainey Jr.",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-brian-risley",
-          "name": "Brian Risley",
-          "district": "At-Large",
-          "elected_date": "Apr 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-david-leinweber",
-          "name": "David Leinweber",
-          "district": "At-Large",
-          "elected_date": "Apr 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-nancy-henjum",
-          "name": "Nancy Henjum",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-kimberly-gold",
-          "name": "Kimberly Gold",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-ken-casey",
-          "name": "Ken Casey",
-          "district": "At-Large",
-          "elected_date": "Apr 2026",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        }
-      ],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0-1",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 55.0,
-        "legal_weight": 35.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 9,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 9/9 (+20.0 pts) = 55/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -6476,348 +5405,6 @@
       "capture_method": "ai_minutes_pdf"
     },
     {
-      "event_id": "ev_f8565a9a44d99f",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
-      "meeting_date": "2026-09-22",
-      "title": "Ordinance No. 26-53",
-      "plain_summary": "This ordinance amended the city's business licensing provisions, as well as providing penalties for violations.",
-      "diff_summary": "",
-      "qa_status": "verified",
-      "event_type": "ordinance",
-      "topic": "Permits & Licensing",
-      "outcome": "Passed",
-      "yes_count": 7,
-      "no_count": 0,
-      "abstain_count": 0,
-      "absent_count": 0,
-      "vote_margin": 9,
-      "impact_score": 50.6,
-      "source_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/9/2801_M_City_Council_26-09-22_Meeting_Minutes.pdf",
-      "roster_size": 9,
-      "attendance_count": 7,
-      "attendance_rate": 78,
-      "sponsors": [],
-      "votes": [
-        {
-          "entity_id": "ocd-person/cos-dave-donelson",
-          "name": "Dave Donelson",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-lynette-crow-iverson",
-          "name": "Lynette Crow-Iverson",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-kimberly-gold",
-          "name": "Kimberly Gold",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-nancy-henjum",
-          "name": "Nancy Henjum",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-roland-rainey",
-          "name": "Roland Rainey Jr.",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-brian-risley",
-          "name": "Brian Risley",
-          "district": "At-Large",
-          "elected_date": "Apr 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-brandy-williams",
-          "name": "Brandy Williams",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        }
-      ],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "7-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 50.6,
-        "legal_weight": 35.0,
-        "contestedness": 0.0,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (7-0, +0.0 split pts) | Full-body turnout 7/9 (+15.6 pts) = 50.6/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
-    },
-    {
-      "event_id": "ev_95cbfaf9785505",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
-      "meeting_date": "2026-09-22",
-      "title": "Ordinance No. 26-52",
-      "plain_summary": "This ordinance repealed and reorganized the city's business licensing provisions, as well as providing penalties for violations.",
-      "diff_summary": "",
-      "qa_status": "verified",
-      "event_type": "ordinance",
-      "topic": "Permits & Licensing",
-      "outcome": "Passed",
-      "yes_count": 7,
-      "no_count": 0,
-      "abstain_count": 0,
-      "absent_count": 0,
-      "vote_margin": 9,
-      "impact_score": 50.6,
-      "source_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/9/2801_M_City_Council_26-09-22_Meeting_Minutes.pdf",
-      "roster_size": 9,
-      "attendance_count": 7,
-      "attendance_rate": 78,
-      "sponsors": [],
-      "votes": [
-        {
-          "entity_id": "ocd-person/cos-dave-donelson",
-          "name": "Dave Donelson",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-lynette-crow-iverson",
-          "name": "Lynette Crow-Iverson",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-kimberly-gold",
-          "name": "Kimberly Gold",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-nancy-henjum",
-          "name": "Nancy Henjum",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-roland-rainey",
-          "name": "Roland Rainey Jr.",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-brian-risley",
-          "name": "Brian Risley",
-          "district": "At-Large",
-          "elected_date": "Apr 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-brandy-williams",
-          "name": "Brandy Williams",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        }
-      ],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "7-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 50.6,
-        "legal_weight": 35.0,
-        "contestedness": 0.0,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (7-0, +0.0 split pts) | Full-body turnout 7/9 (+15.6 pts) = 50.6/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
-    },
-    {
-      "event_id": "ev_4b1b6e1df80698",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
-      "meeting_date": "2026-09-22",
-      "title": "Ordinance No. 26-54",
-      "plain_summary": "This ordinance amended the city's business licensing provisions, as well as providing penalties for violations.",
-      "diff_summary": "",
-      "qa_status": "verified",
-      "event_type": "ordinance",
-      "topic": "Permits & Licensing",
-      "outcome": "Passed",
-      "yes_count": 7,
-      "no_count": 0,
-      "abstain_count": 0,
-      "absent_count": 0,
-      "vote_margin": 9,
-      "impact_score": 50.6,
-      "source_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/9/2801_M_City_Council_26-09-22_Meeting_Minutes.pdf",
-      "roster_size": 9,
-      "attendance_count": 7,
-      "attendance_rate": 78,
-      "sponsors": [],
-      "votes": [
-        {
-          "entity_id": "ocd-person/cos-dave-donelson",
-          "name": "Dave Donelson",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-lynette-crow-iverson",
-          "name": "Lynette Crow-Iverson",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-kimberly-gold",
-          "name": "Kimberly Gold",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-nancy-henjum",
-          "name": "Nancy Henjum",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-roland-rainey",
-          "name": "Roland Rainey Jr.",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-brian-risley",
-          "name": "Brian Risley",
-          "district": "At-Large",
-          "elected_date": "Apr 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-brandy-williams",
-          "name": "Brandy Williams",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        }
-      ],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "7-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 50.6,
-        "legal_weight": 35.0,
-        "contestedness": 0.0,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (7-0, +0.0 split pts) | Full-body turnout 7/9 (+15.6 pts) = 50.6/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
-    },
-    {
       "event_id": "ev_488358e7b0cf9e",
       "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
       "meeting_date": "2026-09-22",
@@ -7644,120 +6231,6 @@
       "meeting_date": "2026-09-08",
       "title": "Ordinance No. 26-49 Providing For The Refunding Of Certain Outstanding Utilities System Revenue Bonds Of The City; Providing For The Issuance And Sale Of The City Of Colorado Springs, Colorado, Utilities System Refunding Revenue Bonds",
       "plain_summary": "This ordinance provided for the refunding of outstanding utilities system revenue bonds and authorized issuance of new bonds.",
-      "diff_summary": "",
-      "qa_status": "verified",
-      "event_type": "ordinance",
-      "topic": "Budget & Finance",
-      "outcome": "Passed",
-      "yes_count": 8,
-      "no_count": 0,
-      "abstain_count": 1,
-      "absent_count": 0,
-      "vote_margin": 8,
-      "impact_score": 55.0,
-      "source_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/9/2798_M_City_Council_26-09-08_Meeting_Minutes.pdf",
-      "roster_size": 9,
-      "attendance_count": 9,
-      "attendance_rate": 100,
-      "sponsors": [],
-      "votes": [
-        {
-          "entity_id": "ocd-person/cos-dave-donelson",
-          "name": "Dave Donelson",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-lynette-crow-iverson",
-          "name": "Lynette Crow-Iverson",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-kimberly-gold",
-          "name": "Kimberly Gold",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-nancy-henjum",
-          "name": "Nancy Henjum",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-roland-rainey",
-          "name": "Roland Rainey Jr.",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-brian-risley",
-          "name": "Brian Risley",
-          "district": "At-Large",
-          "elected_date": "Apr 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-brandy-williams",
-          "name": "Brandy Williams",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        }
-      ],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0-1",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 55.0,
-        "legal_weight": 35.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 9,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 9/9 (+20.0 pts) = 55/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
-    },
-    {
-      "event_id": "ev_091177a5ef2067",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
-      "meeting_date": "2026-09-08",
-      "title": "Ordinance No. 26-46 Amending Part 5 (Claims Management), Article 5 (Finance Management Procedures), Chapter 1 (Administration, Personnel and Finance) of the Code of the City of Colorado Springs",
-      "plain_summary": "This ordinance amended the finance management procedures in the city's code.",
       "diff_summary": "",
       "qa_status": "verified",
       "event_type": "ordinance",

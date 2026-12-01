@@ -9,7 +9,7 @@
     "parent_division_id": null,
     "status": "active",
     "docs_since": "2025-12-09",
-    "last_updated": "2026-11-28 19:01:31 UTC",
+    "last_updated": "2026-12-01 01:19:49 UTC",
     "as_of_date": "2026-06-03",
     "stale_days": 181,
     "is_stale": true,
@@ -51,8 +51,7 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Andrew Moore serves as Mayor (At-Large) for Erie Town Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     },
     {
       "ocd_person_id": "ocd-person/co-erie-anil-pesaramelli",
@@ -79,8 +78,7 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Anil Pesaramelli serves as Council Member (At-Large) for Erie Town Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     },
     {
       "ocd_person_id": "ocd-person/co-erie-brandon-bell",
@@ -107,8 +105,7 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Brandon Bell serves as Mayor Pro Tem (At-Large) for Erie Town Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     },
     {
       "ocd_person_id": "ocd-person/co-erie-brian-o-connor",
@@ -135,8 +132,7 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Brian O'Connor serves as Council Member (At-Large) for Erie Town Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     },
     {
       "ocd_person_id": "ocd-person/co-erie-dan-hoback",
@@ -163,8 +159,7 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Dan Hoback serves as Council Member (At-Large) for Erie Town Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     },
     {
       "ocd_person_id": "ocd-person/co-erie-emily-baer",
@@ -191,8 +186,7 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Emily Baer serves as Council Member (At-Large) for Erie Town Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     },
     {
       "ocd_person_id": "ocd-person/co-erie-john-mortellaro",
@@ -219,8 +213,7 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "John Mortellaro serves as Council Member (At-Large) for Erie Town Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     }
   ],
   "events": [

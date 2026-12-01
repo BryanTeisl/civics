@@ -9,7 +9,7 @@
     "parent_division_id": "ocd-division/country:us/state:co/county:weld",
     "status": "active",
     "docs_since": "2026-09-08",
-    "last_updated": "2026-11-28 19:01:31 UTC",
+    "last_updated": "2026-12-01 01:19:49 UTC",
     "as_of_date": "2026-10-27",
     "stale_days": 35,
     "is_stale": true,
@@ -24,108 +24,12 @@
   },
   "entities": [
     {
-      "ocd_person_id": "ocd-person/greeley-ryan-roth",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
-      "name": "Ryan Roth",
-      "entity_type": "legislator",
-      "role": "Council Member",
-      "district": "At Large - Term: 2025-2029",
-      "elected_date": "Nov 2025",
-      "website_url": "https://greeleyco.gov/city-council/",
-      "portal_url": "https://greeleyco.portal.civicclerk.com/",
-      "party": "Nonpartisan",
-      "phone": "970-888-1191",
-      "email": "Ryan.Roth@greeleygov.com",
-      "social_links": {},
-      "bio_extra": {},
-      "metrics": {
-        "attendance_rate": 100,
-        "present_votes": 1,
-        "total_votes": 1,
-        "avg_impact_score": 60.0,
-        "pivotal_votes": 0,
-        "pivotal_rate": 0,
-        "sponsored_count": 0
-      },
-      "sponsored_items": [],
-      "votes": [
-        {
-          "event_id": "ev_a7f2a151f8131c",
-          "meeting_date": "2026-10-20",
-          "title": "Ballot Measure 2F",
-          "plain_summary": "Ballot Measure 2F was approved by the City Council, with all members voting in favor except one who abstained.",
-          "event_type": "budget",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 60.0,
-          "rationale_summary": "Voted in favor of Ballot Measure 2F.",
-          "verbatim_quote": ""
-        }
-      ],
-      "bio_summary": "Ryan Roth serves as Council Member (At-Large) for Greeley City Council, with 1 recorded roll-call vote (1 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections.",
-      "photo_url": "https://cogy-p-001.sitecorecontenthub.cloud/api/public/content/c222439e563a4d40a27f19443778edfb?v=c145f345"
-    },
-    {
-      "ocd_person_id": "ocd-person/greeley-melissa-mcdonald",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
-      "name": "Melissa McDonald",
-      "entity_type": "legislator",
-      "role": "Mayor Pro Tem",
-      "district": "Term: 2023-2027",
-      "elected_date": "Nov 2023",
-      "website_url": "https://greeleyco.gov/city-council/",
-      "portal_url": "https://greeleyco.portal.civicclerk.com/",
-      "party": "Nonpartisan",
-      "phone": "970-657-7821",
-      "email": "Melissa.McDonald@Greeleygov.com",
-      "social_links": {},
-      "bio_extra": {},
-      "metrics": {
-        "attendance_rate": 100,
-        "present_votes": 2,
-        "total_votes": 2,
-        "avg_impact_score": 51.0,
-        "pivotal_votes": 0,
-        "pivotal_rate": 0,
-        "sponsored_count": 0
-      },
-      "sponsored_items": [],
-      "votes": [
-        {
-          "event_id": "ev_82ebe2a8568d19",
-          "meeting_date": "2026-10-27",
-          "title": "Reauthorization of Boards",
-          "plain_summary": "The City Council reauthorized four boards for another three-year term.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 42.1,
-          "rationale_summary": "Chair of the Human Relations Commission, Judicial Review Board, and Parks and Recreation Advisory Board. Participated in discussions about Museum Advisory Board.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_a7f2a151f8131c",
-          "meeting_date": "2026-10-20",
-          "title": "Ballot Measure 2F",
-          "plain_summary": "Ballot Measure 2F was approved by the City Council, with all members voting in favor except one who abstained.",
-          "event_type": "budget",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 60.0,
-          "rationale_summary": "Voted in favor of Ballot Measure 2F.",
-          "verbatim_quote": ""
-        }
-      ],
-      "bio_summary": "Melissa McDonald serves as Mayor Pro Tem (At-Large) for Greeley City Council, with 2 recorded roll-call votes (2 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections.",
-      "photo_url": "https://cogy-p-001.sitecorecontenthub.cloud/api/public/content/c222439e563a4d40a27f19443778edfb?v=c145f345"
-    },
-    {
       "ocd_person_id": "ocd-person/greeley-dale-hall",
       "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
       "name": "Dale Hall",
       "entity_type": "legislator",
       "role": "Mayor",
-      "district": "Term: 2025-2027",
+      "district": "At-Large",
       "elected_date": "Nov 2025",
       "website_url": "https://greeleyco.gov/city-council/",
       "portal_url": "https://greeleyco.portal.civicclerk.com/",
@@ -169,9 +73,99 @@
           "rationale_summary": "Voted in favor of Ballot Measure 2F.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Dale Hall serves as Mayor (At-Large) for Greeley City Council, with 2 recorded roll-call votes (1 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections.",
-      "photo_url": "https://cogy-p-001.sitecorecontenthub.cloud/api/public/content/c222439e563a4d40a27f19443778edfb?v=c145f345"
+      ]
+    },
+    {
+      "ocd_person_id": "ocd-person/greeley-melissa-mcdonald",
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
+      "name": "Melissa McDonald",
+      "entity_type": "legislator",
+      "role": "Mayor Pro Tem",
+      "district": "At-Large",
+      "elected_date": "Nov 2023",
+      "website_url": "https://greeleyco.gov/city-council/",
+      "portal_url": "https://greeleyco.portal.civicclerk.com/",
+      "party": "Nonpartisan",
+      "phone": "970-657-7821",
+      "email": "Melissa.McDonald@Greeleygov.com",
+      "social_links": {},
+      "bio_extra": {},
+      "metrics": {
+        "attendance_rate": 100,
+        "present_votes": 2,
+        "total_votes": 2,
+        "avg_impact_score": 51.0,
+        "pivotal_votes": 0,
+        "pivotal_rate": 0,
+        "sponsored_count": 0
+      },
+      "sponsored_items": [],
+      "votes": [
+        {
+          "event_id": "ev_82ebe2a8568d19",
+          "meeting_date": "2026-10-27",
+          "title": "Reauthorization of Boards",
+          "plain_summary": "The City Council reauthorized four boards for another three-year term.",
+          "event_type": "resolution",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 42.1,
+          "rationale_summary": "Chair of the Human Relations Commission, Judicial Review Board, and Parks and Recreation Advisory Board. Participated in discussions about Museum Advisory Board.",
+          "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_a7f2a151f8131c",
+          "meeting_date": "2026-10-20",
+          "title": "Ballot Measure 2F",
+          "plain_summary": "Ballot Measure 2F was approved by the City Council, with all members voting in favor except one who abstained.",
+          "event_type": "budget",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 60.0,
+          "rationale_summary": "Voted in favor of Ballot Measure 2F.",
+          "verbatim_quote": ""
+        }
+      ]
+    },
+    {
+      "ocd_person_id": "ocd-person/greeley-ryan-roth",
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
+      "name": "Ryan Roth",
+      "entity_type": "legislator",
+      "role": "Council Member",
+      "district": "At-Large",
+      "elected_date": "Nov 2025",
+      "website_url": "https://greeleyco.gov/city-council/",
+      "portal_url": "https://greeleyco.portal.civicclerk.com/",
+      "party": "Nonpartisan",
+      "phone": "970-888-1191",
+      "email": "Ryan.Roth@greeleygov.com",
+      "social_links": {},
+      "bio_extra": {},
+      "metrics": {
+        "attendance_rate": 100,
+        "present_votes": 1,
+        "total_votes": 1,
+        "avg_impact_score": 60.0,
+        "pivotal_votes": 0,
+        "pivotal_rate": 0,
+        "sponsored_count": 0
+      },
+      "sponsored_items": [],
+      "votes": [
+        {
+          "event_id": "ev_a7f2a151f8131c",
+          "meeting_date": "2026-10-20",
+          "title": "Ballot Measure 2F",
+          "plain_summary": "Ballot Measure 2F was approved by the City Council, with all members voting in favor except one who abstained.",
+          "event_type": "budget",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 60.0,
+          "rationale_summary": "Voted in favor of Ballot Measure 2F.",
+          "verbatim_quote": ""
+        }
+      ]
     },
     {
       "ocd_person_id": "ocd-person/greeley-craig-huddleston",
@@ -179,7 +173,7 @@
       "name": "Craig Huddleston",
       "entity_type": "legislator",
       "role": "Council Member",
-      "district": "Ward I - May 19, 2026-2027",
+      "district": "Ward 1",
       "elected_date": "May 2026",
       "website_url": "https://greeleyco.gov/city-council/",
       "portal_url": "https://greeleyco.portal.civicclerk.com/",
@@ -223,9 +217,7 @@
           "rationale_summary": "Voted in favor of Ballot Measure 2F.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Craig Huddleston serves as Council Member (Ward 1) for Greeley City Council, with 2 recorded roll-call votes (2 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections.",
-      "photo_url": "https://cogy-p-001.sitecorecontenthub.cloud/api/public/content/c222439e563a4d40a27f19443778edfb?v=c145f345"
+      ]
     },
     {
       "ocd_person_id": "ocd-person/greeley-deb-deboutez",
@@ -233,7 +225,7 @@
       "name": "Deb DeBoutez",
       "entity_type": "legislator",
       "role": "Council Member",
-      "district": "Ward II - Term: 2025-2029",
+      "district": "Ward 2",
       "elected_date": "Nov 2025",
       "website_url": "https://greeleyco.gov/city-council/",
       "portal_url": "https://greeleyco.portal.civicclerk.com/",
@@ -277,9 +269,7 @@
           "rationale_summary": "Voted in favor of Ballot Measure 2F.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Deb DeBoutez serves as Council Member (Ward 2) for Greeley City Council, with 2 recorded roll-call votes (2 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections.",
-      "photo_url": "https://cogy-p-001.sitecorecontenthub.cloud/api/public/content/c222439e563a4d40a27f19443778edfb?v=c145f345"
+      ]
     },
     {
       "ocd_person_id": "ocd-person/greeley-johnny-olson",
@@ -287,7 +277,7 @@
       "name": "Johnny Olson",
       "entity_type": "legislator",
       "role": "Council Member",
-      "district": "Ward III - Term: 2025-2029",
+      "district": "Ward 3",
       "elected_date": "Nov 2025",
       "website_url": "https://greeleyco.gov/city-council/",
       "portal_url": "https://greeleyco.portal.civicclerk.com/",
@@ -319,9 +309,7 @@
           "rationale_summary": "Voted in favor of Ballot Measure 2F.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Johnny Olson serves as Council Member (Ward 3) for Greeley City Council, with 1 recorded roll-call vote (1 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections.",
-      "photo_url": "https://cogy-p-001.sitecorecontenthub.cloud/api/public/content/c222439e563a4d40a27f19443778edfb?v=c145f345"
+      ]
     },
     {
       "ocd_person_id": "ocd-person/greeley-brian-rudy",
@@ -329,7 +317,7 @@
       "name": "Brian Rudy",
       "entity_type": "legislator",
       "role": "Council Member",
-      "district": "Ward IV - Term: 2025-2027",
+      "district": "Ward 4",
       "elected_date": "Nov 2025",
       "website_url": "https://greeleyco.gov/city-council/",
       "portal_url": "https://greeleyco.portal.civicclerk.com/",
@@ -361,9 +349,7 @@
           "rationale_summary": "Voted in favor of Ballot Measure 2F.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Brian Rudy serves as Council Member (Ward 4) for Greeley City Council, with 1 recorded roll-call vote (1 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections.",
-      "photo_url": "https://cogy-p-001.sitecorecontenthub.cloud/api/public/content/c222439e563a4d40a27f19443778edfb?v=c145f345"
+      ]
     }
   ],
   "events": [
@@ -393,7 +379,7 @@
         {
           "entity_id": "ocd-person/greeley-melissa-mcdonald",
           "name": "Melissa McDonald",
-          "district": "Term: 2023-2027",
+          "district": "At-Large",
           "elected_date": "Nov 2023",
           "vote": "Yes",
           "is_pivotal": false,
@@ -403,7 +389,7 @@
         {
           "entity_id": "ocd-person/greeley-craig-huddleston",
           "name": "Craig Huddleston",
-          "district": "Ward I - May 19, 2026-2027",
+          "district": "Ward 1",
           "elected_date": "May 2026",
           "vote": "Yes",
           "is_pivotal": false,
@@ -413,7 +399,7 @@
         {
           "entity_id": "ocd-person/greeley-deb-deboutez",
           "name": "Deb DeBoutez",
-          "district": "Ward II - Term: 2025-2029",
+          "district": "Ward 2",
           "elected_date": "Nov 2025",
           "vote": "Yes",
           "is_pivotal": false,
@@ -423,7 +409,7 @@
         {
           "entity_id": "ocd-person/greeley-dale-hall",
           "name": "Dale Hall",
-          "district": "Term: 2025-2027",
+          "district": "At-Large",
           "elected_date": "Nov 2025",
           "vote": "Absent",
           "is_pivotal": false,
@@ -477,7 +463,7 @@
         {
           "entity_id": "ocd-person/greeley-dale-hall",
           "name": "Dale Hall",
-          "district": "Term: 2025-2027",
+          "district": "At-Large",
           "elected_date": "Nov 2025",
           "vote": "Yes",
           "is_pivotal": false,
@@ -487,7 +473,7 @@
         {
           "entity_id": "ocd-person/greeley-craig-huddleston",
           "name": "Craig Huddleston",
-          "district": "Ward I - May 19, 2026-2027",
+          "district": "Ward 1",
           "elected_date": "May 2026",
           "vote": "Yes",
           "is_pivotal": false,
@@ -497,7 +483,7 @@
         {
           "entity_id": "ocd-person/greeley-deb-deboutez",
           "name": "Deb DeBoutez",
-          "district": "Ward II - Term: 2025-2029",
+          "district": "Ward 2",
           "elected_date": "Nov 2025",
           "vote": "Yes",
           "is_pivotal": false,
@@ -507,7 +493,7 @@
         {
           "entity_id": "ocd-person/greeley-melissa-mcdonald",
           "name": "Melissa McDonald",
-          "district": "Term: 2023-2027",
+          "district": "At-Large",
           "elected_date": "Nov 2023",
           "vote": "Yes",
           "is_pivotal": false,
@@ -517,7 +503,7 @@
         {
           "entity_id": "ocd-person/greeley-johnny-olson",
           "name": "Johnny Olson",
-          "district": "Ward III - Term: 2025-2029",
+          "district": "Ward 3",
           "elected_date": "Nov 2025",
           "vote": "Yes",
           "is_pivotal": false,
@@ -527,7 +513,7 @@
         {
           "entity_id": "ocd-person/greeley-brian-rudy",
           "name": "Brian Rudy",
-          "district": "Ward IV - Term: 2025-2027",
+          "district": "Ward 4",
           "elected_date": "Nov 2025",
           "vote": "Yes",
           "is_pivotal": false,
@@ -537,7 +523,7 @@
         {
           "entity_id": "ocd-person/greeley-ryan-roth",
           "name": "Ryan Roth",
-          "district": "At Large - Term: 2025-2029",
+          "district": "At-Large",
           "elected_date": "Nov 2025",
           "vote": "Yes",
           "is_pivotal": false,
