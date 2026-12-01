@@ -161,6 +161,7 @@ def normalize_district_features(
     parent_ocd_id: str,
     raw_doc: Dict[str, Any],
     cfg: Dict[str, Any],
+    min_districts: int = 1,
 ) -> List[Dict[str, Any]]:
     geojson = esri_json_to_geojson(raw_doc)
     features_out: List[Dict[str, Any]] = []
@@ -192,7 +193,7 @@ def normalize_district_features(
         )
         seen_labels.add(d_label)
 
-    if not (2 <= len(seen_labels) <= 15):
+    if not (min_districts <= len(seen_labels) <= 15):
         return []
     return features_out
 
@@ -356,7 +357,7 @@ def sync_all_council_districts(
                     if not raw:
                         err = f"empty:{u[:55]}"
                         continue
-                    norm = normalize_district_features(parent_id, raw, cfg)
+                    norm = normalize_district_features(parent_id, raw, cfg, min_districts=2)
                     if norm:
                         return norm, ""
                     err = f"invalid_co_districts:{u[:55]}"

@@ -164,11 +164,12 @@ def audit_feature_parity(
         if checks["rep_contacts"] == "exempt":
             reasons.append("Direct rep contact links fall back to official municipal portal / council office email.")
 
+        exempt_reason = district_exemption_reason(jid, j["level"], j["name"])
         if jid in district_parents:
             checks["district_polygons"] = "pass"
-        elif jid in AT_LARGE_OR_COUNTYWIDE_EXEMPTIONS:
+        elif exempt_reason:
             checks["district_polygons"] = "exempt"
-            reasons.append(AT_LARGE_OR_COUNTYWIDE_EXEMPTIONS[jid])
+            reasons.append(exempt_reason)
         else:
             checks["district_polygons"] = "gap"
             gaps.append("Sync municipal ward/council district polygons into boundaries.geojson.")
@@ -219,7 +220,7 @@ def audit_feature_parity(
             "checks": checks,
             "parity_pct": parity_pct,
             "status": overall,
-            "is_at_large": jid in AT_LARGE_OR_COUNTYWIDE_EXEMPTIONS,
+            "is_at_large": bool(exempt_reason),
             "voice_vote_only": ev_cnt > 0 and vote_cnt == 0,
             "legitimate_reasons": reasons,
             "actionable_gaps": gaps,
