@@ -13,7 +13,14 @@
     "as_of_date": "2026-11-18",
     "stale_days": 10,
     "is_stale": false,
-    "formula_version": "2.0.0"
+    "formula_version": "2.0.0",
+    "parity": {
+      "status": "needs_action",
+      "parity_pct": 86,
+      "is_at_large": false,
+      "voice_vote_only": false,
+      "notes": []
+    }
   },
   "entities": [
     {
@@ -7422,7 +7429,7 @@
           "verbatim_quote": ""
         }
       ],
-      "bio_summary": "Amanda Sandoval serves as Council member (District1) for Denver City Council, with 31 recorded roll-call votes (24 Yes, 0 No). Their recorded legislative activity has focused most frequently on Contracts & Procurement, Housing & Development, and Budget & Finance. In official meeting records, they have weighed in on measures noting: \"Voted absent due to absence.\""
+      "bio_summary": "Amanda Sandoval serves as Council member (District 1) for Denver City Council, with 31 recorded roll-call votes (24 Yes, 0 No). Their recorded legislative activity has focused most frequently on Contracts & Procurement, Housing & Development, and Budget & Finance. In official meeting records, they have weighed in on measures noting: \"Voted absent due to absence.\""
     }
   ],
   "events": [

@@ -117,8 +117,8 @@ def _extract_roster_via_ollama(text_chunk: str, jurisdiction_name: str, source_u
         f"You are extracting the current elected roster for {jurisdiction_name}.\n"
         "From the text below, extract ONLY the sitting elected Mayor, Council Members, "
         "Trustees, or Commissioners. Exclude city managers, clerks, attorneys, staff, and advisory board members.\n"
-        "Return ONLY valid JSON with key 'members' containing a list of objects with keys:\n"
-        "- name (full name, e.g. 'Jane Doe')\n"
+        "If no real elected officials are explicitly named in TEXT, return {"members": []}. NEVER invent generic or example names. If no real elected officials are explicitly named in TEXT, return {"members": []}. NEVER invent generic or example names. Return ONLY valid JSON with key 'members' containing a list of objects with keys:\n"
+        "- name (EXACT full name copied verbatim from TEXT; NEVER invent placeholder names)\n"
         "- role (e.g. 'Mayor', 'Mayor Pro Tem', 'Council Member')\n"
         "- district (e.g. 'Ward 1', 'District 2', 'At-Large')\n\n"
         f"TEXT:\n{text_chunk[:6000]}"
@@ -141,12 +141,29 @@ def _extract_roster_via_ollama(text_chunk: str, jurisdiction_name: str, source_u
     if not isinstance(raw_members, list):
         return []
 
+    PLACEHOLDER_NAMES = {
+        "jane doe", "john doe", "john smith", "jane smith", "jane brown",
+        "john brown", "mike green", "michael brown", "sarah white", "david black",
+        "david green", "emily black", "karen johnson", "robert davis", "michael lee",
+        "robert brown", "lisa white", "karen green", "michael green", "david lee",
+    }
+    text_lower = (text_chunk or "").lower()
     members: List[Dict[str, str]] = []
     seen = set()
     for item in raw_members:
-        name = (item.get("name") or "").strip()
+        name = re.sub(
+            r"^(?:Mayor|Council\s*Member|Councilmember|Trustee|Commissioner|Director)\s+",
+            "",
+            (item.get("name") or "").strip(),
+            flags=re.I,
+        )
+        name = re.sub(r"\s*\(virtual\)\s*", "", name, flags=re.I).strip()
         key = _norm_name(name)
-        if not key or len(key.split()) < 2 or key in seen:
+        parts = key.split()
+        if not key or len(parts) < 2 or key in seen or key in PLACEHOLDER_NAMES:
+            continue
+        # Strict grounding: last name must appear verbatim in the source text
+        if parts[-1] not in text_lower:
             continue
         seen.add(key)
         members.append(

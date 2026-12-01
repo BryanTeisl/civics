@@ -13,7 +13,16 @@
     "as_of_date": "2026-11-09",
     "stale_days": 19,
     "is_stale": true,
-    "formula_version": "2.0.0"
+    "formula_version": "2.0.0",
+    "parity": {
+      "status": "at_parity",
+      "parity_pct": 100,
+      "is_at_large": true,
+      "voice_vote_only": false,
+      "notes": [
+        "At-Large / Small Town Board: town board seats represent residents townwide."
+      ]
+    }
   },
   "entities": [
     {

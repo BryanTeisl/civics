@@ -13,7 +13,16 @@
     "as_of_date": "2026-11-09",
     "stale_days": 19,
     "is_stale": true,
-    "formula_version": "2.0.0"
+    "formula_version": "2.0.0",
+    "parity": {
+      "status": "needs_action",
+      "parity_pct": 86,
+      "is_at_large": false,
+      "voice_vote_only": true,
+      "notes": [
+        "Official minutes record outcomes as consent/voice votes without individual roll-call tables; individual votes appear whenever recorded."
+      ]
+    }
   },
   "entities": [
     {
@@ -98,7 +107,7 @@
       },
       "sponsored_items": [],
       "votes": [],
-      "bio_summary": "Brett Boston serves as Council Member (Ward 1) for Pueblo City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "bio_summary": "Brett Boston serves as Council Member (At-Large) for Pueblo City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/co-pueblo-dianne-danti",
@@ -126,7 +135,7 @@
       },
       "sponsored_items": [],
       "votes": [],
-      "bio_summary": "Dianne Danti serves as Council Member (Ward 1) for Pueblo City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "bio_summary": "Dianne Danti serves as Council Member (District 1) for Pueblo City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/co-pueblo-joe-latino",
@@ -154,7 +163,7 @@
       },
       "sponsored_items": [],
       "votes": [],
-      "bio_summary": "Joe Latino serves as Council Member (Ward 1) for Pueblo City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "bio_summary": "Joe Latino serves as Council Member (District 2) for Pueblo City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/co-pueblo-mark-aliff",
@@ -182,7 +191,7 @@
       },
       "sponsored_items": [],
       "votes": [],
-      "bio_summary": "Mark Aliff serves as Council Member (Ward 1) for Pueblo City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "bio_summary": "Mark Aliff serves as Council President (At-Large) for Pueblo City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/co-pueblo-roger-gomez",
@@ -210,7 +219,7 @@
       },
       "sponsored_items": [],
       "votes": [],
-      "bio_summary": "Roger Gomez serves as Council Member (Ward 1) for Pueblo City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "bio_summary": "Roger Gomez serves as Council Vice President (District 4) for Pueblo City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/co-pueblo-selena-ruiz-gomez",
@@ -238,7 +247,7 @@
       },
       "sponsored_items": [],
       "votes": [],
-      "bio_summary": "Selena Ruiz-Gomez serves as Council Member (Ward 1) for Pueblo City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "bio_summary": "Selena Ruiz-Gomez serves as Council Member (At-Large) for Pueblo City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/co-pueblo-ted-hernandez",
@@ -266,7 +275,7 @@
       },
       "sponsored_items": [],
       "votes": [],
-      "bio_summary": "Ted Hernandez serves as Council Member (Ward 1) for Pueblo City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "bio_summary": "Ted Hernandez serves as Council Member (District 3) for Pueblo City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     }
   ],
   "events": [

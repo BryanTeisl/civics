@@ -13,7 +13,16 @@
     "as_of_date": "2026-11-04",
     "stale_days": 24,
     "is_stale": true,
-    "formula_version": "2.0.0"
+    "formula_version": "2.0.0",
+    "parity": {
+      "status": "needs_action",
+      "parity_pct": 86,
+      "is_at_large": false,
+      "voice_vote_only": true,
+      "notes": [
+        "Official minutes record outcomes as consent/voice votes without individual roll-call tables; individual votes appear whenever recorded."
+      ]
+    }
   },
   "entities": [
     {
@@ -42,7 +51,8 @@
       },
       "sponsored_items": [],
       "votes": [],
-      "bio_summary": "Anna Stout serves as Councilmember (At-Large) for Grand Junction City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "bio_summary": "Anna Stout serves as Council Member (District C) for Grand Junction City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion.",
+      "photo_url": "https://www.gjcity.org/ImageRepository/Document?documentId=15342"
     },
     {
       "ocd_person_id": "ocd-person/co-grand-junction-ben-van-dyke",
@@ -70,7 +80,8 @@
       },
       "sponsored_items": [],
       "votes": [],
-      "bio_summary": "Ben Van Dyke serves as Council President Pro Tem (At-Large) for Grand Junction City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "bio_summary": "Ben Van Dyke serves as Council Member (At-Large) for Grand Junction City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion.",
+      "photo_url": "https://www.gjcity.org/ImageRepository/Document?documentId=15148"
     },
     {
       "ocd_person_id": "ocd-person/co-grand-junction-cody-kennedy",
@@ -98,7 +109,8 @@
       },
       "sponsored_items": [],
       "votes": [],
-      "bio_summary": "Cody Kennedy serves as Councilmember (At-Large) for Grand Junction City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "bio_summary": "Cody Kennedy serves as Mayor (District A) for Grand Junction City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion.",
+      "photo_url": "https://www.gjcity.org/ImageRepository/Document?documentId=15135"
     },
     {
       "ocd_person_id": "ocd-person/co-grand-junction-jason-nguyen",
@@ -126,7 +138,8 @@
       },
       "sponsored_items": [],
       "votes": [],
-      "bio_summary": "Jason Nguyen serves as Councilmember (At-Large) for Grand Junction City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "bio_summary": "Jason Nguyen serves as Council Member (District B) for Grand Junction City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion.",
+      "photo_url": "https://www.gjcity.org/ImageRepository/Document?documentId=15145"
     },
     {
       "ocd_person_id": "ocd-person/co-grand-junction-mayor-john-doe",
@@ -182,7 +195,8 @@
       },
       "sponsored_items": [],
       "votes": [],
-      "bio_summary": "Scott Beilfuss serves as Councilmember (At-Large) for Grand Junction City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "bio_summary": "Scott Beilfuss serves as Council Member (At-Large) for Grand Junction City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion.",
+      "photo_url": "https://www.gjcity.org/ImageRepository/Document?documentId=15146"
     },
     {
       "ocd_person_id": "ocd-person/co-grand-junction-laurel-lutz",
@@ -210,7 +224,7 @@
       },
       "sponsored_items": [],
       "votes": [],
-      "bio_summary": "Laurel Lutz serves as Council President Pro Tem (virtual) (At-Large (virtual)) for Grand Junction City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "bio_summary": "Laurel Lutz serves as Mayor Pro Tem (District D) for Grand Junction City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/co-grand-junction-laurel-lutz-virtual",
@@ -266,7 +280,8 @@
       },
       "sponsored_items": [],
       "votes": [],
-      "bio_summary": "Robert Ballard serves as Councilmember (virtual) (At-Large (virtual)) for Grand Junction City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "bio_summary": "Robert Ballard serves as Council Member (District E) for Grand Junction City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion.",
+      "photo_url": "https://www.gjcity.org/ImageRepository/Document?documentId=15147"
     },
     {
       "ocd_person_id": "ocd-person/co-grand-junction-council-member-jane-smith",

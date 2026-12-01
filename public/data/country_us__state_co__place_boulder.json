@@ -13,7 +13,18 @@
     "as_of_date": "2026-11-28",
     "stale_days": 0,
     "is_stale": false,
-    "formula_version": "2.0.0"
+    "formula_version": "2.0.0",
+    "parity": {
+      "status": "at_parity",
+      "parity_pct": 100,
+      "is_at_large": true,
+      "voice_vote_only": false,
+      "notes": [
+        "At-Large Council: all 9 Boulder councilmembers represent every resident citywide.",
+        "Portal (primegov) currently publishes agendas without archived text minutes; agenda tracking active.",
+        "No meetings posted in the current upcoming window on the official portal."
+      ]
+    }
   },
   "entities": [
     {
@@ -98,7 +109,7 @@
       },
       "sponsored_items": [],
       "votes": [],
-      "bio_summary": "Taishya Adams serves as Council Member (Ward 1) for Boulder City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "bio_summary": "Taishya Adams serves as Council Member (At-Large) for Boulder City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/boulder-matt-benjamin",
@@ -126,7 +137,7 @@
       },
       "sponsored_items": [],
       "votes": [],
-      "bio_summary": "Matt Benjamin serves as Council Member (Ward 2) for Boulder City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "bio_summary": "Matt Benjamin serves as Council Member (At-Large) for Boulder City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/co-boulder-rob-kaplan",
@@ -154,7 +165,7 @@
       },
       "sponsored_items": [],
       "votes": [],
-      "bio_summary": "Rob Kaplan serves as Council Member (Ward 3) for Boulder City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "bio_summary": "Rob Kaplan serves as Council Member (At-Large) for Boulder City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/boulder-tina-marquis",
@@ -182,7 +193,7 @@
       },
       "sponsored_items": [],
       "votes": [],
-      "bio_summary": "Tina Marquis serves as Council Member (Ward 4) for Boulder City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "bio_summary": "Tina Marquis serves as Council Member (At-Large) for Boulder City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/boulder-ryan-schuchard",
@@ -210,7 +221,7 @@
       },
       "sponsored_items": [],
       "votes": [],
-      "bio_summary": "Ryan Schuchard serves as Council Member (Ward 5) for Boulder City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "bio_summary": "Ryan Schuchard serves as Council Member (At-Large) for Boulder City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/boulder-nicole-speer",
@@ -238,7 +249,7 @@
       },
       "sponsored_items": [],
       "votes": [],
-      "bio_summary": "Nicole Speer serves as Council Member (Ward 6) for Boulder City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "bio_summary": "Nicole Speer serves as Council Member (At-Large) for Boulder City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/boulder-mark-wallach",
@@ -266,7 +277,7 @@
       },
       "sponsored_items": [],
       "votes": [],
-      "bio_summary": "Mark Wallach serves as Council Member (Ward 7) for Boulder City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "bio_summary": "Mark Wallach serves as Council Member (At-Large) for Boulder City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     }
   ],
   "events": []
