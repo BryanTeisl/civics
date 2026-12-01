@@ -11,7 +11,7 @@
     "docs_since": "2026-11-28",
     "last_updated": "2026-11-28 19:01:31 UTC",
     "as_of_date": "2026-11-28",
-    "stale_days": 0,
+    "stale_days": 3,
     "is_stale": false,
     "formula_version": "2.0.0",
     "parity": {

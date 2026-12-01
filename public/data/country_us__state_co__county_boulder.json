@@ -11,7 +11,7 @@
     "docs_since": "2026-03-10",
     "last_updated": "2026-11-28 19:01:31 UTC",
     "as_of_date": "2026-10-27",
-    "stale_days": 32,
+    "stale_days": 35,
     "is_stale": true,
     "formula_version": "2.0.0",
     "parity": {
@@ -1188,7 +1188,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 33.3,
+      "impact_score": 40.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=3115ba87-f755-46ca-bd0f-03194144d5f8&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 8,
@@ -1222,16 +1222,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 33.3,
+        "score": 40.0,
         "legal_weight": 20.0,
         "contestedness": 0.0,
-        "turnout": 13.3,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 12,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/12 (+13.3 pts) = 33.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 40/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -1252,7 +1252,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 33.3,
+      "impact_score": 40.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=3115ba87-f755-46ca-bd0f-03194144d5f8&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 8,
@@ -1286,16 +1286,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 33.3,
+        "score": 40.0,
         "legal_weight": 20.0,
         "contestedness": 0.0,
-        "turnout": 13.3,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 12,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/12 (+13.3 pts) = 33.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 40/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -1316,7 +1316,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 25.3,
+      "impact_score": 32.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=3115ba87-f755-46ca-bd0f-03194144d5f8&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 8,
@@ -1350,16 +1350,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 25.3,
+        "score": 32.0,
         "legal_weight": 12.0,
         "contestedness": 0.0,
-        "turnout": 13.3,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 12,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 12 pts (consent) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/12 (+13.3 pts) = 25.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 12 pts (consent) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 32/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -1444,7 +1444,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 33.3,
+      "impact_score": 40.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=3115ba87-f755-46ca-bd0f-03194144d5f8&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 8,
@@ -1478,16 +1478,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 33.3,
+        "score": 40.0,
         "legal_weight": 20.0,
         "contestedness": 0.0,
-        "turnout": 13.3,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 12,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/12 (+13.3 pts) = 33.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 40/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -1572,7 +1572,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 38.3,
+      "impact_score": 45.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=3115ba87-f755-46ca-bd0f-03194144d5f8&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 8,
@@ -1606,16 +1606,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 38.3,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 13.3,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 12,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/12 (+13.3 pts) = 38.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -1636,7 +1636,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 53.3,
+      "impact_score": 60.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=af74d90d-3e89-42c4-93b7-0bfb8613150f&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 8,
@@ -1649,16 +1649,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 53.3,
+        "score": 60.0,
         "legal_weight": 40.0,
         "contestedness": 0.0,
-        "turnout": 13.3,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 12,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 40 pts (budget) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/12 (+13.3 pts) = 53.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 40 pts (budget) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 60/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -1679,7 +1679,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 48.3,
+      "impact_score": 55.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=af74d90d-3e89-42c4-93b7-0bfb8613150f&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 8,
@@ -1703,16 +1703,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 48.3,
+        "score": 55.0,
         "legal_weight": 35.0,
         "contestedness": 0.0,
-        "turnout": 13.3,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 12,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/12 (+13.3 pts) = 48.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 55/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -1733,7 +1733,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 53.3,
+      "impact_score": 60.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=af74d90d-3e89-42c4-93b7-0bfb8613150f&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 8,
@@ -1746,16 +1746,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 53.3,
+        "score": 60.0,
         "legal_weight": 40.0,
         "contestedness": 0.0,
-        "turnout": 13.3,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 12,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 40 pts (budget) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/12 (+13.3 pts) = 53.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 40 pts (budget) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 60/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -1776,7 +1776,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 38.3,
+      "impact_score": 45.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=af74d90d-3e89-42c4-93b7-0bfb8613150f&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 8,
@@ -1789,16 +1789,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 38.3,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 13.3,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 12,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/12 (+13.3 pts) = 38.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -1819,7 +1819,7 @@
       "abstain_count": 0,
       "absent_count": 1,
       "vote_margin": 4,
-      "impact_score": 31.7,
+      "impact_score": 45.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=886eddc2-dc4c-4a79-96de-0fdd125c536d&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 4,
@@ -1853,16 +1853,16 @@
       "tally": "4-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 31.7,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 6.7,
+        "turnout": 20.0,
         "votes_cast": 4,
-        "expected_body_size": 12,
+        "expected_body_size": 4,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (4-0, +0.0 split pts) | Full-body turnout 4/12 (+6.7 pts) = 31.7/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (4-0, +0.0 split pts) | Full-body turnout 4/4 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -1883,7 +1883,7 @@
       "abstain_count": 0,
       "absent_count": 1,
       "vote_margin": 8,
-      "impact_score": 48.3,
+      "impact_score": 55.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=ca3b3a48-4e08-4cf7-877b-245c55c25e93&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 8,
@@ -1907,16 +1907,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 48.3,
+        "score": 55.0,
         "legal_weight": 35.0,
         "contestedness": 0.0,
-        "turnout": 13.3,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 12,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/12 (+13.3 pts) = 48.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 55/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -1937,7 +1937,7 @@
       "abstain_count": 0,
       "absent_count": 1,
       "vote_margin": 8,
-      "impact_score": 38.3,
+      "impact_score": 45.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=ca3b3a48-4e08-4cf7-877b-245c55c25e93&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 8,
@@ -1961,16 +1961,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 38.3,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 13.3,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 12,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/12 (+13.3 pts) = 38.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -2034,7 +2034,7 @@
       "abstain_count": 0,
       "absent_count": 1,
       "vote_margin": 8,
-      "impact_score": 48.3,
+      "impact_score": 55.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=ca3b3a48-4e08-4cf7-877b-245c55c25e93&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 8,
@@ -2058,16 +2058,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 48.3,
+        "score": 55.0,
         "legal_weight": 35.0,
         "contestedness": 0.0,
-        "turnout": 13.3,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 12,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/12 (+13.3 pts) = 48.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 55/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -2088,7 +2088,7 @@
       "abstain_count": 0,
       "absent_count": 1,
       "vote_margin": 8,
-      "impact_score": 38.3,
+      "impact_score": 45.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=ca3b3a48-4e08-4cf7-877b-245c55c25e93&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 8,
@@ -2112,16 +2112,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 38.3,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 13.3,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 12,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/12 (+13.3 pts) = 38.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -2142,7 +2142,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 1,
-      "impact_score": 43.7,
+      "impact_score": 58.7,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=dad4b6e2-2827-4e5e-9d59-1510780c28cf&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 3,
@@ -2176,16 +2176,16 @@
       "tally": "2-1",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 43.7,
+        "score": 58.7,
         "legal_weight": 12.0,
         "contestedness": 26.7,
-        "turnout": 5.0,
+        "turnout": 20.0,
         "votes_cast": 3,
-        "expected_body_size": 12,
+        "expected_body_size": 3,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 12 pts (consent) | Split vote (2-1, +26.7 split pts) | Full-body turnout 3/12 (+5.0 pts) = 43.7/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 12 pts (consent) | Split vote (2-1, +26.7 split pts) | Full-body turnout 3/3 (+20.0 pts) = 58.7/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -2398,7 +2398,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 25.3,
+      "impact_score": 32.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=963799cf-3e1b-4a5f-a62a-14345885cab3&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 8,
@@ -2432,16 +2432,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 25.3,
+        "score": 32.0,
         "legal_weight": 12.0,
         "contestedness": 0.0,
-        "turnout": 13.3,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 12,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 12 pts (consent) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/12 (+13.3 pts) = 25.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 12 pts (consent) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 32/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -2526,7 +2526,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 38.3,
+      "impact_score": 45.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=963799cf-3e1b-4a5f-a62a-14345885cab3&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 8,
@@ -2560,16 +2560,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 38.3,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 13.3,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 12,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/12 (+13.3 pts) = 38.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -2590,7 +2590,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 53.3,
+      "impact_score": 60.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=963799cf-3e1b-4a5f-a62a-14345885cab3&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 8,
@@ -2624,16 +2624,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 53.3,
+        "score": 60.0,
         "legal_weight": 40.0,
         "contestedness": 0.0,
-        "turnout": 13.3,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 12,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 40 pts (budget) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/12 (+13.3 pts) = 53.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 40 pts (budget) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 60/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -2654,7 +2654,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 48.3,
+      "impact_score": 55.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=963799cf-3e1b-4a5f-a62a-14345885cab3&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 8,
@@ -2688,16 +2688,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 48.3,
+        "score": 55.0,
         "legal_weight": 35.0,
         "contestedness": 0.0,
-        "turnout": 13.3,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 12,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/12 (+13.3 pts) = 48.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 55/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -2782,7 +2782,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 38.3,
+      "impact_score": 45.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=963799cf-3e1b-4a5f-a62a-14345885cab3&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 8,
@@ -2816,16 +2816,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 38.3,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 13.3,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 12,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/12 (+13.3 pts) = 38.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -2846,7 +2846,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 1,
-      "impact_score": 56.7,
+      "impact_score": 71.7,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=e227e2dc-a7c9-46ea-b509-20cc75c5630d&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 3,
@@ -2880,16 +2880,16 @@
       "tally": "2-1",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 56.7,
+        "score": 71.7,
         "legal_weight": 25.0,
         "contestedness": 26.7,
-        "turnout": 5.0,
+        "turnout": 20.0,
         "votes_cast": 3,
-        "expected_body_size": 12,
+        "expected_body_size": 3,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Split vote (2-1, +26.7 split pts) | Full-body turnout 3/12 (+5.0 pts) = 56.7/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Split vote (2-1, +26.7 split pts) | Full-body turnout 3/3 (+20.0 pts) = 71.7/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -2910,7 +2910,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 1,
-      "impact_score": 56.7,
+      "impact_score": 71.7,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=70b42720-3441-4b65-bad6-0d287b5d89f3&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 3,
@@ -2944,16 +2944,16 @@
       "tally": "2-1",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 56.7,
+        "score": 71.7,
         "legal_weight": 25.0,
         "contestedness": 26.7,
-        "turnout": 5.0,
+        "turnout": 20.0,
         "votes_cast": 3,
-        "expected_body_size": 12,
+        "expected_body_size": 3,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Split vote (2-1, +26.7 split pts) | Full-body turnout 3/12 (+5.0 pts) = 56.7/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Split vote (2-1, +26.7 split pts) | Full-body turnout 3/3 (+20.0 pts) = 71.7/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -2974,7 +2974,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 5,
-      "impact_score": 33.3,
+      "impact_score": 45.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=70b42720-3441-4b65-bad6-0d287b5d89f3&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 5,
@@ -2998,16 +2998,16 @@
       "tally": "5-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 33.3,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 8.3,
+        "turnout": 20.0,
         "votes_cast": 5,
-        "expected_body_size": 12,
+        "expected_body_size": 5,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 5/12 (+8.3 pts) = 33.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 5/5 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -3114,7 +3114,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 5,
-      "impact_score": 33.3,
+      "impact_score": 45.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=ac7a2d51-9dc2-4137-a7e8-0847f5615144&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 5,
@@ -3127,16 +3127,16 @@
       "tally": "5-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 33.3,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 8.3,
+        "turnout": 20.0,
         "votes_cast": 5,
-        "expected_body_size": 12,
+        "expected_body_size": 5,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 5/12 (+8.3 pts) = 33.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 5/5 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -3157,7 +3157,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 6,
-      "impact_score": 45.0,
+      "impact_score": 55.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=ac7a2d51-9dc2-4137-a7e8-0847f5615144&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 6,
@@ -3170,16 +3170,16 @@
       "tally": "6-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 45.0,
+        "score": 55.0,
         "legal_weight": 35.0,
         "contestedness": 0.0,
-        "turnout": 10.0,
+        "turnout": 20.0,
         "votes_cast": 6,
-        "expected_body_size": 12,
+        "expected_body_size": 6,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (6-0, +0.0 split pts) | Full-body turnout 6/12 (+10.0 pts) = 45/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (6-0, +0.0 split pts) | Full-body turnout 6/6 (+20.0 pts) = 55/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -3200,7 +3200,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 53.3,
+      "impact_score": 60.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=9b85d7cf-d678-4c3e-b1a0-3238a522f4a4&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 8,
@@ -3234,16 +3234,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 53.3,
+        "score": 60.0,
         "legal_weight": 40.0,
         "contestedness": 0.0,
-        "turnout": 13.3,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 12,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 40 pts (budget) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/12 (+13.3 pts) = 53.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 40 pts (budget) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 60/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -3284,7 +3284,7 @@
       ],
       "business_relevant": true,
       "outcome_status": "Recorded",
-      "passage_method": "Roll Call",
+      "passage_method": "Unknown",
       "tally": "",
       "body_type": "full_body",
       "impact_breakdown": {
@@ -3293,7 +3293,7 @@
         "contestedness": 0.0,
         "turnout": 0.0,
         "votes_cast": 0,
-        "expected_body_size": 12,
+        "expected_body_size": 3,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
@@ -3318,7 +3318,7 @@
       "abstain_count": 0,
       "absent_count": 1,
       "vote_margin": 8,
-      "impact_score": 48.3,
+      "impact_score": 55.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=5a29a171-0a96-4e39-89b1-028eaa80d321&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 8,
@@ -3352,16 +3352,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 48.3,
+        "score": 55.0,
         "legal_weight": 35.0,
         "contestedness": 0.0,
-        "turnout": 13.3,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 12,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/12 (+13.3 pts) = 48.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 55/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -3382,7 +3382,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 38.3,
+      "impact_score": 45.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=5a29a171-0a96-4e39-89b1-028eaa80d321&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 8,
@@ -3395,16 +3395,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 38.3,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 13.3,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 12,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/12 (+13.3 pts) = 38.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -3425,7 +3425,7 @@
       "abstain_count": 0,
       "absent_count": 1,
       "vote_margin": 8,
-      "impact_score": 48.3,
+      "impact_score": 55.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=5a29a171-0a96-4e39-89b1-028eaa80d321&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 8,
@@ -3459,16 +3459,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 48.3,
+        "score": 55.0,
         "legal_weight": 35.0,
         "contestedness": 0.0,
-        "turnout": 13.3,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 12,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/12 (+13.3 pts) = 48.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 55/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -3489,7 +3489,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 38.3,
+      "impact_score": 45.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=5a29a171-0a96-4e39-89b1-028eaa80d321&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 8,
@@ -3502,16 +3502,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 38.3,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 13.3,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 12,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/12 (+13.3 pts) = 38.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -3532,7 +3532,7 @@
       "abstain_count": 0,
       "absent_count": 1,
       "vote_margin": 8,
-      "impact_score": 48.3,
+      "impact_score": 55.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=5a29a171-0a96-4e39-89b1-028eaa80d321&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 8,
@@ -3566,16 +3566,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 48.3,
+        "score": 55.0,
         "legal_weight": 35.0,
         "contestedness": 0.0,
-        "turnout": 13.3,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 12,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/12 (+13.3 pts) = 48.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 55/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -3596,7 +3596,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 4,
-      "impact_score": 31.7,
+      "impact_score": 45.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=be49b693-fab0-4f2d-98bb-1b8fc69bbde0&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 4,
@@ -3620,16 +3620,16 @@
       "tally": "4-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 31.7,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 6.7,
+        "turnout": 20.0,
         "votes_cast": 4,
-        "expected_body_size": 12,
+        "expected_body_size": 4,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (4-0, +0.0 split pts) | Full-body turnout 4/12 (+6.7 pts) = 31.7/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (4-0, +0.0 split pts) | Full-body turnout 4/4 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -3704,7 +3704,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 5,
-      "impact_score": 33.3,
+      "impact_score": 45.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=be49b693-fab0-4f2d-98bb-1b8fc69bbde0&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 5,
@@ -3728,16 +3728,16 @@
       "tally": "5-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 33.3,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 8.3,
+        "turnout": 20.0,
         "votes_cast": 5,
-        "expected_body_size": 12,
+        "expected_body_size": 5,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 5/12 (+8.3 pts) = 33.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 5/5 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -3758,7 +3758,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 4,
-      "impact_score": 31.7,
+      "impact_score": 45.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=be49b693-fab0-4f2d-98bb-1b8fc69bbde0&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 4,
@@ -3782,16 +3782,16 @@
       "tally": "4-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 31.7,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 6.7,
+        "turnout": 20.0,
         "votes_cast": 4,
-        "expected_body_size": 12,
+        "expected_body_size": 4,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (4-0, +0.0 split pts) | Full-body turnout 4/12 (+6.7 pts) = 31.7/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (4-0, +0.0 split pts) | Full-body turnout 4/4 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -3812,7 +3812,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 5,
-      "impact_score": 28.3,
+      "impact_score": 40.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=be49b693-fab0-4f2d-98bb-1b8fc69bbde0&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 5,
@@ -3836,16 +3836,16 @@
       "tally": "5-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 28.3,
+        "score": 40.0,
         "legal_weight": 20.0,
         "contestedness": 0.0,
-        "turnout": 8.3,
+        "turnout": 20.0,
         "votes_cast": 5,
-        "expected_body_size": 12,
+        "expected_body_size": 5,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 5/12 (+8.3 pts) = 28.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 5/5 (+20.0 pts) = 40/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -3866,7 +3866,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 5,
-      "impact_score": 28.3,
+      "impact_score": 40.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=be49b693-fab0-4f2d-98bb-1b8fc69bbde0&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 5,
@@ -3890,16 +3890,16 @@
       "tally": "5-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 28.3,
+        "score": 40.0,
         "legal_weight": 20.0,
         "contestedness": 0.0,
-        "turnout": 8.3,
+        "turnout": 20.0,
         "votes_cast": 5,
-        "expected_body_size": 12,
+        "expected_body_size": 5,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 5/12 (+8.3 pts) = 28.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 5/5 (+20.0 pts) = 40/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -3974,7 +3974,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 5,
-      "impact_score": 28.3,
+      "impact_score": 40.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=be49b693-fab0-4f2d-98bb-1b8fc69bbde0&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 5,
@@ -3998,16 +3998,16 @@
       "tally": "5-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 28.3,
+        "score": 40.0,
         "legal_weight": 20.0,
         "contestedness": 0.0,
-        "turnout": 8.3,
+        "turnout": 20.0,
         "votes_cast": 5,
-        "expected_body_size": 12,
+        "expected_body_size": 5,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 5/12 (+8.3 pts) = 28.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 5/5 (+20.0 pts) = 40/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -4028,7 +4028,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 5,
-      "impact_score": 28.3,
+      "impact_score": 40.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=be49b693-fab0-4f2d-98bb-1b8fc69bbde0&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 5,
@@ -4052,16 +4052,16 @@
       "tally": "5-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 28.3,
+        "score": 40.0,
         "legal_weight": 20.0,
         "contestedness": 0.0,
-        "turnout": 8.3,
+        "turnout": 20.0,
         "votes_cast": 5,
-        "expected_body_size": 12,
+        "expected_body_size": 5,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 5/12 (+8.3 pts) = 28.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 5/5 (+20.0 pts) = 40/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -4082,7 +4082,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 4,
-      "impact_score": 31.7,
+      "impact_score": 45.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=be49b693-fab0-4f2d-98bb-1b8fc69bbde0&Agenda=PostMinutes&lang=English",
       "roster_size": 12,
       "attendance_count": 4,
@@ -4106,16 +4106,16 @@
       "tally": "4-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 31.7,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 6.7,
+        "turnout": 20.0,
         "votes_cast": 4,
-        "expected_body_size": 12,
+        "expected_body_size": 4,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (4-0, +0.0 split pts) | Full-body turnout 4/12 (+6.7 pts) = 31.7/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (4-0, +0.0 split pts) | Full-body turnout 4/4 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
