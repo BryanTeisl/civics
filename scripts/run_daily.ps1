@@ -101,6 +101,7 @@ python -m civicpulse.pipeline.link_health --db core_civic.db --public-dir public
     }
     if (Test-Path "civicpulse\pipeline\parity_audit.py") {
         python -m civicpulse.pipeline.parity_audit --db core_civic.db --public-dir public 2>&1 | Tee-Object -FilePath $LogFile -Append
+python -m civicpulse.pipeline.dual_checklist --db core_civic.db --public-dir public --queue-out logs/agent_queue.json
     } --db core_civic.db --public-dir public 2>&1 | Tee-Object -FilePath $LogFile -Append
     }
     if (Test-Path "civicpulse\pipeline\v3_intelligence.py") {
