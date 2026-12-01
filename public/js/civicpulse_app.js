@@ -1,3 +1,15 @@
+
+// v6 Scalability: swap broken external .gov rep headshots to clean initials monogram
+window.__cpImgFallback = function(imgEl) {
+  if (!imgEl || imgEl.dataset.cpFallbackDone) return;
+  imgEl.dataset.cpFallbackDone = "1";
+  const name = imgEl.getAttribute("alt") || "CP";
+  const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "CP";
+  const span = document.createElement("span");
+  span.className = "w-11 h-11 rounded-full bg-[#1b3b4e] text-[#faf5eb] text-xs font-bold flex items-center justify-center shrink-0";
+  span.textContent = initials;
+  imgEl.replaceWith(span);
+};
 /**
  * CivicPulse Consolidated Frontend Application (public/js/civicpulse_app.js)
  *
@@ -111,6 +123,9 @@ function jurDataFile(jurMeta) {
 }
 
 function normalizeHumanPortalUrl(url) {
+  const _low = String(url || "").toLowerCase();
+  if (!_low || _low.includes("example.com") || _low.includes("city.gov") || (_low.includes("blob.core.windows.net") && _low.includes("sig="))) return "";
+
   const u = String(url || "").trim();
   if (!u || u === "#") return "";
   const cc = u.match(/^https?:\/\/([a-z0-9-]+)\.api\.civicclerk\.com/i);
@@ -991,7 +1006,7 @@ function renderTabReps(container, scopedReps) {
       const stats = rep.metrics || rep.stats || {};
       const tv = Number(stats.total_votes ?? 0);
       const avatar = rep.photo_url
-        ? `<img src="${esc(rep.photo_url)}" alt="${esc(rep.name)}" class="w-11 h-11 rounded-full object-cover border border-slate-200 shrink-0" />`
+        ? `<img onerror="window.__cpImgFallback(this)" src="${esc(rep.photo_url)}" alt="${esc(rep.name)}" class="w-11 h-11 rounded-full object-cover border border-slate-200 shrink-0" />`
         : `<span class="w-11 h-11 rounded-full bg-[#1b3b4e] text-[#faf5eb] text-xs font-bold inline-flex items-center justify-center shrink-0">${esc(initialsFor(rep.name))}</span>`;
 
       return `
@@ -1504,7 +1519,7 @@ async function openRepModal(jurId, personId) {
   }
 
   const avatar = rep.photo_url
-    ? `<img src="${esc(rep.photo_url)}" alt="${esc(rep.name)}" class="w-16 h-16 rounded-2xl object-cover border border-slate-200 shrink-0" />`
+    ? `<img onerror="window.__cpImgFallback(this)" src="${esc(rep.photo_url)}" alt="${esc(rep.name)}" class="w-16 h-16 rounded-2xl object-cover border border-slate-200 shrink-0" />`
     : `<div class="w-16 h-16 rounded-2xl bg-[#1b3b4e] text-[#faf5eb] text-xl font-bold flex items-center justify-center shrink-0">${esc(initialsFor(rep.name))}</div>`;
 
   const bioText = synthesizeClientFallbackBio(rep, jur.name || jurId, repVotes);

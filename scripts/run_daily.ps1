@@ -64,7 +64,8 @@ try {
         if (Test-Path "civicpulse\pipeline\autonomous_onboarder.py") {
         python -m civicpulse.pipeline.autonomous_onboarder --db core_civic.db --public-dir public --max-per-run 2 --no-watch 2>&1 | Tee-Object -FilePath $LogFile -Append
     }
-    python -m civicpulse.cli watch --force 2>&1 | Tee-Object -FilePath $LogFile -Append
+    python -m civicpulse.cli watch
+    python -m civicpulse.adapters.diligent --db core_civic.db --sync-all --force 2>&1 | Tee-Object -FilePath $LogFile -Append
     } else {
         python -m civicpulse.cli watch 2>&1 | Tee-Object -FilePath $LogFile -Append
     }
@@ -94,6 +95,7 @@ try {
         python -m civicpulse.pipeline.rep_bios --db core_civic.db --public-dir public 2>&1 | Tee-Object -FilePath $LogFile -Append
     }
     python -m civicpulse.pipeline.export_enhancements
+python -m civicpulse.pipeline.link_health --db core_civic.db --public-dir public --canonicalize-only
     if (Test-Path "civicpulse\pipeline\scale_agenda_previews.py") {
         python -m civicpulse.pipeline.scale_agenda_previews --db core_civic.db --out public\data\agenda_previews.json 2>&1 | Tee-Object -FilePath $LogFile -Append
     }

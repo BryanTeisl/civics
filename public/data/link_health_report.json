@@ -1,0 +1,195 @@
+{
+  "generated_at": "2026-12-01T01:36:14Z",
+  "links_rewritten_to_durable": 26,
+  "files_sanitized": 20,
+  "dead_urls_known": 0,
+  "live_probe": {
+    "checked_at": "2026-12-01T01:35:14Z",
+    "portals_checked": 18,
+    "portals_healthy": 18,
+    "portals_failing": 0,
+    "dead_deep_urls_flagged": 0,
+    "portals": [
+      {
+        "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
+        "name": "Arvada City Council",
+        "adapter": "civicclerk",
+        "portal_url": "https://arvadaco.portal.civicclerk.com/",
+        "probe_status": "ok",
+        "http_code": 200,
+        "health_status": "healthy",
+        "detail": ""
+      },
+      {
+        "jurisdiction_id": "ocd-division/country:us/state:co/place:aurora",
+        "name": "Aurora City Council",
+        "adapter": "gov_web",
+        "portal_url": "https://www.auroragov.org/city_hall/mayor___city_council/council_meetings",
+        "probe_status": "ok",
+        "http_code": 200,
+        "health_status": "healthy",
+        "detail": ""
+      },
+      {
+        "jurisdiction_id": "ocd-division/country:us/state:co/place:boulder",
+        "name": "Boulder City Council",
+        "adapter": "primegov",
+        "portal_url": "https://bouldercolorado.primegov.com/",
+        "probe_status": "ok",
+        "http_code": 200,
+        "health_status": "healthy",
+        "detail": ""
+      },
+      {
+        "jurisdiction_id": "ocd-division/country:us/state:co/county:boulder",
+        "name": "Boulder County Board of Commissioners",
+        "adapter": "escribe",
+        "portal_url": "https://pub-bouldercounty.escribemeetings.com",
+        "probe_status": "ok",
+        "http_code": 200,
+        "health_status": "healthy",
+        "detail": ""
+      },
+      {
+        "jurisdiction_id": "ocd-division/country:us/state:co/school_district:boulder_valley_re2",
+        "name": "Boulder Valley School District Board of Education",
+        "adapter": "boarddocs",
+        "portal_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
+        "probe_status": "ok",
+        "http_code": 200,
+        "health_status": "healthy",
+        "detail": ""
+      },
+      {
+        "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
+        "name": "Colorado Springs City Council",
+        "adapter": "legistar",
+        "portal_url": "https://coloradosprings.legistar.com/",
+        "probe_status": "ok",
+        "http_code": 200,
+        "health_status": "healthy",
+        "detail": ""
+      },
+      {
+        "jurisdiction_id": "ocd-division/country:us/state:co/place:commerce_city",
+        "name": "Commerce City Council",
+        "adapter": "gov_web",
+        "portal_url": "https://www.c3gov.com/government/city-council",
+        "probe_status": "blocked",
+        "http_code": 403,
+        "health_status": "healthy",
+        "detail": "waf_403"
+      },
+      {
+        "jurisdiction_id": "ocd-division/country:us/state:co/place:denver",
+        "name": "Denver City Council",
+        "adapter": "legistar",
+        "portal_url": "https://denver.legistar.com/",
+        "probe_status": "ok",
+        "http_code": 200,
+        "health_status": "healthy",
+        "detail": ""
+      },
+      {
+        "jurisdiction_id": "ocd-division/country:us/state:co/place:erie",
+        "name": "Erie Town Council",
+        "adapter": "legistar",
+        "portal_url": "https://erie.legistar.com/",
+        "probe_status": "ok",
+        "http_code": 200,
+        "health_status": "healthy",
+        "detail": ""
+      },
+      {
+        "jurisdiction_id": "ocd-division/country:us/state:co/place:fort_collins",
+        "name": "Fort Collins City Council",
+        "adapter": "civicclerk",
+        "portal_url": "https://fortcollinsco.api.civicclerk.com/v1",
+        "probe_status": "ok",
+        "http_code": 200,
+        "health_status": "healthy",
+        "detail": ""
+      },
+      {
+        "jurisdiction_id": "ocd-division/country:us/state:co/place:grand_junction",
+        "name": "Grand Junction City Council",
+        "adapter": "civicclerk",
+        "portal_url": "https://grandjunctionco.portal.civicclerk.com/",
+        "probe_status": "ok",
+        "http_code": 200,
+        "health_status": "healthy",
+        "detail": ""
+      },
+      {
+        "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
+        "name": "Greeley City Council",
+        "adapter": "civicclerk",
+        "portal_url": "https://greeleyco.portal.civicclerk.com/",
+        "probe_status": "ok",
+        "http_code": 200,
+        "health_status": "healthy",
+        "detail": ""
+      },
+      {
+        "jurisdiction_id": "ocd-division/country:us/state:co/place:longmont",
+        "name": "Longmont City Council",
+        "adapter": "primegov",
+        "portal_url": "https://longmont.primegov.com/public/portal",
+        "probe_status": "ok",
+        "http_code": 200,
+        "health_status": "healthy",
+        "detail": ""
+      },
+      {
+        "jurisdiction_id": "ocd-division/country:us/state:co/school_district:poudre_r1",
+        "name": "Poudre School District Board of Education",
+        "adapter": "diligent",
+        "portal_url": "https://psdschools.community.diligentoneplatform.com/Portal/",
+        "probe_status": "ok",
+        "http_code": 200,
+        "health_status": "healthy",
+        "detail": ""
+      },
+      {
+        "jurisdiction_id": "ocd-division/country:us/state:co/place:pueblo",
+        "name": "Pueblo City Council",
+        "adapter": "civicclerk",
+        "portal_url": "https://puebloco.portal.civicclerk.com/",
+        "probe_status": "ok",
+        "http_code": 200,
+        "health_status": "healthy",
+        "detail": ""
+      },
+      {
+        "jurisdiction_id": "ocd-division/country:us/state:co/place:thornton",
+        "name": "Thornton City Council",
+        "adapter": "primegov",
+        "portal_url": "https://thorntonco.primegov.com/public/portal",
+        "probe_status": "ok",
+        "http_code": 200,
+        "health_status": "healthy",
+        "detail": ""
+      },
+      {
+        "jurisdiction_id": "ocd-division/country:us/state:co/place:westminster",
+        "name": "Westminster City Council",
+        "adapter": "primegov",
+        "portal_url": "https://cityofwestminster.primegov.com/public/portal",
+        "probe_status": "ok",
+        "http_code": 200,
+        "health_status": "healthy",
+        "detail": ""
+      },
+      {
+        "jurisdiction_id": "ocd-division/country:us/state:co/place:windsor",
+        "name": "Windsor Town Board",
+        "adapter": "civicclerk",
+        "portal_url": "https://windsorco.portal.civicclerk.com/",
+        "probe_status": "ok",
+        "http_code": 200,
+        "health_status": "healthy",
+        "detail": ""
+      }
+    ]
+  }
+}

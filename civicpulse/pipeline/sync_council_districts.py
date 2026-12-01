@@ -1,9 +1,12 @@
-"""Colorado Municipal Council District / Ward GeoJSON Sync (civicpulse/pipeline/sync_council_districts.py).
+"""Resilient Council District / Ward GeoJSON Sync (civicpulse/pipeline/sync_council_districts.py).
 
-Pulls official public ArcGIS FeatureServer / Open Data council district polygons
-for Colorado's districted active cities, simplifies vertex density for fast
-client-side Turf.js checks, and merges them cleanly into `public/geo/boundaries.geojson`
-without disturbing existing municipal, county, school district, or federal polygons.
+Eliminates breakable hardcoded MapServer layer numbers (`/MapServer/22`, etc.):
+  - Reads declarative GIS service roots & permanent ArcGIS Item IDs from `config/jurisdictions.json`
+  - Dynamically inspects service metadata (`?f=json`) and selects polygon layers by keyword
+    (e.g., `council`, `district`, `ward`), ignoring line/label layers automatically
+  - Supports both native GeoJSON and legacy Esri JSON (`rings` -> GeoJSON)
+  - Rejects out-of-state matches via strict Colorado bounding-box validation
+  - Writes both `public/geo/boundaries.geojson` AND per-city shards (`public/geo/districts/{slug}.geojson`)
 """
 from __future__ import annotations
 
@@ -11,103 +14,65 @@ import argparse
 import json
 import re
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 import requests
 
-CITY_DISTRICT_SOURCES: Dict[str, Dict[str, Any]] = {
-    "ocd-division/country:us/state:co/place:fort_collins": {
-        "name": "Fort Collins City Council",
-        "label_prefix": "District",
-        "urls": [
-            "https://gisweb.fcgov.com/arcgis/rest/services/FCMaps/CouncilDistricts/MapServer/0/query?where=1%3D1&outFields=*&f=geojson&outSR=4326",
-            "https://opendata.arcgis.com/datasets/fcgov::council-districts.geojson",
-        ],
-        "field_candidates": ["DISTRICT", "DIST", "DIST_NUM", "COUNCIL_DI", "NAME", "District"],
-    },
-    "ocd-division/country:us/state:co/place:denver": {
-        "name": "Denver City Council",
-        "label_prefix": "District",
-        "urls": [
-            "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_ADMN_COUNCIL_DISTRICTS_A/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson&outSR=4326",
-            "https://www.denvergov.org/media/gis/DataCatalog/council_districts/geojson/council_districts.geojson",
-        ],
-        "field_candidates": ["DIST_NUM", "DISTRICT", "COUNCIL_DIST", "NAME", "DIST_NAME"],
-    },
-    "ocd-division/country:us/state:co/place:colorado_springs": {
-        "name": "Colorado Springs City Council",
-        "label_prefix": "District",
-        "urls": [
-            "https://services1.arcgis.com/c1528228a21b40819c70f6f89614a0c1/arcgis/rest/services/City_Council_Districts/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson&outSR=4326",
-            "https://gis.coloradosprings.gov/arcgis/rest/services/CityCouncil/CityCouncilDistricts/MapServer/0/query?where=1%3D1&outFields=*&f=geojson&outSR=4326",
-        ],
-        "field_candidates": ["DISTRICT", "DIST_NUM", "COUNCIL_DI", "NAME"],
-    },
-    "ocd-division/country:us/state:co/place:aurora": {
-        "name": "Aurora City Council",
-        "label_prefix": "Ward",
-        "urls": [
-            "https://services1.arcgis.com/1s5865a1b6424667b7f276f1c52a0a87/arcgis/rest/services/Wards/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson&outSR=4326",
-            "https://gis.auroragov.org/arcgis/rest/services/OpenData/Wards/MapServer/0/query?where=1%3D1&outFields=*&f=geojson&outSR=4326",
-        ],
-        "field_candidates": ["WARD", "WARD_NUM", "DISTRICT", "NAME"],
-    },
-    "ocd-division/country:us/state:co/place:greeley": {
-        "name": "Greeley City Council",
-        "label_prefix": "Ward",
-        "urls": [
-            "https://gis.greeleygov.com/arcgis/rest/services/OpenData/CityCouncilWards/MapServer/0/query?where=1%3D1&outFields=*&f=geojson&outSR=4326",
-        ],
-        "field_candidates": ["WARD", "WARD_NUM", "DISTRICT", "NAME"],
-    },
-    "ocd-division/country:us/state:co/place:thornton": {
-        "name": "Thornton City Council",
-        "label_prefix": "Ward",
-        "urls": [
-            "https://gis.thorntonco.gov/arcgis/rest/services/OpenData/CouncilWards/MapServer/0/query?where=1%3D1&outFields=*&f=geojson&outSR=4326",
-        ],
-        "field_candidates": ["WARD", "WARD_NO", "DISTRICT", "NAME"],
-    },
-    "ocd-division/country:us/state:co/place:longmont": {
-        "name": "Longmont City Council",
-        "label_prefix": "Ward",
-        "urls": [
-            "https://gis.longmontcolorado.gov/arcgis/rest/services/OpenData/Wards/MapServer/0/query?where=1%3D1&outFields=*&f=geojson&outSR=4326",
-        ],
-        "field_candidates": ["WARD", "WARD_NUM", "NAME"],
-    },
-    "ocd-division/country:us/state:co/place:arvada": {
-        "name": "Arvada City Council",
-        "label_prefix": "District",
-        "urls": [
-            "https://gis.arvada.org/arcgis/rest/services/OpenData/CouncilDistricts/MapServer/0/query?where=1%3D1&outFields=*&f=geojson&outSR=4326",
-        ],
-        "field_candidates": ["DISTRICT", "DIST", "NAME"],
-    },
-    "ocd-division/country:us/state:co/place:pueblo": {
-        "name": "Pueblo City Council",
-        "label_prefix": "District",
-        "urls": [
-            "https://gis.pueblo.us/arcgis/rest/services/CouncilDistricts/MapServer/0/query?where=1%3D1&outFields=*&f=geojson&outSR=4326",
-        ],
-        "field_candidates": ["DISTRICT", "DIST_NUM", "NAME"],
-    },
-    "ocd-division/country:us/state:co/place:grand_junction": {
-        "name": "Grand Junction City Council",
-        "label_prefix": "District",
-        "urls": [
-            "https://gis.gjcity.org/arcgis/rest/services/OpenData/CouncilDistricts/MapServer/0/query?where=1%3D1&outFields=*&f=geojson&outSR=4326",
-        ],
-        "field_candidates": ["DISTRICT", "DIST", "NAME"],
-    },
-}
+HDRS = {"User-Agent": "CivicPulseBot/1.0 (https://civics-d03.pages.dev)"}
+CO_BBOX = (-109.1, 36.9, -102.0, 41.1)
+
+
+def load_gis_sources_from_config(cfg_path: Path = Path("config/jurisdictions.json")) -> Dict[str, Dict[str, Any]]:
+    doc = json.loads(cfg_path.read_text(encoding="utf-8"))
+    sources: Dict[str, Dict[str, Any]] = {}
+    for entry in doc.get("jurisdictions") or []:
+        gis = entry.get("gis")
+        if not gis:
+            continue
+        sources[entry["ocd_division_id"]] = {
+            "name": entry["name"],
+            "label_prefix": gis.get("label_prefix", "District"),
+            "service_roots": gis.get("service_roots") or [],
+            "layer_keywords": gis.get("layer_keywords") or ["district", "ward", "council"],
+            "arcgis_item_ids": gis.get("arcgis_item_ids") or [],
+            "arcgis_search_queries": gis.get("search_queries") or [],
+            "field_candidates": gis.get("field_candidates") or ["DISTRICT", "WARD", "DIST", "NAME"],
+        }
+    return sources
+
+
+def select_best_layer_ids(service_meta: Dict[str, Any], keywords: List[str]) -> List[int]:
+    """Dynamically chooses candidate layer IDs from an ArcGIS service root `?f=json` response by name."""
+    layers = service_meta.get("layers") or []
+    scored: List[Tuple[int, int]] = []
+    kw_lower = [k.lower() for k in keywords]
+
+    for lyr in layers:
+        if not isinstance(lyr, dict) or "id" not in lyr:
+            continue
+        name = str(lyr.get("name") or "").lower()
+        geom_type = str(lyr.get("geometryType") or "").lower()
+        if geom_type and "polygon" not in geom_type:
+            continue
+        if any(bad in name for bad in ("label", "point", "line", "street", "hydrant", "parcel", "precinct")):
+            continue
+
+        hits = sum(1 for kw in kw_lower if kw in name)
+        if hits == 0 and not re.search(r"\b(district|ward|council)\b", name):
+            continue
+        bonus = 2 if ("council" in name and ("district" in name or "ward" in name)) else 0
+        scored.append((-(hits + bonus), int(lyr["id"])))
+
+    scored.sort()
+    return [lid for _, lid in scored[:3]]
 
 
 def _simplify_ring(ring: List[List[float]], max_points: int = 80) -> List[List[float]]:
     if len(ring) <= max_points:
-        return [[round(float(pt[0]), 4), round(float(pt[1]), 4)] for pt in ring]
-    step = max(1, len(ring) // max_points)
-    out = [[round(float(ring[i][0]), 4), round(float(ring[i][1]), 4)] for i in range(0, len(ring) - 1, step)]
+        out = [[round(float(pt[0]), 4), round(float(pt[1]), 4)] for pt in ring if len(pt) >= 2]
+    else:
+        step = max(1, len(ring) // max_points)
+        out = [[round(float(ring[i][0]), 4), round(float(ring[i][1]), 4)] for i in range(0, len(ring) - 1, step)]
     if out and out[0] != out[-1]:
         out.append(out[0])
     return out
@@ -117,36 +82,88 @@ def simplify_geometry(geom: Dict[str, Any], max_points: int = 80) -> Dict[str, A
     gtype = geom.get("type")
     coords = geom.get("coordinates") or []
     if gtype == "Polygon":
-        return {"type": "Polygon", "coordinates": [_simplify_ring(r, max_points) for r in coords]}
+        return {"type": "Polygon", "coordinates": [_simplify_ring(r, max_points) for r in coords if len(r) >= 3]}
     if gtype == "MultiPolygon":
         return {
             "type": "MultiPolygon",
-            "coordinates": [[_simplify_ring(r, max_points) for r in poly] for poly in coords],
+            "coordinates": [
+                [_simplify_ring(r, max_points) for r in poly if len(r) >= 3]
+                for poly in coords
+            ],
         }
     return geom
 
 
+def esri_json_to_geojson(esri_doc: Dict[str, Any]) -> Dict[str, Any]:
+    if esri_doc.get("type") == "FeatureCollection":
+        return esri_doc
+    feats_out = []
+    for f in esri_doc.get("features") or []:
+        geom = f.get("geometry") or {}
+        rings = geom.get("rings")
+        if not rings:
+            continue
+        feats_out.append(
+            {
+                "type": "Feature",
+                "properties": f.get("attributes") or {},
+                "geometry": {"type": "Polygon", "coordinates": rings},
+            }
+        )
+    return {"type": "FeatureCollection", "features": feats_out}
+
+
+def _geom_inside_colorado(geom: Dict[str, Any]) -> bool:
+    def _first_pt(obj: Any) -> Optional[Tuple[float, float]]:
+        if isinstance(obj, list) and len(obj) >= 2 and isinstance(obj[0], (int, float)) and isinstance(obj[1], (int, float)):
+            return float(obj[0]), float(obj[1])
+        if isinstance(obj, list):
+            for item in obj:
+                pt = _first_pt(item)
+                if pt:
+                    return pt
+        return None
+
+    pt = _first_pt(geom.get("coordinates"))
+    if not pt:
+        return False
+    lon, lat = pt
+    return CO_BBOX[0] <= lon <= CO_BBOX[2] and CO_BBOX[1] <= lat <= CO_BBOX[3]
+
+
 def extract_district_label(props: Dict[str, Any], candidates: List[str], prefix: str) -> Optional[str]:
-    for key in candidates:
+    ordered_keys = list(candidates) + [
+        k for k in props.keys()
+        if any(tok in k.lower() for tok in ("dist", "ward", "zone", "name"))
+        and k not in candidates
+    ]
+    for key in ordered_keys:
         for pk, pv in props.items():
-            if pk.lower() == key.lower() and pv is not None and str(pv).strip():
-                raw = str(pv).strip()
-                m = re.search(r"([0-9]+|[A-E]|I{1,3}|IV|V|VI)\b", raw, re.I)
-                if m:
-                    return f"{prefix} {m.group(1).upper()}"
-                return raw
+            if pk.lower() != key.lower() or pv is None:
+                continue
+            raw = str(pv).strip()
+            if not raw or raw.lower() in ("null", "none", "at large", "at-large"):
+                continue
+            m = re.search(r"\b([0-9]{1,2}|[A-E]|I{1,3}|IV|V|VI)\b", raw, re.I)
+            if m:
+                return f"{prefix} {m.group(1).upper()}"
     return None
 
 
 def normalize_district_features(
     parent_ocd_id: str,
-    raw_geojson: Dict[str, Any],
+    raw_doc: Dict[str, Any],
     cfg: Dict[str, Any],
 ) -> List[Dict[str, Any]]:
+    geojson = esri_json_to_geojson(raw_doc)
     features_out: List[Dict[str, Any]] = []
-    for feat in raw_geojson.get("features") or []:
+    seen_labels = set()
+
+    for feat in geojson.get("features") or []:
         geom = feat.get("geometry")
         if not geom or geom.get("type") not in ("Polygon", "MultiPolygon"):
+            continue
+        if not _geom_inside_colorado(geom):
             continue
         props = feat.get("properties") or {}
         d_label = extract_district_label(props, cfg["field_candidates"], cfg["label_prefix"])
@@ -166,12 +183,100 @@ def normalize_district_features(
                 "geometry": simplify_geometry(geom),
             }
         )
+        seen_labels.add(d_label)
+
+    if not (2 <= len(seen_labels) <= 15):
+        return []
     return features_out
+
+
+def query_arcgis_layer_or_service(
+    url: str,
+    keywords: List[str],
+    timeout: int = 14,
+) -> Optional[Dict[str, Any]]:
+    u = url.rstrip("/")
+    if u.lower().endswith(".geojson") or "f=geojson" in u.lower():
+        r = requests.get(u, headers=HDRS, timeout=timeout)
+        return r.json() if r.status_code == 200 else None
+
+    if re.search(r"/(FeatureServer|MapServer)$", u, re.I):
+        meta_r = requests.get(f"{u}?f=json", headers=HDRS, timeout=timeout)
+        if meta_r.status_code != 200:
+            return None
+        meta = meta_r.json()
+        layer_ids = select_best_layer_ids(meta, keywords)
+        if not layer_ids and len(meta.get("layers") or []) == 1:
+            layer_ids = [int(meta["layers"][0]["id"])]
+        for lid in layer_ids:
+            doc = query_arcgis_layer_or_service(f"{u}/{lid}", keywords, timeout=timeout)
+            if doc and (doc.get("features") or []):
+                return doc
+        return None
+
+    for fmt in ("geojson", "json"):
+        q_url = f"{u}/query?where=1%3D1&outFields=*&outSR=4326&f={fmt}"
+        try:
+            r = requests.get(q_url, headers=HDRS, timeout=timeout)
+            if r.status_code == 200:
+                doc = r.json()
+                if not doc.get("error") and (doc.get("features") or []):
+                    return doc
+        except Exception:
+            continue
+    return None
+
+
+def resolve_arcgis_item_urls(item_id: str, timeout: int = 12) -> List[str]:
+    urls: List[str] = []
+    try:
+        r = requests.get(
+            f"https://www.arcgis.com/sharing/rest/content/items/{item_id}?f=json",
+            headers=HDRS,
+            timeout=timeout,
+        )
+        if r.status_code == 200:
+            meta = r.json()
+            if meta.get("url"):
+                urls.append(meta["url"])
+            if str(meta.get("type") or "").lower() == "web map":
+                dr = requests.get(
+                    f"https://www.arcgis.com/sharing/rest/content/items/{item_id}/data?f=json",
+                    headers=HDRS,
+                    timeout=timeout,
+                )
+                if dr.status_code == 200:
+                    for op in (dr.json().get("operationalLayers") or []):
+                        if op.get("url"):
+                            urls.append(op["url"])
+    except Exception:
+        pass
+    return urls
+
+
+def search_arcgis_online_services(query: str, timeout: int = 12) -> List[str]:
+    urls: List[str] = []
+    try:
+        r = requests.get(
+            "https://www.arcgis.com/sharing/rest/search",
+            params={"q": query, "f": "json", "num": 6},
+            headers=HDRS,
+            timeout=timeout,
+        )
+        if r.status_code == 200:
+            for item in (r.json().get("results") or []):
+                u = item.get("url")
+                if u and re.search(r"/(FeatureServer|MapServer)(/\d+)?$", u, re.I):
+                    urls.append(u)
+    except Exception:
+        pass
+    return urls
 
 
 def merge_district_features_into_geojson(
     geojson_path: Path,
     new_features_by_parent: Dict[str, List[Dict[str, Any]]],
+    shard_dir: Optional[Path] = None,
 ) -> Dict[str, Any]:
     if geojson_path.exists():
         doc = json.loads(geojson_path.read_text(encoding="utf-8"))
@@ -192,9 +297,22 @@ def merge_district_features_into_geojson(
         kept.append(feat)
 
     added_count = 0
-    for _, feats in new_features_by_parent.items():
+    shards_written = 0
+    if shard_dir:
+        shard_dir.mkdir(parents=True, exist_ok=True)
+
+    for pid, feats in new_features_by_parent.items():
+        if not feats:
+            continue
         kept.extend(feats)
         added_count += len(feats)
+        if shard_dir:
+            slug = pid.split(":")[-1]
+            (shard_dir / f"{slug}.geojson").write_text(
+                json.dumps({"type": "FeatureCollection", "features": feats}),
+                encoding="utf-8",
+            )
+            shards_written += 1
 
     doc["features"] = kept
     geojson_path.parent.mkdir(parents=True, exist_ok=True)
@@ -202,6 +320,7 @@ def merge_district_features_into_geojson(
     return {
         "cities_updated": len(replaced_parents),
         "district_polygons_added": added_count,
+        "shards_written": shards_written,
         "total_features": len(kept),
         "file_kb": round(geojson_path.stat().st_size / 1024, 1),
     }
@@ -209,44 +328,62 @@ def merge_district_features_into_geojson(
 
 def sync_all_council_districts(
     geojson_path: Path = Path("public/geo/boundaries.geojson"),
-    timeout: int = 12,
+    cfg_path: Path = Path("config/jurisdictions.json"),
+    timeout: int = 14,
 ) -> Dict[str, Any]:
-    hdrs = {"User-Agent": "CivicPulseBot/1.0 (https://civics-d03.pages.dev)"}
+    sources = load_gis_sources_from_config(cfg_path)
     fetched: Dict[str, List[Dict[str, Any]]] = {}
     status_by_city: Dict[str, str] = {}
 
-    for parent_id, cfg in CITY_DISTRICT_SOURCES.items():
+    for parent_id, cfg in sources.items():
         city_slug = parent_id.split(":")[-1]
-        feats: List[Dict[str, Any]] = []
-        last_err = "no_endpoint_returned_features"
-        for url in cfg["urls"]:
-            try:
-                r = requests.get(url, headers=hdrs, timeout=timeout)
-                if r.status_code == 200:
-                    data = r.json()
-                    feats = normalize_district_features(parent_id, data, cfg)
-                    if feats:
-                        break
-                else:
-                    last_err = f"HTTP {r.status_code}"
-            except Exception as exc:
-                last_err = str(exc)[:80]
+        candidates: List[str] = list(cfg.get("service_roots") or [])
+        for item_id in cfg.get("arcgis_item_ids") or []:
+            candidates.extend(resolve_arcgis_item_urls(item_id, timeout=timeout))
+
+        def _try(urls: List[str]) -> Tuple[List[Dict[str, Any]], str]:
+            err = "no_endpoint_returned_valid_co_districts"
+            for u in urls:
+                try:
+                    raw = query_arcgis_layer_or_service(u, cfg["layer_keywords"], timeout=timeout)
+                    if not raw:
+                        err = f"empty:{u[:55]}"
+                        continue
+                    norm = normalize_district_features(parent_id, raw, cfg)
+                    if norm:
+                        return norm, ""
+                    err = f"invalid_co_districts:{u[:55]}"
+                except Exception as exc:
+                    err = str(exc)[:80]
+            return [], err
+
+        feats, last_err = _try(candidates)
+        if not feats:
+            discovered: List[str] = []
+            for sq in cfg.get("arcgis_search_queries") or []:
+                discovered.extend(search_arcgis_online_services(sq, timeout=timeout))
+            if discovered:
+                feats, last_err = _try(discovered)
+
         if feats:
+            distinct_cnt = len({f["properties"]["district"] for f in feats})
             fetched[parent_id] = feats
-            status_by_city[city_slug] = f"OK ({len(feats)} districts)"
+            status_by_city[city_slug] = f"OK ({distinct_cnt} districts, {len(feats)} polys)"
         else:
             status_by_city[city_slug] = f"SKIP ({last_err})"
 
-    summary = merge_district_features_into_geojson(geojson_path, fetched)
+    shard_dir = geojson_path.parent / "districts"
+    summary = merge_district_features_into_geojson(geojson_path, fetched, shard_dir=shard_dir)
     summary["cities"] = status_by_city
     return summary
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Sync official Colorado municipal council district polygons")
+    parser = argparse.ArgumentParser(description="Sync municipal council district polygons via dynamic layer discovery")
     parser.add_argument("--geojson", default="public/geo/boundaries.geojson")
+    parser.add_argument("--config", default="config/jurisdictions.json")
     args = parser.parse_args()
-    res = sync_all_council_districts(Path(args.geojson))
+    res = sync_all_council_districts(Path(args.geojson), Path(args.config))
     print("[COUNCIL-DISTRICTS]", json.dumps(res, indent=2))
 
 

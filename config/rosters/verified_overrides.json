@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Declarative verified roster overrides (Tier 3 fallback when a portal lacks a structured roster API).",
+  "rosters": [
+    {
+      "jurisdiction_match": "ocd-division/country:us/state:co/place:arvada",
+      "official_url": "https://www.arvadaco.gov/157/City-Council",
+      "members": [
+        {
+          "id": "ocd-person/co-arvada-lauren-simpson",
+          "name": "Lauren Simpson",
+          "role": "Mayor",
+          "district": "At-Large",
+          "email": ""
+        },
+        {
+          "id": "ocd-person/co-arvada-randy-moorman",
+          "name": "Randy Moorman",
+          "role": "Mayor Pro Tem",
+          "district": "District 1",
+          "email": ""
+        },
+        {
+          "id": "ocd-person/co-arvada-shawna-ambrose",
+          "name": "Shawna Ambrose",
+          "role": "Council Member",
+          "district": "District 2",
+          "email": ""
+        },
+        {
+          "id": "ocd-person/co-arvada-rebecka-lovisone",
+          "name": "Rebecka Lovisone",
+          "role": "Council Member",
+          "district": "District 3",
+          "email": "rlovisone@arvada.org"
+        },
+        {
+          "id": "ocd-person/co-arvada-bob-fifer",
+          "name": "Bob Fifer",
+          "role": "Council Member",
+          "district": "District 4",
+          "email": ""
+        },
+        {
+          "id": "ocd-person/co-arvada-sharon-davis",
+          "name": "Sharon Davis",
+          "role": "Council Member",
+          "district": "At-Large",
+          "email": ""
+        },
+        {
+          "id": "ocd-person/co-arvada-michael-griffith",
+          "name": "Michael Griffith",
+          "role": "Council Member",
+          "district": "At-Large",
+          "email": ""
+        }
+      ]
+    },
+    {
+      "jurisdiction_match": "ocd-division/country:us/state:co/place:commerce_city",
+      "official_url": "https://www.c3gov.com/Government/City-Council",
+      "members": [
+        {
+          "id": "ocd-person/co-commerce-city-steve-douglas",
+          "name": "Steve Douglas",
+          "role": "Mayor",
+          "district": "At-Large",
+          "email": "sdouglas@c3gov.com"
+        },
+        {
+          "id": "ocd-person/co-commerce-city-jose-guardiola",
+          "name": "Jos\u00e9 Guardiola",
+          "role": "Council Member",
+          "district": "Ward 1",
+          "email": "jguardiola@c3gov.com"
+        },
+        {
+          "id": "ocd-person/co-commerce-city-rocky-teter",
+          "name": "Rocky Teter",
+          "role": "Council Member",
+          "district": "Ward 2",
+          "email": "rteter@c3gov.com"
+        },
+        {
+          "id": "ocd-person/co-commerce-city-joanna-sandoval",
+          "name": "Joanna Sandoval",
+          "role": "Council Member",
+          "district": "Ward 3",
+          "email": "jsandoval@c3gov.com"
+        },
+        {
+          "id": "ocd-person/co-commerce-city-susan-noble",
+          "name": "Susan Noble",
+          "role": "Mayor Pro Tem",
+          "district": "Ward 4",
+          "email": "snoble@c3gov.com"
+        },
+        {
+          "id": "ocd-person/co-commerce-city-craig-kim",
+          "name": "Craig Kim",
+          "role": "Council Member",
+          "district": "At-Large",
+          "email": "ckim@c3gov.com"
+        },
+        {
+          "id": "ocd-person/co-commerce-city-charles-dukes",
+          "name": "Charles Dukes",
+          "role": "Council Member",
+          "district": "At-Large",
+          "email": "cdukes@c3gov.com"
+        },
+        {
+          "id": "ocd-person/co-commerce-city-stefanie-trujillo",
+          "name": "Stefanie Trujillo",
+          "role": "Council Member",
+          "district": "At-Large",
+          "email": "strujillo@c3gov.com"
+        },
+        {
+          "id": "ocd-person/co-commerce-city-lori-young",
+          "name": "Lori Young",
+          "role": "Council Member",
+          "district": "At-Large",
+          "email": "lyoung@c3gov.com"
+        }
+      ]
+    },
+    {
+      "jurisdiction_match": "%Poudre School District%",
+      "official_url": "https://www.psdschools.org/board-of-education/meet-the-board",
+      "members": [
+        {
+          "id": "ocd-person/co-poudre-scott-schoenbauer",
+          "name": "Scott Schoenbauer",
+          "role": "Director",
+          "district": "District A",
+          "email": "sschoenbauer@psdschools.org"
+        },
+        {
+          "id": "ocd-person/co-poudre-kevin-havelda",
+          "name": "Kevin Havelda",
+          "role": "Vice-President",
+          "district": "District B",
+          "email": "khavelda@psdschools.org"
+        },
+        {
+          "id": "ocd-person/co-poudre-karla-baise",
+          "name": "Karla Baise",
+          "role": "Director",
+          "district": "District C",
+          "email": "kbaise@psdschools.org"
+        },
+        {
+          "id": "ocd-person/co-poudre-coronda-ziegler",
+          "name": "Dr. Coronda Ziegler",
+          "role": "Director",
+          "district": "District D",
+          "email": "cziegler@psdschools.org"
+        },
+        {
+          "id": "ocd-person/co-poudre-andrew-spain",
+          "name": "Dr. Andrew Spain",
+          "role": "Director",
+          "district": "District E",
+          "email": "aspain@psdschools.org"
+        },
+        {
+          "id": "ocd-person/co-poudre-ozlem-gurkan",
+          "name": "Dr. Ozlem Gurkan",
+          "role": "Director",
+          "district": "District F",
+          "email": "ogurkan@psdschools.org"
+        },
+        {
+          "id": "ocd-person/co-poudre-jessica-zamora",
+          "name": "Jessica Zamora",
+          "role": "President",
+          "district": "District G",
+          "email": "jzamora@psdschools.org"
+        }
+      ]
+    }
+  ]
+}

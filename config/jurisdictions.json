@@ -1,0 +1,433 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Declarative durable anchors for active Colorado jurisdictions. Never store volatile CMS sub-IDs or expiring blob URLs here.",
+  "jurisdictions": [
+    {
+      "ocd_division_id": "ocd-division/country:us/state:co/place:fort_collins",
+      "name": "Fort Collins City Council",
+      "level": "city",
+      "adapter_type": "civicclerk",
+      "vendor_tenant": "fortcollinsco",
+      "portal_url": "https://fortcollinsco.portal.civicclerk.com/",
+      "official_domain": "https://www.fcgov.com",
+      "is_at_large": false,
+      "gis": {
+        "label_prefix": "District",
+        "service_roots": [
+          "https://gisweb.fcgov.com/arcgis/rest/services/FCMaps/CouncilDistricts/MapServer"
+        ],
+        "layer_keywords": [
+          "council",
+          "district"
+        ],
+        "arcgis_item_ids": [],
+        "search_queries": [
+          "title:\"Council Districts\" (\"Fort Collins\" OR fcgov) type:\"Feature Service\""
+        ],
+        "field_candidates": [
+          "DISTRICT",
+          "DIST",
+          "DIST_NUM",
+          "COUNCIL_DI",
+          "NAME"
+        ]
+      }
+    },
+    {
+      "ocd_division_id": "ocd-division/country:us/state:co/place:denver",
+      "name": "Denver City Council",
+      "level": "city",
+      "adapter_type": "legistar",
+      "vendor_tenant": "denver",
+      "portal_url": "https://denver.legistar.com/Calendar.aspx",
+      "official_domain": "https://www.denvergov.org",
+      "is_at_large": false,
+      "gis": {
+        "label_prefix": "District",
+        "service_roots": [
+          "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_ADMN_COUNCILDIST_A/FeatureServer",
+          "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_ADMN_COUNCIL_DISTRICTS_A/FeatureServer"
+        ],
+        "layer_keywords": [
+          "council",
+          "district"
+        ],
+        "arcgis_item_ids": [],
+        "search_queries": [
+          "orgid:zdB7qR0BtYrg0Xpl (title:\"Council\" OR title:\"COUNCILDIST\") type:\"Feature Service\"",
+          "title:\"Denver\" title:\"Council Districts\" type:\"Feature Service\""
+        ],
+        "field_candidates": [
+          "DIST_NUM",
+          "DISTRICT",
+          "COUNCIL_DIST",
+          "COUNCIL_DI",
+          "NAME"
+        ]
+      }
+    },
+    {
+      "ocd_division_id": "ocd-division/country:us/state:co/place:colorado_springs",
+      "name": "Colorado Springs City Council",
+      "level": "city",
+      "adapter_type": "legistar",
+      "vendor_tenant": "coloradosprings",
+      "portal_url": "https://coloradosprings.legistar.com/Calendar.aspx",
+      "official_domain": "https://coloradosprings.gov",
+      "is_at_large": false,
+      "gis": {
+        "label_prefix": "District",
+        "service_roots": [
+          "https://maps.csu.org:6443/arcgis/rest/services/Base/MapServer"
+        ],
+        "layer_keywords": [
+          "council",
+          "district"
+        ],
+        "arcgis_item_ids": [
+          "8e314f043a494b4e8f7e5130a4e6369d"
+        ],
+        "search_queries": [
+          "\"Colorado Springs\" \"Council Districts\" type:\"Feature Service\""
+        ],
+        "field_candidates": [
+          "DISTRICT",
+          "DIST_NUM",
+          "DIST",
+          "COUNCIL_DI",
+          "NAME"
+        ]
+      }
+    },
+    {
+      "ocd_division_id": "ocd-division/country:us/state:co/place:aurora",
+      "name": "Aurora City Council",
+      "level": "city",
+      "adapter_type": "gov_web",
+      "vendor_tenant": "auroragov",
+      "portal_url": "https://www.auroragov.org/city_hall/mayor___city_council/council_meetings",
+      "official_domain": "https://www.auroragov.org",
+      "is_at_large": false,
+      "gis": {
+        "label_prefix": "Ward",
+        "service_roots": [
+          "https://ags.auroragov.org/aurora/rest/services/OpenData/MapServer"
+        ],
+        "layer_keywords": [
+          "ward",
+          "council"
+        ],
+        "arcgis_item_ids": [],
+        "search_queries": [
+          "\"City Council Wards\" Aurora Colorado type:\"Feature Service\""
+        ],
+        "field_candidates": [
+          "WARDNUM",
+          "WARD",
+          "WARD_NUM",
+          "DISTRICT",
+          "NAME"
+        ]
+      }
+    },
+    {
+      "ocd_division_id": "ocd-division/country:us/state:co/place:boulder",
+      "name": "Boulder City Council",
+      "level": "city",
+      "adapter_type": "primegov",
+      "vendor_tenant": "bouldercolorado",
+      "portal_url": "https://bouldercolorado.primegov.com/public/portal",
+      "official_domain": "https://bouldercolorado.gov",
+      "is_at_large": true
+    },
+    {
+      "ocd_division_id": "ocd-division/country:us/state:co/county:boulder",
+      "name": "Boulder County Board of Commissioners",
+      "level": "county",
+      "adapter_type": "escribe",
+      "vendor_tenant": "bouldercounty",
+      "portal_url": "https://pub-bouldercounty.escribemeetings.com/",
+      "official_domain": "https://bouldercounty.gov",
+      "is_at_large": true
+    },
+    {
+      "ocd_division_id": "ocd-division/country:us/state:co/school_district:poudre_r1",
+      "match_name_like": "%Poudre School District%",
+      "name": "Poudre School District Board of Education",
+      "level": "school_district",
+      "adapter_type": "diligent",
+      "vendor_tenant": "psdschools",
+      "portal_url": "https://psdschools.community.diligentoneplatform.com/Portal/",
+      "official_domain": "https://www.psdschools.org",
+      "is_at_large": true
+    },
+    {
+      "ocd_division_id": "ocd-division/country:us/state:co/school_district:boulder_valley_re2",
+      "match_name_like": "%Boulder Valley School District%",
+      "name": "Boulder Valley School District Board of Education",
+      "level": "school_district",
+      "adapter_type": "boarddocs",
+      "vendor_tenant": "co/bvsd",
+      "portal_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
+      "official_domain": "https://www.bvsd.org",
+      "is_at_large": true
+    },
+    {
+      "ocd_division_id": "ocd-division/country:us/state:co/place:thornton",
+      "name": "Thornton City Council",
+      "level": "city",
+      "adapter_type": "civicclerk",
+      "vendor_tenant": "thorntonco",
+      "portal_url": "https://thorntonco.portal.civicclerk.com/",
+      "official_domain": "https://www.thorntonco.gov",
+      "is_at_large": false,
+      "gis": {
+        "label_prefix": "Ward",
+        "service_roots": [
+          "https://maps.thorntonco.gov/citydevweb/rest/services/PoliticalDistricts/FeatureServer",
+          "https://maps.thorntonco.gov/citydevweb/rest/services/QAlert/MapServer"
+        ],
+        "layer_keywords": [
+          "ward",
+          "council"
+        ],
+        "arcgis_item_ids": [],
+        "search_queries": [
+          "Thornton Colorado \"Wards\" type:\"Feature Service\""
+        ],
+        "field_candidates": [
+          "WARD",
+          "WARD_NO",
+          "WARDNUM",
+          "DISTRICT",
+          "NAME"
+        ]
+      }
+    },
+    {
+      "ocd_division_id": "ocd-division/country:us/state:co/place:grand_junction",
+      "name": "Grand Junction City Council",
+      "level": "city",
+      "adapter_type": "civicclerk",
+      "vendor_tenant": "grandjunctionco",
+      "portal_url": "https://grandjunctionco.portal.civicclerk.com/",
+      "official_domain": "https://www.gjcity.org",
+      "is_at_large": false,
+      "gis": {
+        "label_prefix": "District",
+        "service_roots": [
+          "https://external25-gis.gjcity.org/arcgis/rest/services/Hub/City_Hub/MapServer"
+        ],
+        "layer_keywords": [
+          "council",
+          "district"
+        ],
+        "arcgis_item_ids": [],
+        "search_queries": [
+          "\"Grand Junction\" \"Council Districts\" type:\"Feature Service\""
+        ],
+        "field_candidates": [
+          "DISTRICT",
+          "DIST",
+          "COUNCIL_DI",
+          "NAME"
+        ]
+      }
+    },
+    {
+      "ocd_division_id": "ocd-division/country:us/state:co/place:greeley",
+      "name": "Greeley City Council",
+      "level": "city",
+      "adapter_type": "civicclerk",
+      "vendor_tenant": "greeleyco",
+      "portal_url": "https://greeleyco.portal.civicclerk.com/",
+      "official_domain": "https://greeleygov.com",
+      "is_at_large": false,
+      "gis": {
+        "label_prefix": "Ward",
+        "service_roots": [],
+        "layer_keywords": [
+          "ward",
+          "council"
+        ],
+        "arcgis_item_ids": [
+          "4394fab305924dedb3a3c9f33bd8aa7a"
+        ],
+        "search_queries": [
+          "Greeley Colorado (\"Wards\" OR \"Council Wards\") type:\"Feature Service\""
+        ],
+        "field_candidates": [
+          "WARD",
+          "WARD_NUM",
+          "WARDNUM",
+          "DISTRICT",
+          "NAME"
+        ]
+      }
+    },
+    {
+      "ocd_division_id": "ocd-division/country:us/state:co/place:arvada",
+      "name": "Arvada City Council",
+      "level": "city",
+      "adapter_type": "civicclerk",
+      "vendor_tenant": "arvadaco",
+      "portal_url": "https://arvadaco.portal.civicclerk.com/",
+      "official_domain": "https://www.arvadaco.gov",
+      "is_at_large": false,
+      "gis": {
+        "label_prefix": "District",
+        "service_roots": [],
+        "layer_keywords": [
+          "council",
+          "district"
+        ],
+        "arcgis_item_ids": [
+          "a6bfdc31a8dd4e128d388032fe5a0bf6"
+        ],
+        "search_queries": [
+          "Arvada Colorado \"Council Districts\" type:\"Feature Service\""
+        ],
+        "field_candidates": [
+          "DISTRICT",
+          "DIST",
+          "DIST_NUM",
+          "NAME"
+        ]
+      }
+    },
+    {
+      "ocd_division_id": "ocd-division/country:us/state:co/place:longmont",
+      "name": "Longmont City Council",
+      "level": "city",
+      "adapter_type": "civicclerk",
+      "vendor_tenant": "longmontco",
+      "portal_url": "https://longmontco.portal.civicclerk.com/",
+      "official_domain": "https://www.longmontcolorado.gov",
+      "is_at_large": false,
+      "gis": {
+        "label_prefix": "Ward",
+        "service_roots": [],
+        "layer_keywords": [
+          "ward",
+          "council"
+        ],
+        "arcgis_item_ids": [],
+        "search_queries": [
+          "Longmont Colorado (\"Wards\" OR \"Council Wards\") type:\"Feature Service\""
+        ],
+        "field_candidates": [
+          "WARD",
+          "WARD_NUM",
+          "WARDNUM",
+          "DISTRICT",
+          "NAME"
+        ]
+      }
+    },
+    {
+      "ocd_division_id": "ocd-division/country:us/state:co/place:pueblo",
+      "name": "Pueblo City Council",
+      "level": "city",
+      "adapter_type": "civicclerk",
+      "vendor_tenant": "puebloco",
+      "portal_url": "https://puebloco.portal.civicclerk.com/",
+      "official_domain": "https://www.pueblo.us",
+      "is_at_large": false,
+      "gis": {
+        "label_prefix": "District",
+        "service_roots": [],
+        "layer_keywords": [
+          "council",
+          "district"
+        ],
+        "arcgis_item_ids": [],
+        "search_queries": [
+          "Pueblo Colorado \"Council Districts\" type:\"Feature Service\""
+        ],
+        "field_candidates": [
+          "DISTRICT",
+          "DIST_NUM",
+          "DIST",
+          "NAME"
+        ]
+      }
+    },
+    {
+      "ocd_division_id": "ocd-division/country:us/state:co/place:erie",
+      "name": "Erie Town Council",
+      "level": "city",
+      "adapter_type": "civicclerk",
+      "vendor_tenant": "erieco",
+      "portal_url": "https://erieco.portal.civicclerk.com/",
+      "official_domain": "https://www.erieco.gov",
+      "is_at_large": false,
+      "gis": {
+        "label_prefix": "District",
+        "service_roots": [],
+        "layer_keywords": [
+          "council",
+          "district"
+        ],
+        "arcgis_item_ids": [],
+        "search_queries": [
+          "Erie Colorado (\"Council Districts\" OR \"Voting Districts\") type:\"Feature Service\""
+        ],
+        "field_candidates": [
+          "DISTRICT",
+          "DIST",
+          "DIST_NUM",
+          "NAME"
+        ]
+      }
+    },
+    {
+      "ocd_division_id": "ocd-division/country:us/state:co/place:commerce_city",
+      "name": "Commerce City Council",
+      "level": "city",
+      "adapter_type": "gov_web",
+      "vendor_tenant": "c3gov",
+      "portal_url": "https://www.c3gov.com/Government/City-Council",
+      "official_domain": "https://www.c3gov.com",
+      "is_at_large": false,
+      "gis": {
+        "label_prefix": "Ward",
+        "service_roots": [],
+        "layer_keywords": [
+          "ward",
+          "council"
+        ],
+        "arcgis_item_ids": [],
+        "search_queries": [
+          "\"Commerce City\" Colorado (\"Wards\" OR \"City Wards\") type:\"Feature Service\""
+        ],
+        "field_candidates": [
+          "WARD",
+          "WARD_NUM",
+          "WARDNUM",
+          "DISTRICT",
+          "NAME"
+        ]
+      }
+    },
+    {
+      "ocd_division_id": "ocd-division/country:us/state:co/place:westminster",
+      "name": "Westminster City Council",
+      "level": "city",
+      "adapter_type": "civicclerk",
+      "vendor_tenant": "westminsterco",
+      "portal_url": "https://westminsterco.portal.civicclerk.com/",
+      "official_domain": "https://www.westminsterco.gov",
+      "is_at_large": true
+    },
+    {
+      "ocd_division_id": "ocd-division/country:us/state:co/place:windsor",
+      "name": "Windsor Town Board",
+      "level": "city",
+      "adapter_type": "civicclerk",
+      "vendor_tenant": "windsorco",
+      "portal_url": "https://windsorco.portal.civicclerk.com/",
+      "official_domain": "https://www.windsorgov.com",
+      "is_at_large": true
+    }
+  ]
+}

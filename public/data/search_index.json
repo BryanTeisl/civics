@@ -885,7 +885,7 @@
     "capture_method": "ai_minutes_pdf",
     "qa_status": "verified",
     "plain_summary": "The motion to go into Executive Session for Annual Evaluations was passed unanimously, affecting all employees whose evaluations are scheduled during that time.",
-    "source_url": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2411,plainText=false)"
+    "source_url": "https://fortcollinsco.portal.civicclerk.com/"
   },
   {
     "event_id": "doc-19-7f27b029",
@@ -922,7 +922,7 @@
     "capture_method": "ai_minutes_pdf",
     "qa_status": "verified",
     "plain_summary": "This local measure involves considering a motion to go into Executive Session, which means the group will temporarily stop public discussion and gather in private to discuss sensitive or confidential matters. It affects those who are part of the group or organization that voted on the motion.",
-    "source_url": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2421,plainText=false)"
+    "source_url": "https://fortcollinsco.portal.civicclerk.com/"
   },
   {
     "event_id": "ev_af311c67c8516f",
@@ -1995,7 +1995,7 @@
     "capture_method": "ai_minutes_pdf",
     "qa_status": "verified",
     "plain_summary": "The ordinance allocates funds to the Fort Collins Downtown Development Authority for projects and improvements in the downtown area. It affects property owners, businesses, and residents who benefit from or are located in the downtown Fort Collins district.",
-    "source_url": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2389,plainText=false)"
+    "source_url": "https://fortcollinsco.portal.civicclerk.com/"
   },
   {
     "event_id": "doc-2-e95c2e3b",
@@ -2032,7 +2032,7 @@
     "capture_method": "ai_minutes_pdf",
     "qa_status": "verified",
     "plain_summary": "The ordinance approves the annual budget for fiscal years 2027-2028, allocating funds for local government operations and services. It affects all residents and businesses within the local government's jurisdiction who rely on these services.",
-    "source_url": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2389,plainText=false)"
+    "source_url": "https://fortcollinsco.portal.civicclerk.com/"
   },
   {
     "event_id": "doc-5-3accb3aa",
@@ -2069,7 +2069,7 @@
     "capture_method": "ai_minutes_pdf",
     "qa_status": "verified",
     "plain_summary": "The resolution considered and approved the minutes of previous meetings. It affects all members who attended and were part of the meetings covered by the minutes.",
-    "source_url": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2384,plainText=false)"
+    "source_url": "https://fortcollinsco.portal.civicclerk.com/"
   },
   {
     "event_id": "doc-5-ff36d12f",
@@ -2106,7 +2106,7 @@
     "capture_method": "ai_minutes_pdf",
     "qa_status": "verified",
     "plain_summary": "The ordinance was approved unanimously, affecting all residents as it establishes new community guidelines and regulations.",
-    "source_url": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2384,plainText=false)"
+    "source_url": "https://fortcollinsco.portal.civicclerk.com/"
   },
   {
     "event_id": "ev_c76cbf03a2f7f7",
@@ -3734,7 +3734,7 @@
     "capture_method": "ai_minutes_pdf",
     "qa_status": "verified",
     "plain_summary": "This ordinance appropriates any unexpected philanthropic donations received by the city to a general fund, affecting all city residents by potentially improving city services or projects funded by these donations.",
-    "source_url": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2342,plainText=false)"
+    "source_url": "https://fortcollinsco.portal.civicclerk.com/"
   },
   {
     "event_id": "doc-9-ca351ff0",
@@ -3771,7 +3771,7 @@
     "capture_method": "ai_minutes_pdf",
     "qa_status": "verified",
     "plain_summary": "This ordinance allows for using anticipated grant money and previous year's reserves to supplement funding for the Southeast Community Center. It was approved unanimously by the local government.",
-    "source_url": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2342,plainText=false)"
+    "source_url": "https://fortcollinsco.portal.civicclerk.com/"
   },
   {
     "event_id": "doc-9-f3c94061",
@@ -3808,7 +3808,7 @@
     "capture_method": "ai_minutes_pdf",
     "qa_status": "verified",
     "plain_summary": "The ordinance authorizes extending the contract term with Felsburg Holt and Ullevig, Inc. for up to five additional years to continue the West Elizabeth Corridor Concept Design Project. This affects the city council and the design and construction firms involved.",
-    "source_url": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2342,plainText=false)"
+    "source_url": "https://fortcollinsco.portal.civicclerk.com/"
   },
   {
     "event_id": "doc-13-1f39dc4d",
@@ -3845,7 +3845,7 @@
     "capture_method": "ai_minutes_pdf",
     "qa_status": "verified",
     "plain_summary": "The ordinance was adopted unanimously by the city council, affecting all residents and businesses within the city limits as it establishes new zoning regulations and building codes.",
-    "source_url": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2335,plainText=false)"
+    "source_url": "https://fortcollinsco.portal.civicclerk.com/"
   },
   {
     "event_id": "ev_0feab3acabdc1c",

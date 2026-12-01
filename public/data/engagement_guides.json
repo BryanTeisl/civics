@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01 01:19:49 UTC",
+  "generated_at": "2026-12-01 01:35:12 UTC",
   "guides": {
     "ocd-division/country:us/state:co/place:arvada": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -410,7 +410,7 @@
     "ocd-division/country:us/state:co/school_district:boulder_valley_re2": {
       "jurisdiction_id": "ocd-division/country:us/state:co/school_district:boulder_valley_re2",
       "name": "Boulder Valley School District Board of Education",
-      "portal_url": "https://www.bvsd.org/about/board-of-education",
+      "portal_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
       "checklist": [
         "Review the posted meeting agenda before the session to identify ordinances, budgets, or zoning items affecting your neighborhood.",
         "Check the official portal for public comment sign-up rules, speaker time limits, or written correspondence deadlines.",
@@ -1414,44 +1414,70 @@
     "ocd-division/country:us/state:co/school_district:poudre_r1": {
       "jurisdiction_id": "ocd-division/country:us/state:co/school_district:poudre_r1",
       "name": "Poudre School District Board of Education",
-      "portal_url": "https://www.psdschools.org/board-of-education/meeting-agendas-minutes",
+      "portal_url": "https://psdschools.community.diligentoneplatform.com/Portal/",
       "checklist": [
         "Review the posted meeting agenda before the session to identify ordinances, budgets, or zoning items affecting your neighborhood.",
         "Check the official portal for public comment sign-up rules, speaker time limits, or written correspondence deadlines.",
         "Share concise, factual points with your district and at-large representatives.",
         "Follow up after the vote to check the final roll call and implementation timeline."
       ],
-      "upcoming_meetings": [],
+      "upcoming_meetings": [
+        {
+          "date": "2027-02-23",
+          "title": "Work Session Meeting - Feb 23 2027",
+          "portal_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=208"
+        },
+        {
+          "date": "2027-02-09",
+          "title": "Business Meeting - Feb 09 2027",
+          "portal_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=207"
+        },
+        {
+          "date": "2027-01-26",
+          "title": "Work Session Meeting - Jan 26 2027",
+          "portal_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=206"
+        },
+        {
+          "date": "2027-01-12",
+          "title": "Business Meeting - Jan 12 2027",
+          "portal_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=205"
+        },
+        {
+          "date": "2026-12-08",
+          "title": "Business Meeting - Dec 08 2026",
+          "portal_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=204"
+        }
+      ],
       "recent_agendas_and_docs": [
         {
-          "meeting_date": "2026-09-22",
-          "doc_type": "minutes",
-          "title": "September 22, 2026 BOE Meeting Minutes",
-          "source_url": "https://www.psdschools.org/fs/resource-manager/view/bd945850-fb66-4c6e-aca8-681f3c3918e5"
+          "meeting_date": "2026-11-17",
+          "doc_type": "agenda",
+          "title": "Work Session Meeting - Nov 17 2026",
+          "source_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=203"
         },
         {
-          "meeting_date": "2026-09-08",
-          "doc_type": "minutes",
-          "title": "September 8, 2026 BOE Meeting Minutes",
-          "source_url": "https://www.psdschools.org/fs/resource-manager/view/0048158c-d651-461c-ba04-de9a0ee33fe4"
+          "meeting_date": "2026-11-12",
+          "doc_type": "agenda",
+          "title": "Special Meeting - Nov 12 2026",
+          "source_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=248"
         },
         {
-          "meeting_date": "2026-08-25",
-          "doc_type": "minutes",
-          "title": "August 25, 2026 BOE Meeting Minutes",
-          "source_url": "https://www.psdschools.org/fs/resource-manager/view/7d06c4d8-0e34-4b73-9b6a-34189be91f96"
+          "meeting_date": "2026-11-03",
+          "doc_type": "agenda",
+          "title": "Business Meeting - Nov 03 2026",
+          "source_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=202"
         },
         {
-          "meeting_date": "2026-08-11",
-          "doc_type": "minutes",
-          "title": "August 11, 2026 BOE Meeting Minutes",
-          "source_url": "https://www.psdschools.org/fs/resource-manager/view/956f90bd-8abc-4209-b0d8-d7edffbab25b"
+          "meeting_date": "2026-10-27",
+          "doc_type": "agenda",
+          "title": "Work Session Meeting - Oct 27 2026",
+          "source_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=201"
         },
         {
-          "meeting_date": "2026-07-20",
-          "doc_type": "minutes",
-          "title": "July 20, 2026 Special Meeting 2 BOE Meeting Minutes",
-          "source_url": "https://www.psdschools.org/fs/resource-manager/view/a866a322-ebef-41a5-a6db-b654c493f352"
+          "meeting_date": "2026-10-20",
+          "doc_type": "agenda",
+          "title": "Special Meeting - Oct 20 2026",
+          "source_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=246"
         }
       ],
       "representatives": [
