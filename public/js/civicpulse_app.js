@@ -549,7 +549,7 @@ function renderResolvedPanel() {
         return (
           rDist === distHint.toLowerCase() ||
           rDist.includes("at-large") ||
-          rRole.includes("mayor")
+          rRole === "mayor"
         );
       });
     } else {
@@ -1191,7 +1191,7 @@ function renderTabBeforeTheVote(container, upcomingByDate) {
       const fallback = AppState.officialContacts?.[m.jurId]?.council_email || getJurisdictionById(m.jurId)?.council_email || "";
       const toEmail = repEmails.length ? repEmails.join(",") : fallback;
       openCommentComposer({
-        toEmail: toEmail || "council@city.gov",
+        toEmail: toEmail || "",
         recipientName: `${m.jurName} Members`,
         jurName: m.jurName,
         measureTitle: `${m.title} (${m.date})`,
