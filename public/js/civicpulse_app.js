@@ -526,47 +526,70 @@ function renderResolvedPanel() {
         .join("")
     : `<div class="col-span-full text-xs text-slate-600">No tracked Colorado boundaries matched this exact point. Select an active jurisdiction below or request coverage.</div>`;
 
-  const myRepBadges = [];
-  loc.districtHints.forEach((distLabel, parentJid) => {
-    const cachedP = AppState.jurPayloads.get(parentJid);
-    const parentName = getJurisdictionById(parentJid)?.name || "";
-    if (cachedP) {
-      getEntitiesFromPayload(cachedP).forEach((rep) => {
-        const rDist = String(rep.district || "").toLowerCase();
-        if (rDist === distLabel.toLowerCase() || rDist.includes("at-large")) {
-          myRepBadges.push(
-            `<button type="button" data-resolved-rep="${esc(rep.ocd_person_id || rep.id)}" data-jur-id="${esc(parentJid)}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[#c67749]/40 hover:border-[#c67749] text-xs font-semibold text-[#142834] cursor-pointer">
-              <span class="text-[#c67749]">&#9733;</span><span>${esc(rep.name)}</span><span class="text-slate-500 font-normal">(${esc(rep.district || rep.role)})</span>
-            </button>`
-          );
-        }
-      });
-    } else if (parentName) {
-      loadJurPayload(parentJid).then(() => renderResolvedPanel());
-    }
-  });
-  // Highlight At-Large / countywide reps for matched active jurisdictions without sub-district polygons (cpV51AtLargeReps)
+  // Group "Your Local Reps" cleanly by overlapping jurisdiction (cpV52GroupedReps)
+  const repGroups = [];
   activeMatches.forEach((j) => {
     const jid = jurIdOf(j);
-    if (loc.districtHints.has(jid)) return;
-    if (!j?.parity?.is_at_large && normalizeLevel(j.level) === "city") return;
+    const distHint = loc.districtHints.get(jid) || "";
+    const isAtLargeBody = Boolean(j?.parity?.is_at_large) || normalizeLevel(j.level) !== "city";
+    if (!distHint && !isAtLargeBody) return;
+
     const cachedP = AppState.jurPayloads.get(jid);
-    if (cachedP) {
-      getEntitiesFromPayload(cachedP).slice(0, 4).forEach((rep) => {
-        myRepBadges.push(
-          `<button type="button" data-resolved-rep="${esc(rep.ocd_person_id || rep.id)}" data-jur-id="${esc(jid)}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[#c67749]/40 hover:border-[#c67749] text-xs font-semibold text-[#142834] cursor-pointer">
-            <span class="text-[#c67749]">&#9733;</span><span>${esc(rep.name)}</span><span class="text-slate-500 font-normal">(${esc(j.name.split(" ")[0])} At-Large)</span>
-          </button>`
+    if (!cachedP) {
+      loadJurPayload(jid).then(() => renderResolvedPanel());
+      return;
+    }
+
+    const allReps = getEntitiesFromPayload(cachedP);
+    let matchedReps = [];
+    if (distHint) {
+      matchedReps = allReps.filter((rep) => {
+        const rDist = String(rep.district || "").toLowerCase();
+        const rRole = String(rep.role || "").toLowerCase();
+        return (
+          rDist === distHint.toLowerCase() ||
+          rDist.includes("at-large") ||
+          rRole.includes("mayor")
         );
       });
     } else {
-      loadJurPayload(jid).then(() => renderResolvedPanel());
+      matchedReps = allReps;
     }
+    if (!matchedReps.length) return;
+
+    const maxVisible = 6;
+    const shownReps = matchedReps.slice(0, maxVisible);
+    const extraCount = matchedReps.length - shownReps.length;
+
+    const pillsHtml = shownReps
+      .map((rep) => {
+        const seatText = rep.district || rep.role || "At-Large";
+        return `<button type="button" data-resolved-rep="${esc(rep.ocd_person_id || rep.id)}" data-jur-id="${esc(jid)}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[#c67749]/40 hover:border-[#c67749] hover:shadow-xs text-xs font-semibold text-[#142834] transition cursor-pointer">
+          <span class="text-[#c67749]">&#9733;</span><span>${esc(rep.name)}</span><span class="text-slate-500 font-normal">(${esc(seatText)})</span>
+        </button>`;
+      })
+      .join("");
+
+    const morePill =
+      extraCount > 0
+        ? `<button type="button" data-select-and-open="${esc(jid)}" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#faf5eb] border border-[#1b3b4e]/20 hover:border-[#1b3b4e] text-xs font-semibold text-[#1b3b4e] cursor-pointer">+${extraCount} more</button>`
+        : "";
+
+    repGroups.push(`
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2 py-1.5 first:pt-0 last:pb-0">
+        <div class="sm:w-56 shrink-0">
+          <div class="text-xs font-bold text-[#1b3b4e] leading-tight">${esc(j.name)}</div>
+          <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-500">${esc(distHint ? distHint : "At-Large / Districtwide")}</div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 flex-1">${pillsHtml}${morePill}</div>
+      </div>
+    `);
   });
-  const myRepsStrip = myRepBadges.length
-    ? `<div class="pt-2 border-t border-[#1b3b4e]/10 flex flex-wrap items-center gap-2">
-         <span class="text-[11px] font-bold uppercase tracking-wider text-[#9c5128]">Your Local Reps:</span>
-         ${myRepBadges.join("")}
+
+  const myRepsStrip = repGroups.length
+    ? `<div class="pt-2.5 border-t border-[#1b3b4e]/10 space-y-2">
+         <div class="text-[11px] font-bold uppercase tracking-wider text-[#9c5128]">Your Local Reps</div>
+         <div class="divide-y divide-[#1b3b4e]/10">${repGroups.join("")}</div>
        </div>`
     : "";
 
