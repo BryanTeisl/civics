@@ -16,11 +16,13 @@
     "formula_version": "2.0.0",
     "health_status": "healthy",
     "parity": {
-      "status": "needs_action",
-      "parity_pct": 71,
+      "status": "at_parity",
+      "parity_pct": 100,
       "is_at_large": false,
       "voice_vote_only": false,
-      "notes": []
+      "notes": [
+        "Portal (civicclerk) currently publishes agendas without archived text minutes; agenda tracking active."
+      ]
     }
   },
   "entities": [

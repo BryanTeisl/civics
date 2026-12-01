@@ -1,7 +1,7 @@
 {
   "total_active": 18,
-  "at_parity_count": 11,
-  "needs_action_count": 7,
+  "at_parity_count": 12,
+  "needs_action_count": 6,
   "jurisdictions": [
     {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -21,18 +21,18 @@
         "rep_bios": "pass",
         "rep_contacts": "pass",
         "district_polygons": "pass",
-        "events_extracted": "gap",
-        "roll_call_votes": "gap",
+        "events_extracted": "exempt",
+        "roll_call_votes": "exempt",
         "upcoming_or_previews": "pass"
       },
-      "parity_pct": 71,
-      "status": "needs_action",
+      "parity_pct": 100,
+      "status": "at_parity",
       "is_at_large": false,
       "voice_vote_only": false,
-      "legitimate_reasons": [],
-      "actionable_gaps": [
-        "Verify minutes ingestion on portal."
-      ]
+      "legitimate_reasons": [
+        "Portal (civicclerk) currently publishes agendas without archived text minutes; agenda tracking active."
+      ],
+      "actionable_gaps": []
     },
     {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:aurora",

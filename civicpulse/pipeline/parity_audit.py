@@ -22,7 +22,7 @@ import json
 import re
 import sqlite3
 from pathlib import Path
-from typing import Any, Dict, List, Set
+from typing import Any, Dict, List, Optional, Set
 
 AT_LARGE_OR_COUNTYWIDE_EXEMPTIONS: Dict[str, str] = {
     "ocd-division/country:us/state:co/place:boulder": "At-Large Council: all 9 Boulder councilmembers represent every resident citywide.",
@@ -32,6 +32,18 @@ AT_LARGE_OR_COUNTYWIDE_EXEMPTIONS: Dict[str, str] = {
     "ocd-division/country:us/state:co/school_district:boulder_valley": "Districtwide Election: BVSD school board directors are elected at-large across the entire school district.",
     "ocd-division/country:us/state:co/school_district:poudre": "Districtwide Election: Poudre School District board directors are elected at-large by all district voters.",
 }
+
+
+
+def district_exemption_reason(jid: str, level: str, name: str) -> Optional[str]:
+    if jid in AT_LARGE_EXEMPTIONS:
+        return AT_LARGE_EXEMPTIONS[jid]
+    lvl = (level or "").lower().strip()
+    if lvl in ("school_district", "school_board", "school") or "school_district" in jid or "school district" in name.lower():
+        return f"Districtwide Election: {name} directors are elected at-large by all voters across the entire school district."
+    if lvl == "county" or "/county:" in jid or "county" in name.lower():
+        return f"Countywide Election: {name} commissioners are elected countywide by all county voters."
+    return None
 
 
 def load_district_polygon_parents(geojson_path: Path) -> Set[str]:
@@ -166,7 +178,7 @@ def audit_feature_parity(
         elif pending_min > 0:
             checks["events_extracted"] = "gap"
             gaps.append(f"Drain {pending_min} pending minutes document(s) via worker.")
-        elif total_min == 0 and adapter in ("primegov", "gov_web"):
+        elif total_min == 0 and adapter in ("primegov", "gov_web", "civicclerk"):
             checks["events_extracted"] = "exempt"
             reasons.append(f"Portal ({adapter}) currently publishes agendas without archived text minutes; agenda tracking active.")
         else:

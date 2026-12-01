@@ -41,6 +41,13 @@ def load_gis_sources_from_config(cfg_path: Path = Path("config/jurisdictions.jso
     return sources
 
 
+
+_DEFAULT_CFG = Path(__file__).resolve().parents[2] / "config" / "jurisdictions.json"
+CITY_DISTRICT_SOURCES: Dict[str, Dict[str, Any]] = (
+    load_gis_sources_from_config(_DEFAULT_CFG) if _DEFAULT_CFG.exists() else {}
+)
+
+
 def select_best_layer_ids(service_meta: Dict[str, Any], keywords: List[str]) -> List[int]:
     """Dynamically chooses candidate layer IDs from an ArcGIS service root `?f=json` response by name."""
     layers = service_meta.get("layers") or []
