@@ -114,7 +114,7 @@
         "voice_vote_only": false,
         "notes": [
           "Direct rep contact links fall back to official municipal portal / council office email.",
-          "Countywide Election: all 3 Boulder County Commissioners are elected countywide by all county voters.",
+          "Countywide Election: Boulder County Board of Commissioners commissioners are elected countywide by all county voters.",
           "No meetings posted in the current upcoming window on the official portal."
         ]
       }
@@ -138,12 +138,13 @@
       "stale_days": 5,
       "is_stale": false,
       "parity": {
-        "status": "needs_action",
-        "parity_pct": 86,
-        "is_at_large": false,
+        "status": "at_parity",
+        "parity_pct": 100,
+        "is_at_large": true,
         "voice_vote_only": false,
         "notes": [
           "Direct rep contact links fall back to official municipal portal / council office email.",
+          "Districtwide Election: Boulder Valley School District Board of Education directors are elected at-large by all voters across the entire school district.",
           "No meetings posted in the current upcoming window on the official portal."
         ]
       }
@@ -385,11 +386,12 @@
       "stale_days": 70,
       "is_stale": true,
       "parity": {
-        "status": "needs_action",
-        "parity_pct": 86,
-        "is_at_large": false,
+        "status": "at_parity",
+        "parity_pct": 100,
+        "is_at_large": true,
         "voice_vote_only": true,
         "notes": [
+          "Districtwide Election: Poudre School District Board of Education directors are elected at-large by all voters across the entire school district.",
           "Official minutes record outcomes as consent/voice votes without individual roll-call tables; individual votes appear whenever recorded."
         ]
       }

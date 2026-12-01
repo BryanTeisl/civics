@@ -35,6 +35,13 @@ AT_LARGE_OR_COUNTYWIDE_EXEMPTIONS: Dict[str, str] = {
 
 
 
+AT_LARGE_EXEMPTIONS: Dict[str, str] = {
+    "ocd-division/country:us/state:co/place:boulder": "At-Large Council: all 9 Boulder councilmembers represent every resident citywide.",
+    "ocd-division/country:us/state:co/place:westminster": "At-Large Council: all 7 Westminster councilmembers represent every resident citywide.",
+    "ocd-division/country:us/state:co/place:windsor": "At-Large / Small Town Board: town board seats represent residents townwide.",
+}
+
+
 def district_exemption_reason(jid: str, level: str, name: str) -> Optional[str]:
     if jid in AT_LARGE_EXEMPTIONS:
         return AT_LARGE_EXEMPTIONS[jid]

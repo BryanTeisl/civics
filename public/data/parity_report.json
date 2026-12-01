@@ -1,7 +1,7 @@
 {
   "total_active": 18,
-  "at_parity_count": 12,
-  "needs_action_count": 6,
+  "at_parity_count": 14,
+  "needs_action_count": 4,
   "jurisdictions": [
     {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -128,7 +128,7 @@
       "voice_vote_only": false,
       "legitimate_reasons": [
         "Direct rep contact links fall back to official municipal portal / council office email.",
-        "Countywide Election: all 3 Boulder County Commissioners are elected countywide by all county voters.",
+        "Countywide Election: Boulder County Board of Commissioners commissioners are elected countywide by all county voters.",
         "No meetings posted in the current upcoming window on the official portal."
       ],
       "actionable_gaps": []
@@ -150,22 +150,21 @@
         "roster": "pass",
         "rep_bios": "pass",
         "rep_contacts": "exempt",
-        "district_polygons": "gap",
+        "district_polygons": "exempt",
         "events_extracted": "pass",
         "roll_call_votes": "pass",
         "upcoming_or_previews": "exempt"
       },
-      "parity_pct": 86,
-      "status": "needs_action",
-      "is_at_large": false,
+      "parity_pct": 100,
+      "status": "at_parity",
+      "is_at_large": true,
       "voice_vote_only": false,
       "legitimate_reasons": [
         "Direct rep contact links fall back to official municipal portal / council office email.",
+        "Districtwide Election: Boulder Valley School District Board of Education directors are elected at-large by all voters across the entire school district.",
         "No meetings posted in the current upcoming window on the official portal."
       ],
-      "actionable_gaps": [
-        "Sync municipal ward/council district polygons into boundaries.geojson."
-      ]
+      "actionable_gaps": []
     },
     {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
@@ -434,21 +433,20 @@
         "roster": "pass",
         "rep_bios": "pass",
         "rep_contacts": "pass",
-        "district_polygons": "gap",
+        "district_polygons": "exempt",
         "events_extracted": "pass",
         "roll_call_votes": "exempt",
         "upcoming_or_previews": "pass"
       },
-      "parity_pct": 86,
-      "status": "needs_action",
-      "is_at_large": false,
+      "parity_pct": 100,
+      "status": "at_parity",
+      "is_at_large": true,
       "voice_vote_only": true,
       "legitimate_reasons": [
+        "Districtwide Election: Poudre School District Board of Education directors are elected at-large by all voters across the entire school district.",
         "Official minutes record outcomes as consent/voice votes without individual roll-call tables; individual votes appear whenever recorded."
       ],
-      "actionable_gaps": [
-        "Sync municipal ward/council district polygons into boundaries.geojson."
-      ]
+      "actionable_gaps": []
     },
     {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:pueblo",

@@ -16,11 +16,12 @@
     "formula_version": "2.0.0",
     "health_status": "healthy",
     "parity": {
-      "status": "needs_action",
-      "parity_pct": 86,
-      "is_at_large": false,
+      "status": "at_parity",
+      "parity_pct": 100,
+      "is_at_large": true,
       "voice_vote_only": true,
       "notes": [
+        "Districtwide Election: Poudre School District Board of Education directors are elected at-large by all voters across the entire school district.",
         "Official minutes record outcomes as consent/voice votes without individual roll-call tables; individual votes appear whenever recorded."
       ]
     }
