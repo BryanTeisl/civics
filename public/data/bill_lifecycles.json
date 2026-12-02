@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02 21:48:19 UTC",
+  "generated_at": "2026-12-02 22:52:48 UTC",
   "by_jurisdiction": {
     "ocd-division/country:us/state:co/place:westminster": [
       {
@@ -1139,6 +1139,29 @@
       }
     ],
     "ocd-division/country:us/state:co/place:fort_collins": [
+      {
+        "chain_key": "topic:budget vote",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-10-06",
+        "latest_date": "2026-12-01",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_550e14b1bf4496",
+            "meeting_date": "2026-10-06",
+            "title": "Budget Vote",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_0e73ca5a73c25c",
+            "meeting_date": "2026-12-01",
+            "title": "Budget Vote",
+            "outcome": "Passed",
+            "tally": "6-0"
+          }
+        ]
+      },
       {
         "chain_key": "id:ordinance_020",
         "match_basis": "Measure ID #020",

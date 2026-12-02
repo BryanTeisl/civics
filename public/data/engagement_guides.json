@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02 21:48:19 UTC",
+  "generated_at": "2026-12-02 22:52:48 UTC",
   "guides": {
     "ocd-division/country:us/state:co/place:arvada": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -13,6 +13,12 @@
       ],
       "upcoming_meetings": [],
       "recent_agendas_and_docs": [
+        {
+          "meeting_date": "2026-12-01",
+          "doc_type": "agenda",
+          "title": "City Council Business Meeting (Agenda)",
+          "source_url": "https://arvadaco.portal.civicclerk.com/event/2081/files"
+        },
         {
           "meeting_date": "2026-11-17",
           "doc_type": "agenda",
@@ -36,12 +42,6 @@
           "doc_type": "agenda",
           "title": "City Council Business Meeting (Agenda)",
           "source_url": "https://arvadaco.portal.civicclerk.com/event/2075/files"
-        },
-        {
-          "meeting_date": "2026-10-06",
-          "doc_type": "agenda",
-          "title": "City Council Business Meeting (Agenda)",
-          "source_url": "https://arvadaco.portal.civicclerk.com/event/2073/files"
         }
       ],
       "representatives": [
@@ -347,7 +347,18 @@
         "Share concise, factual points with your district and at-large representatives.",
         "Follow up after the vote to check the final roll call and implementation timeline."
       ],
-      "upcoming_meetings": [],
+      "upcoming_meetings": [
+        {
+          "date": "2026-12-16",
+          "title": "Planning Commission - Regular Meeting",
+          "portal_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=16fdca30-21a5-454c-9b97-9f1b73f9aeb1&Agenda=Agenda&lang=English"
+        },
+        {
+          "date": "2026-12-03",
+          "title": "Board of County Commissioners - Regular Meeting",
+          "portal_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=a260db91-693c-4d90-9025-bfbe9f69ecab&Agenda=Agenda&lang=English"
+        }
+      ],
       "recent_agendas_and_docs": [
         {
           "meeting_date": "2026-10-27",
@@ -521,14 +532,24 @@
       ],
       "upcoming_meetings": [
         {
-          "date": "2026-12-07",
-          "title": "City Council",
-          "portal_url": "https://coloradosprings.legistar.com/MeetingDetail.aspx?LEGID=2918&GID=442&G=0C831C09-83B3-41C4-A204-FF6090168F3E"
+          "date": "2026-12-08",
+          "title": "City Council Agenda",
+          "portal_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/12/2811_A_City_Council_26-12-08_Regular_Meeting.pdf"
         },
         {
           "date": "2026-12-07",
-          "title": "2026-12-07 City Council: Special Meeting for an Open Executive Session",
-          "portal_url": "https://coloradosprings.legistar.com/"
+          "title": "City Council Agenda",
+          "portal_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/12/2918_A_City_Council_26-12-07_Special_Meeting.pdf"
+        },
+        {
+          "date": "2026-12-07",
+          "title": "City Council Work Session Agenda",
+          "portal_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/12/2812_A_City_Council_Work_Session_26-12-07_Work_Session_Meeting.pdf"
+        },
+        {
+          "date": "2026-12-07",
+          "title": "City Council",
+          "portal_url": "https://coloradosprings.legistar.com/MeetingDetail.aspx?LEGID=2918&GID=442&G=0C831C09-83B3-41C4-A204-FF6090168F3E"
         },
         {
           "date": "2026-12-07",
@@ -560,12 +581,6 @@
           "doc_type": "agenda",
           "title": "Executive Session",
           "source_url": "https://coloradosprings.legistar.com/MeetingDetail.aspx?LEGID=2916&GID=442&G=0C831C09-83B3-41C4-A204-FF6090168F3E"
-        },
-        {
-          "meeting_date": "2026-11-23",
-          "doc_type": "agenda",
-          "title": "City Council Work Session",
-          "source_url": "https://coloradosprings.legistar.com/MeetingDetail.aspx?LEGID=2810&GID=442&G=0C831C09-83B3-41C4-A204-FF6090168F3E"
         }
       ],
       "representatives": [
@@ -771,7 +786,13 @@
         "Share concise, factual points with your district and at-large representatives.",
         "Follow up after the vote to check the final roll call and implementation timeline."
       ],
-      "upcoming_meetings": [],
+      "upcoming_meetings": [
+        {
+          "date": "2026-12-07",
+          "title": "Operations Meeting of the City Council Agenda",
+          "portal_url": "https://denver.legistar1.com/denver/meetings/2026/12/13095_A_Operations_Meeting_of_the_City_Council_26-12-07_Committee_Agenda.pdf"
+        }
+      ],
       "recent_agendas_and_docs": [
         {
           "meeting_date": "2026-11-30",
@@ -1120,8 +1141,26 @@
         "Share concise, factual points with your district and at-large representatives.",
         "Follow up after the vote to check the final roll call and implementation timeline."
       ],
-      "upcoming_meetings": [],
+      "upcoming_meetings": [
+        {
+          "date": "2026-12-02",
+          "title": "City Council - 2026 - December 2 - Regular Meeting (Agenda)",
+          "portal_url": "https://grandjunctionco.portal.civicclerk.com/event/3828/files"
+        }
+      ],
       "recent_agendas_and_docs": [
+        {
+          "meeting_date": "2026-11-30",
+          "doc_type": "agenda",
+          "title": "City Council - 2026 - November 30 - Special Meeting (Agenda)",
+          "source_url": "https://grandjunctionco.portal.civicclerk.com/event/3998/files"
+        },
+        {
+          "meeting_date": "2026-11-30",
+          "doc_type": "agenda",
+          "title": "City Council - 2026 - November 30 - Workshop (Agenda)",
+          "source_url": "https://grandjunctionco.portal.civicclerk.com/event/3816/files"
+        },
         {
           "meeting_date": "2026-11-23",
           "doc_type": "agenda",
@@ -1139,18 +1178,6 @@
           "doc_type": "agenda",
           "title": "City Council 2026 - November 16 - Special Meeting Executive Session (Agenda)",
           "source_url": "https://grandjunctionco.portal.civicclerk.com/event/3995/files"
-        },
-        {
-          "meeting_date": "2026-11-16",
-          "doc_type": "agenda",
-          "title": "City Council - 2026 - November 16 - Workshop (Agenda)",
-          "source_url": "https://grandjunctionco.portal.civicclerk.com/event/3815/files"
-        },
-        {
-          "meeting_date": "2026-11-05",
-          "doc_type": "agenda",
-          "title": "City Council 2026 - November 5 - Special Meeting Executive Session (Agenda)",
-          "source_url": "https://grandjunctionco.portal.civicclerk.com/event/3991/files"
         }
       ],
       "representatives": [
@@ -1322,6 +1349,24 @@
       "upcoming_meetings": [],
       "recent_agendas_and_docs": [
         {
+          "meeting_date": "2026-12-01",
+          "doc_type": "agenda",
+          "title": "City Council Regular Session \u2014 Agenda",
+          "source_url": "https://longmont.primegov.com/Portal/Meeting?meetingTemplateId=19136"
+        },
+        {
+          "meeting_date": "2026-12-01",
+          "doc_type": "agenda",
+          "title": "City Council Regular Session \u2014 HTML Agenda",
+          "source_url": "https://longmont.primegov.com/Portal/Meeting?meetingTemplateId=19149"
+        },
+        {
+          "meeting_date": "2026-12-01",
+          "doc_type": "agenda",
+          "title": "City Council Executive Session \u2014 Agenda",
+          "source_url": "https://longmont.primegov.com/Portal/Meeting?meetingTemplateId=19143"
+        },
+        {
           "meeting_date": "2026-11-24",
           "doc_type": "agenda",
           "title": "City Council Meeting *CANCELLED** \u2014 Notice of Cancellation",
@@ -1332,24 +1377,6 @@
           "doc_type": "agenda",
           "title": "City Council Regular Session \u2014 Agenda",
           "source_url": "https://longmont.primegov.com/Portal/Meeting?meetingTemplateId=19093"
-        },
-        {
-          "meeting_date": "2026-11-17",
-          "doc_type": "agenda",
-          "title": "City Council Regular Session \u2014 HTML Agenda",
-          "source_url": "https://longmont.primegov.com/Portal/Meeting?meetingTemplateId=19092"
-        },
-        {
-          "meeting_date": "2026-11-10",
-          "doc_type": "agenda",
-          "title": "Special LHA Board of Commissioners Meeting \u2014 Agenda",
-          "source_url": "https://longmont.primegov.com/Portal/Meeting?meetingTemplateId=19066"
-        },
-        {
-          "meeting_date": "2026-11-10",
-          "doc_type": "agenda",
-          "title": "Special LHA Board of Commissioners Meeting \u2014 HTML Agenda",
-          "source_url": "https://longmont.primegov.com/Portal/Meeting?meetingTemplateId=19067"
         }
       ],
       "representatives": [
@@ -1552,6 +1579,12 @@
       "upcoming_meetings": [],
       "recent_agendas_and_docs": [
         {
+          "meeting_date": "2026-11-30",
+          "doc_type": "agenda",
+          "title": "City Council Work Session (Agenda)",
+          "source_url": "https://puebloco.portal.civicclerk.com/event/1661/files"
+        },
+        {
           "meeting_date": "2026-11-23",
           "doc_type": "agenda",
           "title": "City Council Meeting (Agenda)",
@@ -1574,12 +1607,6 @@
           "doc_type": "minutes",
           "title": "City Council Meeting (Minutes)",
           "source_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
-        },
-        {
-          "meeting_date": "2026-11-02",
-          "doc_type": "agenda",
-          "title": "City Council Work Session (Agenda)",
-          "source_url": "https://puebloco.portal.civicclerk.com/event/1657/files"
         }
       ],
       "representatives": [
@@ -1670,6 +1697,12 @@
       "upcoming_meetings": [],
       "recent_agendas_and_docs": [
         {
+          "meeting_date": "2026-12-01",
+          "doc_type": "agenda",
+          "title": "12/1/26 Council Meeting \u2014 HTML Agenda",
+          "source_url": "https://thorntonco.primegov.com/Portal/Meeting?meetingTemplateId=21649"
+        },
+        {
           "meeting_date": "2026-11-10",
           "doc_type": "agenda",
           "title": "11/10/26 Council Meeting \u2014 HTML Agenda",
@@ -1692,12 +1725,6 @@
           "doc_type": "agenda",
           "title": "10/20/26 Special Council Meeting \u2014 HTML Agenda",
           "source_url": "https://thorntonco.primegov.com/Portal/Meeting?meetingTemplateId=21237"
-        },
-        {
-          "meeting_date": "2026-10-13",
-          "doc_type": "agenda",
-          "title": "10/13/26 Council Meeting \u2014 HTML Agenda",
-          "source_url": "https://thorntonco.primegov.com/Portal/Meeting?meetingTemplateId=20999"
         }
       ],
       "representatives": [
