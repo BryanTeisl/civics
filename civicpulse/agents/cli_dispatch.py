@@ -6,9 +6,11 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from civicpulse.agents.adapter_agent import make_adapter_job_handler
+from civicpulse.agents.briefing_agent import make_briefing_job_handler
 from civicpulse.agents.evaluator import evaluate_vote_extraction
 from civicpulse.agents.job_queue import init_agent_jobs_table, run_orchestrator
 from civicpulse.agents.local_runner import RunnerConfig
+from civicpulse.agents.roster_agent import make_roster_job_handler
 from civicpulse.agents.spatial_agent import make_spatial_job_handler
 from civicpulse.agents.vote_agent import make_vote_job_handler
 
@@ -30,14 +32,21 @@ def hydrate_job_payload(db_path: Path | str, job: Dict[str, Any]) -> Dict[str, A
     conn = sqlite3.connect(str(db_path))
     conn.row_factory = sqlite3.Row
     try:
+        j_cols = {r[1] for r in conn.execute("PRAGMA table_info(jurisdictions)").fetchall()}
+        sel_cols = ["name", "portal_url", "adapter_type"]
+        if "roster_url" in j_cols:
+            sel_cols.append("roster_url")
+
         jrow = conn.execute(
-            "SELECT name, portal_url, adapter_type FROM jurisdictions WHERE ocd_division_id = ?",
+            f"SELECT {', '.join(sel_cols)} FROM jurisdictions WHERE ocd_division_id = ?",
             (jid,),
         ).fetchone()
         if jrow:
             payload.setdefault("jurisdiction_name", jrow["name"])
             payload.setdefault("portal_url", jrow["portal_url"] or "")
             payload.setdefault("adapter_type", jrow["adapter_type"] or "")
+            if "roster_url" in jrow.keys() and jrow["roster_url"]:
+                payload.setdefault("roster_url", jrow["roster_url"])
 
         if jtype == "agent_adapter":
             payload.setdefault("landing_url", payload.get("portal_url", ""))
@@ -74,6 +83,40 @@ def hydrate_job_payload(db_path: Path | str, job: Dict[str, Any]) -> Dict[str, A
                     payload["doc_id"] = doc["doc_id"]
                     payload["title"] = doc["title"] or ""
                     payload["raw_text"] = doc["raw_text"] or ""
+
+        elif jtype == "agent_roster":
+            if not payload.get("existing_entities"):
+                ents = conn.execute(
+                    "SELECT ocd_person_id, name, role, district, email, phone, website_url, active FROM entities WHERE jurisdiction_id = ?",
+                    (jid,),
+                ).fetchall()
+                payload["existing_entities"] = [dict(e) for e in ents]
+            if not payload.get("source_text") and not payload.get("roster_url"):
+                doc = conn.execute(
+                    """
+                    SELECT raw_text FROM documents
+                    WHERE jurisdiction_id = ? AND LENGTH(COALESCE(raw_text, '')) >= 100
+                    ORDER BY meeting_date DESC, doc_id DESC
+                    LIMIT 1
+                    """,
+                    (jid,),
+                ).fetchone()
+                if doc:
+                    payload["source_text"] = doc["raw_text"] or ""
+
+        elif jtype == "agent_briefing":
+            if not payload.get("historical_events"):
+                evs = conn.execute(
+                    """
+                    SELECT event_id, meeting_date, title, outcome, topic
+                    FROM events
+                    WHERE jurisdiction_id = ?
+                    ORDER BY meeting_date DESC
+                    LIMIT 30
+                    """,
+                    (jid,),
+                ).fetchall()
+                payload["historical_events"] = [dict(e) for e in evs]
     finally:
         conn.close()
 
@@ -160,9 +203,11 @@ def run_agent_cli(
 
     cfg = RunnerConfig.from_env(profile)
     raw_handlers = {
+        "agent_roster": make_roster_job_handler(db_path=db_path, dry_run=False, config=cfg),
         "agent_spatial": make_spatial_job_handler(public_dir=public_dir, dry_run=False, config=cfg),
         "agent_adapter": make_adapter_job_handler(dry_run=False, config=cfg),
         "agent_votes": make_vote_job_handler(config=cfg),
+        "agent_briefing": make_briefing_job_handler(out_dir=public_dir / "data" / "briefings", dry_run=False, config=cfg),
     }
     all_handlers = {k: _wrap_with_hydration(db_path, fn) for k, fn in raw_handlers.items()}
 
