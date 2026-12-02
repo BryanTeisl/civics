@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01 01:35:12 UTC",
+  "generated_at": "2026-12-02 20:31:33 UTC",
   "guides": {
     "ocd-division/country:us/state:co/place:arvada": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -172,7 +172,7 @@
         {
           "name": "Crystal Murillo",
           "role": "Council Member",
-          "district": "Ward I",
+          "district": "Ward 1",
           "email": null,
           "phone": null,
           "website_url": null
@@ -180,7 +180,7 @@
         {
           "name": "Steve Sundberg",
           "role": "Council Member",
-          "district": "Ward II",
+          "district": "Ward 2",
           "email": null,
           "phone": null,
           "website_url": null
@@ -188,7 +188,7 @@
         {
           "name": "Ruben Medina",
           "role": "Council Member",
-          "district": "Ward III",
+          "district": "Ward 3",
           "email": null,
           "phone": null,
           "website_url": null
@@ -196,7 +196,7 @@
         {
           "name": "Stephanie Hancock",
           "role": "Council Member",
-          "district": "Ward IV",
+          "district": "Ward 4",
           "email": null,
           "phone": null,
           "website_url": null
@@ -204,7 +204,7 @@
         {
           "name": "Angela Lawson",
           "role": "Council Member",
-          "district": "Ward V",
+          "district": "Ward 5",
           "email": null,
           "phone": null,
           "website_url": null
@@ -212,7 +212,7 @@
         {
           "name": "Fran\u00e7oise Bergan",
           "role": "Council Member",
-          "district": "Ward VI",
+          "district": "Ward 6",
           "email": null,
           "phone": null,
           "website_url": null

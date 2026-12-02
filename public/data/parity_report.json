@@ -570,12 +570,12 @@
       "actionable_gaps": []
     }
   ],
-  "dual_layer_generated_at": "2026-12-02T20:29:05Z",
+  "dual_layer_generated_at": "2026-12-02T20:31:34Z",
   "dual_layer_summary": {
     "total_active": 18,
-    "internal_gate_passed": 17,
-    "quarantined_count": 1,
-    "open_gap_tickets": 14
+    "internal_gate_passed": 18,
+    "quarantined_count": 0,
+    "open_gap_tickets": 13
   },
   "dual_layer": {
     "ocd-division/country:us/state:co/place:arvada": {
@@ -642,16 +642,14 @@
       "name": "Aurora City Council",
       "shard_file": "country_us__state_co__place_aurora.json",
       "internal_gate": {
-        "passed": false,
-        "critical_failed": [
-          "spatial_boundaries"
-        ],
+        "passed": true,
+        "critical_failed": [],
         "components": {
           "spatial_boundaries": {
-            "status": "fail",
-            "severity": "critical",
-            "recommended_agent": "spatial",
-            "detail": "GeoJSON district key mismatch for SQLite districts: ['i', 'ii', 'iii', 'iv', 'v', 'vi']"
+            "status": "pass",
+            "severity": "info",
+            "recommended_agent": null,
+            "detail": "6 verified district polygons."
           },
           "elected_roster": {
             "status": "pass",
@@ -687,7 +685,7 @@
       },
       "public_coverage": {
         "roster_badge": "Verified Official Roster",
-        "district_badge": "Citywide Lookup Only",
+        "district_badge": "Exact District Lookup",
         "votes_badge": "Ingestion Pending",
         "last_synced": "2026-11-28",
         "intake_payload": {

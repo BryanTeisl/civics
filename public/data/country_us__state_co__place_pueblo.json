@@ -9,12 +9,7 @@
     "parent_division_id": null,
     "status": "active",
     "docs_since": "2026-08-17",
-    "last_updated": "2026-12-01 01:35:12 UTC",
-    "as_of_date": "2026-11-09",
-    "stale_days": 22,
-    "is_stale": true,
-    "formula_version": "2.0.0",
-    "health_status": "healthy",
+    "last_updated": "2026-12-02 20:31:32 UTC",
     "parity": {
       "status": "at_parity",
       "parity_pct": 100,
@@ -293,26 +288,7 @@
       "attendance_count": 6,
       "attendance_rate": 67,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "6-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 38.3,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 13.3,
-        "votes_cast": 6,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (6-0, +0.0 split pts) | Full-body turnout 6/9 (+13.3 pts) = 38.3/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_c3e3340a77fef6",
@@ -330,32 +306,13 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 7,
-      "impact_score": 40.6,
+      "impact_score": 15.0,
       "source_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes",
       "roster_size": 9,
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "7-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 40.6,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (7-0, +0.0 split pts) | Full-body turnout 7/9 (+15.6 pts) = 40.6/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_bfa8246b0de713",
@@ -379,26 +336,7 @@
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Tally Only",
-      "tally": "5-2",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 63.5,
-        "legal_weight": 25.0,
-        "contestedness": 22.9,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Split vote (5-2, +22.9 split pts) | Full-body turnout 7/9 (+15.6 pts) = 63.5/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_8897285c0606a7",
@@ -422,26 +360,7 @@
       "attendance_count": 6,
       "attendance_rate": 67,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "6-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 38.3,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 13.3,
-        "votes_cast": 6,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (6-0, +0.0 split pts) | Full-body turnout 6/9 (+13.3 pts) = 38.3/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_63fb32a579fce7",
@@ -465,26 +384,7 @@
       "attendance_count": 6,
       "attendance_rate": 67,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "6-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 38.3,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 13.3,
-        "votes_cast": 6,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (6-0, +0.0 split pts) | Full-body turnout 6/9 (+13.3 pts) = 38.3/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_4d7951f94590ef",
@@ -508,26 +408,7 @@
       "attendance_count": 6,
       "attendance_rate": 67,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "6-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 48.3,
-        "legal_weight": 35.0,
-        "contestedness": 0.0,
-        "turnout": 13.3,
-        "votes_cast": 6,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (6-0, +0.0 split pts) | Full-body turnout 6/9 (+13.3 pts) = 48.3/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_4241ea8fa9360c",
@@ -551,26 +432,7 @@
       "attendance_count": 6,
       "attendance_rate": 67,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "6-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 48.3,
-        "legal_weight": 35.0,
-        "contestedness": 0.0,
-        "turnout": 13.3,
-        "votes_cast": 6,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (6-0, +0.0 split pts) | Full-body turnout 6/9 (+13.3 pts) = 48.3/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_3393babbf565c3",
@@ -594,26 +456,7 @@
       "attendance_count": 6,
       "attendance_rate": 67,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "6-0",
-      "body_type": "committee",
-      "impact_breakdown": {
-        "score": 35.0,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 10.0,
-        "votes_cast": 6,
-        "expected_body_size": 6,
-        "body_type": "committee",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (6-0, +0.0 split pts) | Committee turnout 6/6 (+10.0 pts, committee cap 10) = 35/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_05688144c18e0a",
@@ -637,26 +480,7 @@
       "attendance_count": 6,
       "attendance_rate": 67,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "6-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 48.3,
-        "legal_weight": 35.0,
-        "contestedness": 0.0,
-        "turnout": 13.3,
-        "votes_cast": 6,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (6-0, +0.0 split pts) | Full-body turnout 6/9 (+13.3 pts) = 48.3/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_d57bb16489f6f8",
@@ -680,26 +504,7 @@
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "7-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 40.6,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (7-0, +0.0 split pts) | Full-body turnout 7/9 (+15.6 pts) = 40.6/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_cd8169654a5467",
@@ -723,26 +528,7 @@
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "7-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 40.6,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (7-0, +0.0 split pts) | Full-body turnout 7/9 (+15.6 pts) = 40.6/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_c96dab81e3a44d",
@@ -766,26 +552,7 @@
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "7-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 35.6,
-        "legal_weight": 20.0,
-        "contestedness": 0.0,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (7-0, +0.0 split pts) | Full-body turnout 7/9 (+15.6 pts) = 35.6/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_bca2a76d88c3f8",
@@ -809,26 +576,7 @@
       "attendance_count": 0,
       "attendance_rate": 0,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Recorded",
-      "passage_method": "Unknown",
-      "tally": "",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 40.0,
-        "legal_weight": 40.0,
-        "contestedness": 0.0,
-        "turnout": 0.0,
-        "votes_cast": 0,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 40 pts (public_hearing) | No roll-call split recorded (+0 pts) | Turnout unavailable (+0.0 pts) = 40/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_abeadaf151076c",
@@ -852,26 +600,7 @@
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "7-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 40.6,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (7-0, +0.0 split pts) | Full-body turnout 7/9 (+15.6 pts) = 40.6/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_7de33dcea5bd47",
@@ -895,26 +624,7 @@
       "attendance_count": 0,
       "attendance_rate": 0,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Recorded",
-      "passage_method": "Unknown",
-      "tally": "",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 35.0,
-        "legal_weight": 35.0,
-        "contestedness": 0.0,
-        "turnout": 0.0,
-        "votes_cast": 0,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | No roll-call split recorded (+0 pts) | Turnout unavailable (+0.0 pts) = 35/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_7acc90a4960fd6",
@@ -938,26 +648,7 @@
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "7-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 40.6,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (7-0, +0.0 split pts) | Full-body turnout 7/9 (+15.6 pts) = 40.6/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_09327614bd3d38",
@@ -981,26 +672,7 @@
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "7-0",
-      "body_type": "committee",
-      "impact_breakdown": {
-        "score": 35.0,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 10.0,
-        "votes_cast": 7,
-        "expected_body_size": 7,
-        "body_type": "committee",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (7-0, +0.0 split pts) | Committee turnout 7/7 (+10.0 pts, committee cap 10) = 35/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_0601ea7fdc9029",
@@ -1024,26 +696,7 @@
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "7-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 40.6,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (7-0, +0.0 split pts) | Full-body turnout 7/9 (+15.6 pts) = 40.6/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_fbd46ae0f73d31",
@@ -1067,26 +720,7 @@
       "attendance_count": 6,
       "attendance_rate": 67,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "6-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 38.3,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 13.3,
-        "votes_cast": 6,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (6-0, +0.0 split pts) | Full-body turnout 6/9 (+13.3 pts) = 38.3/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_f5ff6a1ef17cf6",
@@ -1110,26 +744,7 @@
       "attendance_count": 6,
       "attendance_rate": 67,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "6-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 38.3,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 13.3,
-        "votes_cast": 6,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (6-0, +0.0 split pts) | Full-body turnout 6/9 (+13.3 pts) = 38.3/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_ea36b33e402ce3",
@@ -1153,26 +768,7 @@
       "attendance_count": 6,
       "attendance_rate": 67,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "6-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 38.3,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 13.3,
-        "votes_cast": 6,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (6-0, +0.0 split pts) | Full-body turnout 6/9 (+13.3 pts) = 38.3/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_d852da32c15e51",
@@ -1196,26 +792,7 @@
       "attendance_count": 6,
       "attendance_rate": 67,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "6-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 38.3,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 13.3,
-        "votes_cast": 6,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (6-0, +0.0 split pts) | Full-body turnout 6/9 (+13.3 pts) = 38.3/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_74fc281b24f4d2",
@@ -1239,26 +816,7 @@
       "attendance_count": 6,
       "attendance_rate": 67,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "6-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 38.3,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 13.3,
-        "votes_cast": 6,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (6-0, +0.0 split pts) | Full-body turnout 6/9 (+13.3 pts) = 38.3/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_0605d0e254d35a",
@@ -1282,26 +840,7 @@
       "attendance_count": 6,
       "attendance_rate": 67,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "6-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 38.3,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 13.3,
-        "votes_cast": 6,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (6-0, +0.0 split pts) | Full-body turnout 6/9 (+13.3 pts) = 38.3/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_f6422cdb127a51",
@@ -1325,26 +864,7 @@
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "7-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 40.6,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (7-0, +0.0 split pts) | Full-body turnout 7/9 (+15.6 pts) = 40.6/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_f1e5001bb3ef33",
@@ -1368,26 +888,7 @@
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "7-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 35.6,
-        "legal_weight": 20.0,
-        "contestedness": 0.0,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (7-0, +0.0 split pts) | Full-body turnout 7/9 (+15.6 pts) = 35.6/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_c37fddea954b9f",
@@ -1411,26 +912,7 @@
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "7-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 40.6,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (7-0, +0.0 split pts) | Full-body turnout 7/9 (+15.6 pts) = 40.6/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_a678bbb8c3a15d",
@@ -1454,26 +936,7 @@
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "7-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 35.6,
-        "legal_weight": 20.0,
-        "contestedness": 0.0,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (7-0, +0.0 split pts) | Full-body turnout 7/9 (+15.6 pts) = 35.6/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_48bb4265a30494",
@@ -1497,26 +960,7 @@
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "7-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 40.6,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (7-0, +0.0 split pts) | Full-body turnout 7/9 (+15.6 pts) = 40.6/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_3c506363dff2fa",
@@ -1540,26 +984,7 @@
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "7-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 40.6,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (7-0, +0.0 split pts) | Full-body turnout 7/9 (+15.6 pts) = 40.6/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_060f4d5de1e33b",
@@ -1583,26 +1008,7 @@
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "7-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 40.6,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (7-0, +0.0 split pts) | Full-body turnout 7/9 (+15.6 pts) = 40.6/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_01361e99eb7eb3",
@@ -1626,26 +1032,7 @@
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "7-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 50.6,
-        "legal_weight": 35.0,
-        "contestedness": 0.0,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (7-0, +0.0 split pts) | Full-body turnout 7/9 (+15.6 pts) = 50.6/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_e39a9839d2e1f7",
@@ -1669,26 +1056,7 @@
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Tally Only",
-      "tally": "6-1",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 52.0,
-        "legal_weight": 25.0,
-        "contestedness": 11.4,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Split vote (6-1, +11.4 split pts) | Full-body turnout 7/9 (+15.6 pts) = 52/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_b48403bfef3f6e",
@@ -1712,26 +1080,7 @@
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Tally Only",
-      "tally": "6-1",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 52.0,
-        "legal_weight": 25.0,
-        "contestedness": 11.4,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Split vote (6-1, +11.4 split pts) | Full-body turnout 7/9 (+15.6 pts) = 52/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_b3f2ab38a20696",
@@ -1755,26 +1104,7 @@
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Tally Only",
-      "tally": "6-1",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 52.0,
-        "legal_weight": 25.0,
-        "contestedness": 11.4,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Split vote (6-1, +11.4 split pts) | Full-body turnout 7/9 (+15.6 pts) = 52/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_a7a833bbeaa339",
@@ -1798,26 +1128,7 @@
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Tally Only",
-      "tally": "6-1",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 52.0,
-        "legal_weight": 25.0,
-        "contestedness": 11.4,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Split vote (6-1, +11.4 split pts) | Full-body turnout 7/9 (+15.6 pts) = 52/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_998f56fa219eee",
@@ -1835,32 +1146,13 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 5,
-      "impact_score": 47.0,
+      "impact_score": 15.0,
       "source_url": "https://puebloco.portal.civicclerk.com/event/1688/files#minutes",
       "roster_size": 9,
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Tally Only",
-      "tally": "6-1",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 47.0,
-        "legal_weight": 20.0,
-        "contestedness": 11.4,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (motion) | Split vote (6-1, +11.4 split pts) | Full-body turnout 7/9 (+15.6 pts) = 47/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_7990268d2d788a",
@@ -1878,32 +1170,13 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 7,
-      "impact_score": 35.6,
+      "impact_score": 15.0,
       "source_url": "https://puebloco.portal.civicclerk.com/event/1688/files#minutes",
       "roster_size": 9,
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "7-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 35.6,
-        "legal_weight": 20.0,
-        "contestedness": 0.0,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (7-0, +0.0 split pts) | Full-body turnout 7/9 (+15.6 pts) = 35.6/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_63e6700100844c",
@@ -1927,26 +1200,7 @@
       "attendance_count": 1,
       "attendance_rate": 11,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": true,
-      "outcome_status": "Tabled",
-      "passage_method": "Tally Only",
-      "tally": "0-1",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 27.2,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 2.2,
-        "votes_cast": 1,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (0-1, +0.0 split pts) | Full-body turnout 1/9 (+2.2 pts) = 27.2/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_62b9fcd9bcb77a",
@@ -1970,26 +1224,7 @@
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Tally Only",
-      "tally": "6-1",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 52.0,
-        "legal_weight": 25.0,
-        "contestedness": 11.4,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Split vote (6-1, +11.4 split pts) | Full-body turnout 7/9 (+15.6 pts) = 52/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_4958ec7a753d70",
@@ -2013,26 +1248,7 @@
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Tally Only",
-      "tally": "6-1",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 52.0,
-        "legal_weight": 25.0,
-        "contestedness": 11.4,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Split vote (6-1, +11.4 split pts) | Full-body turnout 7/9 (+15.6 pts) = 52/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_3f25bbbecf0015",
@@ -2056,26 +1272,7 @@
       "attendance_count": 7,
       "attendance_rate": 78,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Tally Only",
-      "tally": "6-1",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 52.0,
-        "legal_weight": 25.0,
-        "contestedness": 11.4,
-        "turnout": 15.6,
-        "votes_cast": 7,
-        "expected_body_size": 9,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Split vote (6-1, +11.4 split pts) | Full-body turnout 7/9 (+15.6 pts) = 52/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     }
   ]
 }

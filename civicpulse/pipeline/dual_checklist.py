@@ -53,14 +53,21 @@ def _in_colorado_bbox(geom: Dict[str, Any]) -> bool:
     return saw_pt
 
 
+_ROMAN_TO_ARABIC = {
+    "i": "1", "ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6",
+    "vii": "7", "viii": "8", "ix": "9", "x": "10", "xi": "11", "xii": "12",
+}
+
+
 def _norm_district_label(val: Optional[str]) -> str:
     s = (val or "").strip().lower()
     if not s:
         return ""
     for prefix in ("ward ", "district ", "dist ", "council district "):
         if s.startswith(prefix):
-            return s[len(prefix):].strip()
-    return s
+            s = s[len(prefix):].strip()
+            break
+    return _ROMAN_TO_ARABIC.get(s, s)
 
 
 def _load_json_safe(path: Path) -> Any:

@@ -9,12 +9,7 @@
     "parent_division_id": null,
     "status": "active",
     "docs_since": "2026-03-10",
-    "last_updated": "2026-12-01 01:35:12 UTC",
-    "as_of_date": "2026-10-27",
-    "stale_days": 35,
-    "is_stale": true,
-    "formula_version": "2.0.0",
-    "health_status": "healthy",
+    "last_updated": "2026-12-02 20:31:32 UTC",
     "parity": {
       "status": "at_parity",
       "parity_pct": 100,
@@ -729,7 +724,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 40.0,
+      "impact_score": 33.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=3115ba87-f755-46ca-bd0f-03194144d5f8&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 8,
@@ -756,26 +751,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 40.0,
-        "legal_weight": 20.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 8,
-        "expected_body_size": 8,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 40/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_fcfef0e39ee64a",
@@ -793,7 +769,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 40.0,
+      "impact_score": 33.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=3115ba87-f755-46ca-bd0f-03194144d5f8&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 8,
@@ -820,26 +796,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 40.0,
-        "legal_weight": 20.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 8,
-        "expected_body_size": 8,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 40/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_cf02ecc19e4726",
@@ -857,7 +814,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 32.0,
+      "impact_score": 25.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=3115ba87-f755-46ca-bd0f-03194144d5f8&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 8,
@@ -884,26 +841,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 32.0,
-        "legal_weight": 12.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 8,
-        "expected_body_size": 8,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 12 pts (consent) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 32/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_2c4ccaad1daaef",
@@ -921,7 +859,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 40.0,
+      "impact_score": 33.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=3115ba87-f755-46ca-bd0f-03194144d5f8&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 8,
@@ -948,26 +886,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 40.0,
-        "legal_weight": 20.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 8,
-        "expected_body_size": 8,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 40/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_0a832e4af84ee9",
@@ -985,7 +904,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 45.0,
+      "impact_score": 38.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=3115ba87-f755-46ca-bd0f-03194144d5f8&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 8,
@@ -1012,26 +931,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 45.0,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 8,
-        "expected_body_size": 8,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_d88a287e238f36",
@@ -1049,32 +949,13 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 60.0,
+      "impact_score": 53.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=af74d90d-3e89-42c4-93b7-0bfb8613150f&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 8,
       "attendance_rate": 267,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "8-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 60.0,
-        "legal_weight": 40.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 8,
-        "expected_body_size": 8,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 40 pts (budget) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 60/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_4eb77f18ea243d",
@@ -1092,7 +973,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 55.0,
+      "impact_score": 48.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=af74d90d-3e89-42c4-93b7-0bfb8613150f&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 8,
@@ -1109,26 +990,7 @@
           "rationale_summary": "Commissioner Marta Loachamin seconded Commissioner Ashley Stolzmann's motion to approve the application.",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 55.0,
-        "legal_weight": 35.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 8,
-        "expected_body_size": 8,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 55/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_45c360a8ec9f45",
@@ -1146,32 +1008,13 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 60.0,
+      "impact_score": 53.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=af74d90d-3e89-42c4-93b7-0bfb8613150f&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 8,
       "attendance_rate": 267,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "8-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 60.0,
-        "legal_weight": 40.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 8,
-        "expected_body_size": 8,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 40 pts (budget) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 60/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_3a7a3a62bee984",
@@ -1189,32 +1032,13 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 45.0,
+      "impact_score": 15.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=af74d90d-3e89-42c4-93b7-0bfb8613150f&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 8,
       "attendance_rate": 267,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "8-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 45.0,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 8,
-        "expected_body_size": 8,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_6585b6bcf11cf7",
@@ -1232,7 +1056,7 @@
       "abstain_count": 0,
       "absent_count": 1,
       "vote_margin": 4,
-      "impact_score": 45.0,
+      "impact_score": 31.7,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=886eddc2-dc4c-4a79-96de-0fdd125c536d&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 4,
@@ -1259,26 +1083,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "4-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 45.0,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 4,
-        "expected_body_size": 4,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (4-0, +0.0 split pts) | Full-body turnout 4/4 (+20.0 pts) = 45/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_fab734596279ca",
@@ -1296,7 +1101,7 @@
       "abstain_count": 0,
       "absent_count": 1,
       "vote_margin": 8,
-      "impact_score": 55.0,
+      "impact_score": 48.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=ca3b3a48-4e08-4cf7-877b-245c55c25e93&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 8,
@@ -1313,26 +1118,7 @@
           "rationale_summary": "Voted in favor of accepting the housing authority's annual plan.",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 55.0,
-        "legal_weight": 35.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 8,
-        "expected_body_size": 8,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 55/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_f5a87c2aa30b7b",
@@ -1350,7 +1136,7 @@
       "abstain_count": 0,
       "absent_count": 1,
       "vote_margin": 8,
-      "impact_score": 45.0,
+      "impact_score": 15.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=ca3b3a48-4e08-4cf7-877b-245c55c25e93&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 8,
@@ -1367,26 +1153,7 @@
           "rationale_summary": "Voted in favor of calling the meeting to order.",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 45.0,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 8,
-        "expected_body_size": 8,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_8b33e9c011453f",
@@ -1404,7 +1171,7 @@
       "abstain_count": 0,
       "absent_count": 1,
       "vote_margin": 8,
-      "impact_score": 55.0,
+      "impact_score": 48.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=ca3b3a48-4e08-4cf7-877b-245c55c25e93&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 8,
@@ -1421,26 +1188,7 @@
           "rationale_summary": "Voted in favor of approving the housing authority's Moving to Work Supplement.",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 55.0,
-        "legal_weight": 35.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 8,
-        "expected_body_size": 8,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 55/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_361a4ded7da310",
@@ -1458,7 +1206,7 @@
       "abstain_count": 0,
       "absent_count": 1,
       "vote_margin": 8,
-      "impact_score": 45.0,
+      "impact_score": 38.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=ca3b3a48-4e08-4cf7-877b-245c55c25e93&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 8,
@@ -1475,26 +1223,7 @@
           "rationale_summary": "Voted in favor of allowing public comment sessions.",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 45.0,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 8,
-        "expected_body_size": 8,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_cae2728c3f69c0",
@@ -1512,7 +1241,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 1,
-      "impact_score": 58.7,
+      "impact_score": 43.7,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=dad4b6e2-2827-4e5e-9d59-1510780c28cf&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 3,
@@ -1539,26 +1268,7 @@
           "rationale_summary": "Support for the agenda items as a whole.",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "2-1",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 58.7,
-        "legal_weight": 12.0,
-        "contestedness": 26.7,
-        "turnout": 20.0,
-        "votes_cast": 3,
-        "expected_body_size": 3,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 12 pts (consent) | Split vote (2-1, +26.7 split pts) | Full-body turnout 3/3 (+20.0 pts) = 58.7/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_c6d3611484b735",
@@ -1576,7 +1286,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 32.0,
+      "impact_score": 25.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=963799cf-3e1b-4a5f-a62a-14345885cab3&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 8,
@@ -1603,26 +1313,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 32.0,
-        "legal_weight": 12.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 8,
-        "expected_body_size": 8,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 12 pts (consent) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 32/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_8e413eb5780ae2",
@@ -1640,7 +1331,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 45.0,
+      "impact_score": 38.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=963799cf-3e1b-4a5f-a62a-14345885cab3&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 8,
@@ -1667,26 +1358,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 45.0,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 8,
-        "expected_body_size": 8,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_39cfac0f4d3cca",
@@ -1704,7 +1376,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 60.0,
+      "impact_score": 53.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=963799cf-3e1b-4a5f-a62a-14345885cab3&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 8,
@@ -1731,26 +1403,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 60.0,
-        "legal_weight": 40.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 8,
-        "expected_body_size": 8,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 40 pts (budget) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 60/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_2bc81e4963df34",
@@ -1768,7 +1421,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 55.0,
+      "impact_score": 48.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=963799cf-3e1b-4a5f-a62a-14345885cab3&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 8,
@@ -1795,26 +1448,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 55.0,
-        "legal_weight": 35.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 8,
-        "expected_body_size": 8,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 55/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_01cc028e810631",
@@ -1832,7 +1466,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 45.0,
+      "impact_score": 38.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=963799cf-3e1b-4a5f-a62a-14345885cab3&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 8,
@@ -1859,26 +1493,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 45.0,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 8,
-        "expected_body_size": 8,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_d897a6e346a321",
@@ -1896,7 +1511,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 1,
-      "impact_score": 71.7,
+      "impact_score": 56.7,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=e227e2dc-a7c9-46ea-b509-20cc75c5630d&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 3,
@@ -1923,26 +1538,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "2-1",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 71.7,
-        "legal_weight": 25.0,
-        "contestedness": 26.7,
-        "turnout": 20.0,
-        "votes_cast": 3,
-        "expected_body_size": 3,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Split vote (2-1, +26.7 split pts) | Full-body turnout 3/3 (+20.0 pts) = 71.7/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_a623ec80943197",
@@ -1960,7 +1556,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 1,
-      "impact_score": 71.7,
+      "impact_score": 56.7,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=70b42720-3441-4b65-bad6-0d287b5d89f3&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 3,
@@ -1987,26 +1583,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "2-1",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 71.7,
-        "legal_weight": 25.0,
-        "contestedness": 26.7,
-        "turnout": 20.0,
-        "votes_cast": 3,
-        "expected_body_size": 3,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Split vote (2-1, +26.7 split pts) | Full-body turnout 3/3 (+20.0 pts) = 71.7/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_5bf404f86bf570",
@@ -2024,7 +1601,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 5,
-      "impact_score": 45.0,
+      "impact_score": 33.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=70b42720-3441-4b65-bad6-0d287b5d89f3&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 5,
@@ -2041,26 +1618,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "5-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 45.0,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 5,
-        "expected_body_size": 5,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 5/5 (+20.0 pts) = 45/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_81755e16b0a016",
@@ -2078,32 +1636,13 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 5,
-      "impact_score": 45.0,
+      "impact_score": 33.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=ac7a2d51-9dc2-4137-a7e8-0847f5615144&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 5,
       "attendance_rate": 167,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "5-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 45.0,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 5,
-        "expected_body_size": 5,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 5/5 (+20.0 pts) = 45/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_7ef7114f716675",
@@ -2121,32 +1660,13 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 6,
-      "impact_score": 55.0,
+      "impact_score": 45.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=ac7a2d51-9dc2-4137-a7e8-0847f5615144&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 6,
       "attendance_rate": 200,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "6-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 55.0,
-        "legal_weight": 35.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 6,
-        "expected_body_size": 6,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (6-0, +0.0 split pts) | Full-body turnout 6/6 (+20.0 pts) = 55/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_f9dc6b266b70a2",
@@ -2164,7 +1684,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 60.0,
+      "impact_score": 53.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=9b85d7cf-d678-4c3e-b1a0-3238a522f4a4&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 8,
@@ -2191,26 +1711,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 60.0,
-        "legal_weight": 40.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 8,
-        "expected_body_size": 8,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 40 pts (budget) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 60/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_71e2bd5cc43406",
@@ -2234,26 +1735,7 @@
       "attendance_count": 0,
       "attendance_rate": 0,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": true,
-      "outcome_status": "Recorded",
-      "passage_method": "Unknown",
-      "tally": "",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 20.0,
-        "legal_weight": 20.0,
-        "contestedness": 0.0,
-        "turnout": 0.0,
-        "votes_cast": 0,
-        "expected_body_size": 3,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (public_meeting) | No roll-call split recorded (+0 pts) | Turnout unavailable (+0.0 pts) = 20/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_fa99baf8ec6aef",
@@ -2271,7 +1753,7 @@
       "abstain_count": 0,
       "absent_count": 1,
       "vote_margin": 8,
-      "impact_score": 55.0,
+      "impact_score": 48.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=5a29a171-0a96-4e39-89b1-028eaa80d321&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 8,
@@ -2298,26 +1780,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 55.0,
-        "legal_weight": 35.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 8,
-        "expected_body_size": 8,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 55/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_c4304fff64c011",
@@ -2335,32 +1798,13 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 45.0,
+      "impact_score": 38.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=5a29a171-0a96-4e39-89b1-028eaa80d321&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 8,
       "attendance_rate": 267,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "8-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 45.0,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 8,
-        "expected_body_size": 8,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_a007baa579dc76",
@@ -2378,7 +1822,7 @@
       "abstain_count": 0,
       "absent_count": 1,
       "vote_margin": 8,
-      "impact_score": 55.0,
+      "impact_score": 48.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=5a29a171-0a96-4e39-89b1-028eaa80d321&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 8,
@@ -2405,26 +1849,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 55.0,
-        "legal_weight": 35.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 8,
-        "expected_body_size": 8,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 55/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_2b094bcea2cfbb",
@@ -2442,32 +1867,13 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 45.0,
+      "impact_score": 15.0,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=5a29a171-0a96-4e39-89b1-028eaa80d321&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 8,
       "attendance_rate": 267,
       "sponsors": [],
-      "votes": [],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Unanimous",
-      "tally": "8-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 45.0,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 8,
-        "expected_body_size": 8,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      "votes": []
     },
     {
       "event_id": "ev_06d104b1ef3fd5",
@@ -2485,7 +1891,7 @@
       "abstain_count": 0,
       "absent_count": 1,
       "vote_margin": 8,
-      "impact_score": 55.0,
+      "impact_score": 48.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=5a29a171-0a96-4e39-89b1-028eaa80d321&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 8,
@@ -2512,26 +1918,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 55.0,
-        "legal_weight": 35.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 8,
-        "expected_body_size": 8,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 55/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_d56baae5267dd2",
@@ -2549,7 +1936,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 4,
-      "impact_score": 45.0,
+      "impact_score": 31.7,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=be49b693-fab0-4f2d-98bb-1b8fc69bbde0&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 4,
@@ -2566,26 +1953,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "4-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 45.0,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 4,
-        "expected_body_size": 4,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (4-0, +0.0 split pts) | Full-body turnout 4/4 (+20.0 pts) = 45/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_93fb816dc2270f",
@@ -2603,7 +1971,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 5,
-      "impact_score": 45.0,
+      "impact_score": 33.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=be49b693-fab0-4f2d-98bb-1b8fc69bbde0&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 5,
@@ -2620,26 +1988,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "5-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 45.0,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 5,
-        "expected_body_size": 5,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 5/5 (+20.0 pts) = 45/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_8065af5454bcf7",
@@ -2657,7 +2006,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 4,
-      "impact_score": 45.0,
+      "impact_score": 31.7,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=be49b693-fab0-4f2d-98bb-1b8fc69bbde0&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 4,
@@ -2674,26 +2023,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "4-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 45.0,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 4,
-        "expected_body_size": 4,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (4-0, +0.0 split pts) | Full-body turnout 4/4 (+20.0 pts) = 45/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_5aa3c03c6fd757",
@@ -2711,7 +2041,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 5,
-      "impact_score": 40.0,
+      "impact_score": 28.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=be49b693-fab0-4f2d-98bb-1b8fc69bbde0&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 5,
@@ -2728,26 +2058,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "5-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 40.0,
-        "legal_weight": 20.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 5,
-        "expected_body_size": 5,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 5/5 (+20.0 pts) = 40/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_2ea2778a26a4ae",
@@ -2765,7 +2076,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 5,
-      "impact_score": 40.0,
+      "impact_score": 28.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=be49b693-fab0-4f2d-98bb-1b8fc69bbde0&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 5,
@@ -2782,26 +2093,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "5-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 40.0,
-        "legal_weight": 20.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 5,
-        "expected_body_size": 5,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 5/5 (+20.0 pts) = 40/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_1829f268a1057d",
@@ -2819,7 +2111,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 5,
-      "impact_score": 40.0,
+      "impact_score": 28.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=be49b693-fab0-4f2d-98bb-1b8fc69bbde0&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 5,
@@ -2836,26 +2128,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "5-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 40.0,
-        "legal_weight": 20.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 5,
-        "expected_body_size": 5,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 5/5 (+20.0 pts) = 40/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_0a3ae33e28c449",
@@ -2873,7 +2146,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 5,
-      "impact_score": 40.0,
+      "impact_score": 28.3,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=be49b693-fab0-4f2d-98bb-1b8fc69bbde0&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 5,
@@ -2890,26 +2163,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": false,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "5-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 40.0,
-        "legal_weight": 20.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 5,
-        "expected_body_size": 5,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 5/5 (+20.0 pts) = 40/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     },
     {
       "event_id": "ev_055623bb3d5b41",
@@ -2927,7 +2181,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 4,
-      "impact_score": 45.0,
+      "impact_score": 31.7,
       "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=be49b693-fab0-4f2d-98bb-1b8fc69bbde0&Agenda=PostMinutes&lang=English",
       "roster_size": 3,
       "attendance_count": 4,
@@ -2944,26 +2198,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "business_relevant": true,
-      "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "4-0",
-      "body_type": "full_body",
-      "impact_breakdown": {
-        "score": 45.0,
-        "legal_weight": 25.0,
-        "contestedness": 0.0,
-        "turnout": 20.0,
-        "votes_cast": 4,
-        "expected_body_size": 4,
-        "body_type": "full_body",
-        "formula_version": "2.0.0",
-        "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (4-0, +0.0 split pts) | Full-body turnout 4/4 (+20.0 pts) = 45/100 (Formula v2.0.0)"
-      },
-      "formula_version": "2.0.0",
-      "capture_method": "ai_minutes_pdf"
+      ]
     }
   ]
 }
