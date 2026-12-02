@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from civicpulse.agents.cli_dispatch import run_agent_cli
 from civicpulse.agents.scout import onboard_jurisdiction
 from civicpulse.config import SETTINGS
 from civicpulse.db import backup_database, init_db
@@ -176,6 +177,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_all.add_argument("--sync-rosters", action="store_true", help="Run quarterly cadence-gated roster sync")
     p_all.add_argument("--force-export", action="store_true", help="Always export even if no new docs/events were created")
 
+    p_agent = sub.add_parser("agent", help="Preview or execute component-scoped local Ollama agents.")
+    p_agent.add_argument(
+        "--component",
+        choices=["roster", "spatial", "adapter", "votes", "briefing", "all"],
+        default="all",
+    )
+    p_agent.add_argument("--only-gaps", action="store_true", help="Restrict to parity-flagged gap tickets")
+    p_agent.add_argument("--dry-run", action="store_true", help="Preview prioritized jobs without running Ollama")
+    p_agent.add_argument("--limit", type=int, default=5, help="Max jobs to inspect or execute")
+    p_agent.add_argument("--max-minutes", type=float, default=10.0, help="Compute time budget in minutes")
+    p_agent.add_argument("--profile", choices=["laptop", "desktop"], default=None)
+
     return parser
 
 
@@ -289,6 +302,18 @@ def main(argv: Optional[List[str]] = None) -> int:
         elif args.task == "backup":
             dest = backup_database(db_path=db_path)
             print(f"[BACKUP] {dest or 'Set ONEDRIVE_BACKUP_DIR to enable backups.'}")
+        return 0
+
+    if args.command == "agent":
+        run_agent_cli(
+            db_path=db_path,
+            component=args.component,
+            only_gaps=args.only_gaps,
+            dry_run=args.dry_run,
+            limit=args.limit,
+            max_minutes=args.max_minutes,
+            profile=args.profile,
+        )
         return 0
 
     if args.command == "run-all":
