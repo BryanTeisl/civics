@@ -190,7 +190,7 @@ def test_end_to_end_export_enhancements_and_schema_validation(tmp_path: Path):
         INSERT INTO entities VALUES ('p1', 'ocd-division/country:us/state:co/place:fort_collins', 'Emily Francis', 1);
         INSERT INTO documents VALUES (
             1, 'ocd-division/country:us/state:co/place:fort_collins',
-            '2026-12-01', 'agenda', 'Regular Council Meeting', 'https://example.gov/agenda'
+            date('now', '+14 days'), 'agenda', 'Regular Council Meeting', 'https://example.gov/agenda'
         );
         INSERT INTO events VALUES (
             'ev_1', 'ocd-division/country:us/state:co/place:fort_collins', 1,
