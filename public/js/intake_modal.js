@@ -92,5 +92,30 @@
       });
   }
 
+
+  // Automatically intercept GitHub issues/new links so residents never need a GitHub account
+  document.addEventListener("click", function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var link = e.target && e.target.closest ? e.target.closest('a[href*="github.com/BryanTeisl/civics/issues/new"]') : null;
+    if (!link) return;
+    e.preventDefault();
+    try {
+      var u = new URL(link.href);
+      var title = u.searchParams.get("title") || "";
+      var body = u.searchParams.get("body") || "";
+      var labels = (u.searchParams.get("labels") || "").toLowerCase();
+      var ocdMatch = body.match(/ocd-division\/[^\s`)]+/i);
+      var cleanName = title.replace(/^\[.*?\]\s*/, "").split(":")[0].trim() || "Selected Jurisdiction";
+      openModal({
+        requestType: labels.indexOf("data-fix") >= 0 ? "data_fix" : "jurisdiction_request",
+        jurisdictionId: ocdMatch ? ocdMatch[0] : cleanName.toLowerCase().replace(/[^a-z0-9]+/g, "_"),
+        jurisdictionName: cleanName,
+        component: labels.indexOf("data-fix") >= 0 ? "data_coverage" : "general",
+      });
+    } catch (_) {
+      openModal({ requestType: "jurisdiction_request", jurisdictionId: "unknown", jurisdictionName: "Jurisdiction" });
+    }
+  });
+
   window.CivicPulseIntake = { open: openModal, close: closeModal };
 })();

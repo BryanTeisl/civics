@@ -3,7 +3,7 @@
 import json
 import sqlite3
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from civicpulse.agents.adapter_agent import make_adapter_job_handler
 from civicpulse.agents.evaluator import evaluate_vote_extraction
@@ -19,6 +19,73 @@ COMPONENT_TO_JOB_TYPE = {
     "votes": "agent_votes",
     "briefing": "agent_briefing",
 }
+
+
+def hydrate_job_payload(db_path: Path | str, job: Dict[str, Any]) -> Dict[str, Any]:
+    """Enriches a queued agent_jobs row with live SQLite context before execution."""
+    payload = json.loads(job.get("payload_json") or "{}")
+    jid = job["jurisdiction_id"]
+    jtype = job["job_type"]
+
+    conn = sqlite3.connect(str(db_path))
+    conn.row_factory = sqlite3.Row
+    try:
+        jrow = conn.execute(
+            "SELECT name, portal_url, adapter_type FROM jurisdictions WHERE ocd_division_id = ?",
+            (jid,),
+        ).fetchone()
+        if jrow:
+            payload.setdefault("jurisdiction_name", jrow["name"])
+            payload.setdefault("portal_url", jrow["portal_url"] or "")
+            payload.setdefault("adapter_type", jrow["adapter_type"] or "")
+
+        if jtype == "agent_adapter":
+            payload.setdefault("landing_url", payload.get("portal_url", ""))
+
+        elif jtype == "agent_spatial":
+            if not payload.get("sqlite_districts"):
+                rows = conn.execute(
+                    "SELECT DISTINCT district FROM entities WHERE jurisdiction_id = ? AND active = 1 AND district IS NOT NULL",
+                    (jid,),
+                ).fetchall()
+                payload["sqlite_districts"] = [
+                    r["district"] for r in rows if r["district"] and "at-large" not in r["district"].lower()
+                ]
+
+        elif jtype == "agent_votes":
+            if not payload.get("active_entities"):
+                ents = conn.execute(
+                    "SELECT ocd_person_id, name, active FROM entities WHERE jurisdiction_id = ? AND active = 1",
+                    (jid,),
+                ).fetchall()
+                payload["active_entities"] = [dict(e) for e in ents]
+            if not payload.get("raw_text"):
+                doc = conn.execute(
+                    """
+                    SELECT doc_id, title, raw_text FROM documents
+                    WHERE jurisdiction_id = ? AND status = 'pending'
+                      AND LOWER(doc_type) = 'minutes' AND LENGTH(COALESCE(raw_text, '')) >= 200
+                    ORDER BY meeting_date DESC, doc_id DESC
+                    LIMIT 1
+                    """,
+                    (jid,),
+                ).fetchone()
+                if doc:
+                    payload["doc_id"] = doc["doc_id"]
+                    payload["title"] = doc["title"] or ""
+                    payload["raw_text"] = doc["raw_text"] or ""
+    finally:
+        conn.close()
+
+    hydrated = dict(job)
+    hydrated["payload_json"] = json.dumps(payload)
+    return hydrated
+
+
+def _wrap_with_hydration(db_path: Path | str, handler: Callable[[Dict[str, Any]], Tuple[bool, Dict[str, Any], str]]):
+    def _wrapped(job: Dict[str, Any]) -> Tuple[bool, Dict[str, Any], str]:
+        return handler(hydrate_job_payload(db_path, job))
+    return _wrapped
 
 
 def preview_agent_queue(
@@ -92,11 +159,12 @@ def run_agent_cli(
         return {"dry_run": True, "matched": len(planned), "jobs": planned}
 
     cfg = RunnerConfig.from_env(profile)
-    all_handlers = {
+    raw_handlers = {
         "agent_spatial": make_spatial_job_handler(public_dir=public_dir, dry_run=False, config=cfg),
         "agent_adapter": make_adapter_job_handler(dry_run=False, config=cfg),
         "agent_votes": make_vote_job_handler(config=cfg),
     }
+    all_handlers = {k: _wrap_with_hydration(db_path, fn) for k, fn in raw_handlers.items()}
 
     if component != "all":
         jt = COMPONENT_TO_JOB_TYPE[component]

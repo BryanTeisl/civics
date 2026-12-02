@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02 20:31:33 UTC",
+  "generated_at": "2026-12-02 21:48:19 UTC",
   "guides": {
     "ocd-division/country:us/state:co/place:arvada": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -420,34 +420,34 @@
       "upcoming_meetings": [],
       "recent_agendas_and_docs": [
         {
-          "meeting_date": "",
-          "doc_type": "agenda",
-          "title": "Calendar Guiding Principles",
-          "source_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/files/BT422U001D57/$file/Calendar%20Guiding%20Principles-Final%20(1).pdf"
+          "meeting_date": "2026-11-26",
+          "doc_type": "minutes",
+          "title": "DAC Minutes - 05/2019",
+          "source_url": "https://resources.finalsite.net/images/v1564584020/bvsdorg/r1uqihiokc5klzagw4y7/2019-05Minutes.pdf"
         },
         {
-          "meeting_date": "",
-          "doc_type": "agenda",
-          "title": "2019 UIP Recommendations",
-          "source_url": "https://resources.finalsite.net/images/v1564584380/bvsdorg/ky2sytgwgveswa19v4p7/2019UIPRecommendationsMemo.pdf"
+          "meeting_date": "2026-11-26",
+          "doc_type": "minutes",
+          "title": "DAC Minutes - 04/2019",
+          "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/eagxoqzcsn9wrqiy7hjk/2019-04Minutes.pdf"
         },
         {
-          "meeting_date": "",
-          "doc_type": "agenda",
-          "title": "Recommendations on ACAF Charter Application",
-          "source_url": "https://resources.finalsite.net/images/v1564583655/bvsdorg/cfkf9efmxykkbguhayql/DACReconAscentClassicalCharterApplicationFinal.pdf"
+          "meeting_date": "2026-11-26",
+          "doc_type": "minutes",
+          "title": "DAC Minutes 03/2019",
+          "source_url": "https://resources.finalsite.net/images/v1564584020/bvsdorg/jotcpjldn54inoonhrtx/2019-03Minutes.pdf"
         },
         {
-          "meeting_date": "",
-          "doc_type": "agenda",
-          "title": "2019 Budget Priorities Memo",
-          "source_url": "https://resources.finalsite.net/images/v1564583692/bvsdorg/c6j9z3wimtjwgsju0ijd/2019-2020DACBudgetPrioritiesMemo.pdf"
+          "meeting_date": "2026-11-26",
+          "doc_type": "minutes",
+          "title": "DAC Minutes - 02/2019",
+          "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/rfbcxsv5fcotlshhdqtf/2019-02Minutes.pdf"
         },
         {
-          "meeting_date": "",
-          "doc_type": "agenda",
-          "title": "DAC Norms (ingl\u00e9s y espa\u00f1ol)",
-          "source_url": "https://resources.finalsite.net/images/v1581363873/bvsdorg/esvakpau4zm0bjdkwkrq/DACMemberNorms201811.pdf"
+          "meeting_date": "2026-11-26",
+          "doc_type": "minutes",
+          "title": "DAC Minutes - 01/2019",
+          "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/j5cqnixwtwgl3olgtq02/2019-01Minutes.pdf"
         }
       ],
       "representatives": [
@@ -1025,29 +1025,29 @@
       ],
       "upcoming_meetings": [
         {
-          "date": "https://fo",
-          "title": "2026-11-24",
-          "portal_url": "minutes"
+          "date": "2028-01-27",
+          "title": "Urban Renewal Authority",
+          "portal_url": "https://fortcollinsco.portal.civicclerk.com/event/2604/files"
         },
         {
-          "date": "https://fo",
-          "title": "2026-11-17",
-          "portal_url": "agenda"
+          "date": "2027-12-23",
+          "title": "Urban Renewal Authority",
+          "portal_url": "https://fortcollinsco.portal.civicclerk.com/event/2603/files"
         },
         {
-          "date": "https://fo",
-          "title": "2026-11-17",
-          "portal_url": "agenda"
+          "date": "2027-11-25",
+          "title": "Urban Renewal Authority",
+          "portal_url": "https://fortcollinsco.portal.civicclerk.com/event/2602/files"
         },
         {
-          "date": "https://fo",
-          "title": "2026-11-17",
-          "portal_url": "minutes"
+          "date": "2027-10-28",
+          "title": "Urban Renewal Authority",
+          "portal_url": "https://fortcollinsco.portal.civicclerk.com/event/2601/files"
         },
         {
-          "date": "https://fo",
-          "title": "2026-11-17",
-          "portal_url": "minutes"
+          "date": "2027-09-23",
+          "title": "Urban Renewal Authority",
+          "portal_url": "https://fortcollinsco.portal.civicclerk.com/event/2600/files"
         }
       ],
       "recent_agendas_and_docs": [],

@@ -17,6 +17,7 @@ import requests
 from civicpulse.config import SETTINGS
 from civicpulse.db import get_connection, init_db
 from civicpulse.pipeline.metrics import compute_impact_score
+from civicpulse.pipeline.validators import match_vote_to_active_roster
 
 MAX_PDF_PAGES = 40
 MAX_RAW_TEXT_CHARS = 50_000
@@ -168,25 +169,8 @@ def fetch_document_text(source_url: str, doc_type: str = "agenda") -> str:
 
 
 def _match_entity_id(voter_name: str, entities: List[Dict[str, str]]) -> Optional[str]:
-    """Matches an extracted voter name to a real ocd_person_id in entities (exact or unique surname)."""
-    target = re.sub(r"[^a-z\s]", "", (voter_name or "").lower()).strip()
-    if not target:
-        return None
-
-    for ent in entities:
-        ename = re.sub(r"[^a-z\s]", "", (ent["name"] or "").lower()).strip()
-        if ename == target:
-            return ent["ocd_person_id"]
-
-    target_last = target.split()[-1]
-    if len(target_last) < 3:
-        return None
-    surname_hits = [
-        ent["ocd_person_id"]
-        for ent in entities
-        if re.sub(r"[^a-z\s]", "", (ent["name"] or "").lower()).strip().split()[-1:] == [target_last]
-    ]
-    return surname_hits[0] if len(surname_hits) == 1 else None
+    """Delegates voter-name resolution to centralized active-roster FK validator."""
+    return match_vote_to_active_roster(voter_name, entities)
 
 
 def _is_pivotal_vote(vote_val: str, outcome: str, yes_count: int, no_count: int) -> int:
@@ -349,8 +333,8 @@ def run_worker(
 
             if len(raw_text) < 120:
                 conn.execute(
-                    "UPDATE documents SET status = 'skipped', error_message = 'Insufficient text (<120 chars)', processed_at = ? WHERE doc_id = ?",
-                    (now_iso, doc_id),
+                    "UPDATE documents SET status = ?, error_message = 'Insufficient text (<120 chars)', processed_at = ? WHERE doc_id = ?",
+                    ('dead_letter' if (doc['doc_type'] or '').lower() == 'minutes' else 'skipped', now_iso, doc_id),
                 )
                 conn.commit()
                 stats["skipped"] += 1

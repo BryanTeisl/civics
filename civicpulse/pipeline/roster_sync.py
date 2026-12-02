@@ -12,6 +12,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from civicpulse.config import SETTINGS
+from civicpulse.pipeline.validators import validate_roster_batch
 from civicpulse.db import get_connection, init_db
 from civicpulse.pipeline.cadence import is_due
 

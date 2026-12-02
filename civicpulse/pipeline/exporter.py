@@ -290,7 +290,7 @@ def export_all(
                 "events": events_out,
             }
             if status == "active":  # [ACTIVE-ONLY-SHARDS]
-                (target_dir / file_name).write_text(json.dumps(jur_payload, indent=2), encoding="utf-8")
+                (target_dir / file_name).write_text(json.dumps(jur_payload, separators=(",", ":")), encoding="utf-8")
 
             jurisdiction_entries.append(
                 {
@@ -316,17 +316,17 @@ def export_all(
             "last_updated": now_str,
             "jurisdictions": jurisdiction_entries,
         }
-        (target_dir / "directory.json").write_text(json.dumps(directory_payload, indent=2), encoding="utf-8")
+        (target_dir / "directory.json").write_text(json.dumps(directory_payload, separators=(",", ":")), encoding="utf-8")
 
         # 2. Dedicated lazy-loaded search_index.json
         search_payload = {
             "last_updated": now_str,
             "search_index": search_index,
         }
-        (target_dir / "search_index.json").write_text(json.dumps(search_payload, indent=2), encoding="utf-8")
+        (target_dir / "search_index.json").write_text(json.dumps(search_payload, separators=(",", ":")), encoding="utf-8")
 
         # 3. Backwards-compatible index.json (metadata only; frontend lazy-loads search_index.json)
-        (target_dir / "index.json").write_text(json.dumps(directory_payload, indent=2), encoding="utf-8")
+        (target_dir / "index.json").write_text(json.dumps(directory_payload, separators=(",", ":")), encoding="utf-8")
     finally:
         conn.close()
 

@@ -21,12 +21,6 @@
     return fetchPromise;
   }
 
-  function currentJurisdictionIdFromHash() {
-    var h = window.location.hash || "";
-    var m = h.match(/^#\/jur\/([^?&#]+)/);
-    return m ? decodeURIComponent(m[1]) : null;
-  }
-
   function badgeTone(text) {
     var low = String(text || "").toLowerCase();
     if (low.indexOf("verified") >= 0 || low.indexOf("exact") >= 0 || low.indexOf("auditable") >= 0) {
@@ -46,22 +40,25 @@
       .replace(/"/g, "&quot;");
   }
 
-  function renderDrawerForJurisdiction(jid) {
+  function renderForJurisdictions(jurIds) {
     var existing = document.getElementById("cp-coverage-trust-drawer");
-    if (!jid) {
+    var ids = Array.isArray(jurIds) ? jurIds.filter(Boolean) : [];
+    if (!ids.length) {
       if (existing) existing.remove();
       return;
     }
 
     loadCoverageMap().then(function (dual) {
-      var entry = dual[jid];
-      if (!entry || !entry.public_coverage) {
+      var entries = ids.map(function (id) { return dual[id]; }).filter(function (e) { return e && e.public_coverage; });
+      if (!entries.length) {
         if (existing) existing.remove();
         return;
       }
-      var cov = entry.public_coverage;
+
       var host =
-        document.querySelector("#jur-view, #jurisdiction-view, .jur-header, main") ||
+        document.getElementById("workspace-section") ||
+        document.getElementById("workspace-content") ||
+        document.querySelector("main") ||
         document.body;
 
       var wrap = document.getElementById("cp-coverage-trust-drawer");
@@ -69,60 +66,57 @@
         wrap = document.createElement("details");
         wrap.id = "cp-coverage-trust-drawer";
         wrap.style.cssText =
-          "margin:12px 0;padding:10px 14px;border:1px solid #d7e2ea;border-radius:10px;" +
+          "margin:10px 0 14px 0;padding:10px 14px;border:1px solid #d7e2ea;border-radius:10px;" +
           "background:#f8fbfd;font-size:13px;color:#1f2937;";
         host.insertBefore(wrap, host.firstChild);
       }
 
-      var badges = [cov.roster_badge, cov.district_badge, cov.votes_badge]
-        .filter(Boolean)
-        .map(function (b) {
-          return (
-            '<span style="display:inline-block;margin:3px 6px 3px 0;padding:3px 9px;' +
-            'border-radius:999px;font-weight:600;font-size:12px;' + badgeTone(b) + '">' +
-            escapeHtml(b) + "</span>"
-          );
-        })
-        .join("");
+      var rowsHtml = entries.map(function (entry) {
+        var cov = entry.public_coverage;
+        var badges = [cov.roster_badge, cov.district_badge, cov.votes_badge]
+          .filter(Boolean)
+          .map(function (b) {
+            return (
+              '<span style="display:inline-block;margin:2px 6px 2px 0;padding:2px 8px;' +
+              'border-radius:999px;font-weight:600;font-size:11px;' + badgeTone(b) + '">' +
+              escapeHtml(b) + "</span>"
+            );
+          })
+          .join("");
+        return (
+          '<div style="padding:6px 0;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">' +
+          '  <div><strong style="font-size:12px;">' + escapeHtml(entry.name) + '</strong> ' +
+          '    <span style="color:#64748b;font-size:11px;">(Synced ' + escapeHtml(cov.last_synced || "—") + ')</span>' +
+          '    <div style="margin-top:3px;">' + badges + '</div>' +
+          '  </div>' +
+          '  <button type="button" data-cp-fix-jur="' + escapeHtml(entry.jurisdiction_id) + '" ' +
+          '    style="padding:4px 9px;border:none;border-radius:6px;background:#0f172a;color:#fff;font-weight:600;font-size:11px;cursor:pointer;">Report Fix</button>' +
+          '</div>'
+        );
+      }).join("");
 
       wrap.innerHTML =
-        '<summary style="cursor:pointer;font-weight:700;list-style:none;display:flex;' +
-        'justify-content:space-between;align-items:center;gap:8px;">' +
-        '<span>Data Coverage &amp; Trust — ' + escapeHtml(entry.name) + '</span>' +
-        '<span style="font-weight:400;color:#64748b;font-size:12px;">Last Synced: ' +
-        escapeHtml(cov.last_synced || "—") + " ▾</span></summary>" +
-        '<div style="margin-top:8px;">' + badges + "</div>" +
-        '<div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
-        '<span style="color:#475569;font-size:12px;">All records link directly to official municipal portals.</span>' +
-        '<button type="button" id="cp-report-fix-btn" ' +
-        'style="padding:5px 10px;border:none;border-radius:6px;background:#0f172a;color:#fff;' +
-        'font-weight:600;font-size:12px;cursor:pointer;">Report Missing Data / Request Fix</button>' +
-        "</div>";
+        '<summary style="cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;">' +
+        '<span>Data Coverage &amp; Trust (' + entries.length + ' selected)</span>' +
+        '<span style="font-weight:400;color:#64748b;font-size:12px;">Inspect sources &amp; badges ▾</span></summary>' +
+        '<div style="margin-top:6px;">' + rowsHtml + '</div>';
 
-      var btn = document.getElementById("cp-report-fix-btn");
-      if (btn) {
+      wrap.querySelectorAll("[data-cp-fix-jur]").forEach(function (btn) {
         btn.onclick = function () {
-          if (window.CivicPulseIntake && typeof window.CivicPulseIntake.open === "function") {
-            window.CivicPulseIntake.open(cov.intake_payload || {
+          var targetId = btn.getAttribute("data-cp-fix-jur");
+          var item = dual[targetId];
+          if (window.CivicPulseIntake && item && item.public_coverage) {
+            window.CivicPulseIntake.open(item.public_coverage.intake_payload || {
               requestType: "data_fix",
-              jurisdictionId: jid,
-              jurisdictionName: entry.name,
+              jurisdictionId: targetId,
+              jurisdictionName: item.name,
               component: "data_coverage",
             });
           }
         };
-      }
+      });
     });
   }
 
-  function syncDrawer() {
-    renderDrawerForJurisdiction(currentJurisdictionIdFromHash());
-  }
-
-  window.addEventListener("hashchange", syncDrawer);
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", syncDrawer);
-  } else {
-    syncDrawer();
-  }
+  window.CivicPulseCoverage = { renderForJurisdictions: renderForJurisdictions };
 })();

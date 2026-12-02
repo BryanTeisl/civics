@@ -1,0 +1,13 @@
+﻿{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "civics",
+  "compatibility_date": "2026-12-01",
+  "pages_build_output_dir": "public",
+  "d1_databases": [
+    {
+      "binding": "SUBSCRIBERS_DB",
+      "database_name": "civicpulse-subscribers",
+      "database_id": "REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID"
+    }
+  ]
+}

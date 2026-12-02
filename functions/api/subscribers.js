@@ -24,7 +24,7 @@ export async function onRequestGet(context) {
   }
 
   const { results } = await env.SUBSCRIBERS_DB.prepare(
-    "SELECT email, jurisdictions_json, frequency, unsubscribe_token FROM subscribers WHERE active = 1"
+    "SELECT id, email, jurisdictions_json, frequency, unsubscribe_token FROM subscribers WHERE active = 1"
   ).all();
 
   const subscribers = (results || []).map((r) => {
@@ -35,6 +35,7 @@ export async function onRequestGet(context) {
       jurs = [];
     }
     return {
+      id: r.id,
       email: r.email,
       jurisdiction_ids: jurs,
       frequency: r.frequency || "weekly",

@@ -84,6 +84,7 @@ def build_dual_layer_report(
     public_dir: Path,
     queue_path: Optional[Path] = None,
     enqueue_agent_jobs: bool = True,
+    staging_data_dir: Optional[Path] = None,
 ) -> Dict[str, Any]:
     """
     Runs the base parity audit and enriches every active jurisdiction with:
@@ -380,7 +381,8 @@ def build_dual_layer_report(
                 }
 
             # 6. Lifecycles & Distribution
-            shard_path = data_dir / _jur_filename(jid)
+            shard_root = staging_data_dir if staging_data_dir is not None else data_dir
+            shard_path = shard_root / _jur_filename(jid)
             shard_ok = shard_path.exists() and _load_json_safe(shard_path) is not None
             if not shard_ok:
                 c_dist = {
@@ -543,6 +545,12 @@ def apply_quarantine_gate(
             shutil.copy2(staged_file, live_file)
             promoted.append(jid)
 
+    known_shards = {info["shard_file"] for info in dual.values()}
+    if staging_data_dir.exists():
+        for f in staging_data_dir.glob("*.json"):
+            if f.name not in known_shards:
+                shutil.copy2(f, live_data_dir / f.name)
+
     return {"promoted": promoted, "quarantined": quarantined}
 
 
@@ -552,15 +560,21 @@ def main() -> None:
     parser.add_argument("--public-dir", default="public")
     parser.add_argument("--queue-out", default="logs/agent_queue.json")
     parser.add_argument("--no-db-queue", action="store_true", help="Do not write tickets into agent_jobs table")
+    parser.add_argument("--staging-data", default=None, help="Audit staged shards and promote only passing ones to public/data")
     parser.add_argument("--strict-gate", action="store_true", help="Exit non-zero if any critical gate fails")
     args = parser.parse_args()
 
+    staging_dir = Path(args.staging_data) if args.staging_data else None
     rep = build_dual_layer_report(
         Path(args.db),
         Path(args.public_dir),
         queue_path=Path(args.queue_out),
         enqueue_agent_jobs=not args.no_db_queue,
+        staging_data_dir=staging_dir,
     )
+    if staging_dir is not None:
+        gate_res = apply_quarantine_gate(staging_dir, Path(args.public_dir) / "data", rep)
+        print(f"[QUARANTINE-GATE] promoted={len(gate_res['promoted'])}, quarantined={gate_res['quarantined']}")
     summary = rep["dual_layer_summary"]
     print(f"[DUAL-PARITY] {json.dumps(summary)}")
     if args.strict_gate and summary["quarantined_count"] > 0:

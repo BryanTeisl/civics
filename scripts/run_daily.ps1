@@ -64,7 +64,6 @@ try {
         if (Test-Path "civicpulse\pipeline\autonomous_onboarder.py") {
         python -m civicpulse.pipeline.autonomous_onboarder --db core_civic.db --public-dir public --max-per-run 2 --no-watch 2>&1 | Tee-Object -FilePath $LogFile -Append
     }
-    python -m civicpulse.cli watch
     python -m civicpulse.adapters.diligent --db core_civic.db --sync-all --force 2>&1 | Tee-Object -FilePath $LogFile -Append
     } else {
         python -m civicpulse.cli watch 2>&1 | Tee-Object -FilePath $LogFile -Append
@@ -89,7 +88,9 @@ try {
 
     # 6. Export static JSON + chunked indices + RSS feeds + scoring methodology docs
     Write-Step "[6/7] Exporting static site assets, RSS feeds & scoring formula docs..."
-    python -m civicpulse.cli export 2>&1 | Tee-Object -FilePath $LogFile -Append
+if (Test-Path "build\staging_data") { Remove-Item -Recurse -Force "build\staging_data" }
+python -m civicpulse.cli export --out-dir build\staging_data --no-backup 2>&1 | Tee-Object -FilePath $LogFile -Append
+python -m civicpulse.pipeline.dual_checklist --db core_civic.db --public-dir public --staging-data build\staging_data --queue-out logs/agent_queue.json 2>&1 | Tee-Object -FilePath $LogFile -Append
     if (Test-Path "civicpulse\pipeline\export_enhancements.py") {
         if (Test-Path "civicpulse\pipeline\rep_bios.py") {
         python -m civicpulse.pipeline.rep_bios --db core_civic.db --public-dir public 2>&1 | Tee-Object -FilePath $LogFile -Append
@@ -100,7 +101,6 @@ python -m civicpulse.pipeline.link_health --db core_civic.db --public-dir public
         python -m civicpulse.pipeline.scale_agenda_previews --db core_civic.db --out public\data\agenda_previews.json 2>&1 | Tee-Object -FilePath $LogFile -Append
     }
     if (Test-Path "civicpulse\pipeline\parity_audit.py") {
-        python -m civicpulse.pipeline.parity_audit --db core_civic.db --public-dir public 2>&1 | Tee-Object -FilePath $LogFile -Append
 python -m civicpulse.pipeline.dual_checklist --db core_civic.db --public-dir public --queue-out logs/agent_queue.json
     } --db core_civic.db --public-dir public 2>&1 | Tee-Object -FilePath $LogFile -Append
     }
@@ -108,7 +108,6 @@ python -m civicpulse.pipeline.dual_checklist --db core_civic.db --public-dir pub
         python -m civicpulse.pipeline.v3_intelligence --db core_civic.db --public-dir public 2>&1 | Tee-Object -FilePath $LogFile -Append
     }
     if (Test-Path "civicpulse\pipeline\agenda_preview.py") {
-        python -m civicpulse.pipeline.agenda_preview --db core_civic.db --public-dir public 2>&1 | Tee-Object -FilePath $LogFile -Append
     }
     if (Test-Path "civicpulse\pipeline\early_warning.py") {
         python -m civicpulse.pipeline.early_warning --db core_civic.db --public-dir public 2>&1 | Tee-Object -FilePath $LogFile -Append

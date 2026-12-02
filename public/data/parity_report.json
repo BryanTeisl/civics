@@ -177,7 +177,7 @@
         "photos": 0,
         "events": 41,
         "votes": 242,
-        "pending_minutes": 0
+        "pending_minutes": 1
       },
       "checks": {
         "roster": "pass",
@@ -240,7 +240,7 @@
         "photos": 0,
         "events": 62,
         "votes": 455,
-        "pending_minutes": 0
+        "pending_minutes": 1
       },
       "checks": {
         "roster": "pass",
@@ -570,12 +570,12 @@
       "actionable_gaps": []
     }
   ],
-  "dual_layer_generated_at": "2026-12-02T20:31:34Z",
+  "dual_layer_generated_at": "2026-12-02T21:48:20Z",
   "dual_layer_summary": {
     "total_active": 18,
     "internal_gate_passed": 18,
     "quarantined_count": 0,
-    "open_gap_tickets": 13
+    "open_gap_tickets": 12
   },
   "dual_layer": {
     "ocd-division/country:us/state:co/place:arvada": {
@@ -835,10 +835,10 @@
             "detail": "7 verified active officials."
           },
           "meeting_feed": {
-            "status": "warn",
-            "severity": "warning",
-            "recommended_agent": "adapter",
-            "detail": "Zero documents ingested in the last 90 days."
+            "status": "pass",
+            "severity": "info",
+            "recommended_agent": null,
+            "detail": "11 docs in last 90d (boarddocs)."
           },
           "votes_and_impact": {
             "status": "pass",
@@ -1133,7 +1133,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "66 docs in last 90d (civicclerk)."
+            "detail": "50 docs in last 90d (civicclerk)."
           },
           "votes_and_impact": {
             "status": "pass",

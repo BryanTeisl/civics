@@ -6,6 +6,8 @@ briefings via Resend's free tier (3,000 emails/month, 100/day).
 """
 from __future__ import annotations
 
+from civicpulse.pipeline.digest_pacing import filter_subscribers_for_daily_send
+
 import argparse
 import datetime as dt
 import html
@@ -301,6 +303,8 @@ def main() -> None:
     parser.add_argument("--jurisdictions", help="Comma-separated OCD IDs when using --test-email")
     parser.add_argument("--send", action="store_true", help="Actually transmit via Resend (default is dry-run)")
     parser.add_argument("--dry-run", action="store_true", help="Render preview HTML to tmp_digest_preview.html without sending")
+    parser.add_argument("--daily-cap", type=int, default=95, help="Max emails per run (Resend free cap=100/day)")
+    parser.add_argument("--weekday-bucket", action="store_true", help="Stagger subscribers across 7 weekdays (id % 7)")
     args = parser.parse_args()
 
     digest_data = load_digest_data(Path(args.db), Path(args.public_dir), args.days_back, args.days_ahead)
@@ -322,6 +326,11 @@ def main() -> None:
         if not secret:
             raise SystemExit("Set CIVICPULSE_DIGEST_SECRET or pass --test-email for local testing.")
         subscribers = fetch_active_subscribers(args.site_url, secret)
+        subscribers = filter_subscribers_for_daily_send(
+            subscribers,
+            daily_cap=args.daily_cap,
+            weekday_bucket=args.weekday_bucket,
+        )
 
     api_key = os.getenv("RESEND_API_KEY", "").strip()
     from_email = os.getenv("CIVICPULSE_FROM_EMAIL", "CivicPulse Alerts <onboarding@resend.dev>")

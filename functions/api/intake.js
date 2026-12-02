@@ -15,7 +15,7 @@ async function sha256Hex(input) {
 }
 
 function isAuthorized(request, env) {
-  const token = env.ADMIN_API_TOKEN;
+  const token = env.ADMIN_API_TOKEN || env.DIGEST_API_SECRET;
   if (!token) return false;
   const auth = request.headers.get("Authorization") || "";
   return auth === `Bearer ${token}`;

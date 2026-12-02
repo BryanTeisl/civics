@@ -876,6 +876,7 @@ function getScopedUpcomingItems() {
 }
 
 async function renderWorkspace() {
+  if (window.CivicPulseCoverage) window.CivicPulseCoverage.renderForJurisdictions(Array.from(AppState.selectedJurIds || []));
   const ws = document.getElementById("workspaceSection");
   if (!ws) return;
 
