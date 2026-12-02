@@ -94,10 +94,24 @@
         '<div style="margin-top:8px;">' + badges + "</div>" +
         '<div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
         '<span style="color:#475569;font-size:12px;">All records link directly to official municipal portals.</span>' +
-        '<a href="' + escapeHtml(cov.report_issue_url) + '" target="_blank" rel="noopener noreferrer" ' +
-        'style="display:inline-block;padding:5px 10px;border-radius:6px;background:#0f172a;color:#fff;' +
-        'text-decoration:none;font-weight:600;font-size:12px;">Report Missing Data / Request Fix ↗</a>' +
+        '<button type="button" id="cp-report-fix-btn" ' +
+        'style="padding:5px 10px;border:none;border-radius:6px;background:#0f172a;color:#fff;' +
+        'font-weight:600;font-size:12px;cursor:pointer;">Report Missing Data / Request Fix</button>' +
         "</div>";
+
+      var btn = document.getElementById("cp-report-fix-btn");
+      if (btn) {
+        btn.onclick = function () {
+          if (window.CivicPulseIntake && typeof window.CivicPulseIntake.open === "function") {
+            window.CivicPulseIntake.open(cov.intake_payload || {
+              requestType: "data_fix",
+              jurisdictionId: jid,
+              jurisdictionName: entry.name,
+              component: "data_coverage",
+            });
+          }
+        };
+      }
     });
   }
 

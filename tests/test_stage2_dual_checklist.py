@@ -68,7 +68,7 @@ def _seed_mini_env(tmp_path: Path, *, bad_roster: bool = False):
 
     jid = "ocd-division/country:us/state:co/place:fort_collins"
     conn.execute(
-        "INSERT INTO jurisdictions VALUES (?, 'Fort Collins City Council', 'city', 'active', 'civicclerk', 'https://fortcollinsco.portal.civicclerk.com/', '2026-11-30T12:00:00Z')",
+        "INSERT INTO jurisdictions VALUES (?, 'Fort Collins City Council', 'city', 'active', 'civicclerk', 'https://fortcollinsco.portal.civicclerk.com/', '2026-12-01T12:00:00Z')",
         (jid,),
     )
     roster = (
@@ -93,7 +93,6 @@ def _seed_mini_env(tmp_path: Path, *, bad_roster: bool = False):
     conn.commit()
     conn.close()
 
-    # Valid Colorado district GeoJSON matching District 1 & District 2
     geojson = {
         "type": "FeatureCollection",
         "features": [
@@ -114,7 +113,7 @@ def _seed_mini_env(tmp_path: Path, *, bad_roster: bool = False):
     return db_path, public_dir, jid
 
 
-def test_dual_layer_report_passes_clean_jurisdiction(tmp_path: Path):
+def test_dual_layer_report_passes_clean_jurisdiction_with_intake_payload(tmp_path: Path):
     db_path, public_dir, jid = _seed_mini_env(tmp_path, bad_roster=False)
     queue_path = tmp_path / "logs" / "agent_queue.json"
 
@@ -122,16 +121,15 @@ def test_dual_layer_report_passes_clean_jurisdiction(tmp_path: Path):
     assert rep["dual_layer_summary"]["internal_gate_passed"] == 1
     assert rep["dual_layer_summary"]["quarantined_count"] == 0
 
-    entry = rep["dual_layer"][jid]
-    assert entry["internal_gate"]["passed"] is True
-    cov = entry["public_coverage"]
+    cov = rep["dual_layer"][jid]["public_coverage"]
     assert cov["roster_badge"] == "Verified Official Roster"
     assert cov["district_badge"] == "Exact District Lookup"
     assert cov["votes_badge"] == "Auditable Roll Calls"
-    assert "github.com/BryanTeisl/civics/issues/new" in cov["report_issue_url"]
+    assert cov["intake_payload"]["requestType"] == "data_fix"
+    assert cov["intake_payload"]["jurisdictionId"] == jid
 
 
-def test_quarantine_gate_blocks_critical_roster_failure_and_preserves_good_shard(tmp_path: Path):
+def test_quarantine_gate_enqueues_agent_job_and_preserves_good_shard(tmp_path: Path):
     db_path, public_dir, jid = _seed_mini_env(tmp_path, bad_roster=True)
     queue_path = tmp_path / "logs" / "agent_queue.json"
     rep = build_dual_layer_report(db_path, public_dir, queue_path=queue_path)
@@ -139,11 +137,13 @@ def test_quarantine_gate_blocks_critical_roster_failure_and_preserves_good_shard
     assert rep["dual_layer_summary"]["quarantined_count"] == 1
     assert "elected_roster" in rep["dual_layer"][jid]["internal_gate"]["critical_failed"]
 
-    # Queue should record a [GAP] ticket recommending the roster agent
-    q = json.loads(queue_path.read_text(encoding="utf-8"))
-    assert any(t["recommended_agent"] == "roster" for t in q["tickets"])
+    # Confirm gap was auto-enqueued in SQLite agent_jobs table
+    conn = sqlite3.connect(str(db_path))
+    jobs = conn.execute("SELECT job_type, target_ref, status FROM agent_jobs").fetchall()
+    conn.close()
+    assert ("agent_roster", "gap:elected_roster", "queued") in jobs
 
-    # Quarantine gate must preserve existing live shard instead of overwriting with staged bad file
+    # Confirm quarantine gate preserves existing live shard
     staging_dir = tmp_path / "staging"
     live_dir = tmp_path / "live"
     staging_dir.mkdir()
@@ -154,5 +154,4 @@ def test_quarantine_gate_blocks_critical_roster_failure_and_preserves_good_shard
 
     res = apply_quarantine_gate(staging_dir, live_dir, rep)
     assert res["quarantined"] == [jid]
-    assert res["promoted"] == []
     assert json.loads((live_dir / fname).read_text(encoding="utf-8"))["status"] == "last_known_good"

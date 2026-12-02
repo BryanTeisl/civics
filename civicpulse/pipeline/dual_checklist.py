@@ -6,9 +6,9 @@ import shutil
 import sqlite3
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
-from urllib.parse import quote
+from typing import Any, Dict, List, Optional
 
+from civicpulse.agents.job_queue import QueueValuationInputs, enqueue_job, score_job_priority
 from civicpulse.pipeline.parity_audit import audit_feature_parity, district_exemption_reason
 from civicpulse.pipeline.validators import (
     clean_person_name,
@@ -17,8 +17,7 @@ from civicpulse.pipeline.validators import (
     validate_seat_count,
 )
 
-COLORADO_BBOX = (-109.1, 36.9, -102.0, 41.1)  # min_lon, min_lat, max_lon, max_lat
-GITHUB_REPO = "BryanTeisl/civics"
+COLORADO_BBOX = (-109.1, 36.9, -102.0, 41.1)
 
 
 def _jur_filename(jurisdiction_id: str) -> str:
@@ -73,31 +72,18 @@ def _load_json_safe(path: Path) -> Any:
         return None
 
 
-def _build_issue_url(jurisdiction_id: str, jur_name: str, component: str = "data-coverage") -> str:
-    title = f"[Data Fix] {jur_name}: {component}"
-    body = (
-        f"Jurisdiction: {jur_name}\n"
-        f"OCD ID: `{jurisdiction_id}`\n"
-        f"Component: `{component}`\n\n"
-        "What looks missing or inaccurate?\n- "
-    )
-    return (
-        f"https://github.com/{GITHUB_REPO}/issues/new"
-        f"?labels=data-fix,{quote(component)}"
-        f"&title={quote(title)}&body={quote(body)}"
-    )
-
-
 def build_dual_layer_report(
     db_path: Path,
     public_dir: Path,
     queue_path: Optional[Path] = None,
+    enqueue_agent_jobs: bool = True,
 ) -> Dict[str, Any]:
     """
     Runs the base parity audit and enriches every active jurisdiction with:
-      - internal_gate: 6-component deterministic QA checks + critical_failed flag
-      - public_coverage: sanitized user-facing trust badges & GitHub fix link
-    Writes public/data/parity_report.json and (optionally) logs/agent_queue.json.
+      - internal_gate: 6-component deterministic QA checks + critical_failed list
+      - public_coverage: sanitized user-facing trust badges & account-free intake metadata
+    Writes public/data/parity_report.json, logs/agent_queue.json, and (optionally)
+    enqueues prioritized gap jobs into SQLite `agent_jobs`.
     """
     base_report = audit_feature_parity(db_path, public_dir)
     now_dt = datetime.now(timezone.utc)
@@ -112,25 +98,49 @@ def build_dual_layer_report(
     upcoming_raw = _load_json_safe(data_dir / "upcoming_meetings.json")
     previews_raw = _load_json_safe(data_dir / "agenda_previews.json")
 
-    # Index district polygons by parent_ocd_id
     geo_districts: Dict[str, Dict[str, Any]] = {}
-    for feat in boundaries.get("features") or []:
+    district_features = list(boundaries.get("features") or [])
+    districts_dir = public_dir / "geo" / "districts"
+    if districts_dir.exists():
+        for df in sorted(districts_dir.glob("*.geojson")):
+            ddoc = _load_json_safe(df) or {}
+            district_features.extend(ddoc.get("features") or [])
+
+    seen_geo_keys: set[tuple[str, str]] = set()
+    for feat in district_features:
         props = feat.get("properties") or {}
-        parent = props.get("parent_ocd_id") or props.get("jurisdiction_id")
+        parent = (
+            props.get("parent_ocd_id")
+            or props.get("parent_division_id")
+            or props.get("parent_id")
+            or props.get("jurisdiction_id")
+            or props.get("city_ocd_id")
+        )
         if not parent:
             continue
-        label = props.get("district") or props.get("district_label") or props.get("name") or ""
-        entry = geo_districts.setdefault(parent, {"labels": set(), "bbox_ok": True, "count": 0})
+        label = (
+            props.get("district")
+            or props.get("district_label")
+            or props.get("ward")
+            or props.get("name")
+            or ""
+        )
+        norm_lbl = _norm_district_label(str(label))
+        dedupe_key = (str(parent), norm_lbl or str(len(seen_geo_keys)))
+        if dedupe_key in seen_geo_keys:
+            continue
+        seen_geo_keys.add(dedupe_key)
+        entry = geo_districts.setdefault(str(parent), {"labels": set(), "bbox_ok": True, "count": 0})
         entry["count"] += 1
-        if label:
-            entry["labels"].add(_norm_district_label(str(label)))
+        if norm_lbl:
+            entry["labels"].add(norm_lbl)
         if not _in_colorado_bbox(feat.get("geometry") or {}):
             entry["bbox_ok"] = False
 
-    # Index link health probes by jurisdiction_id
     health_by_jur: Dict[str, Dict[str, Any]] = {}
     probe_list = (
-        (link_health.get("live_probe") or {}).get("jurisdictions")
+        (link_health.get("live_probe") or {}).get("portals")
+        or (link_health.get("live_probe") or {}).get("jurisdictions")
         or link_health.get("jurisdictions")
         or []
     )
@@ -138,7 +148,6 @@ def build_dual_layer_report(
         if isinstance(item, dict) and item.get("jurisdiction_id"):
             health_by_jur[item["jurisdiction_id"]] = item
 
-    # Index upcoming meetings & previews
     upcoming_list = upcoming_raw if isinstance(upcoming_raw, list) else (upcoming_raw or {}).get("meetings", [])
     upcoming_by_jur: Dict[str, List[Dict[str, Any]]] = {}
     for m in upcoming_list or []:
@@ -175,8 +184,7 @@ def build_dual_layer_report(
             exempt_reason = district_exemption_reason(jid, level, jname)
             ginfo = geo_districts.get(jid)
             active_ents = conn.execute(
-                "SELECT ocd_person_id, name, district, photo_url, portal_url FROM entities "
-                "WHERE jurisdiction_id = ? AND active = 1",
+                "SELECT ocd_person_id, name, district FROM entities WHERE jurisdiction_id = ? AND active = 1",
                 (jid,),
             ).fetchall()
             sql_districts = {
@@ -217,7 +225,7 @@ def build_dual_layer_report(
                     "detail": f"{ginfo['count']} verified district polygons.",
                 }
 
-            # 2. Elected Roster & Contacts
+            # 2. Elected Roster & Contacts (3-tier risk model)
             names = [r["name"] or "" for r in active_ents]
             hard_bad = [n for n in names if is_hard_synthetic_name(n)]
             watchlist_hits = [n for n in names if is_high_risk_name(n)]
@@ -284,9 +292,7 @@ def build_dual_layer_report(
                 }
 
             # 4. Votes, Quotes & Impact Scores
-            ev_count = conn.execute(
-                "SELECT COUNT(*) FROM events WHERE jurisdiction_id = ?", (jid,)
-            ).fetchone()[0]
+            ev_count = conn.execute("SELECT COUNT(*) FROM events WHERE jurisdiction_id = ?", (jid,)).fetchone()[0]
             null_src_events = conn.execute(
                 "SELECT COUNT(*) FROM events WHERE jurisdiction_id = ? AND (source_url IS NULL OR TRIM(source_url) = '')",
                 (jid,),
@@ -338,7 +344,7 @@ def build_dual_layer_report(
                     "detail": f"{ev_count} events, {vote_count} individual roll-call votes.",
                 }
 
-            # 5. Before-the-Vote Previews (60-day window + top-3 schema)
+            # 5. Before-the-Vote Previews (60-day window)
             j_upcoming = [
                 m for m in upcoming_by_jur.get(jid, [])
                 if today_iso <= str(m.get("meeting_date") or m.get("date") or "")[:10] <= cutoff_60d_ahead
@@ -406,7 +412,7 @@ def build_dual_layer_report(
 
             for comp_name, comp_val in components.items():
                 if comp_val["status"] in ("fail", "warn") and comp_val.get("recommended_agent"):
-                    gap_tickets.append({
+                    ticket = {
                         "jurisdiction_id": jid,
                         "jurisdiction_name": jname,
                         "component": comp_name,
@@ -414,9 +420,9 @@ def build_dual_layer_report(
                         "recommended_agent": comp_val["recommended_agent"],
                         "detail": comp_val["detail"],
                         "detected_at": now_iso,
-                    })
+                    }
+                    gap_tickets.append(ticket)
 
-            # Build sanitized public_coverage badges
             if c_spatial["status"] == "pass":
                 district_badge = "Exact District Lookup"
             elif c_spatial["status"] == "exempt":
@@ -436,6 +442,7 @@ def build_dual_layer_report(
                 else "Roster Under Review"
             )
 
+            last_synced_raw = j["last_polled_at"] if "last_polled_at" in j.keys() else now_iso
             dual_jurisdictions[jid] = {
                 "jurisdiction_id": jid,
                 "name": jname,
@@ -449,12 +456,36 @@ def build_dual_layer_report(
                     "roster_badge": roster_badge,
                     "district_badge": district_badge,
                     "votes_badge": votes_badge,
-                    "last_synced": (j["last_polled_at"] or now_iso)[:10],
-                    "report_issue_url": _build_issue_url(jid, jname),
+                    "last_synced": (last_synced_raw or now_iso)[:10],
+                    "intake_payload": {
+                        "requestType": "data_fix",
+                        "jurisdictionId": jid,
+                        "jurisdictionName": jname,
+                        "component": "data_coverage",
+                    },
                 },
             }
     finally:
         conn.close()
+
+    if enqueue_agent_jobs:
+        comp_bonus = {"adapter": 20.0, "roster": 18.0, "spatial": 12.0, "votes": 8.0, "briefing": 5.0}
+        for t in gap_tickets:
+            base_prio = score_job_priority(
+                QueueValuationInputs(
+                    open_intake_requests=2 if t["severity"] == "critical" else 0,
+                    doc_category="structural_gap",
+                )
+            )
+            prio = min(100.0, round(base_prio + comp_bonus.get(t["recommended_agent"], 0.0), 2))
+            enqueue_job(
+                db_path,
+                job_type=f"agent_{t['recommended_agent']}",
+                jurisdiction_id=t["jurisdiction_id"],
+                target_ref=f"gap:{t['component']}",
+                priority_score=prio,
+                payload=t,
+            )
 
     base_report["dual_layer_generated_at"] = now_iso
     base_report["dual_layer_summary"] = {
@@ -509,10 +540,11 @@ def apply_quarantine_gate(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build Dual-Layer Parity Report & Agent Gap Queue")
+    parser = argparse.ArgumentParser(description="Build Dual-Layer Parity Report & Enqueue Agent Gaps")
     parser.add_argument("--db", default="core_civic.db")
     parser.add_argument("--public-dir", default="public")
     parser.add_argument("--queue-out", default="logs/agent_queue.json")
+    parser.add_argument("--no-db-queue", action="store_true", help="Do not write tickets into agent_jobs table")
     parser.add_argument("--strict-gate", action="store_true", help="Exit non-zero if any critical gate fails")
     args = parser.parse_args()
 
@@ -520,6 +552,7 @@ def main() -> None:
         Path(args.db),
         Path(args.public_dir),
         queue_path=Path(args.queue_out),
+        enqueue_agent_jobs=not args.no_db_queue,
     )
     summary = rep["dual_layer_summary"]
     print(f"[DUAL-PARITY] {json.dumps(summary)}")

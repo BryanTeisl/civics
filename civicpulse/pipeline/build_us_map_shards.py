@@ -116,22 +116,50 @@ def geometry_centroid(geom: Dict[str, Any]) -> Tuple[float, float]:
     return (lat, lng)
 
 
-def _query_tiger_geojson(url: str, where: str, out_fields: str, timeout: int = 30) -> List[Dict[str, Any]]:
+def _query_tiger_geojson(url: str, where: str, out_fields: str, timeout: int = 60) -> List[Dict[str, Any]]:
     features: List[Dict[str, Any]] = []
     offset = 0
-    page_size = 500
+
+    # Server-side generalization keeps Census TIGERweb responses fast and well under transfer limits
+    if "State_County/MapServer/0" in url:
+        max_offset, page_size = "0.05", 15
+    elif "State_County/MapServer/1" in url or "Legislative/MapServer/0" in url:
+        max_offset, page_size = "0.004", 100
+    else:
+        max_offset, page_size = "0.0015", 200
+
+    headers = {"User-Agent": "CivicPulse/2.0 (https://civics-d03.pages.dev)"}
+
     while True:
         params = {
             "where": where,
             "outFields": out_fields,
             "outSR": "4326",
+            "geometryPrecision": "4",
+            "maxAllowableOffset": max_offset,
             "f": "geojson",
             "resultOffset": str(offset),
             "resultRecordCount": str(page_size),
         }
-        r = requests.get(url, params=params, timeout=timeout)
-        r.raise_for_status()
-        data = r.json()
+        data = None
+        last_err = None
+        for attempt in range(3):
+            try:
+                r = requests.get(url, params=params, headers=headers, timeout=timeout)
+                r.raise_for_status()
+                if not r.text.strip():
+                    raise ValueError(f"Empty body (HTTP {r.status_code}) from {url}")
+                data = r.json()
+                if isinstance(data, dict) and data.get("error"):
+                    raise ValueError(f"ArcGIS error: {data['error']}")
+                break
+            except Exception as exc:
+                last_err = exc
+                time.sleep(1.5 * (attempt + 1))
+
+        if data is None:
+            raise RuntimeError(f"TIGERweb query failed after 3 attempts ({url}, offset={offset}): {last_err}")
+
         batch = data.get("features") or []
         features.extend(batch)
         if len(batch) < page_size:
@@ -195,7 +223,7 @@ def normalize_state_features(
 
 def build_us_states_boot_layer(public_dir: Path, fetcher=_query_tiger_geojson) -> Path:
     """Builds lightweight public/geo/us_states.geojson for instant map boot."""
-    raw = fetcher(LAYER_ENDPOINTS["states"], "1=1", "STATE,NAME,STUSAB,GEOID")
+    raw = fetcher(LAYER_ENDPOINTS["states"], "1=1", "STATE,NAME,GEOID")
     features: List[Dict[str, Any]] = []
     for feat in raw:
         props = feat.get("properties") or {}

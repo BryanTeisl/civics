@@ -570,12 +570,12 @@
       "actionable_gaps": []
     }
   ],
-  "dual_layer_generated_at": "2026-12-01T04:08:15Z",
+  "dual_layer_generated_at": "2026-12-02T20:29:05Z",
   "dual_layer_summary": {
     "total_active": 18,
-    "internal_gate_passed": 18,
-    "quarantined_count": 0,
-    "open_gap_tickets": 21
+    "internal_gate_passed": 17,
+    "quarantined_count": 1,
+    "open_gap_tickets": 14
   },
   "dual_layer": {
     "ocd-division/country:us/state:co/place:arvada": {
@@ -587,10 +587,10 @@
         "critical_failed": [],
         "components": {
           "spatial_boundaries": {
-            "status": "fail",
-            "severity": "warning",
-            "recommended_agent": "spatial",
-            "detail": "Missing council district polygons (found 0, need >=2)."
+            "status": "pass",
+            "severity": "info",
+            "recommended_agent": null,
+            "detail": "4 verified district polygons."
           },
           "elected_roster": {
             "status": "pass",
@@ -626,10 +626,15 @@
       },
       "public_coverage": {
         "roster_badge": "Verified Official Roster",
-        "district_badge": "Citywide Lookup Only",
+        "district_badge": "Exact District Lookup",
         "votes_badge": "Ingestion Pending",
         "last_synced": "2026-11-28",
-        "report_issue_url": "https://github.com/BryanTeisl/civics/issues/new?labels=data-fix,data-coverage&title=%5BData%20Fix%5D%20Arvada%20City%20Council%3A%20data-coverage&body=Jurisdiction%3A%20Arvada%20City%20Council%0AOCD%20ID%3A%20%60ocd-division/country%3Aus/state%3Aco/place%3Aarvada%60%0AComponent%3A%20%60data-coverage%60%0A%0AWhat%20looks%20missing%20or%20inaccurate%3F%0A-%20"
+        "intake_payload": {
+          "requestType": "data_fix",
+          "jurisdictionId": "ocd-division/country:us/state:co/place:arvada",
+          "jurisdictionName": "Arvada City Council",
+          "component": "data_coverage"
+        }
       }
     },
     "ocd-division/country:us/state:co/place:aurora": {
@@ -637,14 +642,16 @@
       "name": "Aurora City Council",
       "shard_file": "country_us__state_co__place_aurora.json",
       "internal_gate": {
-        "passed": true,
-        "critical_failed": [],
+        "passed": false,
+        "critical_failed": [
+          "spatial_boundaries"
+        ],
         "components": {
           "spatial_boundaries": {
             "status": "fail",
-            "severity": "warning",
+            "severity": "critical",
             "recommended_agent": "spatial",
-            "detail": "Missing council district polygons (found 0, need >=2)."
+            "detail": "GeoJSON district key mismatch for SQLite districts: ['i', 'ii', 'iii', 'iv', 'v', 'vi']"
           },
           "elected_roster": {
             "status": "pass",
@@ -683,7 +690,12 @@
         "district_badge": "Citywide Lookup Only",
         "votes_badge": "Ingestion Pending",
         "last_synced": "2026-11-28",
-        "report_issue_url": "https://github.com/BryanTeisl/civics/issues/new?labels=data-fix,data-coverage&title=%5BData%20Fix%5D%20Aurora%20City%20Council%3A%20data-coverage&body=Jurisdiction%3A%20Aurora%20City%20Council%0AOCD%20ID%3A%20%60ocd-division/country%3Aus/state%3Aco/place%3Aaurora%60%0AComponent%3A%20%60data-coverage%60%0A%0AWhat%20looks%20missing%20or%20inaccurate%3F%0A-%20"
+        "intake_payload": {
+          "requestType": "data_fix",
+          "jurisdictionId": "ocd-division/country:us/state:co/place:aurora",
+          "jurisdictionName": "Aurora City Council",
+          "component": "data_coverage"
+        }
       }
     },
     "ocd-division/country:us/state:co/place:boulder": {
@@ -737,7 +749,12 @@
         "district_badge": "At-Large / Countywide",
         "votes_badge": "Ingestion Pending",
         "last_synced": "2026-11-28",
-        "report_issue_url": "https://github.com/BryanTeisl/civics/issues/new?labels=data-fix,data-coverage&title=%5BData%20Fix%5D%20Boulder%20City%20Council%3A%20data-coverage&body=Jurisdiction%3A%20Boulder%20City%20Council%0AOCD%20ID%3A%20%60ocd-division/country%3Aus/state%3Aco/place%3Aboulder%60%0AComponent%3A%20%60data-coverage%60%0A%0AWhat%20looks%20missing%20or%20inaccurate%3F%0A-%20"
+        "intake_payload": {
+          "requestType": "data_fix",
+          "jurisdictionId": "ocd-division/country:us/state:co/place:boulder",
+          "jurisdictionName": "Boulder City Council",
+          "component": "data_coverage"
+        }
       }
     },
     "ocd-division/country:us/state:co/county:boulder": {
@@ -791,7 +808,12 @@
         "district_badge": "At-Large / Countywide",
         "votes_badge": "Auditable Roll Calls",
         "last_synced": "2026-11-28",
-        "report_issue_url": "https://github.com/BryanTeisl/civics/issues/new?labels=data-fix,data-coverage&title=%5BData%20Fix%5D%20Boulder%20County%20Board%20of%20Commissioners%3A%20data-coverage&body=Jurisdiction%3A%20Boulder%20County%20Board%20of%20Commissioners%0AOCD%20ID%3A%20%60ocd-division/country%3Aus/state%3Aco/county%3Aboulder%60%0AComponent%3A%20%60data-coverage%60%0A%0AWhat%20looks%20missing%20or%20inaccurate%3F%0A-%20"
+        "intake_payload": {
+          "requestType": "data_fix",
+          "jurisdictionId": "ocd-division/country:us/state:co/county:boulder",
+          "jurisdictionName": "Boulder County Board of Commissioners",
+          "component": "data_coverage"
+        }
       }
     },
     "ocd-division/country:us/state:co/school_district:boulder_valley_re2": {
@@ -845,7 +867,12 @@
         "district_badge": "At-Large / Countywide",
         "votes_badge": "Auditable Roll Calls",
         "last_synced": "2026-11-28",
-        "report_issue_url": "https://github.com/BryanTeisl/civics/issues/new?labels=data-fix,data-coverage&title=%5BData%20Fix%5D%20Boulder%20Valley%20School%20District%20Board%20of%20Education%3A%20data-coverage&body=Jurisdiction%3A%20Boulder%20Valley%20School%20District%20Board%20of%20Education%0AOCD%20ID%3A%20%60ocd-division/country%3Aus/state%3Aco/school_district%3Aboulder_valley_re2%60%0AComponent%3A%20%60data-coverage%60%0A%0AWhat%20looks%20missing%20or%20inaccurate%3F%0A-%20"
+        "intake_payload": {
+          "requestType": "data_fix",
+          "jurisdictionId": "ocd-division/country:us/state:co/school_district:boulder_valley_re2",
+          "jurisdictionName": "Boulder Valley School District Board of Education",
+          "component": "data_coverage"
+        }
       }
     },
     "ocd-division/country:us/state:co/place:colorado_springs": {
@@ -857,10 +884,10 @@
         "critical_failed": [],
         "components": {
           "spatial_boundaries": {
-            "status": "fail",
-            "severity": "warning",
-            "recommended_agent": "spatial",
-            "detail": "Missing council district polygons (found 0, need >=2)."
+            "status": "pass",
+            "severity": "info",
+            "recommended_agent": null,
+            "detail": "6 verified district polygons."
           },
           "elected_roster": {
             "status": "pass",
@@ -896,10 +923,15 @@
       },
       "public_coverage": {
         "roster_badge": "Verified Official Roster",
-        "district_badge": "Citywide Lookup Only",
+        "district_badge": "Exact District Lookup",
         "votes_badge": "Auditable Roll Calls",
         "last_synced": "2026-11-28",
-        "report_issue_url": "https://github.com/BryanTeisl/civics/issues/new?labels=data-fix,data-coverage&title=%5BData%20Fix%5D%20Colorado%20Springs%20City%20Council%3A%20data-coverage&body=Jurisdiction%3A%20Colorado%20Springs%20City%20Council%0AOCD%20ID%3A%20%60ocd-division/country%3Aus/state%3Aco/place%3Acolorado_springs%60%0AComponent%3A%20%60data-coverage%60%0A%0AWhat%20looks%20missing%20or%20inaccurate%3F%0A-%20"
+        "intake_payload": {
+          "requestType": "data_fix",
+          "jurisdictionId": "ocd-division/country:us/state:co/place:colorado_springs",
+          "jurisdictionName": "Colorado Springs City Council",
+          "component": "data_coverage"
+        }
       }
     },
     "ocd-division/country:us/state:co/place:commerce_city": {
@@ -953,7 +985,12 @@
         "district_badge": "Citywide Lookup Only",
         "votes_badge": "Ingestion Pending",
         "last_synced": "2026-11-28",
-        "report_issue_url": "https://github.com/BryanTeisl/civics/issues/new?labels=data-fix,data-coverage&title=%5BData%20Fix%5D%20Commerce%20City%20Council%3A%20data-coverage&body=Jurisdiction%3A%20Commerce%20City%20Council%0AOCD%20ID%3A%20%60ocd-division/country%3Aus/state%3Aco/place%3Acommerce_city%60%0AComponent%3A%20%60data-coverage%60%0A%0AWhat%20looks%20missing%20or%20inaccurate%3F%0A-%20"
+        "intake_payload": {
+          "requestType": "data_fix",
+          "jurisdictionId": "ocd-division/country:us/state:co/place:commerce_city",
+          "jurisdictionName": "Commerce City Council",
+          "component": "data_coverage"
+        }
       }
     },
     "ocd-division/country:us/state:co/place:denver": {
@@ -965,10 +1002,10 @@
         "critical_failed": [],
         "components": {
           "spatial_boundaries": {
-            "status": "fail",
-            "severity": "warning",
-            "recommended_agent": "spatial",
-            "detail": "Missing council district polygons (found 0, need >=2)."
+            "status": "pass",
+            "severity": "info",
+            "recommended_agent": null,
+            "detail": "11 verified district polygons."
           },
           "elected_roster": {
             "status": "pass",
@@ -1004,10 +1041,15 @@
       },
       "public_coverage": {
         "roster_badge": "Verified Official Roster",
-        "district_badge": "Citywide Lookup Only",
+        "district_badge": "Exact District Lookup",
         "votes_badge": "Auditable Roll Calls",
         "last_synced": "2026-11-28",
-        "report_issue_url": "https://github.com/BryanTeisl/civics/issues/new?labels=data-fix,data-coverage&title=%5BData%20Fix%5D%20Denver%20City%20Council%3A%20data-coverage&body=Jurisdiction%3A%20Denver%20City%20Council%0AOCD%20ID%3A%20%60ocd-division/country%3Aus/state%3Aco/place%3Adenver%60%0AComponent%3A%20%60data-coverage%60%0A%0AWhat%20looks%20missing%20or%20inaccurate%3F%0A-%20"
+        "intake_payload": {
+          "requestType": "data_fix",
+          "jurisdictionId": "ocd-division/country:us/state:co/place:denver",
+          "jurisdictionName": "Denver City Council",
+          "component": "data_coverage"
+        }
       }
     },
     "ocd-division/country:us/state:co/place:erie": {
@@ -1061,7 +1103,12 @@
         "district_badge": "Citywide Lookup Only",
         "votes_badge": "Voice-Vote Council \u2014 individual roll calls not published by city",
         "last_synced": "2026-11-28",
-        "report_issue_url": "https://github.com/BryanTeisl/civics/issues/new?labels=data-fix,data-coverage&title=%5BData%20Fix%5D%20Erie%20Town%20Council%3A%20data-coverage&body=Jurisdiction%3A%20Erie%20Town%20Council%0AOCD%20ID%3A%20%60ocd-division/country%3Aus/state%3Aco/place%3Aerie%60%0AComponent%3A%20%60data-coverage%60%0A%0AWhat%20looks%20missing%20or%20inaccurate%3F%0A-%20"
+        "intake_payload": {
+          "requestType": "data_fix",
+          "jurisdictionId": "ocd-division/country:us/state:co/place:erie",
+          "jurisdictionName": "Erie Town Council",
+          "component": "data_coverage"
+        }
       }
     },
     "ocd-division/country:us/state:co/place:fort_collins": {
@@ -1073,10 +1120,10 @@
         "critical_failed": [],
         "components": {
           "spatial_boundaries": {
-            "status": "fail",
-            "severity": "warning",
-            "recommended_agent": "spatial",
-            "detail": "Missing council district polygons (found 0, need >=2)."
+            "status": "pass",
+            "severity": "info",
+            "recommended_agent": null,
+            "detail": "6 verified district polygons."
           },
           "elected_roster": {
             "status": "pass",
@@ -1112,10 +1159,15 @@
       },
       "public_coverage": {
         "roster_badge": "Verified Official Roster",
-        "district_badge": "Citywide Lookup Only",
+        "district_badge": "Exact District Lookup",
         "votes_badge": "Auditable Roll Calls",
         "last_synced": "2026-11-28",
-        "report_issue_url": "https://github.com/BryanTeisl/civics/issues/new?labels=data-fix,data-coverage&title=%5BData%20Fix%5D%20Fort%20Collins%20City%20Council%3A%20data-coverage&body=Jurisdiction%3A%20Fort%20Collins%20City%20Council%0AOCD%20ID%3A%20%60ocd-division/country%3Aus/state%3Aco/place%3Afort_collins%60%0AComponent%3A%20%60data-coverage%60%0A%0AWhat%20looks%20missing%20or%20inaccurate%3F%0A-%20"
+        "intake_payload": {
+          "requestType": "data_fix",
+          "jurisdictionId": "ocd-division/country:us/state:co/place:fort_collins",
+          "jurisdictionName": "Fort Collins City Council",
+          "component": "data_coverage"
+        }
       }
     },
     "ocd-division/country:us/state:co/place:grand_junction": {
@@ -1127,10 +1179,10 @@
         "critical_failed": [],
         "components": {
           "spatial_boundaries": {
-            "status": "fail",
-            "severity": "warning",
-            "recommended_agent": "spatial",
-            "detail": "Missing council district polygons (found 0, need >=2)."
+            "status": "pass",
+            "severity": "info",
+            "recommended_agent": null,
+            "detail": "7 verified district polygons."
           },
           "elected_roster": {
             "status": "pass",
@@ -1166,10 +1218,15 @@
       },
       "public_coverage": {
         "roster_badge": "Verified Official Roster",
-        "district_badge": "Citywide Lookup Only",
+        "district_badge": "Exact District Lookup",
         "votes_badge": "Voice-Vote Council \u2014 individual roll calls not published by city",
         "last_synced": "2026-11-28",
-        "report_issue_url": "https://github.com/BryanTeisl/civics/issues/new?labels=data-fix,data-coverage&title=%5BData%20Fix%5D%20Grand%20Junction%20City%20Council%3A%20data-coverage&body=Jurisdiction%3A%20Grand%20Junction%20City%20Council%0AOCD%20ID%3A%20%60ocd-division/country%3Aus/state%3Aco/place%3Agrand_junction%60%0AComponent%3A%20%60data-coverage%60%0A%0AWhat%20looks%20missing%20or%20inaccurate%3F%0A-%20"
+        "intake_payload": {
+          "requestType": "data_fix",
+          "jurisdictionId": "ocd-division/country:us/state:co/place:grand_junction",
+          "jurisdictionName": "Grand Junction City Council",
+          "component": "data_coverage"
+        }
       }
     },
     "ocd-division/country:us/state:co/place:greeley": {
@@ -1223,7 +1280,12 @@
         "district_badge": "Citywide Lookup Only",
         "votes_badge": "Auditable Roll Calls",
         "last_synced": "2026-11-28",
-        "report_issue_url": "https://github.com/BryanTeisl/civics/issues/new?labels=data-fix,data-coverage&title=%5BData%20Fix%5D%20Greeley%20City%20Council%3A%20data-coverage&body=Jurisdiction%3A%20Greeley%20City%20Council%0AOCD%20ID%3A%20%60ocd-division/country%3Aus/state%3Aco/place%3Agreeley%60%0AComponent%3A%20%60data-coverage%60%0A%0AWhat%20looks%20missing%20or%20inaccurate%3F%0A-%20"
+        "intake_payload": {
+          "requestType": "data_fix",
+          "jurisdictionId": "ocd-division/country:us/state:co/place:greeley",
+          "jurisdictionName": "Greeley City Council",
+          "component": "data_coverage"
+        }
       }
     },
     "ocd-division/country:us/state:co/place:longmont": {
@@ -1277,7 +1339,12 @@
         "district_badge": "Citywide Lookup Only",
         "votes_badge": "Voice-Vote Council \u2014 individual roll calls not published by city",
         "last_synced": "2026-11-28",
-        "report_issue_url": "https://github.com/BryanTeisl/civics/issues/new?labels=data-fix,data-coverage&title=%5BData%20Fix%5D%20Longmont%20City%20Council%3A%20data-coverage&body=Jurisdiction%3A%20Longmont%20City%20Council%0AOCD%20ID%3A%20%60ocd-division/country%3Aus/state%3Aco/place%3Alongmont%60%0AComponent%3A%20%60data-coverage%60%0A%0AWhat%20looks%20missing%20or%20inaccurate%3F%0A-%20"
+        "intake_payload": {
+          "requestType": "data_fix",
+          "jurisdictionId": "ocd-division/country:us/state:co/place:longmont",
+          "jurisdictionName": "Longmont City Council",
+          "component": "data_coverage"
+        }
       }
     },
     "ocd-division/country:us/state:co/school_district:poudre_r1": {
@@ -1331,7 +1398,12 @@
         "district_badge": "At-Large / Countywide",
         "votes_badge": "Auditable Roll Calls",
         "last_synced": "2026-11-28",
-        "report_issue_url": "https://github.com/BryanTeisl/civics/issues/new?labels=data-fix,data-coverage&title=%5BData%20Fix%5D%20Poudre%20School%20District%20Board%20of%20Education%3A%20data-coverage&body=Jurisdiction%3A%20Poudre%20School%20District%20Board%20of%20Education%0AOCD%20ID%3A%20%60ocd-division/country%3Aus/state%3Aco/school_district%3Apoudre_r1%60%0AComponent%3A%20%60data-coverage%60%0A%0AWhat%20looks%20missing%20or%20inaccurate%3F%0A-%20"
+        "intake_payload": {
+          "requestType": "data_fix",
+          "jurisdictionId": "ocd-division/country:us/state:co/school_district:poudre_r1",
+          "jurisdictionName": "Poudre School District Board of Education",
+          "component": "data_coverage"
+        }
       }
     },
     "ocd-division/country:us/state:co/place:pueblo": {
@@ -1343,10 +1415,10 @@
         "critical_failed": [],
         "components": {
           "spatial_boundaries": {
-            "status": "fail",
-            "severity": "warning",
-            "recommended_agent": "spatial",
-            "detail": "Missing council district polygons (found 0, need >=2)."
+            "status": "pass",
+            "severity": "info",
+            "recommended_agent": null,
+            "detail": "4 verified district polygons."
           },
           "elected_roster": {
             "status": "pass",
@@ -1382,10 +1454,15 @@
       },
       "public_coverage": {
         "roster_badge": "Verified Official Roster",
-        "district_badge": "Citywide Lookup Only",
+        "district_badge": "Exact District Lookup",
         "votes_badge": "Voice-Vote Council \u2014 individual roll calls not published by city",
         "last_synced": "2026-11-28",
-        "report_issue_url": "https://github.com/BryanTeisl/civics/issues/new?labels=data-fix,data-coverage&title=%5BData%20Fix%5D%20Pueblo%20City%20Council%3A%20data-coverage&body=Jurisdiction%3A%20Pueblo%20City%20Council%0AOCD%20ID%3A%20%60ocd-division/country%3Aus/state%3Aco/place%3Apueblo%60%0AComponent%3A%20%60data-coverage%60%0A%0AWhat%20looks%20missing%20or%20inaccurate%3F%0A-%20"
+        "intake_payload": {
+          "requestType": "data_fix",
+          "jurisdictionId": "ocd-division/country:us/state:co/place:pueblo",
+          "jurisdictionName": "Pueblo City Council",
+          "component": "data_coverage"
+        }
       }
     },
     "ocd-division/country:us/state:co/place:thornton": {
@@ -1397,10 +1474,10 @@
         "critical_failed": [],
         "components": {
           "spatial_boundaries": {
-            "status": "fail",
-            "severity": "warning",
-            "recommended_agent": "spatial",
-            "detail": "Missing council district polygons (found 0, need >=2)."
+            "status": "pass",
+            "severity": "info",
+            "recommended_agent": null,
+            "detail": "4 verified district polygons."
           },
           "elected_roster": {
             "status": "pass",
@@ -1436,10 +1513,15 @@
       },
       "public_coverage": {
         "roster_badge": "Verified Official Roster",
-        "district_badge": "Citywide Lookup Only",
+        "district_badge": "Exact District Lookup",
         "votes_badge": "Auditable Roll Calls",
         "last_synced": "2026-11-28",
-        "report_issue_url": "https://github.com/BryanTeisl/civics/issues/new?labels=data-fix,data-coverage&title=%5BData%20Fix%5D%20Thornton%20City%20Council%3A%20data-coverage&body=Jurisdiction%3A%20Thornton%20City%20Council%0AOCD%20ID%3A%20%60ocd-division/country%3Aus/state%3Aco/place%3Athornton%60%0AComponent%3A%20%60data-coverage%60%0A%0AWhat%20looks%20missing%20or%20inaccurate%3F%0A-%20"
+        "intake_payload": {
+          "requestType": "data_fix",
+          "jurisdictionId": "ocd-division/country:us/state:co/place:thornton",
+          "jurisdictionName": "Thornton City Council",
+          "component": "data_coverage"
+        }
       }
     },
     "ocd-division/country:us/state:co/place:westminster": {
@@ -1493,7 +1575,12 @@
         "district_badge": "At-Large / Countywide",
         "votes_badge": "Auditable Roll Calls",
         "last_synced": "2026-11-28",
-        "report_issue_url": "https://github.com/BryanTeisl/civics/issues/new?labels=data-fix,data-coverage&title=%5BData%20Fix%5D%20Westminster%20City%20Council%3A%20data-coverage&body=Jurisdiction%3A%20Westminster%20City%20Council%0AOCD%20ID%3A%20%60ocd-division/country%3Aus/state%3Aco/place%3Awestminster%60%0AComponent%3A%20%60data-coverage%60%0A%0AWhat%20looks%20missing%20or%20inaccurate%3F%0A-%20"
+        "intake_payload": {
+          "requestType": "data_fix",
+          "jurisdictionId": "ocd-division/country:us/state:co/place:westminster",
+          "jurisdictionName": "Westminster City Council",
+          "component": "data_coverage"
+        }
       }
     },
     "ocd-division/country:us/state:co/place:windsor": {
@@ -1547,7 +1634,12 @@
         "district_badge": "At-Large / Countywide",
         "votes_badge": "Auditable Roll Calls",
         "last_synced": "2026-11-28",
-        "report_issue_url": "https://github.com/BryanTeisl/civics/issues/new?labels=data-fix,data-coverage&title=%5BData%20Fix%5D%20Windsor%20Town%20Board%3A%20data-coverage&body=Jurisdiction%3A%20Windsor%20Town%20Board%0AOCD%20ID%3A%20%60ocd-division/country%3Aus/state%3Aco/place%3Awindsor%60%0AComponent%3A%20%60data-coverage%60%0A%0AWhat%20looks%20missing%20or%20inaccurate%3F%0A-%20"
+        "intake_payload": {
+          "requestType": "data_fix",
+          "jurisdictionId": "ocd-division/country:us/state:co/place:windsor",
+          "jurisdictionName": "Windsor Town Board",
+          "component": "data_coverage"
+        }
       }
     }
   }
