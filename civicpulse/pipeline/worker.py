@@ -183,15 +183,81 @@ def _is_pivotal_vote(vote_val: str, outcome: str, yes_count: int, no_count: int)
     return 0
 
 
-def _normalize_vote_value(raw: str) -> str:
-    low = (raw or "").strip().lower()
-    if low in ("yes", "aye", "yea", "for", "approve", "approved"):
+def _normalize_vote_value(raw_vote: str) -> str | None:
+    """
+    Strictly maps raw vote strings to Yes, No, Abstain, or Absent.
+    Returns None for empty/unrecognized tokens instead of falsely marking them Absent.
+    Recusals map to 'Abstain' so UI filters (Yes/No/Abstain/Absent) display them.
+    """
+    val = " ".join((raw_vote or "").strip().lower().split())
+    if not val:
+        return None
+    if val in {"yes", "aye", "yea", "for", "approve", "approved", "in favor"} or val.startswith(("yes ", "aye ")):
         return "Yes"
-    if low in ("no", "nay", "against", "opposed"):
+    if val in {"no", "nay", "against", "opposed"} or val.startswith(("no ", "nay ")):
         return "No"
-    if low in ("abstain", "recused", "recuse", "present"):
+    if any(tok in val for tok in ("abstain", "recus", "conflict", "not voting")):
         return "Abstain"
-    return "Absent"
+    if any(tok in val for tok in ("absent", "excused", "not present", "away")):
+        return "Absent"
+    return None
+
+
+def _reconcile_vote_counts(
+    stated: tuple[int, int, int, int],
+    resolved_votes: list[dict],
+    unmatched_count: int = 0,
+    invalid_vote_count: int = 0,
+) -> tuple[int, int, int, int, str, str]:
+    """
+    Reconciles stated (yes, no, abstain, absent) against matched individual votes.
+    Returns (yes_c, no_c, abs_c, miss_c, qa_status, qa_notes).
+    """
+    s_yes, s_no, s_abs, s_miss = stated
+    stated_total = s_yes + s_no + s_abs + s_miss
+
+    r_yes = sum(1 for v in resolved_votes if v["vote_val"] == "Yes")
+    r_no = sum(1 for v in resolved_votes if v["vote_val"] == "No")
+    r_abs = sum(1 for v in resolved_votes if v["vote_val"] == "Abstain")
+    r_miss = sum(1 for v in resolved_votes if v["vote_val"] == "Absent")
+
+    notes: list[str] = []
+    if unmatched_count:
+        notes.append(f"unmatched_voters={unmatched_count}")
+    if invalid_vote_count:
+        notes.append(f"unrecognized_vote_values={invalid_vote_count}")
+
+    # Case 1: Tally-only / voice vote (no individual roll-call rows extracted)
+    if not resolved_votes:
+        qa_status = "needs_review" if notes else "verified"
+        return s_yes, s_no, s_abs, s_miss, qa_status, "; ".join(notes)
+
+    # Case 2: LLM omitted header counts -> derive directly from individual votes
+    if stated_total == 0:
+        qa_status = "needs_review" if notes else "verified"
+        return r_yes, r_no, r_abs, r_miss, qa_status, "; ".join(notes)
+
+    # Case 3: Exact match between header tally and individual votes
+    if (s_yes, s_no, s_abs, s_miss) == (r_yes, r_no, r_abs, r_miss):
+        qa_status = "needs_review" if notes else "verified"
+        return s_yes, s_no, s_abs, s_miss, qa_status, "; ".join(notes)
+
+    # Case 4: Yes/No match, and header records additional unattributed absences/abstentions
+    if s_yes == r_yes and s_no == r_no and s_abs >= r_abs and s_miss >= r_miss:
+        unattr_abs = s_abs - r_abs
+        unattr_miss = s_miss - r_miss
+        if unattr_abs:
+            notes.append(f"unattributed_abstain={unattr_abs}")
+        if unattr_miss:
+            notes.append(f"unattributed_absent={unattr_miss}")
+        return s_yes, s_no, s_abs, s_miss, "verified", "; ".join(notes)
+
+    # Case 5: Real contradiction (e.g., 7 'Yes' rows vs 6-0 header) -> preserve stated counts & flag
+    notes.append(
+        f"tally_mismatch: stated={s_yes}-{s_no}-{s_abs}-{s_miss} vs recorded={r_yes}-{r_no}-{r_abs}-{r_miss}"
+    )
+    return s_yes, s_no, s_abs, s_miss, "needs_review", "; ".join(notes)
+
 
 
 def _call_ollama_extract(
@@ -388,14 +454,56 @@ def run_worker(
                     ev_title = (ev.get("title") or "").strip()
                     if not ev_title:
                         continue
-                    yes_c = int(ev.get("yes_count") or 0)
-                    no_c = int(ev.get("no_count") or 0)
-                    abs_c = int(ev.get("abstain_count") or 0)
-                    miss_c = int(ev.get("absent_count") or 0)
+
                     ev_type = (ev.get("event_type") or "ordinance").strip().lower()
                     outcome = (ev.get("outcome") or "Recorded").strip()
                     plain_sum = (ev.get("plain_summary") or "").strip()
                     diff_sum = (ev.get("diff_summary") or "").strip()
+
+                    # Resolve, normalize, and deduplicate individual votes BEFORE inserting event
+                    resolved_votes: list[dict] = []
+                    seen_person_ids: set[str] = set()
+                    unmatched_count = 0
+                    invalid_vote_count = 0
+
+                    for v in ev.get("votes") or []:
+                        person_id = _match_entity_id(v.get("name") or "", roster)
+                        if not person_id:
+                            unmatched_count += 1
+                            continue
+                        if person_id in seen_person_ids:
+                            continue
+                        raw_vote_str = (v.get("vote") or "").strip()
+                        vote_val = _normalize_vote_value(raw_vote_str)
+                        if not vote_val:
+                            invalid_vote_count += 1
+                            continue
+                        seen_person_ids.add(person_id)
+                        rationale = (v.get("rationale_summary") or "").strip()
+                        if "recus" in raw_vote_str.lower() and "recus" not in rationale.lower():
+                            rationale = f"Recused. {rationale}".strip()
+                        resolved_votes.append(
+                            {
+                                "person_id": person_id,
+                                "vote_val": vote_val,
+                                "rationale_summary": rationale,
+                                "verbatim_quote": (v.get("verbatim_quote") or "").strip(),
+                            }
+                        )
+
+                    stated = (
+                        int(ev.get("yes_count") or 0),
+                        int(ev.get("no_count") or 0),
+                        int(ev.get("abstain_count") or 0),
+                        int(ev.get("absent_count") or 0),
+                    )
+                    yes_c, no_c, abs_c, miss_c, qa_status, qa_notes = _reconcile_vote_counts(
+                        stated,
+                        resolved_votes,
+                        unmatched_count=unmatched_count,
+                        invalid_vote_count=invalid_vote_count,
+                    )
+
                     impact = compute_impact_score(ev_title, ev_type, yes_c, no_c, plain_sum)
 
                     ev_hash = hashlib.sha1(
@@ -403,44 +511,73 @@ def run_worker(
                     ).hexdigest()[:14]
                     event_id = f"ev_{ev_hash}"
 
-                    cur = conn.execute(
-                        """
-                        INSERT OR IGNORE INTO events
-                        (event_id, jurisdiction_id, doc_id, meeting_date, title, plain_summary, diff_summary,
-                         qa_status, event_type, topic, outcome, yes_count, no_count, abstain_count,
-                         absent_count, vote_margin, impact_score, source_url)
-                        VALUES (?, ?, ?, ?, ?, ?, ?, 'verified', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                        """,
-                        (
-                            event_id,
-                            div_id,
-                            doc_id,
-                            doc["meeting_date"] or now_iso[:10],
-                            ev_title,
-                            plain_sum,
-                            diff_sum,
-                            ev_type,
-                            (ev.get("topic") or "General").strip(),
-                            outcome,
-                            yes_c,
-                            no_c,
-                            abs_c,
-                            miss_c,
-                            abs(yes_c - no_c),
-                            impact,
-                            doc["source_url"],
-                        ),
-                    )
+                    ev_cols = {r[1] for r in conn.execute("PRAGMA table_info(events)").fetchall()}
+                    if "qa_notes" in ev_cols:
+                        cur = conn.execute(
+                            """
+                            INSERT OR IGNORE INTO events
+                            (event_id, jurisdiction_id, doc_id, meeting_date, title, plain_summary, diff_summary,
+                             qa_status, qa_notes, event_type, topic, outcome, yes_count, no_count, abstain_count,
+                             absent_count, vote_margin, impact_score, source_url)
+                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                            """,
+                            (
+                                event_id,
+                                div_id,
+                                doc_id,
+                                doc["meeting_date"] or now_iso[:10],
+                                ev_title,
+                                plain_sum,
+                                diff_sum,
+                                qa_status,
+                                qa_notes,
+                                ev_type,
+                                (ev.get("topic") or "General").strip(),
+                                outcome,
+                                yes_c,
+                                no_c,
+                                abs_c,
+                                miss_c,
+                                abs(yes_c - no_c),
+                                impact,
+                                doc["source_url"],
+                            ),
+                        )
+                    else:
+                        cur = conn.execute(
+                            """
+                            INSERT OR IGNORE INTO events
+                            (event_id, jurisdiction_id, doc_id, meeting_date, title, plain_summary, diff_summary,
+                             qa_status, event_type, topic, outcome, yes_count, no_count, abstain_count,
+                             absent_count, vote_margin, impact_score, source_url)
+                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                            """,
+                            (
+                                event_id,
+                                div_id,
+                                doc_id,
+                                doc["meeting_date"] or now_iso[:10],
+                                ev_title,
+                                plain_sum,
+                                diff_sum,
+                                qa_status,
+                                ev_type,
+                                (ev.get("topic") or "General").strip(),
+                                outcome,
+                                yes_c,
+                                no_c,
+                                abs_c,
+                                miss_c,
+                                abs(yes_c - no_c),
+                                impact,
+                                doc["source_url"],
+                            ),
+                        )
                     if cur.rowcount > 0:
                         stats["events_created"] += 1
 
-                    # Insert individual roll-call votes matched to verified entities
-                    for v in ev.get("votes") or []:
-                        person_id = _match_entity_id(v.get("name") or "", roster)
-                        if not person_id:
-                            continue
-                        vote_val = _normalize_vote_value(v.get("vote") or "")
-                        pivotal = _is_pivotal_vote(vote_val, outcome, yes_c, no_c)
+                    for rv in resolved_votes:
+                        pivotal = _is_pivotal_vote(rv["vote_val"], outcome, yes_c, no_c)
                         vcur = conn.execute(
                             """
                             INSERT OR IGNORE INTO entity_actions
@@ -449,11 +586,11 @@ def run_worker(
                             """,
                             (
                                 event_id,
-                                person_id,
-                                vote_val,
+                                rv["person_id"],
+                                rv["vote_val"],
                                 pivotal,
-                                (v.get("rationale_summary") or "").strip(),
-                                (v.get("verbatim_quote") or "").strip(),
+                                rv["rationale_summary"],
+                                rv["verbatim_quote"],
                                 now_iso,
                             ),
                         )
