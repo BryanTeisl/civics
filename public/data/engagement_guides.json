@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02 22:52:48 UTC",
+  "generated_at": "2026-12-03 01:51:47 UTC",
   "guides": {
     "ocd-division/country:us/state:co/place:arvada": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -131,11 +131,11 @@
       "representatives": [
         {
           "name": "Alison Coombs",
-          "role": "Council Member",
+          "role": "Mayor Pro Tem",
           "district": "At-Large",
           "email": null,
           "phone": null,
-          "website_url": null
+          "website_url": "https://www.auroragov.org/city_hall/mayor___city_council/mayor___council_members"
         },
         {
           "name": "Amsalu Kassaw",
@@ -167,7 +167,15 @@
           "district": "At-Large",
           "email": null,
           "phone": null,
-          "website_url": null
+          "website_url": "https://www.auroragov.org/city_hall/mayor___city_council/mayor___council_members"
+        },
+        {
+          "name": "Rob Andrews",
+          "role": "Council Member",
+          "district": "At-Large",
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.auroragov.org/city_hall/mayor___city_council/mayor___council_members"
         },
         {
           "name": "Crystal Murillo",
@@ -186,36 +194,52 @@
           "website_url": null
         },
         {
-          "name": "Ruben Medina",
+          "name": "Gianina Horton",
           "role": "Council Member",
-          "district": "Ward 3",
+          "district": "Ward I",
           "email": null,
           "phone": null,
-          "website_url": null
+          "website_url": "https://www.auroragov.org/city_hall/mayor___city_council/mayor___council_members"
+        },
+        {
+          "name": "Amy Wiles",
+          "role": "Council Member",
+          "district": "Ward II",
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.auroragov.org/city_hall/mayor___city_council/mayor___council_members"
+        },
+        {
+          "name": "Ruben Medina",
+          "role": "Council Member",
+          "district": "Ward III",
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.auroragov.org/city_hall/mayor___city_council/mayor___council_members"
         },
         {
           "name": "Stephanie Hancock",
           "role": "Council Member",
-          "district": "Ward 4",
+          "district": "Ward IV",
           "email": null,
           "phone": null,
-          "website_url": null
+          "website_url": "https://www.auroragov.org/city_hall/mayor___city_council/mayor___council_members"
         },
         {
           "name": "Angela Lawson",
           "role": "Council Member",
-          "district": "Ward 5",
+          "district": "Ward V",
           "email": null,
           "phone": null,
-          "website_url": null
+          "website_url": "https://www.auroragov.org/city_hall/mayor___city_council/mayor___council_members"
         },
         {
           "name": "Fran\u00e7oise Bergan",
           "role": "Council Member",
-          "district": "Ward 6",
+          "district": "Ward VI",
           "email": null,
           "phone": null,
-          "website_url": null
+          "website_url": "https://www.auroragov.org/city_hall/mayor___city_council/mayor___council_members"
         }
       ]
     },
@@ -1141,14 +1165,14 @@
         "Share concise, factual points with your district and at-large representatives.",
         "Follow up after the vote to check the final roll call and implementation timeline."
       ],
-      "upcoming_meetings": [
-        {
-          "date": "2026-12-02",
-          "title": "City Council - 2026 - December 2 - Regular Meeting (Agenda)",
-          "portal_url": "https://grandjunctionco.portal.civicclerk.com/event/3828/files"
-        }
-      ],
+      "upcoming_meetings": [],
       "recent_agendas_and_docs": [
+        {
+          "meeting_date": "2026-12-02",
+          "doc_type": "agenda",
+          "title": "City Council - 2026 - December 2 - Regular Meeting (Agenda)",
+          "source_url": "https://grandjunctionco.portal.civicclerk.com/event/3828/files"
+        },
         {
           "meeting_date": "2026-11-30",
           "doc_type": "agenda",
@@ -1172,12 +1196,6 @@
           "doc_type": "agenda",
           "title": "City Council - 2026 - November 18 - Regular Meeting (Agenda)",
           "source_url": "https://grandjunctionco.portal.civicclerk.com/event/3827/files"
-        },
-        {
-          "meeting_date": "2026-11-16",
-          "doc_type": "agenda",
-          "title": "City Council 2026 - November 16 - Special Meeting Executive Session (Agenda)",
-          "source_url": "https://grandjunctionco.portal.civicclerk.com/event/3995/files"
         }
       ],
       "representatives": [

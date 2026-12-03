@@ -1112,14 +1112,58 @@ function downloadIcsEvent(entry) {
 }
 
 function renderTabBeforeTheVote(container, upcomingByDate) {
-  const dates = Array.from(upcomingByDate.keys()).sort();
-  if (!dates.length) {
+  const allDates = Array.from(upcomingByDate.keys()).sort();
+  if (!allDates.length) {
     container.innerHTML = `
       <div class="cp-card p-6 text-sm text-slate-600 space-y-2">
         <div class="font-bold text-[#142834]">No upcoming agendas or P&amp;Z hearings currently posted for your selected jurisdiction(s).</div>
         <p class="text-xs">Switch to <strong>Votes &amp; Topic Radar</strong> to review recently completed roll-call votes, or click any jurisdiction chip's <strong>↗</strong> icon to open its official calendar.</p>
       </div>
     `;
+    return;
+  }
+
+  const cutoff = new Date();
+  cutoff.setDate(cutoff.getDate() + 60);
+  const cutoffIso = cutoff.toISOString().slice(0, 10);
+  const nearDates = allDates.filter((dt) => dt <= cutoffIso);
+  const farDates = allDates.filter((dt) => dt > cutoffIso);
+  const farMeetingCount = farDates.reduce((sum, dt) => sum + (upcomingByDate.get(dt)?.length || 0), 0);
+  const showFar = Boolean(AppState.showFarFutureMeetings);
+  const dates = showFar ? allDates : nearDates;
+
+  const windowBannerHtml = farDates.length
+    ? `
+      <div class="cp-card px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700 bg-[#faf5eb]/70">
+        <span>
+          ${
+            showFar
+              ? `Showing all upcoming dates, including <strong>${farMeetingCount}</strong> far-future meeting${farMeetingCount === 1 ? "" : "s"} beyond 60 days.`
+              : `Showing the next <strong>60 days</strong> (through ${esc(cutoffIso)}). <strong>${farMeetingCount}</strong> far-future placeholder meeting${farMeetingCount === 1 ? "" : "s"} hidden.`
+          }
+        </span>
+        <button type="button" data-toggle-far-future class="px-2.5 py-1 rounded-lg border border-[#1b3b4e]/25 bg-white hover:bg-[#f4ecdc] font-semibold text-[#1b3b4e] cursor-pointer">
+          ${showFar ? "Next 60 days only" : `Show far-future dates (+${farMeetingCount})`}
+        </button>
+      </div>
+    `
+    : "";
+
+  if (!dates.length) {
+    container.innerHTML = `
+      ${windowBannerHtml}
+      <div class="cp-card p-6 text-sm text-slate-600 space-y-2">
+        <div class="font-bold text-[#142834]">No meetings posted in the next 60 days for your selected jurisdiction(s).</div>
+        <p class="text-xs">Use <strong>Show far-future dates</strong> above to view longer-range placeholder meetings.</p>
+      </div>
+    `;
+    const toggleBtn = container.querySelector("[data-toggle-far-future]");
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        AppState.showFarFutureMeetings = !AppState.showFarFutureMeetings;
+        renderTabBeforeTheVote(container, upcomingByDate);
+      });
+    }
     return;
   }
 
@@ -1197,7 +1241,14 @@ function renderTabBeforeTheVote(container, upcomingByDate) {
     })
     .join("");
 
-  container.innerHTML = groupsHtml;
+  container.innerHTML = windowBannerHtml + groupsHtml;
+  const toggleBtn = container.querySelector("[data-toggle-far-future]");
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      AppState.showFarFutureMeetings = !AppState.showFarFutureMeetings;
+      renderTabBeforeTheVote(container, upcomingByDate);
+    });
+  }
   container.querySelectorAll("[data-email-meeting-idx]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const m = allEntries[Number(btn.dataset.emailMeetingIdx)];

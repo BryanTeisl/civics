@@ -1,30 +1,15 @@
-"""QA Trust Calibration & False-Warning Cleanup (scripts/calibrate_qa_trust.py).
+﻿"""QA Trust Calibration & False-Warning Cleanup (scripts/calibrate_qa_trust.py).
 
-Previously, strict full-council roster checks downgraded ~200 legitimate events
-(such as 4-member Denver committees, partial-attendance meetings, and voice/consent
-votes in Longmont/Thornton) to `qa_status = 'needs_review'`, diluting resident trust.
-
-This module applies objective, defensible QA rules:
-  - `verified`:
-      * Valid ISO meeting date (`YYYY-MM-DD`)
-      * Substantive title (len >= 6, not an outcome-only junk string like "Adopted 7-0")
-      * Valid recorded outcome or tally (`yes_count + no_count > 0` OR Consent/Voice/Procedural)
-      * If named individual roll-call votes exist, their yes/no counts do not wildly
-        contradict the recorded tally (within ±1 for abstention/recusal edge cases, OR
-        committee/partial roll-call count <= active roster size).
-  - `needs_review`:
-      * Missing/invalid meeting date
-      * Outcome-only junk title or empty title
-      * Contradictory vote math (e.g., named 'yes' votes > recorded yes_count + 1, or
-        named 'no' votes > recorded no_count + 1, or impossible tally > max(roster*2, 25))
-      * Missing both outcome and tally (`yes_count == 0 and no_count == 0` and unknown outcome)
-
-Usage:
-  # Preview calibration impact (dry-run)
-  python scripts/calibrate_qa_trust.py --db core_civic.db
-
-  # Apply calibrated QA statuses to SQLite and patch normalize_db.py
-  python scripts/calibrate_qa_trust.py --db core_civic.db --apply
+Applies objective QA rules aligned with worker.py reconciliation:
+- `verified`:
+  - Valid ISO meeting date (`YYYY-MM-DD`)
+  - Substantive title (len >= 6, not an outcome-only junk string)
+  - Valid recorded outcome or tally
+  - Named individual votes do not exceed stated tallies in any bucket
+    (partial roll-call captures and unattributed absences remain `verified`)
+- `needs_review`:
+  - Missing/invalid date, junk/empty title, impossible tally, missing outcome+tally
+  - True vote-tally contradiction: named votes exceed stated yes/no/abstain/absent count
 """
 from __future__ import annotations
 
@@ -44,6 +29,21 @@ JUNK_TITLE_RE = re.compile(
 )
 
 
+def _normalize_vote_bucket(raw_val: str) -> str | None:
+    val = " ".join((raw_val or "").strip().lower().split())
+    if not val:
+        return None
+    if val in {"yes", "aye", "yea", "for", "approve", "approved", "in favor"} or val.startswith(("yes ", "aye ")):
+        return "yes"
+    if val in {"no", "nay", "against", "opposed", "oppose", "denied"} or val.startswith(("no ", "nay ")):
+        return "no"
+    if any(tok in val for tok in ("abstain", "recus", "conflict", "not voting")):
+        return "abstain"
+    if any(tok in val for tok in ("absent", "excused", "not present", "away")):
+        return "absent"
+    return None
+
+
 def evaluate_event_qa(
     meeting_date: str,
     title: str,
@@ -53,6 +53,10 @@ def evaluate_event_qa(
     named_yes: int,
     named_no: int,
     roster_size: int,
+    abstain_count: int = 0,
+    absent_count: int = 0,
+    named_abstain: int = 0,
+    named_absent: int = 0,
 ) -> Tuple[str, List[str]]:
     """Returns ('verified' | 'needs_review', [reason_codes])."""
     reasons: List[str] = []
@@ -61,8 +65,12 @@ def evaluate_event_qa(
     out = (outcome or "").strip().lower()
     y = int(yes_count or 0)
     n = int(no_count or 0)
+    ab = int(abstain_count or 0)
+    ms = int(absent_count or 0)
     ny = int(named_yes or 0)
     nn = int(named_no or 0)
+    nab = int(named_abstain or 0)
+    nms = int(named_absent or 0)
 
     if not ISO_DATE_RE.match(dt):
         reasons.append("invalid_or_missing_date")
@@ -71,19 +79,17 @@ def evaluate_event_qa(
         reasons.append("junk_or_empty_title")
 
     max_plausible = max(roster_size * 2, 25) if roster_size > 0 else 25
-    if y < 0 or n < 0 or (y + n) > max_plausible:
+    if y < 0 or n < 0 or ab < 0 or ms < 0 or (y + n) > max_plausible:
         reasons.append("impossible_tally")
 
-    # Contradictory named-vote math (only flag when named votes actively conflict with tally)
-    if (ny + nn) > 0 and (y + n) > 0:
-        if ny > y + 1 or nn > n + 1:
-            reasons.append("named_votes_exceed_tally")
-        if y == 0 and ny >= 2:
-            reasons.append("zero_yes_tally_with_named_yes")
-        if n == 0 and nn >= 2:
-            reasons.append("zero_no_tally_with_named_no")
+    # Contradictory named-vote math: partial roll-call capture (recorded <= stated)
+    # is allowed, but any bucket where named votes exceed stated tally is flagged.
+    stated_total = y + n + ab + ms
+    named_total = ny + nn + nab + nms
+    if named_total > 0 and stated_total > 0:
+        if ny > y or nn > n or nab > ab or nms > ms:
+            reasons.append("tally_contradiction")
 
-    # Missing both tally and recognizable outcome
     recognized_outcomes = {
         "passed", "adopted", "approved", "failed", "denied", "tabled",
         "continued", "withdrawn", "consent", "voice vote", "recorded", "referred",
@@ -100,9 +106,9 @@ def calibrate_database_qa(db_path: Path, apply: bool = False) -> Dict[str, Any]:
     conn.row_factory = sqlite3.Row
     try:
         ev_cols = {r[1] for r in conn.execute("PRAGMA table_info(events)").fetchall()}
-        has_qa = "qa_status" in ev_cols
-        if not has_qa:
+        if "qa_status" not in ev_cols:
             return {"error": "events.qa_status column missing"}
+        has_notes = "qa_notes" in ev_cols
 
         roster_counts = {
             r["jurisdiction_id"]: int(r["cnt"])
@@ -112,20 +118,29 @@ def calibrate_database_qa(db_path: Path, apply: bool = False) -> Dict[str, Any]:
         }
 
         vote_counts: Dict[str, List[int]] = {}
-        for r in conn.execute("SELECT event_id, LOWER(COALESCE(action_type, '')) AS act FROM entity_actions").fetchall():
-            eid = r["event_id"]
-            act = r["act"]
-            pair = vote_counts.setdefault(eid, [0, 0])
-            if act in ("yes", "yea", "aye", "for", "approve", "approved"):
-                pair[0] += 1
-            elif act in ("no", "nay", "against", "oppose", "denied"):
-                pair[1] += 1
+        for r in conn.execute(
+            "SELECT event_id, value FROM entity_actions WHERE LOWER(COALESCE(action_type, '')) = 'vote'"
+        ).fetchall():
+            bucket = _normalize_vote_bucket(r["value"] or "")
+            if not bucket:
+                continue
+            quad = vote_counts.setdefault(r["event_id"], [0, 0, 0, 0])
+            if bucket == "yes":
+                quad[0] += 1
+            elif bucket == "no":
+                quad[1] += 1
+            elif bucket == "abstain":
+                quad[2] += 1
+            elif bucket == "absent":
+                quad[3] += 1
 
         rows = conn.execute(
             """
             SELECT event_id, jurisdiction_id, meeting_date, title, outcome,
                    COALESCE(yes_count, 0) AS yes_count,
                    COALESCE(no_count, 0) AS no_count,
+                   COALESCE(abstain_count, 0) AS abstain_count,
+                   COALESCE(absent_count, 0) AS absent_count,
                    COALESCE(qa_status, 'unverified') AS qa_status
             FROM events
             """
@@ -134,13 +149,13 @@ def calibrate_database_qa(db_path: Path, apply: bool = False) -> Dict[str, Any]:
         before_counts: Dict[str, int] = {}
         after_counts: Dict[str, int] = {}
         reason_tally: Dict[str, int] = {}
-        updates: List[Tuple[str, str]] = []
+        updates: List[Tuple[Any, ...]] = []
 
         for r in rows:
             old_qa = r["qa_status"]
             before_counts[old_qa] = before_counts.get(old_qa, 0) + 1
 
-            ny, nn = vote_counts.get(r["event_id"], [0, 0])
+            ny, nn, nab, nms = vote_counts.get(r["event_id"], [0, 0, 0, 0])
             new_qa, reasons = evaluate_event_qa(
                 meeting_date=r["meeting_date"],
                 title=r["title"],
@@ -150,15 +165,35 @@ def calibrate_database_qa(db_path: Path, apply: bool = False) -> Dict[str, Any]:
                 named_yes=ny,
                 named_no=nn,
                 roster_size=roster_counts.get(r["jurisdiction_id"], 0),
+                abstain_count=r["abstain_count"],
+                absent_count=r["absent_count"],
+                named_abstain=nab,
+                named_absent=nms,
             )
             after_counts[new_qa] = after_counts.get(new_qa, 0) + 1
             for rs in reasons:
                 reason_tally[rs] = reason_tally.get(rs, 0) + 1
-            if new_qa != old_qa:
-                updates.append((new_qa, r["event_id"]))
+
+            note_str = ""
+            if "tally_contradiction" in reasons:
+                note_str = (
+                    f"tally_contradiction: stated={r['yes_count']}-{r['no_count']}-{r['abstain_count']}-{r['absent_count']} "
+                    f"vs recorded={ny}-{nn}-{nab}-{nms}"
+                )
+            elif reasons:
+                note_str = "; ".join(reasons)
+
+            if new_qa != old_qa or (has_notes and note_str):
+                if has_notes:
+                    updates.append((new_qa, note_str, r["event_id"]))
+                else:
+                    updates.append((new_qa, r["event_id"]))
 
         if apply and updates:
-            conn.executemany("UPDATE events SET qa_status = ? WHERE event_id = ?", updates)
+            if has_notes:
+                conn.executemany("UPDATE events SET qa_status = ?, qa_notes = ? WHERE event_id = ?", updates)
+            else:
+                conn.executemany("UPDATE events SET qa_status = ? WHERE event_id = ?", updates)
             conn.commit()
 
         return {
