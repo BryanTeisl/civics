@@ -211,7 +211,10 @@ def _reconcile_vote_counts(
 ) -> tuple[int, int, int, int, str, str]:
     """
     Reconciles stated (yes, no, abstain, absent) against matched individual votes.
-    Returns (yes_c, no_c, abs_c, miss_c, qa_status, qa_notes).
+    - Partial roll-call capture (recorded <= stated in every bucket) preserves stated counts
+      and stays 'verified' with a partial_roll_call / unattributed note.
+    - Over-count / contradiction (recorded > stated in any bucket) preserves stated counts
+      and flags 'needs_review' with a tally_contradiction note.
     """
     s_yes, s_no, s_abs, s_miss = stated
     stated_total = s_yes + s_no + s_abs + s_miss
@@ -227,7 +230,7 @@ def _reconcile_vote_counts(
     if invalid_vote_count:
         notes.append(f"unrecognized_vote_values={invalid_vote_count}")
 
-    # Case 1: Tally-only / voice vote (no individual roll-call rows extracted)
+    # Case 1: Tally-only / voice vote
     if not resolved_votes:
         qa_status = "needs_review" if notes else "verified"
         return s_yes, s_no, s_abs, s_miss, qa_status, "; ".join(notes)
@@ -237,26 +240,30 @@ def _reconcile_vote_counts(
         qa_status = "needs_review" if notes else "verified"
         return r_yes, r_no, r_abs, r_miss, qa_status, "; ".join(notes)
 
-    # Case 3: Exact match between header tally and individual votes
+    # Case 3: Exact match
     if (s_yes, s_no, s_abs, s_miss) == (r_yes, r_no, r_abs, r_miss):
         qa_status = "needs_review" if notes else "verified"
         return s_yes, s_no, s_abs, s_miss, qa_status, "; ".join(notes)
 
-    # Case 4: Yes/No match, and header records additional unattributed absences/abstentions
-    if s_yes == r_yes and s_no == r_no and s_abs >= r_abs and s_miss >= r_miss:
-        unattr_abs = s_abs - r_abs
-        unattr_miss = s_miss - r_miss
-        if unattr_abs:
-            notes.append(f"unattributed_abstain={unattr_abs}")
-        if unattr_miss:
-            notes.append(f"unattributed_absent={unattr_miss}")
+    # Case 4: Partial roll-call capture (every recorded bucket <= stated bucket)
+    if r_yes <= s_yes and r_no <= s_no and r_abs <= s_abs and r_miss <= s_miss:
+        if r_yes == s_yes and r_no == s_no:
+            if s_abs > r_abs:
+                notes.append(f"unattributed_abstain={s_abs - r_abs}")
+            if s_miss > r_miss:
+                notes.append(f"unattributed_absent={s_miss - r_miss}")
+        else:
+            notes.append(
+                f"partial_roll_call: stated={s_yes}-{s_no}-{s_abs}-{s_miss} vs recorded={r_yes}-{r_no}-{r_abs}-{r_miss}"
+            )
         return s_yes, s_no, s_abs, s_miss, "verified", "; ".join(notes)
 
-    # Case 5: Real contradiction (e.g., 7 'Yes' rows vs 6-0 header) -> preserve stated counts & flag
+    # Case 5: True contradiction (recorded exceeds stated in at least one bucket)
     notes.append(
-        f"tally_mismatch: stated={s_yes}-{s_no}-{s_abs}-{s_miss} vs recorded={r_yes}-{r_no}-{r_abs}-{r_miss}"
+        f"tally_contradiction: stated={s_yes}-{s_no}-{s_abs}-{s_miss} vs recorded={r_yes}-{r_no}-{r_abs}-{r_miss}"
     )
     return s_yes, s_no, s_abs, s_miss, "needs_review", "; ".join(notes)
+
 
 
 
@@ -279,7 +286,14 @@ def _call_ollama_extract(
         "- plain_summary (1-2 neutral plain-English sentences explaining what this does for residents)\n"
         "- diff_summary (brief note on what changed from prior policy, or empty string)\n"
         "- votes (optional list of objects with keys: name, vote ('Yes'|'No'|'Abstain'|'Absent'), "
-        "rationale_summary, verbatim_quote — include ONLY if individual roll-call votes appear in the text)\n\n"
+        "rationale_summary, verbatim_quote)\n\n"
+        "STRICT VOTE RULES:\n"
+        "1. Include 'votes' ONLY when individual member votes, absences, or recusals appear in the text for that item.\n"
+        "2. Explicitly include members marked Absent, Excused, Abstained, or Recused in 'votes' "
+        "(map recused to 'Abstain' and note recusal in rationale_summary).\n"
+        "3. Do NOT copy meeting-level roll call attendance into 'votes' if the item tally differs "
+        "(e.g., 7 present at roll call but item passed 6-0).\n"
+        "4. Never output more Yes/No/Abstain/Absent entries in 'votes' than the item's corresponding count.\n\n"
         f"KNOWN ROSTER: {roster_hint}\n"
         f"DOCUMENT TITLE: {title}\n"
         f"TEXT:\n{raw_text[:LLM_PROMPT_CHARS]}"
@@ -305,6 +319,7 @@ def _call_ollama_extract(
     payload = json.loads(resp.json().get("response", "{}"))
     events = payload.get("events", []) if isinstance(payload, dict) else []
     return events if isinstance(events, list) else []
+
 
 
 def run_worker(

@@ -24,6 +24,16 @@ def test_reconcile_preserves_unattributed_absence():
     assert "unattributed_absent=1" in notes
 
 
+def test_reconcile_allows_partial_roll_call_capture():
+    y, n, ab, ms, status, notes = _reconcile_vote_counts(
+        (9, 0, 0, 0),
+        [{"vote_val": "Yes"}] * 6,
+    )
+    assert (y, n, ab, ms) == (9, 0, 0, 0)
+    assert status == "verified"
+    assert "partial_roll_call" in notes
+
+
 def test_reconcile_flags_contradiction_without_overwriting():
     y, n, ab, ms, status, notes = _reconcile_vote_counts(
         (6, 0, 0, 1),
@@ -31,7 +41,7 @@ def test_reconcile_flags_contradiction_without_overwriting():
     )
     assert (y, n, ab, ms) == (6, 0, 0, 1)
     assert status == "needs_review"
-    assert "tally_mismatch" in notes
+    assert "tally_contradiction" in notes
 
 
 def test_reconcile_derives_when_header_omitted():

@@ -213,7 +213,10 @@ def _sync_per_jurisdiction_json_files(
                 ev["impact_breakdown"] = norm["impact_breakdown"]
                 ev["formula_version"] = norm["formula_version"]
                 ev["capture_method"] = norm["capture_method"]
-                ev["qa_status"] = norm["qa_status"]
+                _qa_rank = {"verified": 0, "needs_review": 1, "flagged": 2}
+                _cur_qa = (ev.get("qa_status") or "verified").lower()
+                _new_qa = (norm.get("qa_status") or "verified").lower()
+                ev["qa_status"] = _cur_qa if _qa_rank.get(_cur_qa, 0) >= _qa_rank.get(_new_qa, 0) else _new_qa
 
         jf.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
         patched += 1
