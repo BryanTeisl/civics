@@ -88,7 +88,7 @@ def evaluate_event_qa(
     named_total = ny + nn + nab + nms
     if named_total > 0 and stated_total > 0:
         if ny > y or nn > n or nab > ab or nms > ms:
-            reasons.append("tally_contradiction")
+            reasons.append("named_votes_exceed_tally")
 
     recognized_outcomes = {
         "passed", "adopted", "approved", "failed", "denied", "tabled",
@@ -117,11 +117,16 @@ def calibrate_database_qa(db_path: Path, apply: bool = False) -> Dict[str, Any]:
             ).fetchall()
         }
 
+        ea_cols = {r[1] for r in conn.execute("PRAGMA table_info(entity_actions)").fetchall()}
+        ea_sql = (
+            "SELECT event_id, value AS vote_val FROM entity_actions WHERE LOWER(COALESCE(action_type, '')) = 'vote'"
+            if "value" in ea_cols
+            else "SELECT event_id, action_type AS vote_val FROM entity_actions"
+        )
+
         vote_counts: Dict[str, List[int]] = {}
-        for r in conn.execute(
-            "SELECT event_id, value FROM entity_actions WHERE LOWER(COALESCE(action_type, '')) = 'vote'"
-        ).fetchall():
-            bucket = _normalize_vote_bucket(r["value"] or "")
+        for r in conn.execute(ea_sql).fetchall():
+            bucket = _normalize_vote_bucket(r["vote_val"] or "")
             if not bucket:
                 continue
             quad = vote_counts.setdefault(r["event_id"], [0, 0, 0, 0])
@@ -134,13 +139,15 @@ def calibrate_database_qa(db_path: Path, apply: bool = False) -> Dict[str, Any]:
             elif bucket == "absent":
                 quad[3] += 1
 
+        abstain_expr = "COALESCE(abstain_count, 0) AS abstain_count" if "abstain_count" in ev_cols else "0 AS abstain_count"
+        absent_expr = "COALESCE(absent_count, 0) AS absent_count" if "absent_count" in ev_cols else "0 AS absent_count"
         rows = conn.execute(
-            """
+            f"""
             SELECT event_id, jurisdiction_id, meeting_date, title, outcome,
                    COALESCE(yes_count, 0) AS yes_count,
                    COALESCE(no_count, 0) AS no_count,
-                   COALESCE(abstain_count, 0) AS abstain_count,
-                   COALESCE(absent_count, 0) AS absent_count,
+                   {abstain_expr},
+                   {absent_expr},
                    COALESCE(qa_status, 'unverified') AS qa_status
             FROM events
             """
@@ -175,7 +182,7 @@ def calibrate_database_qa(db_path: Path, apply: bool = False) -> Dict[str, Any]:
                 reason_tally[rs] = reason_tally.get(rs, 0) + 1
 
             note_str = ""
-            if "tally_contradiction" in reasons:
+            if "named_votes_exceed_tally" in reasons:
                 note_str = (
                     f"tally_contradiction: stated={r['yes_count']}-{r['no_count']}-{r['abstain_count']}-{r['absent_count']} "
                     f"vs recorded={ny}-{nn}-{nab}-{nms}"
