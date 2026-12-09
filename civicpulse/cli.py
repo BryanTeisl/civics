@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from civicpulse.agents.cli_dispatch import run_agent_cli
+from civicpulse.agents.cli_dispatch import run_agent_cli, run_swarm_cli
 from civicpulse.agents.scout import onboard_jurisdiction
 from civicpulse.config import SETTINGS
 from civicpulse.db import backup_database, init_db
@@ -189,6 +189,22 @@ def build_parser() -> argparse.ArgumentParser:
     p_agent.add_argument("--max-minutes", type=float, default=10.0, help="Compute time budget in minutes")
     p_agent.add_argument("--profile", choices=["laptop", "desktop"], default=None)
 
+
+    p_swarm = sub.add_parser("swarm", help="Run the multi-agent onboarding DAG or parity self-heal swarm.")
+    p_swarm.add_argument("--onboard", default=None, help="Queue & run onboarding DAG for a new jurisdiction name")
+    p_swarm.add_argument("--state", default="CO")
+    p_swarm.add_argument("--level", default="city", choices=["city", "county", "school_district"])
+    p_swarm.add_argument("--portal-url", default=None)
+    p_swarm.add_argument("--roster-url", default=None)
+    p_swarm.add_argument("--parity", action="store_true", help="Refresh dual-layer parity audit and drain gap tickets")
+    p_swarm.add_argument("--dry-run", action="store_true", help="Preview swarm actions without mutating SQLite or calling Ollama")
+    p_swarm.add_argument("--limit", type=int, default=5)
+    p_swarm.add_argument("--max-minutes", type=float, default=10.0)
+    p_swarm.add_argument("--io-workers", type=int, default=4)
+    p_swarm.add_argument("--max-llm", type=int, default=1, help="Max concurrent Ollama calls (keep 1 on Laptop B 4GB VRAM)")
+    p_swarm.add_argument("--profile", default="laptop", choices=["laptop", "desktop"])
+    p_swarm.add_argument("--public-dir", type=Path, default=Path("public"))
+
     return parser
 
 
@@ -313,6 +329,27 @@ def main(argv: Optional[List[str]] = None) -> int:
             limit=args.limit,
             max_minutes=args.max_minutes,
             profile=args.profile,
+        )
+        return 0
+
+    if args.command == "swarm":
+        if not args.onboard and not args.parity:
+            parser.error("Provide --onboard <name> and/or --parity")
+        run_swarm_cli(
+            db_path=db_path,
+            onboard_name=args.onboard,
+            state=args.state,
+            level=args.level,
+            portal_url=args.portal_url,
+            roster_url=args.roster_url,
+            parity=args.parity,
+            dry_run=args.dry_run,
+            limit=args.limit,
+            max_minutes=args.max_minutes,
+            io_workers=args.io_workers,
+            max_llm_concurrency=args.max_llm,
+            profile=args.profile,
+            public_dir=args.public_dir,
         )
         return 0
 

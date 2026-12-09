@@ -88,7 +88,7 @@ def _seed_test_db(db: Path) -> None:
             ('ev-3', 'rep-fc-1', 'vote', 'Yes');
 
         INSERT INTO documents (jurisdiction_id, meeting_date, doc_type, title, source_url, raw_text, status) VALUES
-            ('ocd-division/country:us/state:co/place:fort_collins', '2026-12-01', 'agenda', 'Regular City Council Meeting', 'https://fcgov.com/agenda', 'Call to Order\nItem 4. Second Reading of Ordinance No. 155 Updating Transit-Oriented Housing Zoning Standards\nItem 5. Resolution Approving Water Utility Rate Adjustment for 2027\nAdjournment', 'pending');
+            ('ocd-division/country:us/state:co/place:fort_collins', date('now', '+7 days'), 'agenda', 'Regular City Council Meeting', 'https://fcgov.com/agenda', 'Call to Order\nItem 4. Second Reading of Ordinance No. 155 Updating Transit-Oriented Housing Zoning Standards\nItem 5. Resolution Approving Water Utility Rate Adjustment for 2027\nAdjournment', 'pending');
     """)
     conn.commit()
     conn.close()

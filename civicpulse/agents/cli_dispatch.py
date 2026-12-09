@@ -7,7 +7,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from civicpulse.agents.adapter_agent import make_adapter_job_handler
 from civicpulse.agents.briefing_agent import make_briefing_job_handler
-from civicpulse.agents.evaluator import evaluate_vote_extraction
+from civicpulse.agents.evaluator import evaluate_roster_extraction, evaluate_vote_extraction
 from civicpulse.agents.job_queue import init_agent_jobs_table, run_orchestrator
 from civicpulse.agents.local_runner import RunnerConfig
 from civicpulse.agents.roster_agent import make_roster_job_handler
@@ -220,6 +220,8 @@ def run_agent_cli(
     def _dispatch_eval(job: Dict[str, Any], result_data: Dict[str, Any]):
         if job.get("job_type") == "agent_votes":
             return evaluate_vote_extraction(job, result_data)
+        if job.get("job_type") == "agent_roster":
+            return evaluate_roster_extraction(job, result_data)
         return True, "ok"
 
     stats = run_orchestrator(
@@ -231,3 +233,108 @@ def run_agent_cli(
     )
     print(f"[AGENT] Orchestrator complete ({cfg.model}): {json.dumps(stats)}")
     return {"dry_run": False, "model": cfg.model, "stats": stats}
+
+
+def run_swarm_cli(
+    *,
+    db_path: str,
+    onboard_name: Optional[str] = None,
+    state: str = "CO",
+    level: str = "city",
+    portal_url: Optional[str] = None,
+    roster_url: Optional[str] = None,
+    parity: bool = False,
+    dry_run: bool = False,
+    limit: int = 5,
+    max_minutes: float = 10.0,
+    io_workers: int = 4,
+    max_llm_concurrency: int = 1,
+    profile: Optional[str] = "laptop",
+    public_dir: Path = Path("public"),
+) -> Dict[str, Any]:
+    """Entrypoint for `python -m civicpulse.cli swarm ...` (onboarding DAG + parity self-heal)."""
+    from civicpulse.agents.swarm import (
+        enqueue_onboarding_workflow,
+        ensure_swarm_schema,
+        run_swarm_cycle,
+    )
+    from civicpulse.agents.swarm_handlers import (
+        build_ocd_division_id,
+        make_parity_gate_handler,
+        make_scout_job_handler,
+    )
+    from civicpulse.pipeline.dual_checklist import build_dual_layer_report
+
+    ensure_swarm_schema(db_path)
+    workflow_id: Optional[str] = None
+    enqueued_wf: Optional[Dict[str, Any]] = None
+
+    if onboard_name:
+        jid = build_ocd_division_id(onboard_name, state=state, level=level)
+        if dry_run:
+            print(f"[SWARM][DRY-RUN] Would enqueue onboarding DAG for {onboard_name} ({jid})")
+            return {"dry_run": True, "mode": "onboard", "jurisdiction_id": jid, "name": onboard_name}
+        enqueued_wf = enqueue_onboarding_workflow(
+            db_path,
+            jurisdiction_id=jid,
+            jurisdiction_name=onboard_name,
+            state=state,
+            landing_url=portal_url or "",
+        )
+        workflow_id = enqueued_wf["workflow_id"]
+        if roster_url:
+            conn = sqlite3.connect(str(db_path))
+            try:
+                rid = enqueued_wf["job_ids"]["roster"]
+                row = conn.execute("SELECT payload_json FROM agent_jobs WHERE job_id = ?", (rid,)).fetchone()
+                p = json.loads(row[0] or "{}") if row else {}
+                p["roster_url"] = roster_url
+                conn.execute("UPDATE agent_jobs SET payload_json = ? WHERE job_id = ?", (json.dumps(p), rid))
+                conn.commit()
+            finally:
+                conn.close()
+        print(f"[SWARM] Enqueued onboarding workflow {workflow_id} -> {enqueued_wf['job_ids']}")
+
+    if parity and not dry_run:
+        build_dual_layer_report(db_path=Path(db_path), public_dir=public_dir)
+
+    if dry_run:
+        planned = preview_agent_queue(db_path, component="all", only_gaps=parity, limit=limit)
+        print(f"[SWARM][DRY-RUN] {len(planned)} queued job(s) ready (parity={parity}, io_workers={io_workers}, max_llm={max_llm_concurrency}):")
+        for job in planned:
+            short_jur = job["jurisdiction_id"].split(":")[-1]
+            print(f"  #{job['job_id']:3d} | score={job['priority_score']:5.1f} | {job['job_type']:17s} | {short_jur:18s} | {job['target_ref']}")
+        return {"dry_run": True, "mode": "parity", "matched": len(planned), "jobs": planned}
+
+    cfg = RunnerConfig.from_env(profile)
+    raw_handlers = {
+        "agent_scout": make_scout_job_handler(db_path=db_path, dry_run=False),
+        "agent_adapter": make_adapter_job_handler(dry_run=False, config=cfg),
+        "agent_roster": make_roster_job_handler(db_path=db_path, dry_run=False, config=cfg),
+        "agent_spatial": make_spatial_job_handler(public_dir=public_dir, dry_run=False, config=cfg),
+        "agent_votes": make_vote_job_handler(config=cfg),
+        "agent_briefing": make_briefing_job_handler(out_dir=public_dir / "data" / "briefings", dry_run=False, config=cfg),
+        "agent_parity_gate": make_parity_gate_handler(db_path=db_path, public_dir=public_dir, dry_run=False),
+    }
+    all_handlers = {k: _wrap_with_hydration(db_path, fn) for k, fn in raw_handlers.items()}
+
+    def _dispatch_eval(job: Dict[str, Any], result_data: Dict[str, Any]):
+        if job.get("job_type") == "agent_votes":
+            return evaluate_vote_extraction(job, result_data)
+        if job.get("job_type") == "agent_roster":
+            return evaluate_roster_extraction(job, result_data)
+        return True, "ok"
+
+    stats = run_swarm_cycle(
+        db_path,
+        handlers=all_handlers,
+        evaluator=_dispatch_eval,
+        max_jobs=limit,
+        max_minutes=max_minutes,
+        io_workers=io_workers,
+        max_llm_concurrency=max_llm_concurrency,
+        only_gaps=parity and not bool(workflow_id),
+        workflow_id=workflow_id,
+    )
+    print(f"[SWARM] Cycle complete ({cfg.model}, max_llm={max_llm_concurrency}): {json.dumps(stats)}")
+    return {"dry_run": False, "model": cfg.model, "workflow": enqueued_wf, "stats": stats}

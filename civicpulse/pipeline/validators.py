@@ -71,8 +71,30 @@ def _norm_key(name: str) -> str:
     return re.sub(r"[^a-z\s]", "", clean_person_name(name).lower()).strip()
 
 
+
+INSTITUTIONAL_NAME_RE = re.compile(
+    r"\b("
+    r"board of|city council|town council|town board|county commissioners|"
+    r"board of education|school district|planning commission|governing body|"
+    r"committee|commission|department of|office of|city of|town of|county of|"
+    r"municipal|authority|administration|staff|clerk"
+    r")\b",
+    re.I,
+)
+
+
+def is_institutional_name(name: str) -> bool:
+    """Returns True when an extracted string is a governing body or organization, not a person."""
+    cleaned = clean_person_name(name)
+    if not cleaned:
+        return True
+    return bool(INSTITUTIONAL_NAME_RE.search(cleaned))
+
+
 def is_hard_synthetic_name(name: str) -> bool:
     """Returns True only for unambiguously non-human/placeholder tokens."""
+    if is_institutional_name(name):
+        return True
     raw = (name or "").strip()
     if not raw:
         return True

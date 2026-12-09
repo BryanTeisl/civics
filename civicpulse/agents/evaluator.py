@@ -64,3 +64,29 @@ def evaluate_vote_extraction(job: Dict[str, Any], result_data: Dict[str, Any]) -
     if failures:
         return False, " | ".join(failures[:4])
     return True, f"Verified {len(events)} event(s)"
+
+
+def evaluate_roster_extraction(
+    job: Dict[str, Any],
+    result_data: Dict[str, Any],
+    *,
+    min_seats: int = 3,
+) -> Tuple[bool, str]:
+    """Deterministic QA gate for agent_roster jobs before marking them approved."""
+    from civicpulse.pipeline.validators import is_institutional_name
+
+    if not isinstance(result_data, dict):
+        return False, "Missing or non-dict roster result payload"
+    if result_data.get("status") == "dry_run":
+        return True, "dry_run"
+
+    extracted = int(result_data.get("extracted_count") or 0)
+    if extracted < min_seats:
+        return False, f"Roster extraction returned {extracted} member(s), below minimum {min_seats}"
+
+    for key in ("added", "updated"):
+        for name in result_data.get(key) or []:
+            if is_institutional_name(str(name)):
+                return False, f"Non-person institutional name leaked into {key}: {name!r}"
+
+    return True, "ok"
