@@ -4,17 +4,17 @@
     "country_us__state_co__county_boulder": {
       "name": "Boulder County Board of Commissioners",
       "url": "feeds/jur_country_us__state_co__county_boulder.xml",
-      "item_count": 47
+      "item_count": 54
     },
     "country_us__state_co__place_colorado_springs": {
       "name": "Colorado Springs City Council",
       "url": "feeds/jur_country_us__state_co__place_colorado_springs.xml",
-      "item_count": 48
+      "item_count": 53
     },
     "country_us__state_co__place_denver": {
       "name": "Denver City Council",
       "url": "feeds/jur_country_us__state_co__place_denver.xml",
-      "item_count": 82
+      "item_count": 90
     },
     "country_us__state_co__place_erie": {
       "name": "Erie Town Council",
@@ -75,19 +75,19 @@
   "topics": {
     "Budget & Finance": {
       "url": "feeds/topic_budget_finance.xml",
-      "item_count": 61
+      "item_count": 63
     },
     "Contracts & Procurement": {
       "url": "feeds/topic_contracts_procurement.xml",
-      "item_count": 56
+      "item_count": 60
     },
     "Education & Schools": {
       "url": "feeds/topic_education_schools.xml",
-      "item_count": 14
+      "item_count": 17
     },
     "General": {
       "url": "feeds/topic_general.xml",
-      "item_count": 160
+      "item_count": 161
     },
     "Governance & Elections": {
       "url": "feeds/topic_governance_elections.xml",
@@ -95,11 +95,11 @@
     },
     "Housing & Development": {
       "url": "feeds/topic_housing_development.xml",
-      "item_count": 67
+      "item_count": 70
     },
     "Infrastructure & Transit": {
       "url": "feeds/topic_infrastructure_transit.xml",
-      "item_count": 13
+      "item_count": 14
     },
     "Parks, Water & Environment": {
       "url": "feeds/topic_parks_water_environment.xml",
@@ -107,7 +107,7 @@
     },
     "Permits & Licensing": {
       "url": "feeds/topic_permits_licensing.xml",
-      "item_count": 23
+      "item_count": 28
     },
     "Public Safety": {
       "url": "feeds/topic_public_safety.xml",
@@ -119,7 +119,7 @@
     },
     "Zoning & Land Use": {
       "url": "feeds/topic_zoning_land_use.xml",
-      "item_count": 38
+      "item_count": 39
     }
   }
 }

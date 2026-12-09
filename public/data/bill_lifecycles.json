@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09 20:56:50 UTC",
+  "generated_at": "2026-12-09 22:46:26 UTC",
   "by_jurisdiction": {
     "ocd-division/country:us/state:co/place:westminster": [
       {
@@ -1423,6 +1423,52 @@
             "tally": "5-0"
           }
         ]
+      },
+      {
+        "chain_key": "topic:community planning permitting public hearing",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-04-02",
+        "latest_date": "2026-04-02",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_03c7bf760fdfe3",
+            "meeting_date": "2026-04-02",
+            "title": "Community Planning and Permitting - Public Hearing on Shelly\u2019s Cottages",
+            "outcome": "Passed",
+            "tally": "2-0"
+          },
+          {
+            "event_id": "ev_93d749eb29c652",
+            "meeting_date": "2026-04-02",
+            "title": "Community Planning and Permitting - Public Hearing on Amendment to Shannon Farm",
+            "outcome": "Passed",
+            "tally": "2-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "topic:commissioners consent items public works",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-03-10",
+        "latest_date": "2026-03-10",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_1453ed63293458",
+            "meeting_date": "2026-03-10",
+            "title": "Commissioners' Consent Items - Public Works - Bid Waiver for Sheriff\u2019s Jail Local Controls Upgrade",
+            "outcome": "Passed",
+            "tally": "3-0"
+          },
+          {
+            "event_id": "ev_b2fc91c44d840c",
+            "meeting_date": "2026-03-10",
+            "title": "Commissioners' Consent Items - Public Works - Grant Application for Colorado Circular Communities Enterprise",
+            "outcome": "Passed",
+            "tally": "3-0"
+          }
+        ]
       }
     ],
     "ocd-division/country:us/state:co/place:pueblo": [
@@ -1611,6 +1657,59 @@
             "title": "Approves Master Purchase Order with Graybar Electric Company, Inc.",
             "outcome": "Passed",
             "tally": "9-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "topic:approves 2027 annual costs continuing",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-11-11",
+        "latest_date": "2026-11-11",
+        "stage_count": 3,
+        "stages": [
+          {
+            "event_id": "ev_04f920d18bd1b5",
+            "meeting_date": "2026-11-11",
+            "title": "Approves the 2027 annual costs of the continuing care, operation, repair, maintenance and replacement for the South Broadway Streetscape (Iowa to Wesley) Local Maintenance District, in Council District 7",
+            "outcome": "Passed",
+            "tally": "10-0"
+          },
+          {
+            "event_id": "ev_90ef3464687368",
+            "meeting_date": "2026-11-11",
+            "title": "Approves the 2027 annual costs of the continuing care, operation, repair, maintenance and replacement for the Local Maintenance District (South Broadway Streetscape) in Council District 8",
+            "outcome": "Passed",
+            "tally": "10-0"
+          },
+          {
+            "event_id": "ev_930ee64d3fb3ae",
+            "meeting_date": "2026-11-11",
+            "title": "Approves the 2027 annual costs of the continuing care, operation, repair, maintenance and replacement for the South Broadway Streetscape (Wesley to Yale) Local Maintenance District, in Council District 7",
+            "outcome": "Passed",
+            "tally": "10-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "topic:dedicates city owned parcel land",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-11-11",
+        "latest_date": "2026-11-11",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_2cf3c59a28a742",
+            "meeting_date": "2026-11-11",
+            "title": "Dedicates a City-owned parcel of land as Public Right-of-Way as Public Alley, bounded by California Street, 29th Street, Welton Street and 30th Street, in Council District 9",
+            "outcome": "Passed",
+            "tally": "10-0"
+          },
+          {
+            "event_id": "ev_f39302abeb36a4",
+            "meeting_date": "2026-11-11",
+            "title": "Dedicates a city-owned parcel of land as public right-of-way as East Smith Road, located at the intersection of East Smith Road and North Ulster Street, in Council District 8",
+            "outcome": "Passed",
+            "tally": "10-0"
           }
         ]
       },

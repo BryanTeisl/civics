@@ -109,9 +109,9 @@
         "reps": 3,
         "bios": 3,
         "photos": 0,
-        "events": 47,
-        "votes": 58,
-        "pending_minutes": 2
+        "events": 54,
+        "votes": 66,
+        "pending_minutes": 0
       },
       "checks": {
         "roster": "pass",
@@ -175,8 +175,8 @@
         "reps": 9,
         "bios": 9,
         "photos": 0,
-        "events": 48,
-        "votes": 297,
+        "events": 53,
+        "votes": 342,
         "pending_minutes": 0
       },
       "checks": {
@@ -239,8 +239,8 @@
         "reps": 13,
         "bios": 13,
         "photos": 0,
-        "events": 82,
-        "votes": 586,
+        "events": 90,
+        "votes": 642,
         "pending_minutes": 0
       },
       "checks": {
@@ -612,7 +612,7 @@
       "actionable_gaps": []
     }
   ],
-  "dual_layer_generated_at": "2026-12-09T20:56:50Z",
+  "dual_layer_generated_at": "2026-12-09T22:46:27Z",
   "dual_layer_summary": {
     "total_active": 19,
     "internal_gate_passed": 19,
@@ -659,10 +659,10 @@
             "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
-            "status": "warn",
-            "severity": "warning",
+            "status": "pass",
+            "severity": "info",
             "recommended_agent": null,
-            "detail": "public/embed.html missing."
+            "detail": "Shard country_us__state_co__place_arvada.json and embed.html verified."
           }
         }
       },
@@ -718,10 +718,10 @@
             "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
-            "status": "warn",
-            "severity": "warning",
+            "status": "pass",
+            "severity": "info",
             "recommended_agent": null,
-            "detail": "public/embed.html missing."
+            "detail": "Shard country_us__state_co__place_aurora.json and embed.html verified."
           }
         }
       },
@@ -777,10 +777,10 @@
             "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
-            "status": "warn",
-            "severity": "warning",
+            "status": "pass",
+            "severity": "info",
             "recommended_agent": null,
-            "detail": "public/embed.html missing."
+            "detail": "Shard country_us__state_co__place_boulder.json and embed.html verified."
           }
         }
       },
@@ -827,7 +827,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "47 events, 58 individual roll-call votes."
+            "detail": "54 events, 66 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
@@ -836,10 +836,10 @@
             "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
-            "status": "warn",
-            "severity": "warning",
+            "status": "pass",
+            "severity": "info",
             "recommended_agent": null,
-            "detail": "public/embed.html missing."
+            "detail": "Shard country_us__state_co__county_boulder.json and embed.html verified."
           }
         }
       },
@@ -895,10 +895,10 @@
             "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
-            "status": "warn",
-            "severity": "warning",
+            "status": "pass",
+            "severity": "info",
             "recommended_agent": null,
-            "detail": "public/embed.html missing."
+            "detail": "Shard country_us__state_co__school_district_boulder_valley_re2.json and embed.html verified."
           }
         }
       },
@@ -945,7 +945,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "48 events, 297 individual roll-call votes."
+            "detail": "53 events, 342 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
@@ -954,10 +954,10 @@
             "detail": "2 agenda preview(s), 0 meetings in 60d window."
           },
           "lifecycles_and_distribution": {
-            "status": "warn",
-            "severity": "warning",
+            "status": "pass",
+            "severity": "info",
             "recommended_agent": null,
-            "detail": "public/embed.html missing."
+            "detail": "Shard country_us__state_co__place_colorado_springs.json and embed.html verified."
           }
         }
       },
@@ -1013,10 +1013,10 @@
             "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
-            "status": "warn",
-            "severity": "warning",
+            "status": "pass",
+            "severity": "info",
             "recommended_agent": null,
-            "detail": "public/embed.html missing."
+            "detail": "Shard country_us__state_co__place_commerce_city.json and embed.html verified."
           }
         }
       },
@@ -1045,7 +1045,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "12 verified district polygons."
+            "detail": "11 verified district polygons."
           },
           "elected_roster": {
             "status": "pass",
@@ -1063,7 +1063,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "82 events, 586 individual roll-call votes."
+            "detail": "90 events, 642 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
@@ -1072,10 +1072,10 @@
             "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
-            "status": "warn",
-            "severity": "warning",
+            "status": "pass",
+            "severity": "info",
             "recommended_agent": null,
-            "detail": "public/embed.html missing."
+            "detail": "Shard country_us__state_co__place_denver.json and embed.html verified."
           }
         }
       },
@@ -1131,10 +1131,10 @@
             "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
-            "status": "warn",
-            "severity": "warning",
+            "status": "pass",
+            "severity": "info",
             "recommended_agent": null,
-            "detail": "public/embed.html missing."
+            "detail": "Shard country_us__state_co__place_erie.json and embed.html verified."
           }
         }
       },
@@ -1190,10 +1190,10 @@
             "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
-            "status": "warn",
-            "severity": "warning",
+            "status": "pass",
+            "severity": "info",
             "recommended_agent": null,
-            "detail": "public/embed.html missing."
+            "detail": "Shard country_us__state_co__place_fort_collins.json and embed.html verified."
           }
         }
       },
@@ -1249,10 +1249,10 @@
             "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
-            "status": "warn",
-            "severity": "warning",
+            "status": "pass",
+            "severity": "info",
             "recommended_agent": null,
-            "detail": "public/embed.html missing."
+            "detail": "Shard country_us__state_co__place_grand_junction.json and embed.html verified."
           }
         }
       },
@@ -1308,10 +1308,10 @@
             "detail": "13 agenda preview(s), 13 meetings in 60d window."
           },
           "lifecycles_and_distribution": {
-            "status": "warn",
-            "severity": "warning",
+            "status": "pass",
+            "severity": "info",
             "recommended_agent": null,
-            "detail": "public/embed.html missing."
+            "detail": "Shard country_us__state_co__place_greeley.json and embed.html verified."
           }
         }
       },
@@ -1367,10 +1367,10 @@
             "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
-            "status": "warn",
-            "severity": "warning",
+            "status": "pass",
+            "severity": "info",
             "recommended_agent": null,
-            "detail": "public/embed.html missing."
+            "detail": "Shard country_us__state_co__place_lakewood.json and embed.html verified."
           }
         }
       },
@@ -1426,10 +1426,10 @@
             "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
-            "status": "warn",
-            "severity": "warning",
+            "status": "pass",
+            "severity": "info",
             "recommended_agent": null,
-            "detail": "public/embed.html missing."
+            "detail": "Shard country_us__state_co__place_longmont.json and embed.html verified."
           }
         }
       },
@@ -1485,10 +1485,10 @@
             "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
-            "status": "warn",
-            "severity": "warning",
+            "status": "pass",
+            "severity": "info",
             "recommended_agent": null,
-            "detail": "public/embed.html missing."
+            "detail": "Shard country_us__state_co__school_district_poudre_r1.json and embed.html verified."
           }
         }
       },
@@ -1544,10 +1544,10 @@
             "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
-            "status": "warn",
-            "severity": "warning",
+            "status": "pass",
+            "severity": "info",
             "recommended_agent": null,
-            "detail": "public/embed.html missing."
+            "detail": "Shard country_us__state_co__place_pueblo.json and embed.html verified."
           }
         }
       },
@@ -1603,10 +1603,10 @@
             "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
-            "status": "warn",
-            "severity": "warning",
+            "status": "pass",
+            "severity": "info",
             "recommended_agent": null,
-            "detail": "public/embed.html missing."
+            "detail": "Shard country_us__state_co__place_thornton.json and embed.html verified."
           }
         }
       },
@@ -1662,10 +1662,10 @@
             "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
-            "status": "warn",
-            "severity": "warning",
+            "status": "pass",
+            "severity": "info",
             "recommended_agent": null,
-            "detail": "public/embed.html missing."
+            "detail": "Shard country_us__state_co__place_westminster.json and embed.html verified."
           }
         }
       },
@@ -1721,10 +1721,10 @@
             "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
-            "status": "warn",
-            "severity": "warning",
+            "status": "pass",
+            "severity": "info",
             "recommended_agent": null,
-            "detail": "public/embed.html missing."
+            "detail": "Shard country_us__state_co__place_windsor.json and embed.html verified."
           }
         }
       },

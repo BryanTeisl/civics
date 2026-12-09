@@ -1,17 +1,17 @@
 {
   "schema_version": "3.0",
-  "generated_at": "2026-12-09 20:56:54 UTC",
+  "generated_at": "2026-12-09 22:46:31 UTC",
   "stats": {
-    "total_events": 579,
+    "total_events": 599,
     "total_split_votes": 105,
-    "split_vote_pct": 18.1,
+    "split_vote_pct": 17.5,
     "active_jurisdictions_with_events": 14,
-    "business_relevant_events": 265
+    "business_relevant_events": 280
   },
   "top_topics": [
     {
       "topic": "General",
-      "count": 160
+      "count": 161
     },
     {
       "topic": "Governance & Elections",
@@ -19,23 +19,23 @@
     },
     {
       "topic": "Housing & Development",
-      "count": 67
+      "count": 70
     },
     {
       "topic": "Budget & Finance",
-      "count": 61
+      "count": 63
     },
     {
       "topic": "Contracts & Procurement",
-      "count": 56
+      "count": 60
     },
     {
       "topic": "Zoning & Land Use",
-      "count": 38
+      "count": 39
     },
     {
       "topic": "Permits & Licensing",
-      "count": 23
+      "count": 28
     },
     {
       "topic": "Taxes, Fees & Utilities",
@@ -43,11 +43,11 @@
     },
     {
       "topic": "Education & Schools",
-      "count": 14
+      "count": 17
     },
     {
       "topic": "Infrastructure & Transit",
-      "count": 13
+      "count": 14
     }
   ],
   "top_impact_decisions": [
@@ -632,52 +632,52 @@
       "qa_status": "needs_review"
     },
     {
-      "event_id": "ev_66e1e23b96c5fa",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:denver",
-      "jurisdiction_name": "Denver City Council",
-      "meeting_date": "2026-11-18",
-      "title": "Approval of Contract with Summer Scholars",
-      "topic": "Contracts & Procurement",
+      "event_id": "ev_81c3c8097d2bee",
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
+      "jurisdiction_name": "Colorado Springs City Council",
+      "meeting_date": "2026-11-20",
+      "title": "Application of Bella's Bagels 2 LLC for a new Hotel and Restaurant Liquor License at 100 E Cheyenne Road, Suite 130",
+      "topic": "Permits & Licensing",
       "outcome": "Passed",
       "yes_count": 8,
       "no_count": 0,
       "is_split": false,
       "impact_score": 52,
-      "plain_summary": "The council approved a contract to fund comprehensive out-of-school-time programs for $995,700.",
-      "source_url": "https://denver.legistar1.com/denver/meetings/2026/11/13054_M_Health_and_Safety_26-11-18_Committee_Minutes.pdf",
+      "plain_summary": "The City Council approved the application for a new Hotel and Restaurant Liquor License at Bella's Bagels.",
+      "source_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/11/2739_M_Liquor_and_Beer_License_Hearings_26-11-20_Meeting_Minutes.pdf",
       "qa_status": "needs_review"
     },
     {
-      "event_id": "ev_ad102e0217d2bb",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:denver",
-      "jurisdiction_name": "Denver City Council",
-      "meeting_date": "2026-11-18",
-      "title": "Approval of Contract with The Empowerment Program, Inc.",
-      "topic": "Contracts & Procurement",
+      "event_id": "ev_ad60a798d4e8c4",
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
+      "jurisdiction_name": "Colorado Springs City Council",
+      "meeting_date": "2026-11-20",
+      "title": "Application of Chipotle Mexican Grill Inc for a new Beer and Wine License at 2760 S Academy Boulevard",
+      "topic": "Permits & Licensing",
       "outcome": "Passed",
       "yes_count": 8,
       "no_count": 0,
       "is_split": false,
-      "impact_score": 47,
-      "plain_summary": "The council approved a contract for $1,614,718 to provide community corrections case management services.",
-      "source_url": "https://denver.legistar1.com/denver/meetings/2026/11/13054_M_Health_and_Safety_26-11-18_Committee_Minutes.pdf",
+      "impact_score": 52,
+      "plain_summary": "The City Council approved the application for a new Beer and Wine License at Chipotle Mexican Grill.",
+      "source_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/11/2739_M_Liquor_and_Beer_License_Hearings_26-11-20_Meeting_Minutes.pdf",
       "qa_status": "needs_review"
     },
     {
-      "event_id": "legistar-13053-240461",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:denver",
-      "jurisdiction_name": "Denver City Council",
-      "meeting_date": "2026-11-18",
-      "title": "Amends a contract with ATKINSREALIS USA INC. to add 22 months and 20 days for a new end date of 12-31-2029 for Elevate and RISE Bond Program Management. No change to the contract capacity, citywide (PWADM-201839791/DOTI-",
-      "topic": "Budget & Finance",
+      "event_id": "ev_077ebf038d9384",
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
+      "jurisdiction_name": "Colorado Springs City Council",
+      "meeting_date": "2026-11-20",
+      "title": "Application of Mendocino Farms LLC for a new Beer and Wine License at 1765 Briargate Parkway, Suite 807",
+      "topic": "Permits & Licensing",
       "outcome": "Passed",
-      "yes_count": 4,
+      "yes_count": 8,
       "no_count": 0,
       "is_split": false,
-      "impact_score": 31,
-      "plain_summary": "The local measure extends the contract with ATKINSREALIS USA INC. managing the Elevate and RISE Bond Program by 22 months and 20 days, changing the original end date to December 31, 2029. This change affects all citywide projects managed under the program.",
-      "source_url": "https://denver.legistar1.com/denver/meetings/2026/11/13053_M_Transportation_and_Infrastructure_26-11-18_Committee_Minutes.pdf",
-      "qa_status": "verified"
+      "impact_score": 52,
+      "plain_summary": "The City Council approved the application for a new Beer and Wine License at Mendocino Farms.",
+      "source_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/11/2739_M_Liquor_and_Beer_License_Hearings_26-11-20_Meeting_Minutes.pdf",
+      "qa_status": "needs_review"
     }
   ]
 }

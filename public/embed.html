@@ -1,0 +1,78 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CivicPulse — Local Council &amp; School Board Embed</title>
+  <style>
+    :root { --bg:#ffffff; --fg:#111827; --muted:#4b5563; --border:#e5e7eb; --accent:#1d4ed8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--fg); padding: 14px; }
+    .cp-card { border: 1px solid var(--border); border-radius: 10px; padding: 14px; max-width: 720px; }
+    .cp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px; }
+    .cp-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .cp-meta { font-size: 12px; color: var(--muted); }
+    .cp-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .cp-item { padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; }
+    .cp-item strong { display: block; margin-bottom: 2px; }
+    .cp-foot { margin-top: 10px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="cp-card" id="cp-embed-root">
+    <div class="cp-head">
+      <h1 class="cp-title" id="cp-jur-name">CivicPulse Local Tracker</h1>
+      <span class="cp-meta" id="cp-jur-meta">Loading public records…</span>
+    </div>
+    <ul class="cp-list" id="cp-events"></ul>
+    <div class="cp-foot">
+      <span>Source-linked public meeting &amp; roll-call records</span>
+      <a id="cp-full-link" href="./index.html" target="_top" rel="noopener">Open full workspace ↗</a>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var slug = (params.get("jur") || "").trim().replace(/[^a-z0-9_:-]/gi, "");
+      var titleEl = document.getElementById("cp-jur-name");
+      var metaEl = document.getElementById("cp-jur-meta");
+      var listEl = document.getElementById("cp-events");
+      var linkEl = document.getElementById("cp-full-link");
+
+      if (!slug) {
+        titleEl.textContent = "CivicPulse Embed Widget";
+        metaEl.textContent = "Pass ?jur=country_us__state_co__place_denver";
+        return;
+      }
+      var fileSlug = slug.indexOf("ocd-division/") === 0
+        ? slug.replace("ocd-division/", "").replace(/\//g, "__").replace(/:/g, "_")
+        : slug;
+      linkEl.href = "./index.html#/jur/" + encodeURIComponent(slug);
+
+      fetch("./data/" + fileSlug + ".json")
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (doc) {
+          var j = doc.jurisdiction || doc;
+          titleEl.textContent = j.name || fileSlug;
+          var events = Array.isArray(doc.events) ? doc.events.slice(0, 5) : [];
+          metaEl.textContent = events.length + " recent recorded measure(s)";
+          if (!events.length) {
+            listEl.innerHTML = '<li class="cp-item">Agenda tracking active — no roll-call vote events recorded yet.</li>';
+            return;
+          }
+          listEl.innerHTML = events.map(function (ev) {
+            var outcome = ev.outcome ? " · " + ev.outcome : "";
+            var dt = ev.meeting_date ? ev.meeting_date : "";
+            var title = String(ev.title || "Measure").replace(/</g, "&lt;");
+            return '<li class="cp-item"><strong>' + title + '</strong><span class="cp-meta">' + dt + outcome + '</span></li>';
+          }).join("");
+        })
+        .catch(function () {
+          metaEl.textContent = "Jurisdiction shard unavailable";
+        });
+    })();
+  </script>
+</body>
+</html>
