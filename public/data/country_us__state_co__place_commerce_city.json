@@ -8,21 +8,10 @@
     "portal_url": "https://www.c3gov.com/government/city-council",
     "parent_division_id": null,
     "status": "active",
-    "docs_since": "2026-12-03",
-    "last_updated": "2026-12-03 01:54:46 UTC",
-    "parity": {
-      "status": "needs_action",
-      "parity_pct": 57,
-      "is_at_large": false,
-      "voice_vote_only": false,
-      "notes": [
-        "Direct rep contact links fall back to official municipal portal / council office email.",
-        "Portal (gov_web) currently publishes agendas without archived text minutes; agenda tracking active.",
-        "No meetings posted in the current upcoming window on the official portal."
-      ]
-    },
-    "as_of_date": "2026-12-03",
-    "stale_days": 6,
+    "docs_since": "2026-12-09",
+    "last_updated": "2026-12-09 20:56:50 UTC",
+    "as_of_date": "2026-12-09",
+    "stale_days": 0,
     "is_stale": false,
     "formula_version": "2.0.0",
     "health_status": "healthy"
@@ -36,11 +25,11 @@
       "role": "Council Member",
       "district": "At-Large",
       "elected_date": "Active Term",
-      "website_url": "https://www.c3gov.com/Government/City-Council",
+      "website_url": "",
       "portal_url": "https://www.c3gov.com/government/city-council",
       "party": "Nonpartisan",
-      "phone": "571) 293-1419",
-      "email": "cdukes@c3gov.com",
+      "phone": "",
+      "email": "",
       "social_links": {},
       "bio_extra": {},
       "metrics": {
@@ -53,7 +42,8 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": []
+      "votes": [],
+      "bio_summary": "Charles Dukes serves as Council Member (At-Large) for Commerce City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/co-commerce-city-craig-kim",
@@ -63,11 +53,11 @@
       "role": "Council Member",
       "district": "At-Large",
       "elected_date": "Active Term",
-      "website_url": "https://www.c3gov.com/Government/City-Council",
+      "website_url": "",
       "portal_url": "https://www.c3gov.com/government/city-council",
       "party": "Nonpartisan",
-      "phone": "720) 663-9347",
-      "email": "ckim@c3gov.com",
+      "phone": "",
+      "email": "",
       "social_links": {},
       "bio_extra": {},
       "metrics": {
@@ -80,7 +70,8 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": []
+      "votes": [],
+      "bio_summary": "Craig Kim serves as Council Member (At-Large) for Commerce City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/co-commerce-city-lori-young",
@@ -90,11 +81,11 @@
       "role": "Council Member",
       "district": "At-Large",
       "elected_date": "Active Term",
-      "website_url": "https://www.c3gov.com/Government/City-Council",
+      "website_url": "",
       "portal_url": "https://www.c3gov.com/government/city-council",
       "party": "Nonpartisan",
-      "phone": "720) 574-2263",
-      "email": "lyoung@c3gov.com",
+      "phone": "",
+      "email": "",
       "social_links": {},
       "bio_extra": {},
       "metrics": {
@@ -107,7 +98,8 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": []
+      "votes": [],
+      "bio_summary": "Lori Young serves as Council Member (At-Large) for Commerce City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/co-commerce-city-stefanie-trujillo",
@@ -117,11 +109,11 @@
       "role": "Council Member",
       "district": "At-Large",
       "elected_date": "Active Term",
-      "website_url": "https://www.c3gov.com/Government/City-Council",
+      "website_url": "",
       "portal_url": "https://www.c3gov.com/government/city-council",
       "party": "Nonpartisan",
-      "phone": "720) 815-6521",
-      "email": "strujillo@c3gov.com",
+      "phone": "",
+      "email": "",
       "social_links": {},
       "bio_extra": {},
       "metrics": {
@@ -134,7 +126,8 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": []
+      "votes": [],
+      "bio_summary": "Stefanie Trujillo serves as Council Member (At-Large) for Commerce City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/co-commerce-city-steve-douglas",
@@ -144,11 +137,11 @@
       "role": "Mayor",
       "district": "At-Large",
       "elected_date": "Active Term",
-      "website_url": "https://www.c3gov.com/Government/City-Council",
+      "website_url": "",
       "portal_url": "https://www.c3gov.com/government/city-council",
       "party": "Nonpartisan",
-      "phone": "720) 379-6919",
-      "email": "sdouglas@c3gov.com",
+      "phone": "",
+      "email": "",
       "social_links": {},
       "bio_extra": {},
       "metrics": {
@@ -161,21 +154,22 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": []
+      "votes": [],
+      "bio_summary": "Steve Douglas serves as Mayor (At-Large) for Commerce City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
-      "ocd_person_id": "ocd-person/co-commerce-city-jose-guardiola",
+      "ocd_person_id": "ocd-person/co-commerce-city-susan-noble",
       "jurisdiction_id": "ocd-division/country:us/state:co/place:commerce_city",
-      "name": "Jos\u00e9 Guardiola",
+      "name": "Susan Noble",
       "entity_type": "legislator",
       "role": "Council Member",
       "district": "Ward 1",
       "elected_date": "Active Term",
-      "website_url": "https://www.c3gov.com/Government/City-Council",
+      "website_url": "",
       "portal_url": "https://www.c3gov.com/government/city-council",
       "party": "Nonpartisan",
-      "phone": "720) 773-1773",
-      "email": "jguardiola@c3gov.com",
+      "phone": "",
+      "email": "",
       "social_links": {},
       "bio_extra": {},
       "metrics": {
@@ -188,7 +182,36 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": []
+      "votes": [],
+      "bio_summary": "Susan Noble serves as Council Member (Ward 1) for Commerce City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+    },
+    {
+      "ocd_person_id": "ocd-person/co-commerce-city-jose-guardiola",
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:commerce_city",
+      "name": "Jos? Guardiola",
+      "entity_type": "legislator",
+      "role": "Council Member",
+      "district": "Ward 2",
+      "elected_date": "Active Term",
+      "website_url": "",
+      "portal_url": "https://www.c3gov.com/government/city-council",
+      "party": "Nonpartisan",
+      "phone": "",
+      "email": "",
+      "social_links": {},
+      "bio_extra": {},
+      "metrics": {
+        "attendance_rate": 0,
+        "present_votes": 0,
+        "total_votes": 0,
+        "avg_impact_score": 0.0,
+        "pivotal_votes": 0,
+        "pivotal_rate": 0,
+        "sponsored_count": 0
+      },
+      "sponsored_items": [],
+      "votes": [],
+      "bio_summary": "Jos? Guardiola serves as Council Member (Ward 2) for Commerce City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/co-commerce-city-rocky-teter",
@@ -196,13 +219,13 @@
       "name": "Rocky Teter",
       "entity_type": "legislator",
       "role": "Council Member",
-      "district": "Ward 2",
+      "district": "Ward 3",
       "elected_date": "Active Term",
-      "website_url": "https://www.c3gov.com/Government/City-Council",
+      "website_url": "",
       "portal_url": "https://www.c3gov.com/government/city-council",
       "party": "Nonpartisan",
-      "phone": "720) 249-8869",
-      "email": "rteter@c3gov.com",
+      "phone": "",
+      "email": "",
       "social_links": {},
       "bio_extra": {},
       "metrics": {
@@ -215,7 +238,8 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": []
+      "votes": [],
+      "bio_summary": "Rocky Teter serves as Council Member (Ward 3) for Commerce City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/co-commerce-city-joanna-sandoval",
@@ -223,40 +247,13 @@
       "name": "Joanna Sandoval",
       "entity_type": "legislator",
       "role": "Council Member",
-      "district": "Ward 3",
-      "elected_date": "Active Term",
-      "website_url": "https://www.c3gov.com/Government/City-Council",
-      "portal_url": "https://www.c3gov.com/government/city-council",
-      "party": "Nonpartisan",
-      "phone": "303) 810-4336",
-      "email": "jsandoval@c3gov.com",
-      "social_links": {},
-      "bio_extra": {},
-      "metrics": {
-        "attendance_rate": 0,
-        "present_votes": 0,
-        "total_votes": 0,
-        "avg_impact_score": 0.0,
-        "pivotal_votes": 0,
-        "pivotal_rate": 0,
-        "sponsored_count": 0
-      },
-      "sponsored_items": [],
-      "votes": []
-    },
-    {
-      "ocd_person_id": "ocd-person/co-commerce-city-susan-noble",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:commerce_city",
-      "name": "Susan Noble",
-      "entity_type": "legislator",
-      "role": "Mayor Pro Tem",
       "district": "Ward 4",
       "elected_date": "Active Term",
-      "website_url": "https://www.c3gov.com/Government/City-Council",
+      "website_url": "",
       "portal_url": "https://www.c3gov.com/government/city-council",
       "party": "Nonpartisan",
-      "phone": "720) 379-6919",
-      "email": "snoble@c3gov.com",
+      "phone": "",
+      "email": "",
       "social_links": {},
       "bio_extra": {},
       "metrics": {
@@ -269,7 +266,8 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": []
+      "votes": [],
+      "bio_summary": "Joanna Sandoval serves as Council Member (Ward 4) for Commerce City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     }
   ],
   "events": []

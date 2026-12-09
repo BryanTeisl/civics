@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0",
-  "generated_at": "2026-12-09 20:55:33 UTC",
+  "generated_at": "2026-12-09 20:56:54 UTC",
   "by_jurisdiction": {
     "ocd-division/country:us/state:co/place:arvada": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -398,7 +398,71 @@
       "council_comment_email": "cityclerk@c3gov.com",
       "clerk_url": "https://www.c3gov.com/government/city-council",
       "representative_emails": [],
-      "representatives": []
+      "representatives": [
+        {
+          "name": "Charles Dukes",
+          "role": "Council Member",
+          "district": "At-Large",
+          "email": "",
+          "phone": ""
+        },
+        {
+          "name": "Craig Kim",
+          "role": "Council Member",
+          "district": "At-Large",
+          "email": "",
+          "phone": ""
+        },
+        {
+          "name": "Joanna Sandoval",
+          "role": "Council Member",
+          "district": "Ward 4",
+          "email": "",
+          "phone": ""
+        },
+        {
+          "name": "Jos? Guardiola",
+          "role": "Council Member",
+          "district": "Ward 2",
+          "email": "",
+          "phone": ""
+        },
+        {
+          "name": "Lori Young",
+          "role": "Council Member",
+          "district": "At-Large",
+          "email": "",
+          "phone": ""
+        },
+        {
+          "name": "Rocky Teter",
+          "role": "Council Member",
+          "district": "Ward 3",
+          "email": "",
+          "phone": ""
+        },
+        {
+          "name": "Stefanie Trujillo",
+          "role": "Council Member",
+          "district": "At-Large",
+          "email": "",
+          "phone": ""
+        },
+        {
+          "name": "Steve Douglas",
+          "role": "Mayor",
+          "district": "At-Large",
+          "email": "",
+          "phone": ""
+        },
+        {
+          "name": "Susan Noble",
+          "role": "Council Member",
+          "district": "Ward 1",
+          "email": "",
+          "phone": ""
+        }
+      ]
     },
     "ocd-division/country:us/state:co/place:denver": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:denver",
@@ -918,7 +982,57 @@
       "council_comment_email": "board@psdschools.org",
       "clerk_url": "https://www.psdschools.org/your-district/board-of-education",
       "representative_emails": [],
-      "representatives": []
+      "representatives": [
+        {
+          "name": "Dr. Andrew Spain",
+          "role": "Board Director",
+          "district": "District",
+          "email": "",
+          "phone": ""
+        },
+        {
+          "name": "Dr. Coronda Ziegler",
+          "role": "Board Director",
+          "district": "District",
+          "email": "",
+          "phone": ""
+        },
+        {
+          "name": "Dr. Ozlem Gurkan",
+          "role": "Board Director",
+          "district": "District",
+          "email": "",
+          "phone": ""
+        },
+        {
+          "name": "Jessica Zamora",
+          "role": "Board Director",
+          "district": "District",
+          "email": "",
+          "phone": ""
+        },
+        {
+          "name": "Karla Baise",
+          "role": "Board Director",
+          "district": "District",
+          "email": "",
+          "phone": ""
+        },
+        {
+          "name": "Kevin Havelda",
+          "role": "Board Director",
+          "district": "District",
+          "email": "",
+          "phone": ""
+        },
+        {
+          "name": "Scott Schoenbauer",
+          "role": "Board Director",
+          "district": "District",
+          "email": "",
+          "phone": ""
+        }
+      ]
     },
     "ocd-division/country:us/state:co/place:pueblo": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:pueblo",

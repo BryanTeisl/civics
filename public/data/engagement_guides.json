@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09 20:55:29 UTC",
+  "generated_at": "2026-12-09 20:56:50 UTC",
   "guides": {
     "ocd-division/country:us/state:co/place:arvada": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -686,7 +686,80 @@
           "source_url": "https://www.c3gov.com/files/assets/city/v/1/cd-community-development/documents/doc_ward_2_map_230404.pdf"
         }
       ],
-      "representatives": []
+      "representatives": [
+        {
+          "name": "Charles Dukes",
+          "role": "Council Member",
+          "district": "At-Large",
+          "email": null,
+          "phone": null,
+          "website_url": null
+        },
+        {
+          "name": "Craig Kim",
+          "role": "Council Member",
+          "district": "At-Large",
+          "email": null,
+          "phone": null,
+          "website_url": null
+        },
+        {
+          "name": "Lori Young",
+          "role": "Council Member",
+          "district": "At-Large",
+          "email": null,
+          "phone": null,
+          "website_url": null
+        },
+        {
+          "name": "Stefanie Trujillo",
+          "role": "Council Member",
+          "district": "At-Large",
+          "email": null,
+          "phone": null,
+          "website_url": null
+        },
+        {
+          "name": "Steve Douglas",
+          "role": "Mayor",
+          "district": "At-Large",
+          "email": null,
+          "phone": null,
+          "website_url": null
+        },
+        {
+          "name": "Susan Noble",
+          "role": "Council Member",
+          "district": "Ward 1",
+          "email": null,
+          "phone": null,
+          "website_url": null
+        },
+        {
+          "name": "Jos? Guardiola",
+          "role": "Council Member",
+          "district": "Ward 2",
+          "email": null,
+          "phone": null,
+          "website_url": null
+        },
+        {
+          "name": "Rocky Teter",
+          "role": "Council Member",
+          "district": "Ward 3",
+          "email": null,
+          "phone": null,
+          "website_url": null
+        },
+        {
+          "name": "Joanna Sandoval",
+          "role": "Council Member",
+          "district": "Ward 4",
+          "email": null,
+          "phone": null,
+          "website_url": null
+        }
+      ]
     },
     "ocd-division/country:us/state:co/place:denver": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:denver",
@@ -1484,7 +1557,64 @@
           "source_url": "https://www.psdschools.org/fs/resource-manager/view/a866a322-ebef-41a5-a6db-b654c493f352"
         }
       ],
-      "representatives": []
+      "representatives": [
+        {
+          "name": "Dr. Andrew Spain",
+          "role": "Board Director",
+          "district": "District",
+          "email": null,
+          "phone": null,
+          "website_url": null
+        },
+        {
+          "name": "Dr. Coronda Ziegler",
+          "role": "Board Director",
+          "district": "District",
+          "email": null,
+          "phone": null,
+          "website_url": null
+        },
+        {
+          "name": "Dr. Ozlem Gurkan",
+          "role": "Board Director",
+          "district": "District",
+          "email": null,
+          "phone": null,
+          "website_url": null
+        },
+        {
+          "name": "Jessica Zamora",
+          "role": "Board Director",
+          "district": "District",
+          "email": null,
+          "phone": null,
+          "website_url": null
+        },
+        {
+          "name": "Karla Baise",
+          "role": "Board Director",
+          "district": "District",
+          "email": null,
+          "phone": null,
+          "website_url": null
+        },
+        {
+          "name": "Kevin Havelda",
+          "role": "Board Director",
+          "district": "District",
+          "email": null,
+          "phone": null,
+          "website_url": null
+        },
+        {
+          "name": "Scott Schoenbauer",
+          "role": "Board Director",
+          "district": "District",
+          "email": null,
+          "phone": null,
+          "website_url": null
+        }
+      ]
     },
     "ocd-division/country:us/state:co/place:pueblo": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:pueblo",
