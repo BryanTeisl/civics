@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0",
-  "generated_at": "2026-11-28 19:01:37 UTC",
+  "generated_at": "2026-12-09 20:53:13 UTC",
   "by_jurisdiction": {
     "ocd-division/country:us/state:co/place:arvada": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -963,6 +963,104 @@
           "district": "At Large - Term: 2025-2029",
           "email": "Ryan.Roth@greeleygov.com",
           "phone": "970-888-1191"
+        }
+      ]
+    },
+    "ocd-division/country:us/state:co/place:lakewood": {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:lakewood",
+      "jurisdiction_name": "Lakewood City Council",
+      "council_comment_email": "Bill.Furman@LakewoodCO.gov",
+      "clerk_url": "https://lakewoodco.portal.civicclerk.com/",
+      "representative_emails": [
+        "Bill.Furman@LakewoodCO.gov",
+        "David.Rein@LakewoodCO.gov",
+        "Glenda.Sinks@LakewoodCO.gov",
+        "Isabel.Cruz@LakewoodCO.gov",
+        "Jacob.Labure@LakewoodCO.gov",
+        "Jeslin.Shahrezaei@LakewoodCO.gov",
+        "Ken.Cruz@LakewoodCO.gov",
+        "Liz.Black@LakewoodCO.gov",
+        "Paula.Nystrom@LakewoodCO.gov",
+        "Roger.Low@LakewoodCO.gov",
+        "CityCouncilMembers@lakewoodco.gov"
+      ],
+      "representatives": [
+        {
+          "name": "Bill Furman",
+          "role": "City Council Member",
+          "district": "Ward 4",
+          "email": "Bill.Furman@LakewoodCO.gov",
+          "phone": "303-987-7766"
+        },
+        {
+          "name": "David Rein",
+          "role": "City Council Member",
+          "district": "Ward 4",
+          "email": "David.Rein@LakewoodCO.gov",
+          "phone": "303-987-7776"
+        },
+        {
+          "name": "Glenda Sinks",
+          "role": "City Council Member",
+          "district": "Ward 1",
+          "email": "Glenda.Sinks@LakewoodCO.gov",
+          "phone": "303-987-7728"
+        },
+        {
+          "name": "Isabel Cruz",
+          "role": "City Council Member",
+          "district": "Ward 2",
+          "email": "Isabel.Cruz@LakewoodCO.gov",
+          "phone": "303-987-7738"
+        },
+        {
+          "name": "Jacob Labure",
+          "role": "City Council Member",
+          "district": "Ward 5",
+          "email": "Jacob.Labure@LakewoodCO.gov",
+          "phone": "303-987-7767"
+        },
+        {
+          "name": "Jeslin Shahrezaei",
+          "role": "City Council Member",
+          "district": "Ward 1",
+          "email": "Jeslin.Shahrezaei@LakewoodCO.gov",
+          "phone": "303-987-7729"
+        },
+        {
+          "name": "Ken Cruz",
+          "role": "City Council Member",
+          "district": "Ward 3",
+          "email": "Ken.Cruz@LakewoodCO.gov",
+          "phone": "303-987-7743"
+        },
+        {
+          "name": "Liz Black",
+          "role": "City Council Member",
+          "district": "Ward 2",
+          "email": "Liz.Black@LakewoodCO.gov",
+          "phone": "303-987-7740"
+        },
+        {
+          "name": "Paula Nystrom",
+          "role": "City Council Member",
+          "district": "Ward 5",
+          "email": "Paula.Nystrom@LakewoodCO.gov",
+          "phone": "303-987-7776"
+        },
+        {
+          "name": "Roger Low",
+          "role": "City Council Member",
+          "district": "Ward 3",
+          "email": "Roger.Low@LakewoodCO.gov",
+          "phone": "303-987-7748"
+        },
+        {
+          "name": "Wendi Strom",
+          "role": "Mayor",
+          "district": "At-Large",
+          "email": "CityCouncilMembers@lakewoodco.gov",
+          "phone": "303-987-7040"
         }
       ]
     },

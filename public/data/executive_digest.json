@@ -1,17 +1,17 @@
 {
   "schema_version": "3.0",
-  "generated_at": "2026-11-28 19:01:37 UTC",
+  "generated_at": "2026-12-09 20:53:13 UTC",
   "stats": {
-    "total_events": 584,
+    "total_events": 579,
     "total_split_votes": 105,
-    "split_vote_pct": 18.0,
+    "split_vote_pct": 18.1,
     "active_jurisdictions_with_events": 14,
-    "business_relevant_events": 268
+    "business_relevant_events": 265
   },
   "top_topics": [
     {
       "topic": "General",
-      "count": 162
+      "count": 160
     },
     {
       "topic": "Governance & Elections",
@@ -19,15 +19,15 @@
     },
     {
       "topic": "Housing & Development",
-      "count": 68
+      "count": 67
     },
     {
       "topic": "Budget & Finance",
-      "count": 62
+      "count": 61
     },
     {
       "topic": "Contracts & Procurement",
-      "count": 57
+      "count": 56
     },
     {
       "topic": "Zoning & Land Use",
@@ -161,7 +161,7 @@
       "impact_score": 79,
       "plain_summary": "The council approved the second reading of Bill No. 22, which will amend the Comprehensive Plan for Mandalay Gardens.",
       "source_url": "https://www.westminsterco.gov/DocumentCenter/View/7208/07272026-Vote-Tracking-PDF",
-      "qa_status": "verified"
+      "qa_status": "needs_review"
     },
     {
       "event_id": "ev_a93254bb0430c9",
@@ -177,7 +177,7 @@
       "impact_score": 74,
       "plain_summary": "The motion to approve the Petitions for Inclusion in the Foster Farm Business Improvement District was approved by a majority vote.",
       "source_url": "https://www.westminsterco.gov/DocumentCenter/View/7899/11092026-Vote-Tracking-PDF",
-      "qa_status": "verified"
+      "qa_status": "needs_review"
     },
     {
       "event_id": "ev_c55ab770f023a7",
@@ -193,7 +193,7 @@
       "impact_score": 74,
       "plain_summary": "The motion to execute the leases for housing and development was approved by a majority vote.",
       "source_url": "https://www.westminsterco.gov/DocumentCenter/View/7899/11092026-Vote-Tracking-PDF",
-      "qa_status": "verified"
+      "qa_status": "needs_review"
     },
     {
       "event_id": "ev_5b6617a1fbc2e8",
@@ -209,7 +209,7 @@
       "impact_score": 74,
       "plain_summary": "The motion to approve the land use designation change for Mandalay Gardens was passed with some conditions.",
       "source_url": "https://www.westminsterco.gov/DocumentCenter/View/7180/07132026-Vote-Tracking-PDF",
-      "qa_status": "verified"
+      "qa_status": "needs_review"
     },
     {
       "event_id": "ev_892f734faab97f",
@@ -225,7 +225,7 @@
       "impact_score": 74,
       "plain_summary": "The motion to approve the bill for traffic regulation was passed with some conditions.",
       "source_url": "https://www.westminsterco.gov/DocumentCenter/View/7180/07132026-Vote-Tracking-PDF",
-      "qa_status": "verified"
+      "qa_status": "needs_review"
     },
     {
       "event_id": "ev_e8517dc415aa24",
@@ -241,7 +241,7 @@
       "impact_score": 70,
       "plain_summary": "The motion to amend the recycling, compost, and plastic regulations was approved by a majority vote.",
       "source_url": "https://www.westminsterco.gov/DocumentCenter/View/7899/11092026-Vote-Tracking-PDF",
-      "qa_status": "verified"
+      "qa_status": "needs_review"
     }
   ],
   "notable_split_votes": [
@@ -275,7 +275,7 @@
       "impact_score": 67,
       "plain_summary": "The BVSD Board of Education approved the Fiscal Year 2024 budget, with six board members voting in favor and one against.",
       "source_url": "https://bvsd.community.diligentoneplatform.com/Portal/",
-      "qa_status": "verified"
+      "qa_status": "needs_review"
     },
     {
       "event_id": "ev_5597ad55f700bf",
@@ -291,7 +291,7 @@
       "impact_score": 63,
       "plain_summary": "The Board of Education passed a resolution supporting Proposition 73, a local ballot measure.",
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/cpr0mz4rvekqqjwty641/2018-09-04Minutes.pdf",
-      "qa_status": "verified"
+      "qa_status": "needs_review"
     },
     {
       "event_id": "ev_e1aa92958f096b",
@@ -387,7 +387,7 @@
       "impact_score": 56,
       "plain_summary": "The council voted to table the bill, which would have amended and added new sections of the municipal code related to recycling, composting, and plastic regulations.",
       "source_url": "https://www.westminsterco.gov/DocumentCenter/View/7919/11232026-Vote-Tracking-PDF",
-      "qa_status": "verified"
+      "qa_status": "needs_review"
     },
     {
       "event_id": "ev_dc3cdb81ce3c98",
@@ -403,7 +403,7 @@
       "impact_score": 56,
       "plain_summary": "The council voted to table the bill, which would have authorized the city manager to execute an Economic Development Authority (EDA) with the Butterfly Pavilion for funding.",
       "source_url": "https://www.westminsterco.gov/DocumentCenter/View/7919/11232026-Vote-Tracking-PDF",
-      "qa_status": "verified"
+      "qa_status": "needs_review"
     },
     {
       "event_id": "ev_3c290ead9267eb",
@@ -469,7 +469,7 @@
       "impact_score": 67,
       "plain_summary": "The BVSD Board of Education approved the Fiscal Year 2024 budget, with six board members voting in favor and one against.",
       "source_url": "https://bvsd.community.diligentoneplatform.com/Portal/",
-      "qa_status": "verified"
+      "qa_status": "needs_review"
     },
     {
       "event_id": "ev_5597ad55f700bf",
@@ -485,7 +485,7 @@
       "impact_score": 63,
       "plain_summary": "The Board of Education passed a resolution supporting Proposition 73, a local ballot measure.",
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/cpr0mz4rvekqqjwty641/2018-09-04Minutes.pdf",
-      "qa_status": "verified"
+      "qa_status": "needs_review"
     },
     {
       "event_id": "ev_e1aa92958f096b",
@@ -517,7 +517,7 @@
       "impact_score": 57,
       "plain_summary": "The district's budget presentation was approved by the DAC with all members voting in favor.",
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/cemnv3fieyefgy5izqqx/2018-11-06Minutes.pdf",
-      "qa_status": "verified"
+      "qa_status": "needs_review"
     },
     {
       "event_id": "ev_4346d50169889e",
@@ -533,7 +533,7 @@
       "impact_score": 55,
       "plain_summary": "The DAC approved changes to the current budget survey, which will be sent out prior to their September meeting.",
       "source_url": "https://resources.finalsite.net/images/v1564584020/bvsdorg/r1uqihiokc5klzagw4y7/2019-05Minutes.pdf",
-      "qa_status": "verified"
+      "qa_status": "needs_review"
     },
     {
       "event_id": "ev_1dd08c4863c3f4",
@@ -581,7 +581,7 @@
       "impact_score": 42,
       "plain_summary": "The DAC approved the budget update presented by Rob Anderson, including details about full-day kindergarten and other initiatives.",
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/eagxoqzcsn9wrqiy7hjk/2019-04Minutes.pdf",
-      "qa_status": "verified"
+      "qa_status": "needs_review"
     },
     {
       "event_id": "ev_9d13f939536da1",
@@ -597,7 +597,7 @@
       "impact_score": 42,
       "plain_summary": "The DAC approved the full-day kindergarten initiative, which has been approved by the state and will be implemented in May.",
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/eagxoqzcsn9wrqiy7hjk/2019-04Minutes.pdf",
-      "qa_status": "verified"
+      "qa_status": "needs_review"
     },
     {
       "event_id": "ev_9c1f8f33f2ec09",
@@ -629,7 +629,7 @@
       "impact_score": 45,
       "plain_summary": "The council approved the bill, which would add new regulations for private utility companies using public infrastructure.",
       "source_url": "https://www.westminsterco.gov/DocumentCenter/View/7919/11232026-Vote-Tracking-PDF",
-      "qa_status": "verified"
+      "qa_status": "needs_review"
     },
     {
       "event_id": "ev_66e1e23b96c5fa",
@@ -645,7 +645,7 @@
       "impact_score": 52,
       "plain_summary": "The council approved a contract to fund comprehensive out-of-school-time programs for $995,700.",
       "source_url": "https://denver.legistar1.com/denver/meetings/2026/11/13054_M_Health_and_Safety_26-11-18_Committee_Minutes.pdf",
-      "qa_status": "verified"
+      "qa_status": "needs_review"
     },
     {
       "event_id": "ev_ad102e0217d2bb",
@@ -661,7 +661,7 @@
       "impact_score": 47,
       "plain_summary": "The council approved a contract for $1,614,718 to provide community corrections case management services.",
       "source_url": "https://denver.legistar1.com/denver/meetings/2026/11/13054_M_Health_and_Safety_26-11-18_Committee_Minutes.pdf",
-      "qa_status": "verified"
+      "qa_status": "needs_review"
     },
     {
       "event_id": "legistar-13053-240461",

@@ -1,40 +1,7 @@
 {
-  "as_of": "2026-12-01",
-  "count": 87,
+  "as_of": "2026-12-09",
+  "count": 80,
   "meetings": [
-    {
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
-      "jurisdiction_name": "Colorado Springs City Council",
-      "level": "city",
-      "meeting_date": "2026-12-07",
-      "title": "2026-12-07 City Council: Special Meeting for an Open Executive Session",
-      "doc_type": "agenda",
-      "agenda_url": "https://coloradosprings.legistar.com/",
-      "portal_url": "https://coloradosprings.legistar.com/",
-      "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
-    },
-    {
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
-      "jurisdiction_name": "Colorado Springs City Council",
-      "level": "city",
-      "meeting_date": "2026-12-07",
-      "title": "City Council",
-      "doc_type": "agenda",
-      "agenda_url": "https://coloradosprings.legistar.com/MeetingDetail.aspx?LEGID=2918&GID=442&G=0C831C09-83B3-41C4-A204-FF6090168F3E",
-      "portal_url": "https://coloradosprings.legistar.com/",
-      "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
-    },
-    {
-      "jurisdiction_id": "ocd-division/country:us/state:co/school_district:poudre_r1",
-      "jurisdiction_name": "Poudre School District Board of Education",
-      "level": "school_district",
-      "meeting_date": "2026-12-08",
-      "title": "Business Meeting - Dec 08 2026",
-      "doc_type": "agenda",
-      "agenda_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=204",
-      "portal_url": "https://psdschools.community.diligentoneplatform.com/Portal/",
-      "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
-    },
     {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
       "jurisdiction_name": "Greeley City Council",
@@ -157,17 +124,6 @@
       "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
     },
     {
-      "jurisdiction_id": "ocd-division/country:us/state:co/school_district:poudre_r1",
-      "jurisdiction_name": "Poudre School District Board of Education",
-      "level": "school_district",
-      "meeting_date": "2027-01-12",
-      "title": "Business Meeting - Jan 12 2027",
-      "doc_type": "agenda",
-      "agenda_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=205",
-      "portal_url": "https://psdschools.community.diligentoneplatform.com/Portal/",
-      "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
-    },
-    {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
       "jurisdiction_name": "Greeley City Council",
       "level": "city",
@@ -187,17 +143,6 @@
       "doc_type": "agenda",
       "agenda_url": "https://greeleyco.portal.civicclerk.com/event/3643/files",
       "portal_url": "https://greeleyco.portal.civicclerk.com/",
-      "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
-    },
-    {
-      "jurisdiction_id": "ocd-division/country:us/state:co/school_district:poudre_r1",
-      "jurisdiction_name": "Poudre School District Board of Education",
-      "level": "school_district",
-      "meeting_date": "2027-01-26",
-      "title": "Work Session Meeting - Jan 26 2027",
-      "doc_type": "agenda",
-      "agenda_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=206",
-      "portal_url": "https://psdschools.community.diligentoneplatform.com/Portal/",
       "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
     },
     {
@@ -223,17 +168,6 @@
       "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
     },
     {
-      "jurisdiction_id": "ocd-division/country:us/state:co/school_district:poudre_r1",
-      "jurisdiction_name": "Poudre School District Board of Education",
-      "level": "school_district",
-      "meeting_date": "2027-02-09",
-      "title": "Business Meeting - Feb 09 2027",
-      "doc_type": "agenda",
-      "agenda_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=207",
-      "portal_url": "https://psdschools.community.diligentoneplatform.com/Portal/",
-      "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
-    },
-    {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
       "jurisdiction_name": "Greeley City Council",
       "level": "city",
@@ -253,17 +187,6 @@
       "doc_type": "agenda",
       "agenda_url": "https://greeleyco.portal.civicclerk.com/event/3644/files",
       "portal_url": "https://greeleyco.portal.civicclerk.com/",
-      "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
-    },
-    {
-      "jurisdiction_id": "ocd-division/country:us/state:co/school_district:poudre_r1",
-      "jurisdiction_name": "Poudre School District Board of Education",
-      "level": "school_district",
-      "meeting_date": "2027-02-23",
-      "title": "Work Session Meeting - Feb 23 2027",
-      "doc_type": "agenda",
-      "agenda_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=208",
-      "portal_url": "https://psdschools.community.diligentoneplatform.com/Portal/",
       "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
     },
     {
@@ -790,7 +713,7 @@
       "meeting_date": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1098,plainText=false)",
       "title": "2026-10-27",
       "doc_type": "60-1098",
-      "agenda_url": "https://fortcollinsco.portal.civicclerk.com/",
+      "agenda_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "portal_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
     },
@@ -801,7 +724,7 @@
       "meeting_date": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1922,plainText=false)",
       "title": "2026-10-23",
       "doc_type": "2391-1922",
-      "agenda_url": "https://fortcollinsco.portal.civicclerk.com/",
+      "agenda_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "portal_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
     },
@@ -812,7 +735,7 @@
       "meeting_date": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2333,plainText=false)",
       "title": "2026-11-03",
       "doc_type": "2104-2333",
-      "agenda_url": "https://fortcollinsco.portal.civicclerk.com/",
+      "agenda_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "portal_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
     },
@@ -823,7 +746,7 @@
       "meeting_date": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2335,plainText=false)",
       "title": "2026-11-03",
       "doc_type": "2105-2335",
-      "agenda_url": "https://fortcollinsco.portal.civicclerk.com/",
+      "agenda_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "portal_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
     },
@@ -834,7 +757,7 @@
       "meeting_date": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2342,plainText=false)",
       "title": "2026-11-03",
       "doc_type": "28-2342",
-      "agenda_url": "https://fortcollinsco.portal.civicclerk.com/",
+      "agenda_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "portal_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
     },
@@ -845,7 +768,7 @@
       "meeting_date": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2351,plainText=false)",
       "title": "2026-11-03",
       "doc_type": "28-2351",
-      "agenda_url": "https://fortcollinsco.portal.civicclerk.com/",
+      "agenda_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "portal_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
     },
@@ -856,7 +779,7 @@
       "meeting_date": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2352,plainText=false)",
       "title": "2026-11-10",
       "doc_type": "48-2352",
-      "agenda_url": "https://fortcollinsco.portal.civicclerk.com/",
+      "agenda_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "portal_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
     },
@@ -867,7 +790,7 @@
       "meeting_date": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2360,plainText=false)",
       "title": "2026-11-13",
       "doc_type": "2585-2360",
-      "agenda_url": "https://fortcollinsco.portal.civicclerk.com/",
+      "agenda_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "portal_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
     },
@@ -878,7 +801,7 @@
       "meeting_date": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2370,plainText=false)",
       "title": "2026-10-27",
       "doc_type": "60-2370",
-      "agenda_url": "https://fortcollinsco.portal.civicclerk.com/",
+      "agenda_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "portal_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
     },
@@ -889,7 +812,7 @@
       "meeting_date": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2374,plainText=false)",
       "title": "2026-11-03",
       "doc_type": "2104-2374",
-      "agenda_url": "https://fortcollinsco.portal.civicclerk.com/",
+      "agenda_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "portal_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
     },
@@ -900,7 +823,7 @@
       "meeting_date": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2381,plainText=false)",
       "title": "2026-11-17",
       "doc_type": "2583-2381",
-      "agenda_url": "https://fortcollinsco.portal.civicclerk.com/",
+      "agenda_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "portal_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
     },
@@ -911,7 +834,7 @@
       "meeting_date": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2384,plainText=false)",
       "title": "2026-11-17",
       "doc_type": "2584-2384",
-      "agenda_url": "https://fortcollinsco.portal.civicclerk.com/",
+      "agenda_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "portal_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
     },
@@ -922,7 +845,7 @@
       "meeting_date": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2389,plainText=false)",
       "title": "2026-11-17",
       "doc_type": "35-2389",
-      "agenda_url": "https://fortcollinsco.portal.civicclerk.com/",
+      "agenda_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "portal_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
     },
@@ -933,7 +856,7 @@
       "meeting_date": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2402,plainText=false)",
       "title": "2026-11-17",
       "doc_type": "2583-2402",
-      "agenda_url": "https://fortcollinsco.portal.civicclerk.com/",
+      "agenda_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "portal_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
     },
@@ -944,7 +867,7 @@
       "meeting_date": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2403,plainText=false)",
       "title": "2026-11-17",
       "doc_type": "2584-2403",
-      "agenda_url": "https://fortcollinsco.portal.civicclerk.com/",
+      "agenda_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "portal_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
     },
@@ -955,7 +878,7 @@
       "meeting_date": "https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2421,plainText=false)",
       "title": "2026-11-24",
       "doc_type": "61-2421",
-      "agenda_url": "https://fortcollinsco.portal.civicclerk.com/",
+      "agenda_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "portal_url": "https://fortcollinsco.api.civicclerk.com/v1",
       "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
     }

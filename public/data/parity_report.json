@@ -1,7 +1,7 @@
 {
-  "total_active": 18,
+  "total_active": 19,
   "at_parity_count": 14,
-  "needs_action_count": 4,
+  "needs_action_count": 5,
   "jurisdictions": [
     {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -9,8 +9,8 @@
       "level": "city",
       "adapter": "civicclerk",
       "counts": {
-        "reps": 7,
-        "bios": 7,
+        "reps": 9,
+        "bios": 9,
         "photos": 0,
         "events": 0,
         "votes": 0,
@@ -106,17 +106,17 @@
       "level": "county",
       "adapter": "escribe",
       "counts": {
-        "reps": 3,
-        "bios": 3,
+        "reps": 12,
+        "bios": 12,
         "photos": 0,
-        "events": 40,
-        "votes": 50,
-        "pending_minutes": 0
+        "events": 47,
+        "votes": 59,
+        "pending_minutes": 2
       },
       "checks": {
         "roster": "pass",
         "rep_bios": "pass",
-        "rep_contacts": "exempt",
+        "rep_contacts": "pass",
         "district_polygons": "exempt",
         "events_extracted": "pass",
         "roll_call_votes": "pass",
@@ -127,7 +127,6 @@
       "is_at_large": true,
       "voice_vote_only": false,
       "legitimate_reasons": [
-        "Direct rep contact links fall back to official municipal portal / council office email.",
         "Countywide Election: Boulder County Board of Commissioners commissioners are elected countywide by all county voters.",
         "No meetings posted in the current upcoming window on the official portal."
       ],
@@ -137,19 +136,19 @@
       "jurisdiction_id": "ocd-division/country:us/state:co/school_district:boulder_valley_re2",
       "name": "Boulder Valley School District Board of Education",
       "level": "school_district",
-      "adapter": "boarddocs",
+      "adapter": "gov_web",
       "counts": {
-        "reps": 7,
-        "bios": 7,
+        "reps": 9,
+        "bios": 9,
         "photos": 0,
         "events": 23,
-        "votes": 81,
+        "votes": 107,
         "pending_minutes": 0
       },
       "checks": {
         "roster": "pass",
         "rep_bios": "pass",
-        "rep_contacts": "exempt",
+        "rep_contacts": "pass",
         "district_polygons": "exempt",
         "events_extracted": "pass",
         "roll_call_votes": "pass",
@@ -160,7 +159,6 @@
       "is_at_large": true,
       "voice_vote_only": false,
       "legitimate_reasons": [
-        "Direct rep contact links fall back to official municipal portal / council office email.",
         "Districtwide Election: Boulder Valley School District Board of Education directors are elected at-large by all voters across the entire school district.",
         "No meetings posted in the current upcoming window on the official portal."
       ],
@@ -175,9 +173,9 @@
         "reps": 9,
         "bios": 9,
         "photos": 0,
-        "events": 41,
-        "votes": 242,
-        "pending_minutes": 1
+        "events": 48,
+        "votes": 297,
+        "pending_minutes": 0
       },
       "checks": {
         "roster": "pass",
@@ -203,7 +201,7 @@
       "counts": {
         "reps": 9,
         "bios": 9,
-        "photos": 7,
+        "photos": 0,
         "events": 0,
         "votes": 0,
         "pending_minutes": 0
@@ -238,9 +236,9 @@
         "reps": 13,
         "bios": 13,
         "photos": 0,
-        "events": 62,
-        "votes": 455,
-        "pending_minutes": 1
+        "events": 82,
+        "votes": 586,
+        "pending_minutes": 0
       },
       "checks": {
         "roster": "pass",
@@ -249,13 +247,15 @@
         "district_polygons": "pass",
         "events_extracted": "pass",
         "roll_call_votes": "pass",
-        "upcoming_or_previews": "pass"
+        "upcoming_or_previews": "exempt"
       },
       "parity_pct": 100,
       "status": "at_parity",
       "is_at_large": false,
       "voice_vote_only": false,
-      "legitimate_reasons": [],
+      "legitimate_reasons": [
+        "No meetings posted in the current upcoming window on the official portal."
+      ],
       "actionable_gaps": []
     },
     {
@@ -301,8 +301,8 @@
         "reps": 7,
         "bios": 7,
         "photos": 0,
-        "events": 20,
-        "votes": 117,
+        "events": 22,
+        "votes": 124,
         "pending_minutes": 0
       },
       "checks": {
@@ -327,9 +327,9 @@
       "level": "city",
       "adapter": "civicclerk",
       "counts": {
-        "reps": 7,
-        "bios": 7,
-        "photos": 6,
+        "reps": 18,
+        "bios": 18,
+        "photos": 0,
         "events": 16,
         "votes": 0,
         "pending_minutes": 0
@@ -360,7 +360,7 @@
       "counts": {
         "reps": 7,
         "bios": 7,
-        "photos": 7,
+        "photos": 0,
         "events": 2,
         "votes": 11,
         "pending_minutes": 0
@@ -384,6 +384,40 @@
       ]
     },
     {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:lakewood",
+      "name": "Lakewood City Council",
+      "level": "city",
+      "adapter": "civicclerk",
+      "counts": {
+        "reps": 11,
+        "bios": 11,
+        "photos": 0,
+        "events": 0,
+        "votes": 0,
+        "pending_minutes": 0
+      },
+      "checks": {
+        "roster": "pass",
+        "rep_bios": "pass",
+        "rep_contacts": "pass",
+        "district_polygons": "gap",
+        "events_extracted": "exempt",
+        "roll_call_votes": "exempt",
+        "upcoming_or_previews": "exempt"
+      },
+      "parity_pct": 86,
+      "status": "needs_action",
+      "is_at_large": false,
+      "voice_vote_only": false,
+      "legitimate_reasons": [
+        "Portal (civicclerk) currently publishes agendas without archived text minutes; agenda tracking active.",
+        "No meetings posted in the current upcoming window on the official portal."
+      ],
+      "actionable_gaps": [
+        "Sync municipal ward/council district polygons into boundaries.geojson."
+      ]
+    },
+    {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:longmont",
       "name": "Longmont City Council",
       "level": "city",
@@ -391,8 +425,8 @@
       "counts": {
         "reps": 7,
         "bios": 7,
-        "photos": 7,
-        "events": 45,
+        "photos": 0,
+        "events": 53,
         "votes": 0,
         "pending_minutes": 0
       },
@@ -420,12 +454,12 @@
       "jurisdiction_id": "ocd-division/country:us/state:co/school_district:poudre_r1",
       "name": "Poudre School District Board of Education",
       "level": "school_district",
-      "adapter": "diligent",
+      "adapter": "gov_web",
       "counts": {
-        "reps": 7,
-        "bios": 7,
+        "reps": 6,
+        "bios": 6,
         "photos": 0,
-        "events": 39,
+        "events": 37,
         "votes": 12,
         "pending_minutes": 0
       },
@@ -436,14 +470,15 @@
         "district_polygons": "exempt",
         "events_extracted": "pass",
         "roll_call_votes": "pass",
-        "upcoming_or_previews": "pass"
+        "upcoming_or_previews": "exempt"
       },
       "parity_pct": 100,
       "status": "at_parity",
       "is_at_large": true,
       "voice_vote_only": false,
       "legitimate_reasons": [
-        "Districtwide Election: Poudre School District Board of Education directors are elected at-large by all voters across the entire school district."
+        "Districtwide Election: Poudre School District Board of Education directors are elected at-large by all voters across the entire school district.",
+        "No meetings posted in the current upcoming window on the official portal."
       ],
       "actionable_gaps": []
     },
@@ -456,7 +491,7 @@
         "reps": 9,
         "bios": 9,
         "photos": 0,
-        "events": 42,
+        "events": 45,
         "votes": 0,
         "pending_minutes": 0
       },
@@ -467,14 +502,15 @@
         "district_polygons": "pass",
         "events_extracted": "pass",
         "roll_call_votes": "exempt",
-        "upcoming_or_previews": "pass"
+        "upcoming_or_previews": "exempt"
       },
       "parity_pct": 100,
       "status": "at_parity",
       "is_at_large": false,
       "voice_vote_only": true,
       "legitimate_reasons": [
-        "Official minutes record outcomes as consent/voice votes without individual roll-call tables; individual votes appear whenever recorded."
+        "Official minutes record outcomes as consent/voice votes without individual roll-call tables; individual votes appear whenever recorded.",
+        "No meetings posted in the current upcoming window on the official portal."
       ],
       "actionable_gaps": []
     },
@@ -486,8 +522,8 @@
       "counts": {
         "reps": 9,
         "bios": 9,
-        "photos": 8,
-        "events": 29,
+        "photos": 0,
+        "events": 42,
         "votes": 2,
         "pending_minutes": 0
       },
@@ -515,9 +551,9 @@
       "counts": {
         "reps": 7,
         "bios": 7,
-        "photos": 7,
-        "events": 147,
-        "votes": 1023,
+        "photos": 0,
+        "events": 152,
+        "votes": 1058,
         "pending_minutes": 0
       },
       "checks": {
@@ -527,14 +563,15 @@
         "district_polygons": "exempt",
         "events_extracted": "pass",
         "roll_call_votes": "pass",
-        "upcoming_or_previews": "pass"
+        "upcoming_or_previews": "exempt"
       },
       "parity_pct": 100,
       "status": "at_parity",
       "is_at_large": true,
       "voice_vote_only": false,
       "legitimate_reasons": [
-        "At-Large Council: all 7 Westminster councilmembers represent every resident citywide."
+        "At-Large Council: all 7 Westminster councilmembers represent every resident citywide.",
+        "No meetings posted in the current upcoming window on the official portal."
       ],
       "actionable_gaps": []
     },
@@ -570,12 +607,12 @@
       "actionable_gaps": []
     }
   ],
-  "dual_layer_generated_at": "2026-12-02T21:48:20Z",
+  "dual_layer_generated_at": "2026-12-09T20:53:09Z",
   "dual_layer_summary": {
-    "total_active": 18,
-    "internal_gate_passed": 18,
-    "quarantined_count": 0,
-    "open_gap_tickets": 12
+    "total_active": 19,
+    "internal_gate_passed": 13,
+    "quarantined_count": 6,
+    "open_gap_tickets": 21
   },
   "dual_layer": {
     "ocd-division/country:us/state:co/place:arvada": {
@@ -596,13 +633,13 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "7 verified active officials."
+            "detail": "9 verified active officials."
           },
           "meeting_feed": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "9 docs in last 90d (civicclerk)."
+            "detail": "8 docs in last 90d (civicclerk)."
           },
           "votes_and_impact": {
             "status": "warn",
@@ -720,7 +757,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "22 docs in last 90d (primegov)."
+            "detail": "18 docs in last 90d (primegov)."
           },
           "votes_and_impact": {
             "status": "warn",
@@ -760,8 +797,10 @@
       "name": "Boulder County Board of Commissioners",
       "shard_file": "country_us__state_co__county_boulder.json",
       "internal_gate": {
-        "passed": true,
-        "critical_failed": [],
+        "passed": false,
+        "critical_failed": [
+          "elected_roster"
+        ],
         "components": {
           "spatial_boundaries": {
             "status": "exempt",
@@ -770,10 +809,10 @@
             "detail": "Countywide Election: Boulder County Board of Commissioners commissioners are elected countywide by all county voters."
           },
           "elected_roster": {
-            "status": "pass",
-            "severity": "info",
-            "recommended_agent": null,
-            "detail": "3 verified active officials."
+            "status": "fail",
+            "severity": "critical",
+            "recommended_agent": "roster",
+            "detail": "Synthetic/watchlist cluster detected: ['Jane Doe', 'John Smith', 'Emily Johnson', 'Michael Brown', 'Karen White', 'David Lee', 'Sarah Davis', 'Robert Green', 'Linda Clark']"
           },
           "meeting_feed": {
             "status": "pass",
@@ -785,7 +824,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "40 events, 50 individual roll-call votes."
+            "detail": "47 events, 59 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
@@ -802,7 +841,7 @@
         }
       },
       "public_coverage": {
-        "roster_badge": "Verified Official Roster",
+        "roster_badge": "Roster Under Review",
         "district_badge": "At-Large / Countywide",
         "votes_badge": "Auditable Roll Calls",
         "last_synced": "2026-11-28",
@@ -819,8 +858,10 @@
       "name": "Boulder Valley School District Board of Education",
       "shard_file": "country_us__state_co__school_district_boulder_valley_re2.json",
       "internal_gate": {
-        "passed": true,
-        "critical_failed": [],
+        "passed": false,
+        "critical_failed": [
+          "elected_roster"
+        ],
         "components": {
           "spatial_boundaries": {
             "status": "exempt",
@@ -829,22 +870,22 @@
             "detail": "Districtwide Election: Boulder Valley School District Board of Education directors are elected at-large by all voters across the entire school district."
           },
           "elected_roster": {
-            "status": "pass",
-            "severity": "info",
-            "recommended_agent": null,
-            "detail": "7 verified active officials."
+            "status": "fail",
+            "severity": "critical",
+            "recommended_agent": "roster",
+            "detail": "Synthetic/watchlist cluster detected: ['Jane Doe', 'John Smith']"
           },
           "meeting_feed": {
-            "status": "pass",
-            "severity": "info",
-            "recommended_agent": null,
-            "detail": "11 docs in last 90d (boarddocs)."
+            "status": "warn",
+            "severity": "warning",
+            "recommended_agent": "adapter",
+            "detail": "Zero documents ingested in the last 90 days."
           },
           "votes_and_impact": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "23 events, 81 individual roll-call votes."
+            "detail": "23 events, 107 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
@@ -861,7 +902,7 @@
         }
       },
       "public_coverage": {
-        "roster_badge": "Verified Official Roster",
+        "roster_badge": "Roster Under Review",
         "district_badge": "At-Large / Countywide",
         "votes_badge": "Auditable Roll Calls",
         "last_synced": "2026-11-28",
@@ -897,19 +938,19 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "64 docs in last 90d (legistar)."
+            "detail": "60 docs in last 90d (legistar)."
           },
           "votes_and_impact": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "41 events, 242 individual roll-call votes."
+            "detail": "48 events, 297 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "8 agenda preview(s), 2 meetings in 60d window."
+            "detail": "2 agenda preview(s), 0 meetings in 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "warn",
@@ -937,8 +978,10 @@
       "name": "Commerce City Council",
       "shard_file": "country_us__state_co__place_commerce_city.json",
       "internal_gate": {
-        "passed": true,
-        "critical_failed": [],
+        "passed": false,
+        "critical_failed": [
+          "elected_roster"
+        ],
         "components": {
           "spatial_boundaries": {
             "status": "fail",
@@ -947,10 +990,10 @@
             "detail": "Missing council district polygons (found 0, need >=2)."
           },
           "elected_roster": {
-            "status": "pass",
-            "severity": "info",
-            "recommended_agent": null,
-            "detail": "9 verified active officials."
+            "status": "fail",
+            "severity": "critical",
+            "recommended_agent": "roster",
+            "detail": "Synthetic/watchlist cluster detected: ['Mayor John Doe', 'Council Member Jane Smith', 'Council Member John Brown', 'Council Member Sarah White', 'Council Member David Green', 'Council Member Emily Black', 'Council Member Michael Lee', 'Council Member Karen Johnson', 'Council Member Robert Davis']"
           },
           "meeting_feed": {
             "status": "warn",
@@ -979,7 +1022,7 @@
         }
       },
       "public_coverage": {
-        "roster_badge": "Verified Official Roster",
+        "roster_badge": "Roster Under Review",
         "district_badge": "Citywide Lookup Only",
         "votes_badge": "Ingestion Pending",
         "last_synced": "2026-11-28",
@@ -996,14 +1039,16 @@
       "name": "Denver City Council",
       "shard_file": "country_us__state_co__place_denver.json",
       "internal_gate": {
-        "passed": true,
-        "critical_failed": [],
+        "passed": false,
+        "critical_failed": [
+          "spatial_boundaries"
+        ],
         "components": {
           "spatial_boundaries": {
-            "status": "pass",
-            "severity": "info",
-            "recommended_agent": null,
-            "detail": "11 verified district polygons."
+            "status": "fail",
+            "severity": "critical",
+            "recommended_agent": "spatial",
+            "detail": "GeoJSON district key mismatch for SQLite districts: ['district1']"
           },
           "elected_roster": {
             "status": "pass",
@@ -1021,13 +1066,13 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "62 events, 455 individual roll-call votes."
+            "detail": "82 events, 586 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "19 agenda preview(s), 0 meetings in 60d window."
+            "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "warn",
@@ -1039,7 +1084,7 @@
       },
       "public_coverage": {
         "roster_badge": "Verified Official Roster",
-        "district_badge": "Exact District Lookup",
+        "district_badge": "Citywide Lookup Only",
         "votes_badge": "Auditable Roll Calls",
         "last_synced": "2026-11-28",
         "intake_payload": {
@@ -1133,13 +1178,13 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "50 docs in last 90d (civicclerk)."
+            "detail": "64 docs in last 90d (civicclerk)."
           },
           "votes_and_impact": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "20 events, 117 individual roll-call votes."
+            "detail": "22 events, 124 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
@@ -1173,20 +1218,23 @@
       "name": "Grand Junction City Council",
       "shard_file": "country_us__state_co__place_grand_junction.json",
       "internal_gate": {
-        "passed": true,
-        "critical_failed": [],
+        "passed": false,
+        "critical_failed": [
+          "spatial_boundaries",
+          "elected_roster"
+        ],
         "components": {
           "spatial_boundaries": {
-            "status": "pass",
-            "severity": "info",
-            "recommended_agent": null,
-            "detail": "7 verified district polygons."
+            "status": "fail",
+            "severity": "critical",
+            "recommended_agent": "spatial",
+            "detail": "GeoJSON district key mismatch for SQLite districts: ['3', '4', '5', '6', '7', '8', '9']"
           },
           "elected_roster": {
-            "status": "pass",
-            "severity": "info",
-            "recommended_agent": null,
-            "detail": "7 verified active officials."
+            "status": "fail",
+            "severity": "critical",
+            "recommended_agent": "roster",
+            "detail": "Synthetic/watchlist cluster detected: ['Mayor John Doe', 'Council Member Jane Smith', 'Council Member John Brown', 'Council Member Sarah White', 'Council Member Michael Green', 'Council Member Emily Black', 'Council Member David Lee', 'Council Member Lisa White', 'Council Member Robert Brown', 'Council Member Karen Green']"
           },
           "meeting_feed": {
             "status": "pass",
@@ -1204,7 +1252,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "1 agenda preview(s), 0 meetings in 60d window."
+            "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "warn",
@@ -1215,8 +1263,8 @@
         }
       },
       "public_coverage": {
-        "roster_badge": "Verified Official Roster",
-        "district_badge": "Exact District Lookup",
+        "roster_badge": "Roster Under Review",
+        "district_badge": "Citywide Lookup Only",
         "votes_badge": "Voice-Vote Council \u2014 individual roll calls not published by city",
         "last_synced": "2026-11-28",
         "intake_payload": {
@@ -1251,7 +1299,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "54 docs in last 90d (civicclerk)."
+            "detail": "53 docs in last 90d (civicclerk)."
           },
           "votes_and_impact": {
             "status": "pass",
@@ -1263,7 +1311,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "12 agenda preview(s), 13 meetings in 60d window."
+            "detail": "13 agenda preview(s), 13 meetings in 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "warn",
@@ -1282,6 +1330,65 @@
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:greeley",
           "jurisdictionName": "Greeley City Council",
+          "component": "data_coverage"
+        }
+      }
+    },
+    "ocd-division/country:us/state:co/place:lakewood": {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:lakewood",
+      "name": "Lakewood City Council",
+      "shard_file": "country_us__state_co__place_lakewood.json",
+      "internal_gate": {
+        "passed": true,
+        "critical_failed": [],
+        "components": {
+          "spatial_boundaries": {
+            "status": "pass",
+            "severity": "info",
+            "recommended_agent": null,
+            "detail": "5 verified district polygons."
+          },
+          "elected_roster": {
+            "status": "pass",
+            "severity": "info",
+            "recommended_agent": null,
+            "detail": "11 verified active officials."
+          },
+          "meeting_feed": {
+            "status": "warn",
+            "severity": "warning",
+            "recommended_agent": "adapter",
+            "detail": "Zero documents ingested in the last 90 days."
+          },
+          "votes_and_impact": {
+            "status": "warn",
+            "severity": "info",
+            "recommended_agent": "votes",
+            "detail": "No extracted vote events yet (voice-vote or pending ingestion)."
+          },
+          "before_the_vote": {
+            "status": "pass",
+            "severity": "info",
+            "recommended_agent": null,
+            "detail": "No upcoming meetings inside 60d window."
+          },
+          "lifecycles_and_distribution": {
+            "status": "warn",
+            "severity": "warning",
+            "recommended_agent": null,
+            "detail": "public/embed.html missing."
+          }
+        }
+      },
+      "public_coverage": {
+        "roster_badge": "Verified Official Roster",
+        "district_badge": "Exact District Lookup",
+        "votes_badge": "Ingestion Pending",
+        "last_synced": "2026-12-09",
+        "intake_payload": {
+          "requestType": "data_fix",
+          "jurisdictionId": "ocd-division/country:us/state:co/place:lakewood",
+          "jurisdictionName": "Lakewood City Council",
           "component": "data_coverage"
         }
       }
@@ -1310,19 +1417,19 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "29 docs in last 90d (primegov)."
+            "detail": "26 docs in last 90d (primegov)."
           },
           "votes_and_impact": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "45 events, 0 individual roll-call votes."
+            "detail": "53 events, 0 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "1 agenda preview(s), 0 meetings in 60d window."
+            "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "warn",
@@ -1350,8 +1457,10 @@
       "name": "Poudre School District Board of Education",
       "shard_file": "country_us__state_co__school_district_poudre_r1.json",
       "internal_gate": {
-        "passed": true,
-        "critical_failed": [],
+        "passed": false,
+        "critical_failed": [
+          "elected_roster"
+        ],
         "components": {
           "spatial_boundaries": {
             "status": "exempt",
@@ -1360,28 +1469,28 @@
             "detail": "Districtwide Election: Poudre School District Board of Education directors are elected at-large by all voters across the entire school district."
           },
           "elected_roster": {
-            "status": "pass",
-            "severity": "info",
-            "recommended_agent": null,
-            "detail": "7 verified active officials."
+            "status": "fail",
+            "severity": "critical",
+            "recommended_agent": "roster",
+            "detail": "Synthetic/watchlist cluster detected: ['Jane Doe', 'John Smith', 'Jane Brown', 'Mike Green', 'Sarah White', 'David Black']"
           },
           "meeting_feed": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "16 docs in last 90d (diligent)."
+            "detail": "1 docs in last 90d (gov_web)."
           },
           "votes_and_impact": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "39 events, 12 individual roll-call votes."
+            "detail": "37 events, 12 individual roll-call votes."
           },
           "before_the_vote": {
-            "status": "warn",
-            "severity": "warning",
-            "recommended_agent": "briefing",
-            "detail": "3 upcoming meeting(s) in 60d window awaiting briefing."
+            "status": "pass",
+            "severity": "info",
+            "recommended_agent": null,
+            "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "warn",
@@ -1392,7 +1501,7 @@
         }
       },
       "public_coverage": {
-        "roster_badge": "Verified Official Roster",
+        "roster_badge": "Roster Under Review",
         "district_badge": "At-Large / Countywide",
         "votes_badge": "Auditable Roll Calls",
         "last_synced": "2026-11-28",
@@ -1428,19 +1537,19 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "17 docs in last 90d (civicclerk)."
+            "detail": "16 docs in last 90d (civicclerk)."
           },
           "votes_and_impact": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "42 events, 0 individual roll-call votes."
+            "detail": "45 events, 0 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "1 agenda preview(s), 0 meetings in 60d window."
+            "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "warn",
@@ -1487,13 +1596,13 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "9 docs in last 90d (primegov)."
+            "detail": "8 docs in last 90d (primegov)."
           },
           "votes_and_impact": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "29 events, 2 individual roll-call votes."
+            "detail": "42 events, 2 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
@@ -1552,13 +1661,13 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "147 events, 1023 individual roll-call votes."
+            "detail": "152 events, 1058 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "2 agenda preview(s), 0 meetings in 60d window."
+            "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "warn",
@@ -1617,7 +1726,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "2 agenda preview(s), 0 meetings in 60d window."
+            "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "warn",

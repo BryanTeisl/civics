@@ -1,47 +1,17 @@
 {
   "schema_version": "3.1",
-  "as_of_date": "2026-11-28",
+  "as_of_date": "2026-12-09",
   "lookback_days": 30,
-  "upcoming_count": 34,
-  "total_count": 46,
+  "upcoming_count": 28,
+  "total_count": 35,
   "hearings": [
-    {
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
-      "jurisdiction_name": "Colorado Springs City Council",
-      "body_name": "City Planning Commission Work Session",
-      "meeting_date": "2026-12-03",
-      "title": "City Planning Commission Work Session \u2014 2026-12-03",
-      "agenda_url": "https://coloradosprings.legistar.com/MeetingDetail.aspx?LEGID=2768&GID=442&G=0C831C09-83B3-41C4-A204-FF6090168F3E",
-      "platform": "legistar",
-      "is_upcoming": true
-    },
     {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:longmont",
       "jurisdiction_name": "Longmont City Council",
-      "body_name": "Historic Preservation Commission",
-      "meeting_date": "2026-12-03",
-      "title": "Historic Preservation Commission",
-      "agenda_url": "https://longmont.primegov.com/Portal/Meeting?meetingTemplateId=19145",
-      "platform": "primegov",
-      "is_upcoming": true
-    },
-    {
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
-      "jurisdiction_name": "Colorado Springs City Council",
-      "body_name": "Historic Preservation Board",
-      "meeting_date": "2026-12-07",
-      "title": "Historic Preservation Board \u2014 2026-12-07",
-      "agenda_url": "https://coloradosprings.legistar.com/MeetingDetail.aspx?LEGID=2826&GID=442&G=0C831C09-83B3-41C4-A204-FF6090168F3E",
-      "platform": "legistar",
-      "is_upcoming": true
-    },
-    {
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:thornton",
-      "jurisdiction_name": "Thornton City Council",
-      "body_name": "Planning Commission Meeting",
-      "meeting_date": "2026-12-08",
-      "title": "Planning Commission Meeting",
-      "agenda_url": "https://thorntonco.primegov.com/Portal/Meeting?meetingTemplateId=21570",
+      "body_name": "Planning and Zoning Commission **CANCELLED**",
+      "meeting_date": "2026-12-16",
+      "title": "Planning and Zoning Commission **CANCELLED**",
+      "agenda_url": "https://longmont.primegov.com/Portal/Meeting?meetingTemplateId=19190",
       "platform": "primegov",
       "is_upcoming": true
     },
@@ -136,42 +106,12 @@
       "is_upcoming": true
     },
     {
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:grand_junction",
-      "jurisdiction_name": "Grand Junction City Council",
-      "body_name": "Planning Commission - 2027 - October 21 - Workshop",
-      "meeting_date": "2027-10-21",
-      "title": "Planning Commission - 2027 - October 21 - Workshop",
-      "agenda_url": "https://grandjunctionco.portal.civicclerk.com/event/3943/files",
-      "platform": "civicclerk",
-      "is_upcoming": true
-    },
-    {
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:grand_junction",
-      "jurisdiction_name": "Grand Junction City Council",
-      "body_name": "Planning Commission - 2027 - October 26 - Regular Meeting",
-      "meeting_date": "2027-10-26",
-      "title": "Planning Commission - 2027 - October 26 - Regular Meeting",
-      "agenda_url": "https://grandjunctionco.portal.civicclerk.com/event/3913/files",
-      "platform": "civicclerk",
-      "is_upcoming": true
-    },
-    {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:fort_collins",
       "jurisdiction_name": "Fort Collins City Council",
       "body_name": "Urban Renewal Authority",
       "meeting_date": "2027-10-28",
       "title": "Urban Renewal Authority",
       "agenda_url": "https://fortcollinsco.portal.civicclerk.com/event/2601/files",
-      "platform": "civicclerk",
-      "is_upcoming": true
-    },
-    {
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:grand_junction",
-      "jurisdiction_name": "Grand Junction City Council",
-      "body_name": "Historic Preservation Board - 2027 - November 2 - Regular Meeting",
-      "meeting_date": "2027-11-02",
-      "title": "Historic Preservation Board - 2027 - November 2 - Regular Meeting",
-      "agenda_url": "https://grandjunctionco.portal.civicclerk.com/event/3953/files",
       "platform": "civicclerk",
       "is_upcoming": true
     },
@@ -346,6 +286,26 @@
       "is_upcoming": true
     },
     {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:thornton",
+      "jurisdiction_name": "Thornton City Council",
+      "body_name": "Planning Commission Meeting",
+      "meeting_date": "2026-12-08",
+      "title": "Planning Commission Meeting",
+      "agenda_url": "https://thorntonco.primegov.com/Portal/Meeting?meetingTemplateId=21570",
+      "platform": "primegov",
+      "is_upcoming": false
+    },
+    {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:longmont",
+      "jurisdiction_name": "Longmont City Council",
+      "body_name": "Historic Preservation Commission",
+      "meeting_date": "2026-12-03",
+      "title": "Historic Preservation Commission",
+      "agenda_url": "https://longmont.primegov.com/Portal/Meeting?meetingTemplateId=19145",
+      "platform": "primegov",
+      "is_upcoming": false
+    },
+    {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:longmont",
       "jurisdiction_name": "Longmont City Council",
       "body_name": "Planning and Zoning Commission (livestreamed)",
@@ -386,16 +346,6 @@
       "is_upcoming": false
     },
     {
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
-      "jurisdiction_name": "Colorado Springs City Council",
-      "body_name": "City Planning Commission",
-      "meeting_date": "2026-11-12",
-      "title": "City Planning Commission \u2014 2026-11-12",
-      "agenda_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/11/2765_A_City_Planning_Commission_26-11-12_Regular_Meeting_Agenda.pdf",
-      "platform": "legistar",
-      "is_upcoming": false
-    },
-    {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:longmont",
       "jurisdiction_name": "Longmont City Council",
       "body_name": "Longmont Urban Renewal Authority",
@@ -403,66 +353,6 @@
       "title": "Longmont Urban Renewal Authority",
       "agenda_url": "https://longmont.primegov.com/Portal/Meeting?meetingTemplateId=19037",
       "platform": "primegov",
-      "is_upcoming": false
-    },
-    {
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
-      "jurisdiction_name": "Colorado Springs City Council",
-      "body_name": "2026-11-05 City Planning Commission Work Session: 30 S. Nevada Ave., Suite 102",
-      "meeting_date": "2026-11-05",
-      "title": "2026-11-05 City Planning Commission Work Session: 30 S. Nevada Ave., Suite 102",
-      "agenda_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/11/2766_A_City_Planning_Commission_Work_Session_26-11-05_Regular_Meeting_Agenda.pdf",
-      "platform": "legistar",
-      "is_upcoming": false
-    },
-    {
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
-      "jurisdiction_name": "Colorado Springs City Council",
-      "body_name": "City Planning Commission Work Session Agenda",
-      "meeting_date": "2026-11-05",
-      "title": "City Planning Commission Work Session Agenda",
-      "agenda_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/11/2766_A_City_Planning_Commission_Work_Session_26-11-05_Regular_Meeting_Agenda.pdf",
-      "platform": "legistar",
-      "is_upcoming": false
-    },
-    {
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
-      "jurisdiction_name": "Colorado Springs City Council",
-      "body_name": "City Planning Commission Work Session",
-      "meeting_date": "2026-11-05",
-      "title": "City Planning Commission Work Session \u2014 2026-11-05",
-      "agenda_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/11/2766_A_City_Planning_Commission_Work_Session_26-11-05_Regular_Meeting_Agenda.pdf",
-      "platform": "legistar",
-      "is_upcoming": false
-    },
-    {
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:longmont",
-      "jurisdiction_name": "Longmont City Council",
-      "body_name": "Historic Preservation Commission",
-      "meeting_date": "2026-11-05",
-      "title": "Historic Preservation Commission",
-      "agenda_url": "https://longmont.primegov.com/Portal/Meeting?meetingTemplateId=19010",
-      "platform": "primegov",
-      "is_upcoming": false
-    },
-    {
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
-      "jurisdiction_name": "Colorado Springs City Council",
-      "body_name": "Historic Preservation Board Agenda",
-      "meeting_date": "2026-11-02",
-      "title": "Historic Preservation Board Agenda",
-      "agenda_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/11/2825_A_Historic_Preservation_Board_26-11-02_Regular_Meeting_Agenda.pdf",
-      "platform": "legistar",
-      "is_upcoming": false
-    },
-    {
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
-      "jurisdiction_name": "Colorado Springs City Council",
-      "body_name": "Historic Preservation Board",
-      "meeting_date": "2026-11-02",
-      "title": "Historic Preservation Board \u2014 2026-11-02",
-      "agenda_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/11/2825_A_Historic_Preservation_Board_26-11-02_Regular_Meeting_Agenda.pdf",
-      "platform": "legistar",
       "is_upcoming": false
     }
   ]

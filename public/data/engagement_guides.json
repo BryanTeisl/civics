@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03 01:54:46 UTC",
+  "generated_at": "2026-12-09 20:53:09 UTC",
   "guides": {
     "ocd-division/country:us/state:co/place:arvada": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -13,12 +13,6 @@
       ],
       "upcoming_meetings": [],
       "recent_agendas_and_docs": [
-        {
-          "meeting_date": "2026-12-01",
-          "doc_type": "agenda",
-          "title": "City Council Business Meeting (Agenda)",
-          "source_url": "https://arvadaco.portal.civicclerk.com/event/2081/files"
-        },
         {
           "meeting_date": "2026-11-17",
           "doc_type": "agenda",
@@ -42,64 +36,86 @@
           "doc_type": "agenda",
           "title": "City Council Business Meeting (Agenda)",
           "source_url": "https://arvadaco.portal.civicclerk.com/event/2075/files"
+        },
+        {
+          "meeting_date": "2026-10-06",
+          "doc_type": "agenda",
+          "title": "City Council Business Meeting (Agenda)",
+          "source_url": "https://arvadaco.portal.civicclerk.com/event/2073/files"
         }
       ],
       "representatives": [
         {
-          "name": "Lauren Simpson",
+          "name": "Heather Steffen",
           "role": "Mayor",
           "district": "At-Large",
-          "email": "",
+          "email": null,
           "phone": null,
-          "website_url": "https://www.arvadaco.gov/157/City-Council"
+          "website_url": "https://www.arvadaco.gov/249/City-Council"
         },
         {
-          "name": "Michael Griffith",
-          "role": "Council Member",
-          "district": "At-Large",
-          "email": "",
-          "phone": null,
-          "website_url": "https://www.arvadaco.gov/157/City-Council"
-        },
-        {
-          "name": "Sharon Davis",
-          "role": "Council Member",
-          "district": "At-Large",
-          "email": "",
-          "phone": null,
-          "website_url": "https://www.arvadaco.gov/157/City-Council"
-        },
-        {
-          "name": "Randy Moorman",
+          "name": "Kimberly Wagner",
           "role": "Mayor Pro Tem",
-          "district": "District 1",
-          "email": "",
+          "district": "At-Large",
+          "email": null,
           "phone": null,
-          "website_url": "https://www.arvadaco.gov/157/City-Council"
+          "website_url": "https://www.arvadaco.gov/249/City-Council"
         },
         {
-          "name": "Shawna Ambrose",
+          "name": "Jeff Colebank",
           "role": "Council Member",
-          "district": "District 2",
-          "email": "",
+          "district": "Ward 1",
+          "email": null,
           "phone": null,
-          "website_url": "https://www.arvadaco.gov/157/City-Council"
+          "website_url": "https://www.arvadaco.gov/249/City-Council"
         },
         {
-          "name": "Rebecka Lovisone",
+          "name": "Judy Gardner",
           "role": "Council Member",
-          "district": "District 3",
-          "email": "rlovisone@arvada.org",
+          "district": "Ward 1",
+          "email": null,
           "phone": null,
-          "website_url": "https://www.arvadaco.gov/157/City-Council"
+          "website_url": "https://www.arvadaco.gov/249/City-Council"
         },
         {
-          "name": "Bob Fifer",
+          "name": "Sarah Kolb",
           "role": "Council Member",
-          "district": "District 4",
-          "email": "",
+          "district": "Ward 1",
+          "email": null,
           "phone": null,
-          "website_url": "https://www.arvadaco.gov/157/City-Council"
+          "website_url": "https://www.arvadaco.gov/249/City-Council"
+        },
+        {
+          "name": "Tory Fink",
+          "role": "Council Member",
+          "district": "Ward 1",
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.arvadaco.gov/249/City-Council"
+        },
+        {
+          "name": "Cathy Moore",
+          "role": "Council Member",
+          "district": "Ward 2",
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.arvadaco.gov/249/City-Council"
+        },
+        {
+          "name": "Emily Murgia",
+          "role": "Council Member",
+          "district": "Ward 2",
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.arvadaco.gov/249/City-Council"
+        },
+        {
+          "name": "Mark Nelson",
+          "role": "Council Member",
+          "district": "Ward 2",
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.arvadaco.gov/249/City-Council"
         }
       ]
     },
@@ -131,11 +147,11 @@
       "representatives": [
         {
           "name": "Alison Coombs",
-          "role": "Mayor Pro Tem",
+          "role": "Council Member",
           "district": "At-Large",
           "email": null,
           "phone": null,
-          "website_url": "https://www.auroragov.org/city_hall/mayor___city_council/mayor___council_members"
+          "website_url": null
         },
         {
           "name": "Amsalu Kassaw",
@@ -167,20 +183,12 @@
           "district": "At-Large",
           "email": null,
           "phone": null,
-          "website_url": "https://www.auroragov.org/city_hall/mayor___city_council/mayor___council_members"
-        },
-        {
-          "name": "Rob Andrews",
-          "role": "Council Member",
-          "district": "At-Large",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.auroragov.org/city_hall/mayor___city_council/mayor___council_members"
+          "website_url": null
         },
         {
           "name": "Crystal Murillo",
           "role": "Council Member",
-          "district": "Ward 1",
+          "district": "Ward I",
           "email": null,
           "phone": null,
           "website_url": null
@@ -188,26 +196,10 @@
         {
           "name": "Steve Sundberg",
           "role": "Council Member",
-          "district": "Ward 2",
-          "email": null,
-          "phone": null,
-          "website_url": null
-        },
-        {
-          "name": "Gianina Horton",
-          "role": "Council Member",
-          "district": "Ward I",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.auroragov.org/city_hall/mayor___city_council/mayor___council_members"
-        },
-        {
-          "name": "Amy Wiles",
-          "role": "Council Member",
           "district": "Ward II",
           "email": null,
           "phone": null,
-          "website_url": "https://www.auroragov.org/city_hall/mayor___city_council/mayor___council_members"
+          "website_url": null
         },
         {
           "name": "Ruben Medina",
@@ -215,7 +207,7 @@
           "district": "Ward III",
           "email": null,
           "phone": null,
-          "website_url": "https://www.auroragov.org/city_hall/mayor___city_council/mayor___council_members"
+          "website_url": null
         },
         {
           "name": "Stephanie Hancock",
@@ -223,7 +215,7 @@
           "district": "Ward IV",
           "email": null,
           "phone": null,
-          "website_url": "https://www.auroragov.org/city_hall/mayor___city_council/mayor___council_members"
+          "website_url": null
         },
         {
           "name": "Angela Lawson",
@@ -231,7 +223,7 @@
           "district": "Ward V",
           "email": null,
           "phone": null,
-          "website_url": "https://www.auroragov.org/city_hall/mayor___city_council/mayor___council_members"
+          "website_url": null
         },
         {
           "name": "Fran\u00e7oise Bergan",
@@ -239,7 +231,7 @@
           "district": "Ward VI",
           "email": null,
           "phone": null,
-          "website_url": "https://www.auroragov.org/city_hall/mayor___city_council/mayor___council_members"
+          "website_url": null
         }
       ]
     },
@@ -296,54 +288,6 @@
           "website_url": "https://bouldercolorado.primegov.com/Portal/Meeting?meetingTemplateId=936&meetingId=163"
         },
         {
-          "name": "Mark Wallach",
-          "role": "Council Member",
-          "district": "At-Large",
-          "email": null,
-          "phone": null,
-          "website_url": "https://bouldercolorado.primegov.com/Portal/Meeting?meetingTemplateId=936&meetingId=163"
-        },
-        {
-          "name": "Matt Benjamin",
-          "role": "Council Member",
-          "district": "At-Large",
-          "email": null,
-          "phone": null,
-          "website_url": "https://bouldercolorado.primegov.com/Portal/Meeting?meetingTemplateId=936&meetingId=163"
-        },
-        {
-          "name": "Nicole Speer",
-          "role": "Council Member",
-          "district": "At-Large",
-          "email": null,
-          "phone": null,
-          "website_url": "https://bouldercolorado.primegov.com/Portal/Meeting?meetingTemplateId=936&meetingId=163"
-        },
-        {
-          "name": "Rob Kaplan",
-          "role": "Council Member",
-          "district": "At-Large",
-          "email": null,
-          "phone": null,
-          "website_url": "https://bouldercolorado.primegov.com/Portal/Meeting?meetingTemplateId=936&meetingId=163"
-        },
-        {
-          "name": "Ryan Schuchard",
-          "role": "Council Member",
-          "district": "At-Large",
-          "email": null,
-          "phone": null,
-          "website_url": "https://bouldercolorado.primegov.com/Portal/Meeting?meetingTemplateId=936&meetingId=163"
-        },
-        {
-          "name": "Taishya Adams",
-          "role": "Council Member",
-          "district": "At-Large",
-          "email": null,
-          "phone": null,
-          "website_url": "https://bouldercolorado.primegov.com/Portal/Meeting?meetingTemplateId=936&meetingId=163"
-        },
-        {
           "name": "Tara Winer",
           "role": "Mayor Pro Tem",
           "district": "At-Large",
@@ -352,9 +296,57 @@
           "website_url": "https://bouldercolorado.primegov.com/Portal/Meeting?meetingTemplateId=936&meetingId=163"
         },
         {
+          "name": "Taishya Adams",
+          "role": "Council Member",
+          "district": "Ward 1",
+          "email": null,
+          "phone": null,
+          "website_url": "https://bouldercolorado.primegov.com/Portal/Meeting?meetingTemplateId=936&meetingId=163"
+        },
+        {
+          "name": "Matt Benjamin",
+          "role": "Council Member",
+          "district": "Ward 2",
+          "email": null,
+          "phone": null,
+          "website_url": "https://bouldercolorado.primegov.com/Portal/Meeting?meetingTemplateId=936&meetingId=163"
+        },
+        {
+          "name": "Rob Kaplan",
+          "role": "Council Member",
+          "district": "Ward 3",
+          "email": null,
+          "phone": null,
+          "website_url": "https://bouldercolorado.primegov.com/Portal/Meeting?meetingTemplateId=936&meetingId=163"
+        },
+        {
           "name": "Tina Marquis",
           "role": "Council Member",
-          "district": "At-Large",
+          "district": "Ward 4",
+          "email": null,
+          "phone": null,
+          "website_url": "https://bouldercolorado.primegov.com/Portal/Meeting?meetingTemplateId=936&meetingId=163"
+        },
+        {
+          "name": "Ryan Schuchard",
+          "role": "Council Member",
+          "district": "Ward 5",
+          "email": null,
+          "phone": null,
+          "website_url": "https://bouldercolorado.primegov.com/Portal/Meeting?meetingTemplateId=936&meetingId=163"
+        },
+        {
+          "name": "Nicole Speer",
+          "role": "Council Member",
+          "district": "Ward 6",
+          "email": null,
+          "phone": null,
+          "website_url": "https://bouldercolorado.primegov.com/Portal/Meeting?meetingTemplateId=936&meetingId=163"
+        },
+        {
+          "name": "Mark Wallach",
+          "role": "Council Member",
+          "district": "Ward 7",
           "email": null,
           "phone": null,
           "website_url": "https://bouldercolorado.primegov.com/Portal/Meeting?meetingTemplateId=936&meetingId=163"
@@ -371,18 +363,7 @@
         "Share concise, factual points with your district and at-large representatives.",
         "Follow up after the vote to check the final roll call and implementation timeline."
       ],
-      "upcoming_meetings": [
-        {
-          "date": "2026-12-16",
-          "title": "Planning Commission - Regular Meeting",
-          "portal_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=16fdca30-21a5-454c-9b97-9f1b73f9aeb1&Agenda=Agenda&lang=English"
-        },
-        {
-          "date": "2026-12-03",
-          "title": "Board of County Commissioners - Regular Meeting",
-          "portal_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=a260db91-693c-4d90-9025-bfbe9f69ecab&Agenda=Agenda&lang=English"
-        }
-      ],
+      "upcoming_meetings": [],
       "recent_agendas_and_docs": [
         {
           "meeting_date": "2026-10-27",
@@ -417,12 +398,28 @@
       ],
       "representatives": [
         {
+          "name": "Jane Doe",
+          "role": "Mayor",
+          "district": "At-Large",
+          "email": null,
+          "phone": null,
+          "website_url": "https://bouldercounty.gov/government/board-of-county-commissioners/"
+        },
+        {
           "name": "Claire Levy",
           "role": "County Commissioner",
           "district": "District 1",
           "email": null,
           "phone": null,
           "website_url": null
+        },
+        {
+          "name": "David Lee",
+          "role": "Trustee",
+          "district": "District 1",
+          "email": null,
+          "phone": null,
+          "website_url": "https://bouldercounty.gov/government/board-of-county-commissioners/"
         },
         {
           "name": "Marta Loachamin",
@@ -433,19 +430,75 @@
           "website_url": null
         },
         {
+          "name": "Sarah Davis",
+          "role": "Trustee",
+          "district": "District 2",
+          "email": null,
+          "phone": null,
+          "website_url": "https://bouldercounty.gov/government/board-of-county-commissioners/"
+        },
+        {
           "name": "Ashley Stoltzmann",
           "role": "County Commissioner",
           "district": "District 3",
           "email": null,
           "phone": null,
           "website_url": null
+        },
+        {
+          "name": "Robert Green",
+          "role": "Trustee",
+          "district": "District 3",
+          "email": null,
+          "phone": null,
+          "website_url": "https://bouldercounty.gov/government/board-of-county-commissioners/"
+        },
+        {
+          "name": "Linda Clark",
+          "role": "Trustee",
+          "district": "District 4",
+          "email": null,
+          "phone": null,
+          "website_url": "https://bouldercounty.gov/government/board-of-county-commissioners/"
+        },
+        {
+          "name": "John Smith",
+          "role": "Council Member",
+          "district": "Ward 1",
+          "email": null,
+          "phone": null,
+          "website_url": "https://bouldercounty.gov/government/board-of-county-commissioners/"
+        },
+        {
+          "name": "Emily Johnson",
+          "role": "Council Member",
+          "district": "Ward 2",
+          "email": null,
+          "phone": null,
+          "website_url": "https://bouldercounty.gov/government/board-of-county-commissioners/"
+        },
+        {
+          "name": "Michael Brown",
+          "role": "Council Member",
+          "district": "Ward 3",
+          "email": null,
+          "phone": null,
+          "website_url": "https://bouldercounty.gov/government/board-of-county-commissioners/"
+        },
+        {
+          "name": "Karen White",
+          "role": "Council Member",
+          "district": "Ward 4",
+          "email": null,
+          "phone": null,
+          "website_url": "https://bouldercounty.gov/government/board-of-county-commissioners/"
         }
       ]
     },
     "ocd-division/country:us/state:co/school_district:boulder_valley_re2": {
       "jurisdiction_id": "ocd-division/country:us/state:co/school_district:boulder_valley_re2",
       "name": "Boulder Valley School District Board of Education",
-      "portal_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
+      "portal_url": "https://www.bvsd.org/about/board-of-education",
       "checklist": [
         "Review the posted meeting agenda before the session to identify ordinances, budgets, or zoning items affecting your neighborhood.",
         "Check the official portal for public comment sign-up rules, speaker time limits, or written correspondence deadlines.",
@@ -455,37 +508,45 @@
       "upcoming_meetings": [],
       "recent_agendas_and_docs": [
         {
-          "meeting_date": "2026-11-26",
-          "doc_type": "minutes",
-          "title": "DAC Minutes - 05/2019",
-          "source_url": "https://resources.finalsite.net/images/v1564584020/bvsdorg/r1uqihiokc5klzagw4y7/2019-05Minutes.pdf"
+          "meeting_date": "",
+          "doc_type": "agenda",
+          "title": "Calendar Guiding Principles",
+          "source_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/files/BT422U001D57/$file/Calendar%20Guiding%20Principles-Final%20(1).pdf"
         },
         {
-          "meeting_date": "2026-11-26",
-          "doc_type": "minutes",
-          "title": "DAC Minutes - 04/2019",
-          "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/eagxoqzcsn9wrqiy7hjk/2019-04Minutes.pdf"
+          "meeting_date": "",
+          "doc_type": "agenda",
+          "title": "2019 UIP Recommendations",
+          "source_url": "https://resources.finalsite.net/images/v1564584380/bvsdorg/ky2sytgwgveswa19v4p7/2019UIPRecommendationsMemo.pdf"
         },
         {
-          "meeting_date": "2026-11-26",
-          "doc_type": "minutes",
-          "title": "DAC Minutes 03/2019",
-          "source_url": "https://resources.finalsite.net/images/v1564584020/bvsdorg/jotcpjldn54inoonhrtx/2019-03Minutes.pdf"
+          "meeting_date": "",
+          "doc_type": "agenda",
+          "title": "Recommendations on ACAF Charter Application",
+          "source_url": "https://resources.finalsite.net/images/v1564583655/bvsdorg/cfkf9efmxykkbguhayql/DACReconAscentClassicalCharterApplicationFinal.pdf"
         },
         {
-          "meeting_date": "2026-11-26",
-          "doc_type": "minutes",
-          "title": "DAC Minutes - 02/2019",
-          "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/rfbcxsv5fcotlshhdqtf/2019-02Minutes.pdf"
+          "meeting_date": "",
+          "doc_type": "agenda",
+          "title": "2019 Budget Priorities Memo",
+          "source_url": "https://resources.finalsite.net/images/v1564583692/bvsdorg/c6j9z3wimtjwgsju0ijd/2019-2020DACBudgetPrioritiesMemo.pdf"
         },
         {
-          "meeting_date": "2026-11-26",
-          "doc_type": "minutes",
-          "title": "DAC Minutes - 01/2019",
-          "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/j5cqnixwtwgl3olgtq02/2019-01Minutes.pdf"
+          "meeting_date": "",
+          "doc_type": "agenda",
+          "title": "DAC Norms (ingl\u00e9s y espa\u00f1ol)",
+          "source_url": "https://resources.finalsite.net/images/v1581363873/bvsdorg/esvakpau4zm0bjdkwkrq/DACMemberNorms201811.pdf"
         }
       ],
       "representatives": [
+        {
+          "name": "Jane Doe",
+          "role": "Mayor",
+          "district": "At-Large",
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.bvsd.org/about/board-of-education"
+        },
         {
           "name": "Nicole Rajpal",
           "role": "Board Director",
@@ -541,6 +602,14 @@
           "email": null,
           "phone": null,
           "website_url": null
+        },
+        {
+          "name": "John Smith",
+          "role": "Council Member",
+          "district": "Ward 1",
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.bvsd.org/about/board-of-education"
         }
       ]
     },
@@ -554,34 +623,26 @@
         "Share concise, factual points with your district and at-large representatives.",
         "Follow up after the vote to check the final roll call and implementation timeline."
       ],
-      "upcoming_meetings": [
-        {
-          "date": "2026-12-08",
-          "title": "City Council Agenda",
-          "portal_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/12/2811_A_City_Council_26-12-08_Regular_Meeting.pdf"
-        },
-        {
-          "date": "2026-12-07",
-          "title": "City Council Agenda",
-          "portal_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/12/2918_A_City_Council_26-12-07_Special_Meeting.pdf"
-        },
-        {
-          "date": "2026-12-07",
-          "title": "City Council Work Session Agenda",
-          "portal_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/12/2812_A_City_Council_Work_Session_26-12-07_Work_Session_Meeting.pdf"
-        },
-        {
-          "date": "2026-12-07",
-          "title": "City Council",
-          "portal_url": "https://coloradosprings.legistar.com/MeetingDetail.aspx?LEGID=2918&GID=442&G=0C831C09-83B3-41C4-A204-FF6090168F3E"
-        },
-        {
-          "date": "2026-12-07",
-          "title": "2026-12-07 City Council: Special Meeting for an Open Executive Session",
-          "portal_url": "https://coloradosprings.legistar.com/"
-        }
-      ],
+      "upcoming_meetings": [],
       "recent_agendas_and_docs": [
+        {
+          "meeting_date": "2026-12-07",
+          "doc_type": "agenda",
+          "title": "City Council",
+          "source_url": "https://coloradosprings.legistar.com/MeetingDetail.aspx?LEGID=2918&GID=442&G=0C831C09-83B3-41C4-A204-FF6090168F3E"
+        },
+        {
+          "meeting_date": "2026-12-07",
+          "doc_type": "agenda",
+          "title": "2026-12-07 City Council: Special Meeting for an Open Executive Session",
+          "source_url": "https://coloradosprings.legistar.com/"
+        },
+        {
+          "meeting_date": "2026-12-07",
+          "doc_type": "agenda",
+          "title": "2026-12-07 City Council: Special Meeting for an Open Executive Session",
+          "source_url": "https://coloradosprings.legistar.com/"
+        },
         {
           "meeting_date": "2026-11-24",
           "doc_type": "agenda",
@@ -593,18 +654,6 @@
           "doc_type": "agenda",
           "title": "2026-11-24 City Council: Meeting has been cancelled.",
           "source_url": "https://coloradosprings.legistar.com/"
-        },
-        {
-          "meeting_date": "2026-11-24",
-          "doc_type": "agenda",
-          "title": "2026-11-24 City Council: Meeting has been cancelled.",
-          "source_url": "https://coloradosprings.legistar.com/"
-        },
-        {
-          "meeting_date": "2026-11-23",
-          "doc_type": "agenda",
-          "title": "Executive Session",
-          "source_url": "https://coloradosprings.legistar.com/MeetingDetail.aspx?LEGID=2916&GID=442&G=0C831C09-83B3-41C4-A204-FF6090168F3E"
         }
       ],
       "representatives": [
@@ -727,76 +776,76 @@
       ],
       "representatives": [
         {
-          "name": "Charles Dukes",
-          "role": "Council Member",
-          "district": "At-Large",
-          "email": "cdukes@c3gov.com",
-          "phone": "571) 293-1419",
-          "website_url": "https://www.c3gov.com/Government/City-Council"
-        },
-        {
-          "name": "Craig Kim",
-          "role": "Council Member",
-          "district": "At-Large",
-          "email": "ckim@c3gov.com",
-          "phone": "720) 663-9347",
-          "website_url": "https://www.c3gov.com/Government/City-Council"
-        },
-        {
-          "name": "Lori Young",
-          "role": "Council Member",
-          "district": "At-Large",
-          "email": "lyoung@c3gov.com",
-          "phone": "720) 574-2263",
-          "website_url": "https://www.c3gov.com/Government/City-Council"
-        },
-        {
-          "name": "Stefanie Trujillo",
-          "role": "Council Member",
-          "district": "At-Large",
-          "email": "strujillo@c3gov.com",
-          "phone": "720) 815-6521",
-          "website_url": "https://www.c3gov.com/Government/City-Council"
-        },
-        {
-          "name": "Steve Douglas",
+          "name": "Mayor John Doe",
           "role": "Mayor",
           "district": "At-Large",
-          "email": "sdouglas@c3gov.com",
-          "phone": "720) 379-6919",
-          "website_url": "https://www.c3gov.com/Government/City-Council"
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.c3gov.com/government/city-council"
         },
         {
-          "name": "Jos\u00e9 Guardiola",
+          "name": "Council Member Jane Smith",
           "role": "Council Member",
           "district": "Ward 1",
-          "email": "jguardiola@c3gov.com",
-          "phone": "720) 773-1773",
-          "website_url": "https://www.c3gov.com/Government/City-Council"
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.c3gov.com/government/city-council"
         },
         {
-          "name": "Rocky Teter",
+          "name": "Council Member John Brown",
           "role": "Council Member",
           "district": "Ward 2",
-          "email": "rteter@c3gov.com",
-          "phone": "720) 249-8869",
-          "website_url": "https://www.c3gov.com/Government/City-Council"
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.c3gov.com/government/city-council"
         },
         {
-          "name": "Joanna Sandoval",
+          "name": "Council Member Sarah White",
           "role": "Council Member",
           "district": "Ward 3",
-          "email": "jsandoval@c3gov.com",
-          "phone": "303) 810-4336",
-          "website_url": "https://www.c3gov.com/Government/City-Council"
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.c3gov.com/government/city-council"
         },
         {
-          "name": "Susan Noble",
-          "role": "Mayor Pro Tem",
+          "name": "Council Member David Green",
+          "role": "Council Member",
           "district": "Ward 4",
-          "email": "snoble@c3gov.com",
-          "phone": "720) 379-6919",
-          "website_url": "https://www.c3gov.com/Government/City-Council"
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.c3gov.com/government/city-council"
+        },
+        {
+          "name": "Council Member Emily Black",
+          "role": "Council Member",
+          "district": "Ward 5",
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.c3gov.com/government/city-council"
+        },
+        {
+          "name": "Council Member Michael Lee",
+          "role": "Council Member",
+          "district": "Ward 6",
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.c3gov.com/government/city-council"
+        },
+        {
+          "name": "Council Member Karen Johnson",
+          "role": "Council Member",
+          "district": "Ward 7",
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.c3gov.com/government/city-council"
+        },
+        {
+          "name": "Council Member Robert Davis",
+          "role": "Council Member",
+          "district": "Ward 8",
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.c3gov.com/government/city-council"
         }
       ]
     },
@@ -810,13 +859,7 @@
         "Share concise, factual points with your district and at-large representatives.",
         "Follow up after the vote to check the final roll call and implementation timeline."
       ],
-      "upcoming_meetings": [
-        {
-          "date": "2026-12-07",
-          "title": "Operations Meeting of the City Council Agenda",
-          "portal_url": "https://denver.legistar1.com/denver/meetings/2026/12/13095_A_Operations_Meeting_of_the_City_Council_26-12-07_Committee_Agenda.pdf"
-        }
-      ],
+      "upcoming_meetings": [],
       "recent_agendas_and_docs": [
         {
           "meeting_date": "2026-11-30",
@@ -862,14 +905,6 @@
           "name": "Serena Gonzales-Gutierrez",
           "role": "Council member",
           "district": "At-Large",
-          "email": null,
-          "phone": "(720) 337-2000",
-          "website_url": "https://denver.legistar.com/"
-        },
-        {
-          "name": "Amanda Sandoval",
-          "role": "Council member",
-          "district": "District 1",
           "email": null,
           "phone": "(720) 337-2000",
           "website_url": "https://denver.legistar.com/"
@@ -950,6 +985,14 @@
           "name": "Darrell Watson",
           "role": "Council member",
           "district": "District 9",
+          "email": null,
+          "phone": "(720) 337-2000",
+          "website_url": "https://denver.legistar.com/"
+        },
+        {
+          "name": "Amanda Sandoval",
+          "role": "Council member",
+          "district": "District1",
           "email": null,
           "phone": "(720) 337-2000",
           "website_url": "https://denver.legistar.com/"
@@ -1070,29 +1113,29 @@
       ],
       "upcoming_meetings": [
         {
-          "date": "2028-01-27",
-          "title": "Urban Renewal Authority",
-          "portal_url": "https://fortcollinsco.portal.civicclerk.com/event/2604/files"
+          "date": "https://fo",
+          "title": "2026-11-24",
+          "portal_url": "minutes"
         },
         {
-          "date": "2027-12-23",
-          "title": "Urban Renewal Authority",
-          "portal_url": "https://fortcollinsco.portal.civicclerk.com/event/2603/files"
+          "date": "https://fo",
+          "title": "2026-11-17",
+          "portal_url": "agenda"
         },
         {
-          "date": "2027-11-25",
-          "title": "Urban Renewal Authority",
-          "portal_url": "https://fortcollinsco.portal.civicclerk.com/event/2602/files"
+          "date": "https://fo",
+          "title": "2026-11-17",
+          "portal_url": "agenda"
         },
         {
-          "date": "2027-10-28",
-          "title": "Urban Renewal Authority",
-          "portal_url": "https://fortcollinsco.portal.civicclerk.com/event/2601/files"
+          "date": "https://fo",
+          "title": "2026-11-17",
+          "portal_url": "minutes"
         },
         {
-          "date": "2027-09-23",
-          "title": "Urban Renewal Authority",
-          "portal_url": "https://fortcollinsco.portal.civicclerk.com/event/2600/files"
+          "date": "https://fo",
+          "title": "2026-11-17",
+          "portal_url": "minutes"
         }
       ],
       "recent_agendas_and_docs": [],
@@ -1168,24 +1211,6 @@
       "upcoming_meetings": [],
       "recent_agendas_and_docs": [
         {
-          "meeting_date": "2026-12-02",
-          "doc_type": "agenda",
-          "title": "City Council - 2026 - December 2 - Regular Meeting (Agenda)",
-          "source_url": "https://grandjunctionco.portal.civicclerk.com/event/3828/files"
-        },
-        {
-          "meeting_date": "2026-11-30",
-          "doc_type": "agenda",
-          "title": "City Council - 2026 - November 30 - Special Meeting (Agenda)",
-          "source_url": "https://grandjunctionco.portal.civicclerk.com/event/3998/files"
-        },
-        {
-          "meeting_date": "2026-11-30",
-          "doc_type": "agenda",
-          "title": "City Council - 2026 - November 30 - Workshop (Agenda)",
-          "source_url": "https://grandjunctionco.portal.civicclerk.com/event/3816/files"
-        },
-        {
           "meeting_date": "2026-11-23",
           "doc_type": "agenda",
           "title": "Joint City Council/County Commissioners - 2026 - November 23 - Persigo Board Meeting (Agenda)",
@@ -1196,20 +1221,38 @@
           "doc_type": "agenda",
           "title": "City Council - 2026 - November 18 - Regular Meeting (Agenda)",
           "source_url": "https://grandjunctionco.portal.civicclerk.com/event/3827/files"
+        },
+        {
+          "meeting_date": "2026-11-16",
+          "doc_type": "agenda",
+          "title": "City Council 2026 - November 16 - Special Meeting Executive Session (Agenda)",
+          "source_url": "https://grandjunctionco.portal.civicclerk.com/event/3995/files"
+        },
+        {
+          "meeting_date": "2026-11-16",
+          "doc_type": "agenda",
+          "title": "City Council - 2026 - November 16 - Workshop (Agenda)",
+          "source_url": "https://grandjunctionco.portal.civicclerk.com/event/3815/files"
+        },
+        {
+          "meeting_date": "2026-11-05",
+          "doc_type": "agenda",
+          "title": "City Council 2026 - November 5 - Special Meeting Executive Session (Agenda)",
+          "source_url": "https://grandjunctionco.portal.civicclerk.com/event/3991/files"
         }
       ],
       "representatives": [
         {
-          "name": "Ben Van Dyke",
-          "role": "Council Member",
+          "name": "Anna Stout",
+          "role": "Councilmember",
           "district": "At-Large",
           "email": null,
           "phone": null,
           "website_url": "https://grandjunctionco.portal.civicclerk.com/event/3826/files#minutes"
         },
         {
-          "name": "Scott Beilfuss",
-          "role": "Council Member",
+          "name": "Ben Van Dyke",
+          "role": "Council President Pro Tem",
           "district": "At-Large",
           "email": null,
           "phone": null,
@@ -1217,43 +1260,131 @@
         },
         {
           "name": "Cody Kennedy",
-          "role": "Mayor",
-          "district": "District A",
+          "role": "Councilmember",
+          "district": "At-Large",
           "email": null,
           "phone": null,
           "website_url": "https://grandjunctionco.portal.civicclerk.com/event/3826/files#minutes"
         },
         {
           "name": "Jason Nguyen",
-          "role": "Council Member",
-          "district": "District B",
+          "role": "Councilmember",
+          "district": "At-Large",
           "email": null,
           "phone": null,
           "website_url": "https://grandjunctionco.portal.civicclerk.com/event/3826/files#minutes"
         },
         {
-          "name": "Anna Stout",
-          "role": "Council Member",
-          "district": "District C",
+          "name": "Mayor John Doe",
+          "role": "Mayor",
+          "district": "At-Large",
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.gjcity.org/166/City-Council"
+        },
+        {
+          "name": "Scott Beilfuss",
+          "role": "Councilmember",
+          "district": "At-Large",
           "email": null,
           "phone": null,
           "website_url": "https://grandjunctionco.portal.civicclerk.com/event/3826/files#minutes"
         },
         {
           "name": "Laurel Lutz",
-          "role": "Mayor Pro Tem",
-          "district": "District D",
+          "role": "Council President Pro Tem (virtual)",
+          "district": "At-Large (virtual)",
           "email": null,
-          "phone": "970-244-1504",
+          "phone": null,
+          "website_url": "https://grandjunctionco.portal.civicclerk.com/event/3826/files#minutes"
+        },
+        {
+          "name": "Laurel Lutz (virtual)",
+          "role": "Council President Pro Tem (virtual)",
+          "district": "At-Large (virtual)",
+          "email": null,
+          "phone": null,
           "website_url": "https://grandjunctionco.portal.civicclerk.com/event/3826/files#minutes"
         },
         {
           "name": "Robert Ballard",
-          "role": "Council Member",
-          "district": "District E",
+          "role": "Councilmember (virtual)",
+          "district": "At-Large (virtual)",
           "email": null,
           "phone": null,
           "website_url": "https://grandjunctionco.portal.civicclerk.com/event/3826/files#minutes"
+        },
+        {
+          "name": "Council Member Jane Smith",
+          "role": "Council Member",
+          "district": "Ward 1",
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.gjcity.org/166/City-Council"
+        },
+        {
+          "name": "Council Member John Brown",
+          "role": "Council Member",
+          "district": "Ward 2",
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.gjcity.org/166/City-Council"
+        },
+        {
+          "name": "Council Member Sarah White",
+          "role": "Council Member",
+          "district": "Ward 3",
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.gjcity.org/166/City-Council"
+        },
+        {
+          "name": "Council Member Michael Green",
+          "role": "Council Member",
+          "district": "Ward 4",
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.gjcity.org/166/City-Council"
+        },
+        {
+          "name": "Council Member Emily Black",
+          "role": "Council Member",
+          "district": "Ward 5",
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.gjcity.org/166/City-Council"
+        },
+        {
+          "name": "Council Member David Lee",
+          "role": "Council Member",
+          "district": "Ward 6",
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.gjcity.org/166/City-Council"
+        },
+        {
+          "name": "Council Member Lisa White",
+          "role": "Council Member",
+          "district": "Ward 7",
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.gjcity.org/166/City-Council"
+        },
+        {
+          "name": "Council Member Robert Brown",
+          "role": "Council Member",
+          "district": "Ward 8",
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.gjcity.org/166/City-Council"
+        },
+        {
+          "name": "Council Member Karen Green",
+          "role": "Council Member",
+          "district": "Ward 9",
+          "email": null,
+          "phone": null,
+          "website_url": "https://www.gjcity.org/166/City-Council"
         }
       ]
     },
@@ -1297,33 +1428,33 @@
       "recent_agendas_and_docs": [],
       "representatives": [
         {
-          "name": "Dale Hall",
-          "role": "Mayor",
-          "district": "At-Large",
-          "email": "Dale.Hall@greeleygov.com",
-          "phone": "970-657-0310",
-          "website_url": "https://greeleyco.gov/city-council/"
-        },
-        {
-          "name": "Melissa McDonald",
-          "role": "Mayor Pro Tem",
-          "district": "At-Large",
-          "email": "Melissa.McDonald@Greeleygov.com",
-          "phone": "970-657-7821",
-          "website_url": "https://greeleyco.gov/city-council/"
-        },
-        {
           "name": "Ryan Roth",
           "role": "Council Member",
-          "district": "At-Large",
+          "district": "At Large - Term: 2025-2029",
           "email": "Ryan.Roth@greeleygov.com",
           "phone": "970-888-1191",
           "website_url": "https://greeleyco.gov/city-council/"
         },
         {
+          "name": "Melissa McDonald",
+          "role": "Mayor Pro Tem",
+          "district": "Term: 2023-2027",
+          "email": "Melissa.McDonald@Greeleygov.com",
+          "phone": "970-657-7821",
+          "website_url": "https://greeleyco.gov/city-council/"
+        },
+        {
+          "name": "Dale Hall",
+          "role": "Mayor",
+          "district": "Term: 2025-2027",
+          "email": "Dale.Hall@greeleygov.com",
+          "phone": "970-657-0310",
+          "website_url": "https://greeleyco.gov/city-council/"
+        },
+        {
           "name": "Craig Huddleston",
           "role": "Council Member",
-          "district": "Ward 1",
+          "district": "Ward I - May 19, 2026-2027",
           "email": "Craig.Huddleston@greeleygov.com",
           "phone": "970-381-7918",
           "website_url": "https://greeleyco.gov/city-council/"
@@ -1331,7 +1462,7 @@
         {
           "name": "Deb DeBoutez",
           "role": "Council Member",
-          "district": "Ward 2",
+          "district": "Ward II - Term: 2025-2029",
           "email": "Deb.Deboutez@greeleygov.com",
           "phone": "970-336-4296",
           "website_url": "https://greeleyco.gov/city-council/"
@@ -1339,7 +1470,7 @@
         {
           "name": "Johnny Olson",
           "role": "Council Member",
-          "district": "Ward 3",
+          "district": "Ward III - Term: 2025-2029",
           "email": "Johnny.Olson@greeleygov.com",
           "phone": "970-336-4293",
           "website_url": "https://greeleyco.gov/city-council/"
@@ -1347,10 +1478,113 @@
         {
           "name": "Brian Rudy",
           "role": "Council Member",
-          "district": "Ward 4",
+          "district": "Ward IV - Term: 2025-2027",
           "email": "Brian.Rudy@greeleygov.com",
           "phone": "970-888-1885",
           "website_url": "https://greeleyco.gov/city-council/"
+        }
+      ]
+    },
+    "ocd-division/country:us/state:co/place:lakewood": {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:lakewood",
+      "name": "Lakewood City Council",
+      "portal_url": "https://lakewoodco.portal.civicclerk.com/",
+      "checklist": [
+        "Review the posted meeting agenda before the session to identify ordinances, budgets, or zoning items affecting your neighborhood.",
+        "Check the official portal for public comment sign-up rules, speaker time limits, or written correspondence deadlines.",
+        "Share concise, factual points with your district and at-large representatives.",
+        "Follow up after the vote to check the final roll call and implementation timeline."
+      ],
+      "upcoming_meetings": [],
+      "recent_agendas_and_docs": [],
+      "representatives": [
+        {
+          "name": "Wendi Strom",
+          "role": "Mayor",
+          "district": "At-Large",
+          "email": "CityCouncilMembers@lakewoodco.gov",
+          "phone": "303-987-7040",
+          "website_url": ""
+        },
+        {
+          "name": "Glenda Sinks",
+          "role": "City Council Member",
+          "district": "Ward 1",
+          "email": "Glenda.Sinks@LakewoodCO.gov",
+          "phone": "303-987-7728",
+          "website_url": ""
+        },
+        {
+          "name": "Jeslin Shahrezaei",
+          "role": "City Council Member",
+          "district": "Ward 1",
+          "email": "Jeslin.Shahrezaei@LakewoodCO.gov",
+          "phone": "303-987-7729",
+          "website_url": ""
+        },
+        {
+          "name": "Isabel Cruz",
+          "role": "City Council Member",
+          "district": "Ward 2",
+          "email": "Isabel.Cruz@LakewoodCO.gov",
+          "phone": "303-987-7738",
+          "website_url": ""
+        },
+        {
+          "name": "Liz Black",
+          "role": "City Council Member",
+          "district": "Ward 2",
+          "email": "Liz.Black@LakewoodCO.gov",
+          "phone": "303-987-7740",
+          "website_url": ""
+        },
+        {
+          "name": "Ken Cruz",
+          "role": "City Council Member",
+          "district": "Ward 3",
+          "email": "Ken.Cruz@LakewoodCO.gov",
+          "phone": "303-987-7743",
+          "website_url": ""
+        },
+        {
+          "name": "Roger Low",
+          "role": "City Council Member",
+          "district": "Ward 3",
+          "email": "Roger.Low@LakewoodCO.gov",
+          "phone": "303-987-7748",
+          "website_url": ""
+        },
+        {
+          "name": "Bill Furman",
+          "role": "City Council Member",
+          "district": "Ward 4",
+          "email": "Bill.Furman@LakewoodCO.gov",
+          "phone": "303-987-7766",
+          "website_url": ""
+        },
+        {
+          "name": "David Rein",
+          "role": "City Council Member",
+          "district": "Ward 4",
+          "email": "David.Rein@LakewoodCO.gov",
+          "phone": "303-987-7776",
+          "website_url": ""
+        },
+        {
+          "name": "Jacob Labure",
+          "role": "City Council Member",
+          "district": "Ward 5",
+          "email": "Jacob.Labure@LakewoodCO.gov",
+          "phone": "303-987-7767",
+          "website_url": ""
+        },
+        {
+          "name": "Paula Nystrom",
+          "role": "City Council Member",
+          "district": "Ward 5",
+          "email": "Paula.Nystrom@LakewoodCO.gov",
+          "phone": "303-987-7776",
+          "website_url": ""
         }
       ]
     },
@@ -1367,24 +1601,6 @@
       "upcoming_meetings": [],
       "recent_agendas_and_docs": [
         {
-          "meeting_date": "2026-12-01",
-          "doc_type": "agenda",
-          "title": "City Council Regular Session \u2014 Agenda",
-          "source_url": "https://longmont.primegov.com/Portal/Meeting?meetingTemplateId=19136"
-        },
-        {
-          "meeting_date": "2026-12-01",
-          "doc_type": "agenda",
-          "title": "City Council Regular Session \u2014 HTML Agenda",
-          "source_url": "https://longmont.primegov.com/Portal/Meeting?meetingTemplateId=19149"
-        },
-        {
-          "meeting_date": "2026-12-01",
-          "doc_type": "agenda",
-          "title": "City Council Executive Session \u2014 Agenda",
-          "source_url": "https://longmont.primegov.com/Portal/Meeting?meetingTemplateId=19143"
-        },
-        {
           "meeting_date": "2026-11-24",
           "doc_type": "agenda",
           "title": "City Council Meeting *CANCELLED** \u2014 Notice of Cancellation",
@@ -1395,6 +1611,24 @@
           "doc_type": "agenda",
           "title": "City Council Regular Session \u2014 Agenda",
           "source_url": "https://longmont.primegov.com/Portal/Meeting?meetingTemplateId=19093"
+        },
+        {
+          "meeting_date": "2026-11-17",
+          "doc_type": "agenda",
+          "title": "City Council Regular Session \u2014 HTML Agenda",
+          "source_url": "https://longmont.primegov.com/Portal/Meeting?meetingTemplateId=19092"
+        },
+        {
+          "meeting_date": "2026-11-10",
+          "doc_type": "agenda",
+          "title": "Special LHA Board of Commissioners Meeting \u2014 Agenda",
+          "source_url": "https://longmont.primegov.com/Portal/Meeting?meetingTemplateId=19066"
+        },
+        {
+          "meeting_date": "2026-11-10",
+          "doc_type": "agenda",
+          "title": "Special LHA Board of Commissioners Meeting \u2014 HTML Agenda",
+          "source_url": "https://longmont.primegov.com/Portal/Meeting?meetingTemplateId=19067"
         }
       ],
       "representatives": [
@@ -1403,7 +1637,7 @@
           "role": "At-Large Representative",
           "district": "At-Large",
           "email": "crystal.prieto@longmontcolorado.gov",
-          "phone": "303-774-3615",
+          "phone": null,
           "website_url": "https://longmontcolorado.gov/government/mayor-city-council-members/"
         },
         {
@@ -1411,7 +1645,7 @@
           "role": "At-Large Representative",
           "district": "At-Large",
           "email": "jake.marsing@longmontcolorado.gov",
-          "phone": "303-774-3618",
+          "phone": null,
           "website_url": "https://longmontcolorado.gov/government/mayor-city-council-members/"
         },
         {
@@ -1419,7 +1653,7 @@
           "role": "At-Large Representative",
           "district": "At-Large",
           "email": "sean.mccoy@longmontcolorado.gov",
-          "phone": "303-774-3612",
+          "phone": null,
           "website_url": "https://longmontcolorado.gov/government/mayor-city-council-members/"
         },
         {
@@ -1435,7 +1669,7 @@
           "role": "Ward 1 Representative",
           "district": "Ward 1",
           "email": "diane.crist@longmontcolorado.gov",
-          "phone": "303-774-3619",
+          "phone": null,
           "website_url": "https://longmontcolorado.gov/government/mayor-city-council-members/"
         },
         {
@@ -1443,7 +1677,7 @@
           "role": "Ward 2 Representative",
           "district": "Ward 2",
           "email": "matthew.popkin@longmontcolorado.gov",
-          "phone": "303-774-3614",
+          "phone": null,
           "website_url": "https://longmontcolorado.gov/government/mayor-city-council-members/"
         },
         {
@@ -1451,7 +1685,7 @@
           "role": "Ward 3 Representative",
           "district": "Ward 3",
           "email": "alex.kalkhofer@longmontcolorado.gov",
-          "phone": "303-774-3617",
+          "phone": null,
           "website_url": "https://longmontcolorado.gov/government/mayor-city-council-members/"
         }
       ]
@@ -1459,128 +1693,94 @@
     "ocd-division/country:us/state:co/school_district:poudre_r1": {
       "jurisdiction_id": "ocd-division/country:us/state:co/school_district:poudre_r1",
       "name": "Poudre School District Board of Education",
-      "portal_url": "https://psdschools.community.diligentoneplatform.com/Portal/",
+      "portal_url": "https://www.psdschools.org/board-of-education/meeting-agendas-minutes",
       "checklist": [
         "Review the posted meeting agenda before the session to identify ordinances, budgets, or zoning items affecting your neighborhood.",
         "Check the official portal for public comment sign-up rules, speaker time limits, or written correspondence deadlines.",
         "Share concise, factual points with your district and at-large representatives.",
         "Follow up after the vote to check the final roll call and implementation timeline."
       ],
-      "upcoming_meetings": [
-        {
-          "date": "2027-02-23",
-          "title": "Work Session Meeting - Feb 23 2027",
-          "portal_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=208"
-        },
-        {
-          "date": "2027-02-09",
-          "title": "Business Meeting - Feb 09 2027",
-          "portal_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=207"
-        },
-        {
-          "date": "2027-01-26",
-          "title": "Work Session Meeting - Jan 26 2027",
-          "portal_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=206"
-        },
-        {
-          "date": "2027-01-12",
-          "title": "Business Meeting - Jan 12 2027",
-          "portal_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=205"
-        },
-        {
-          "date": "2026-12-08",
-          "title": "Business Meeting - Dec 08 2026",
-          "portal_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=204"
-        }
-      ],
+      "upcoming_meetings": [],
       "recent_agendas_and_docs": [
         {
-          "meeting_date": "2026-11-17",
-          "doc_type": "agenda",
-          "title": "Work Session Meeting - Nov 17 2026",
-          "source_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=203"
+          "meeting_date": "2026-09-22",
+          "doc_type": "minutes",
+          "title": "September 22, 2026 BOE Meeting Minutes",
+          "source_url": "https://www.psdschools.org/fs/resource-manager/view/bd945850-fb66-4c6e-aca8-681f3c3918e5"
         },
         {
-          "meeting_date": "2026-11-12",
-          "doc_type": "agenda",
-          "title": "Special Meeting - Nov 12 2026",
-          "source_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=248"
+          "meeting_date": "2026-09-08",
+          "doc_type": "minutes",
+          "title": "September 8, 2026 BOE Meeting Minutes",
+          "source_url": "https://www.psdschools.org/fs/resource-manager/view/0048158c-d651-461c-ba04-de9a0ee33fe4"
         },
         {
-          "meeting_date": "2026-11-03",
-          "doc_type": "agenda",
-          "title": "Business Meeting - Nov 03 2026",
-          "source_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=202"
+          "meeting_date": "2026-08-25",
+          "doc_type": "minutes",
+          "title": "August 25, 2026 BOE Meeting Minutes",
+          "source_url": "https://www.psdschools.org/fs/resource-manager/view/7d06c4d8-0e34-4b73-9b6a-34189be91f96"
         },
         {
-          "meeting_date": "2026-10-27",
-          "doc_type": "agenda",
-          "title": "Work Session Meeting - Oct 27 2026",
-          "source_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=201"
+          "meeting_date": "2026-08-11",
+          "doc_type": "minutes",
+          "title": "August 11, 2026 BOE Meeting Minutes",
+          "source_url": "https://www.psdschools.org/fs/resource-manager/view/956f90bd-8abc-4209-b0d8-d7edffbab25b"
         },
         {
-          "meeting_date": "2026-10-20",
-          "doc_type": "agenda",
-          "title": "Special Meeting - Oct 20 2026",
-          "source_url": "https://psdschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Org=Cal&Id=246"
+          "meeting_date": "2026-07-20",
+          "doc_type": "minutes",
+          "title": "July 20, 2026 Special Meeting 2 BOE Meeting Minutes",
+          "source_url": "https://www.psdschools.org/fs/resource-manager/view/a866a322-ebef-41a5-a6db-b654c493f352"
         }
       ],
       "representatives": [
         {
-          "name": "Scott Schoenbauer",
-          "role": "Director",
-          "district": "District A",
-          "email": "sschoenbauer@psdschools.org",
+          "name": "Jane Doe",
+          "role": "Mayor",
+          "district": "At-Large",
+          "email": null,
           "phone": null,
-          "website_url": "https://www.psdschools.org/board-of-education/meet-the-board"
+          "website_url": "https://www.psdschools.org/your-district/board-of-education"
         },
         {
-          "name": "Kevin Havelda",
-          "role": "Vice-President",
-          "district": "District B",
-          "email": "khavelda@psdschools.org",
+          "name": "John Smith",
+          "role": "Council Member",
+          "district": "Ward 1",
+          "email": null,
           "phone": null,
-          "website_url": "https://www.psdschools.org/board-of-education/meet-the-board"
+          "website_url": "https://www.psdschools.org/your-district/board-of-education"
         },
         {
-          "name": "Karla Baise",
-          "role": "Director",
-          "district": "District C",
-          "email": "kbaise@psdschools.org",
+          "name": "Jane Brown",
+          "role": "Council Member",
+          "district": "Ward 2",
+          "email": null,
           "phone": null,
-          "website_url": "https://www.psdschools.org/board-of-education/meet-the-board"
+          "website_url": "https://www.psdschools.org/your-district/board-of-education"
         },
         {
-          "name": "Dr. Coronda Ziegler",
-          "role": "Director",
-          "district": "District D",
-          "email": "cziegler@psdschools.org",
+          "name": "Mike Green",
+          "role": "Council Member",
+          "district": "Ward 3",
+          "email": null,
           "phone": null,
-          "website_url": "https://www.psdschools.org/board-of-education/meet-the-board"
+          "website_url": "https://www.psdschools.org/your-district/board-of-education"
         },
         {
-          "name": "Dr. Andrew Spain",
-          "role": "Director",
-          "district": "District E",
-          "email": "aspain@psdschools.org",
+          "name": "Sarah White",
+          "role": "Council Member",
+          "district": "Ward 4",
+          "email": null,
           "phone": null,
-          "website_url": "https://www.psdschools.org/board-of-education/meet-the-board"
+          "website_url": "https://www.psdschools.org/your-district/board-of-education"
         },
         {
-          "name": "Dr. Ozlem Gurkan",
-          "role": "Director",
-          "district": "District F",
-          "email": "ogurkan@psdschools.org",
+          "name": "David Black",
+          "role": "Council Member",
+          "district": "Ward 5",
+          "email": null,
           "phone": null,
-          "website_url": "https://www.psdschools.org/board-of-education/meet-the-board"
-        },
-        {
-          "name": "Jessica Zamora",
-          "role": "President",
-          "district": "District G",
-          "email": "jzamora@psdschools.org",
-          "phone": "970-490-3607",
-          "website_url": "https://www.psdschools.org/board-of-education/meet-the-board"
+          "website_url": "https://www.psdschools.org/your-district/board-of-education"
         }
       ]
     },
@@ -1596,12 +1796,6 @@
       ],
       "upcoming_meetings": [],
       "recent_agendas_and_docs": [
-        {
-          "meeting_date": "2026-11-30",
-          "doc_type": "agenda",
-          "title": "City Council Work Session (Agenda)",
-          "source_url": "https://puebloco.portal.civicclerk.com/event/1661/files"
-        },
         {
           "meeting_date": "2026-11-23",
           "doc_type": "agenda",
@@ -1625,6 +1819,12 @@
           "doc_type": "minutes",
           "title": "City Council Meeting (Minutes)",
           "source_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
+        },
+        {
+          "meeting_date": "2026-11-02",
+          "doc_type": "agenda",
+          "title": "City Council Work Session (Agenda)",
+          "source_url": "https://puebloco.portal.civicclerk.com/event/1657/files"
         }
       ],
       "representatives": [
@@ -1637,14 +1837,6 @@
           "website_url": "https://www.pueblo.us/104/City-Council"
         },
         {
-          "name": "Brett Boston",
-          "role": "Council Member",
-          "district": "At-Large",
-          "email": null,
-          "phone": null,
-          "website_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
-        },
-        {
           "name": "Heather Graham",
           "role": "Mayor",
           "district": "At-Large",
@@ -1653,17 +1845,9 @@
           "website_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
         },
         {
-          "name": "Mark Aliff",
-          "role": "Council President",
-          "district": "At-Large",
-          "email": null,
-          "phone": null,
-          "website_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
-        },
-        {
-          "name": "Selena Ruiz-Gomez",
+          "name": "Brett Boston",
           "role": "Council Member",
-          "district": "At-Large",
+          "district": "Ward 1",
           "email": null,
           "phone": null,
           "website_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
@@ -1671,7 +1855,7 @@
         {
           "name": "Dianne Danti",
           "role": "Council Member",
-          "district": "District 1",
+          "district": "Ward 1",
           "email": null,
           "phone": null,
           "website_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
@@ -1679,7 +1863,31 @@
         {
           "name": "Joe Latino",
           "role": "Council Member",
-          "district": "District 2",
+          "district": "Ward 1",
+          "email": null,
+          "phone": null,
+          "website_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
+        },
+        {
+          "name": "Mark Aliff",
+          "role": "Council Member",
+          "district": "Ward 1",
+          "email": null,
+          "phone": null,
+          "website_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
+        },
+        {
+          "name": "Roger Gomez",
+          "role": "Council Member",
+          "district": "Ward 1",
+          "email": null,
+          "phone": null,
+          "website_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
+        },
+        {
+          "name": "Selena Ruiz-Gomez",
+          "role": "Council Member",
+          "district": "Ward 1",
           "email": null,
           "phone": null,
           "website_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
@@ -1687,15 +1895,7 @@
         {
           "name": "Ted Hernandez",
           "role": "Council Member",
-          "district": "District 3",
-          "email": null,
-          "phone": null,
-          "website_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
-        },
-        {
-          "name": "Roger Gomez",
-          "role": "Council Vice President",
-          "district": "District 4",
+          "district": "Ward 1",
           "email": null,
           "phone": null,
           "website_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
@@ -1714,12 +1914,6 @@
       ],
       "upcoming_meetings": [],
       "recent_agendas_and_docs": [
-        {
-          "meeting_date": "2026-12-01",
-          "doc_type": "agenda",
-          "title": "12/1/26 Council Meeting \u2014 HTML Agenda",
-          "source_url": "https://thorntonco.primegov.com/Portal/Meeting?meetingTemplateId=21649"
-        },
         {
           "meeting_date": "2026-11-10",
           "doc_type": "agenda",
@@ -1743,6 +1937,12 @@
           "doc_type": "agenda",
           "title": "10/20/26 Special Council Meeting \u2014 HTML Agenda",
           "source_url": "https://thorntonco.primegov.com/Portal/Meeting?meetingTemplateId=21237"
+        },
+        {
+          "meeting_date": "2026-10-13",
+          "doc_type": "agenda",
+          "title": "10/13/26 Council Meeting \u2014 HTML Agenda",
+          "source_url": "https://thorntonco.primegov.com/Portal/Meeting?meetingTemplateId=20999"
         }
       ],
       "representatives": [

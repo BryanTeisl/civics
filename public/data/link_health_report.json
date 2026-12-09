@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-01T01:45:48Z",
-  "links_rewritten_to_durable": 16,
-  "files_sanitized": 19,
+  "generated_at": "2026-12-09T20:53:12Z",
+  "links_rewritten_to_durable": 27,
+  "files_sanitized": 21,
   "dead_urls_known": 0,
   "live_probe": null
 }
