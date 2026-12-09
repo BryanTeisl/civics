@@ -190,6 +190,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_agent.add_argument("--profile", choices=["laptop", "desktop"], default=None)
 
 
+    p_status = sub.add_parser("status", help="Inspect live worker/swarm heartbeats and detect stalled tasks")
+    p_status.add_argument("--watch", action="store_true", help="Continuously refresh every 3 seconds")
+    p_status.add_argument("--interval", type=float, default=3.0, help="Refresh interval in seconds")
+
     p_swarm = sub.add_parser("swarm", help="Run the multi-agent onboarding DAG or parity self-heal swarm.")
     p_swarm.add_argument("--onboard", default=None, help="Queue & run onboarding DAG for a new jurisdiction name")
     p_swarm.add_argument("--state", default="CO")

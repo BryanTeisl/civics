@@ -2,6 +2,7 @@
 
 import json
 import sqlite3
+from civicpulse.pipeline.progress_monitor import ProgressHeartbeat
 import threading
 import time
 import uuid

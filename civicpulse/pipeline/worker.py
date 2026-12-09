@@ -15,6 +15,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import requests
 
 from civicpulse.config import SETTINGS
+from civicpulse.pipeline.progress_monitor import ProgressHeartbeat
 from civicpulse.db import get_connection, init_db
 from civicpulse.pipeline.metrics import compute_impact_score
 from civicpulse.pipeline.validators import match_vote_to_active_roster
@@ -267,6 +268,47 @@ def _reconcile_vote_counts(
 
 
 
+
+def _parse_ollama_events_json(raw_response: str) -> List[Dict[str, Any]]:
+    """Parse Ollama JSON output; if truncated mid-stream, salvage all complete event objects."""
+    text = (raw_response or "").strip()
+    if not text:
+        return []
+    try:
+        payload = json.loads(text)
+        events = payload.get("events", []) if isinstance(payload, dict) else []
+        return events if isinstance(events, list) else []
+    except json.JSONDecodeError:
+        pass
+
+    m = re.search(r'"events"\s*:\s*\[', text)
+    if not m:
+        raise json.JSONDecodeError("No events array found in truncated response", text, 0)
+
+    decoder = json.JSONDecoder()
+    idx = m.end()
+    salvaged: List[Dict[str, Any]] = []
+    n = len(text)
+    while idx < n:
+        while idx < n and text[idx] in " \t\r\n,":
+            idx += 1
+        if idx >= n or text[idx] == "]":
+            break
+        try:
+            obj, next_idx = decoder.raw_decode(text, idx)
+            if isinstance(obj, dict) and obj.get("title"):
+                salvaged.append(obj)
+            idx = next_idx
+        except json.JSONDecodeError:
+            break
+
+    if salvaged:
+        return salvaged
+    # Nothing complete could be salvaged; surface original JSONDecodeError
+    json.loads(text)
+    return []
+
+
 def _call_ollama_extract(
     raw_text: str,
     title: str,
@@ -294,6 +336,8 @@ def _call_ollama_extract(
         "3. Do NOT copy meeting-level roll call attendance into 'votes' if the item tally differs "
         "(e.g., 7 present at roll call but item passed 6-0).\n"
         "4. Never output more Yes/No/Abstain/Absent entries in 'votes' than the item's corresponding count.\n\n"
+        "KEEP JSON COMPACT: omit empty rationale_summary, verbatim_quote, and diff_summary "
+        "fields unless explicitly stated in the text.\n"
         f"KNOWN ROSTER: {roster_hint}\n"
         f"DOCUMENT TITLE: {title}\n"
         f"TEXT:\n{raw_text[:LLM_PROMPT_CHARS]}"
@@ -316,9 +360,7 @@ def _call_ollama_extract(
         timeout=OLLAMA_TIMEOUT,
     )
     resp.raise_for_status()
-    payload = json.loads(resp.json().get("response", "{}"))
-    events = payload.get("events", []) if isinstance(payload, dict) else []
-    return events if isinstance(events, list) else []
+    return _parse_ollama_events_json(resp.json().get("response", "{}"))
 
 
 
