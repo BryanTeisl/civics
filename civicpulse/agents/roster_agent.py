@@ -60,11 +60,11 @@ def _slugify_person_id(jurisdiction_id: str, name: str) -> str:
     return f"ocd-person/{jur_slug}-{person_slug}"
 
 
-def html_to_roster_text(raw_html_or_text: str, max_chars: int = 8000) -> str:
+def html_to_roster_text(raw_html_or_text: str, max_chars: int = 5000) -> str:
     txt = raw_html_or_text or ""
     if "<html" in txt.lower() or "<body" in txt.lower() or "<table" in txt.lower() or "<div" in txt.lower():
         soup = BeautifulSoup(txt, "html.parser")
-        for bad in soup(["script", "style", "noscript", "svg"]):
+        for bad in soup(["script", "style", "noscript", "svg", "nav", "footer", "header"]):
             bad.decompose()
         txt = "\n".join(" ".join(ln.split()) for ln in soup.get_text("\n").splitlines() if ln.strip())
     return re.sub(r"\n{3,}", "\n\n", txt).strip()[:max_chars]
@@ -228,7 +228,7 @@ def run_roster_agent(
         "You are a civic records extractor extracting currently seated elected officials.\n"
         "Extract ONLY real elected officials explicitly named in TEXT. Never invent placeholder or synthetic names.\n"
         "Return ONLY valid JSON matching key 'members' (list of objects with keys: "
-        "name, role, district, email, phone, website_url, verbatim_quote).\n\n"
+        "name, role, district, email, phone). Keep JSON compact and omit empty optional fields.\n\n"
         f"JURISDICTION: {jurisdiction_name} ({jurisdiction_id})\n"
         f"TEXT:\n{text}"
     )

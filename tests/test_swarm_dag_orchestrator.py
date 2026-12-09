@@ -202,3 +202,21 @@ def test_scout_resolved_url_supersedes_seed_landing_url(tmp_path: Path):
     assert stats["approved"] == 5
     assert adapter_seen["landing_url"] == "https://www.firestoneco.gov/Agendas"
     assert adapter_seen["seed_landing_url"] == "https://www.firestoneco.gov/AgendaCenter"
+
+
+def test_reenqueue_same_jurisdiction_onboarding_does_not_collide(tmp_path: Path):
+    db = tmp_path / "reenqueue.db"
+    ensure_swarm_schema(db)
+
+    wf1 = enqueue_onboarding_workflow(
+        db,
+        jurisdiction_id="ocd-division/country:us/state:co/place:firestone",
+        jurisdiction_name="Firestone Board of Trustees",
+    )
+    wf2 = enqueue_onboarding_workflow(
+        db,
+        jurisdiction_id="ocd-division/country:us/state:co/place:firestone",
+        jurisdiction_name="Firestone Board of Trustees",
+    )
+    assert wf1["workflow_id"] != wf2["workflow_id"]
+    assert wf1["job_ids"]["scout"] != wf2["job_ids"]["scout"]

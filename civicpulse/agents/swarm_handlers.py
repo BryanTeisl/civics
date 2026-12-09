@@ -3,6 +3,7 @@
 import json
 import re
 import sqlite3
+import tempfile
 from pathlib import Path
 from typing import Any, Callable, Dict, Optional, Tuple
 
@@ -87,8 +88,48 @@ def make_parity_gate_handler(
         if dry_run:
             return True, {"status": "dry_run", "jurisdiction_id": jid, "activated": False}, "deterministic"
 
-        report = checklist_fn(db_path=Path(db_path), public_dir=Path(public_dir))
+        report = checklist_fn(db_path=Path(db_path), public_dir=Path(public_dir), enqueue_agent_jobs=False)
         entry = (report.get("dual_layer") or {}).get(jid) or {}
+
+        # Onboarding candidates start as 'unclaimed', which dual_checklist skips.
+        # Temporarily activate to run the real gate, then roll back on failure.
+        orig_status = None
+        temp_activated = False
+        if not entry:
+            conn = sqlite3.connect(str(db_path))
+            try:
+                row = conn.execute(
+                    "SELECT status FROM jurisdictions WHERE ocd_division_id = ?",
+                    (jid,),
+                ).fetchone()
+                if row and row[0] != "active":
+                    orig_status = row[0]
+                    conn.execute(
+                        "UPDATE jurisdictions SET status = 'active' WHERE ocd_division_id = ?",
+                        (jid,),
+                    )
+                    conn.commit()
+                    temp_activated = True
+            finally:
+                conn.close()
+
+            if temp_activated:
+                if checklist_fn is build_dual_layer_report:
+                    from civicpulse.pipeline.exporter import export_all
+
+                    with tempfile.TemporaryDirectory(prefix="cp_gate_") as tmp_dir:
+                        staging_dir = Path(tmp_dir)
+                        export_all(db_path=str(db_path), out_dir=staging_dir, run_backup=False)
+                        report = checklist_fn(
+                            db_path=Path(db_path),
+                            public_dir=Path(public_dir),
+                            enqueue_agent_jobs=False,
+                            staging_data_dir=staging_dir,
+                        )
+                else:
+                    report = checklist_fn(db_path=Path(db_path), public_dir=Path(public_dir), enqueue_agent_jobs=False)
+                entry = (report.get("dual_layer") or {}).get(jid) or {}
+
         gate = entry.get("internal_gate") or {}
         comps = gate.get("components") or {}
 
@@ -100,24 +141,35 @@ def make_parity_gate_handler(
         passed = bool(entry) and not crit_fails
 
         activated = False
-        if passed and activate_on_pass:
-            conn = sqlite3.connect(str(db_path))
-            try:
+        conn = sqlite3.connect(str(db_path))
+        try:
+            if passed and activate_on_pass:
+                if not temp_activated:
+                    conn.execute(
+                        "UPDATE jurisdictions SET status = 'active' WHERE ocd_division_id = ?",
+                        (jid,),
+                    )
+                    conn.commit()
+                activated = True
+            elif temp_activated and orig_status is not None:
                 conn.execute(
-                    "UPDATE jurisdictions SET status = 'active' WHERE ocd_division_id = ?",
-                    (jid,),
+                    "UPDATE jurisdictions SET status = ? WHERE ocd_division_id = ?",
+                    (orig_status, jid),
                 )
                 conn.commit()
-                activated = True
-            finally:
-                conn.close()
+        finally:
+            conn.close()
+
+        err = ""
+        if not passed:
+            err = f"Critical gate failures: {crit_fails}" if crit_fails else f"Jurisdiction {jid} not found in dual_layer report"
 
         return passed, {
             "status": "ok" if passed else "quarantined",
             "jurisdiction_id": jid,
             "activated": activated,
             "critical_failures": crit_fails,
-            "error": "" if passed else f"Critical gate failures: {crit_fails}",
+            "error": err,
         }, "deterministic"
 
     return _handler
