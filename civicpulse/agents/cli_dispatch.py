@@ -244,6 +244,9 @@ def run_swarm_cli(
     portal_url: Optional[str] = None,
     roster_url: Optional[str] = None,
     parity: bool = False,
+    sync_intake: bool = False,
+    intake_url: Optional[str] = None,
+    intake_token: Optional[str] = None,
     dry_run: bool = False,
     limit: int = 5,
     max_minutes: float = 10.0,
@@ -262,6 +265,7 @@ def run_swarm_cli(
         build_ocd_division_id,
         make_parity_gate_handler,
         make_scout_job_handler,
+        sync_intake_to_swarm,
     )
     from civicpulse.pipeline.dual_checklist import build_dual_layer_report
 
@@ -294,6 +298,13 @@ def run_swarm_cli(
             finally:
                 conn.close()
         print(f"[SWARM] Enqueued onboarding workflow {workflow_id} -> {enqueued_wf['job_ids']}")
+
+    if sync_intake:
+        import os
+        i_url = intake_url or os.environ.get("CIVICPULSE_INTAKE_URL")
+        i_tok = intake_token or os.environ.get("ADMIN_API_TOKEN")
+        i_res = sync_intake_to_swarm(db_path, intake_url=i_url, admin_token=i_tok, dry_run=dry_run)
+        print(f"[SWARM][INTAKE] {json.dumps(i_res)}")
 
     if parity and not dry_run:
         build_dual_layer_report(db_path=Path(db_path), public_dir=public_dir)

@@ -197,6 +197,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_swarm.add_argument("--portal-url", default=None)
     p_swarm.add_argument("--roster-url", default=None)
     p_swarm.add_argument("--parity", action="store_true", help="Refresh dual-layer parity audit and drain gap tickets")
+    p_swarm.add_argument("--sync-intake", action="store_true", help="Pull open D1 /api/intake requests into onboarding/repair jobs")
+    p_swarm.add_argument("--intake-url", default=None, help="Override CIVICPULSE_INTAKE_URL (e.g. https://<site>/api/intake)")
+    p_swarm.add_argument("--intake-token", default=None, help="Override ADMIN_API_TOKEN for /api/intake")
     p_swarm.add_argument("--dry-run", action="store_true", help="Preview swarm actions without mutating SQLite or calling Ollama")
     p_swarm.add_argument("--limit", type=int, default=5)
     p_swarm.add_argument("--max-minutes", type=float, default=10.0)
@@ -333,8 +336,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0
 
     if args.command == "swarm":
-        if not args.onboard and not args.parity:
-            parser.error("Provide --onboard <name> and/or --parity")
+        if not args.onboard and not args.parity and not args.sync_intake:
+            parser.error("Provide --onboard <name>, --parity, and/or --sync-intake")
         run_swarm_cli(
             db_path=db_path,
             onboard_name=args.onboard,
@@ -343,6 +346,9 @@ def main(argv: Optional[List[str]] = None) -> int:
             portal_url=args.portal_url,
             roster_url=args.roster_url,
             parity=args.parity,
+            sync_intake=args.sync_intake,
+            intake_url=args.intake_url,
+            intake_token=args.intake_token,
             dry_run=args.dry_run,
             limit=args.limit,
             max_minutes=args.max_minutes,
