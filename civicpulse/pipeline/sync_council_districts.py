@@ -1,3 +1,6 @@
+from __future__ import annotations
+import urllib3
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 """Resilient Council District / Ward GeoJSON Sync (civicpulse/pipeline/sync_council_districts.py).
 
 Eliminates breakable hardcoded MapServer layer numbers (`/MapServer/22`, etc.):
@@ -8,7 +11,6 @@ Eliminates breakable hardcoded MapServer layer numbers (`/MapServer/22`, etc.):
   - Rejects out-of-state matches via strict Colorado bounding-box validation
   - Writes both `public/geo/boundaries.geojson` AND per-city shards (`public/geo/districts/{slug}.geojson`)
 """
-from __future__ import annotations
 
 import argparse
 import json
@@ -47,6 +49,13 @@ CITY_DISTRICT_SOURCES: Dict[str, Dict[str, Any]] = (
     load_gis_sources_from_config(_DEFAULT_CFG) if _DEFAULT_CFG.exists() else {}
 )
 
+
+
+def _gis_get(url: str, **kwargs: Any) -> requests.Response:
+    kwargs.setdefault("headers", HDRS)
+    if "c3gov.com" in url.lower():
+        kwargs["verify"] = False
+    return requests.get(url, **kwargs)
 
 def select_best_layer_ids(service_meta: Dict[str, Any], keywords: List[str]) -> List[int]:
     """Dynamically chooses candidate layer IDs from an ArcGIS service root `?f=json` response by name."""
@@ -205,11 +214,11 @@ def query_arcgis_layer_or_service(
 ) -> Optional[Dict[str, Any]]:
     u = url.rstrip("/")
     if u.lower().endswith(".geojson") or "f=geojson" in u.lower():
-        r = requests.get(u, headers=HDRS, timeout=timeout)
+        r = _gis_get(u, timeout=timeout)
         return r.json() if r.status_code == 200 else None
 
     if re.search(r"/(FeatureServer|MapServer)$", u, re.I):
-        meta_r = requests.get(f"{u}?f=json", headers=HDRS, timeout=timeout)
+        meta_r = _gis_get(f"{u}?f=json", timeout=timeout)
         if meta_r.status_code != 200:
             return None
         meta = meta_r.json()
@@ -225,7 +234,7 @@ def query_arcgis_layer_or_service(
     for fmt in ("geojson", "json"):
         q_url = f"{u}/query?where=1%3D1&outFields=*&outSR=4326&f={fmt}"
         try:
-            r = requests.get(q_url, headers=HDRS, timeout=timeout)
+            r = _gis_get(q_url, timeout=timeout)
             if r.status_code == 200:
                 doc = r.json()
                 if not doc.get("error") and (doc.get("features") or []):
@@ -238,7 +247,7 @@ def query_arcgis_layer_or_service(
 def resolve_arcgis_item_urls(item_id: str, timeout: int = 12) -> List[str]:
     urls: List[str] = []
     try:
-        r = requests.get(
+        r = _gis_get(
             f"https://www.arcgis.com/sharing/rest/content/items/{item_id}?f=json",
             headers=HDRS,
             timeout=timeout,
@@ -248,7 +257,7 @@ def resolve_arcgis_item_urls(item_id: str, timeout: int = 12) -> List[str]:
             if meta.get("url"):
                 urls.append(meta["url"])
             if str(meta.get("type") or "").lower() == "web map":
-                dr = requests.get(
+                dr = _gis_get(
                     f"https://www.arcgis.com/sharing/rest/content/items/{item_id}/data?f=json",
                     headers=HDRS,
                     timeout=timeout,
@@ -265,7 +274,7 @@ def resolve_arcgis_item_urls(item_id: str, timeout: int = 12) -> List[str]:
 def search_arcgis_online_services(query: str, timeout: int = 12) -> List[str]:
     urls: List[str] = []
     try:
-        r = requests.get(
+        r = _gis_get(
             "https://www.arcgis.com/sharing/rest/search",
             params={"q": query, "f": "json", "num": 6},
             headers=HDRS,

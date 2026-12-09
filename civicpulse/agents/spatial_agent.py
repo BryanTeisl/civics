@@ -112,9 +112,87 @@ def search_arcgis_candidates(city_name: str, state_name: str = "Colorado", max_r
     return out
 
 
+
+import urllib3
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+
+
+def _safe_get(url: str, *, params: Optional[Dict[str, Any]] = None, timeout: int = 15) -> requests.Response:
+    """GET with automatic TLS-verify fallback for municipal .gov GIS servers missing intermediate CAs."""
+    try:
+        return requests.get(url, params=params, headers=HEADERS, timeout=timeout)
+    except requests.exceptions.SSLError:
+        return requests.get(url, params=params, headers=HEADERS, timeout=timeout, verify=False)
+
+
+def _configured_service_roots(jurisdiction_id: str, config_path: Path = Path("config/jurisdictions.json")) -> List[str]:
+    if not config_path.exists():
+        return []
+    try:
+        cfg = json.loads(config_path.read_text(encoding="utf-8"))
+        for j in cfg.get("jurisdictions", []):
+            if j.get("ocd_division_id") == jurisdiction_id:
+                return list((j.get("gis") or {}).get("service_roots") or [])
+    except Exception:
+        pass
+    return []
+
+
+def _expand_service_root_candidates(root_url: str) -> List[Dict[str, Any]]:
+    """Turns a configured layer URL or MapServer/FeatureServer root into candidate dicts for the agent."""
+    u = root_url.rstrip("/")
+    if re.search(r"/\d+$", u):
+        fields = _fetch_layer_fields(u)
+        return [{"title": u.split("/")[-3], "url": u, "owner": "municipal_gis", "fields": fields[:25]}]
+    out: List[Dict[str, Any]] = []
+    try:
+        meta = _safe_get(u, params={"f": "json"}, timeout=15).json() or {}
+        for lyr in meta.get("layers") or []:
+            lid = lyr.get("id")
+            lname = str(lyr.get("name") or "")
+            if lid is None:
+                continue
+            if any(k in lname.lower() for k in ("ward", "council", "district", "home rule", "voting")):
+                lyr_url = f"{u}/{lid}"
+                out.append({
+                    "title": lname,
+                    "url": lyr_url,
+                    "owner": "municipal_gis",
+                    "fields": _fetch_layer_fields(lyr_url)[:25],
+                })
+    except Exception:
+        pass
+    return out
+
+
+def merge_shard_into_boundaries(
+    jurisdiction_id: str,
+    shard_features: Sequence[Dict[str, Any]],
+    boundaries_path: Path = Path("public/geo/boundaries.geojson"),
+) -> int:
+    """Replaces any prior district polygons for jurisdiction_id inside boundaries.geojson with shard_features."""
+    if not boundaries_path.exists():
+        return 0
+    doc = json.loads(boundaries_path.read_text(encoding="utf-8"))
+    kept = [
+        f for f in (doc.get("features") or [])
+        if not (
+            (f.get("properties") or {}).get("level") == "district"
+            and (
+                (f.get("properties") or {}).get("parent_ocd_id") == jurisdiction_id
+                or (f.get("properties") or {}).get("jurisdiction_id") == jurisdiction_id
+            )
+        )
+    ]
+    kept.extend(shard_features)
+    doc["features"] = kept
+    boundaries_path.write_text(json.dumps(doc, separators=(",", ":")), encoding="utf-8")
+    return len(shard_features)
+
+
 def _fetch_layer_fields(layer_url: str) -> List[str]:
     try:
-        r = requests.get(layer_url, params={"f": "json"}, headers=HEADERS, timeout=15)
+        r = _safe_get(layer_url, params={"f": "json"}, timeout=15)
         r.raise_for_status()
         data = r.json() or {}
         return [f["name"] for f in (data.get("fields") or []) if isinstance(f, dict) and f.get("name")]
@@ -126,13 +204,13 @@ def fetch_arcgis_layer_features(layer_url: str) -> List[Dict[str, Any]]:
     """Fetches GeoJSON features from an ArcGIS REST layer with Esri JSON rings fallback."""
     query_url = f"{layer_url.rstrip('/')}/query"
     base_params = {"where": "1=1", "outFields": "*", "outSR": "4326"}
-    r = requests.get(query_url, params={**base_params, "f": "geojson"}, headers=HEADERS, timeout=25)
+    r = _safe_get(query_url, params={**base_params, "f": "geojson"}, timeout=25)
     if r.ok:
         data = r.json()
         if isinstance(data, dict) and data.get("features"):
             return data["features"]
 
-    r2 = requests.get(query_url, params={**base_params, "f": "json"}, headers=HEADERS, timeout=25)
+    r2 = _safe_get(query_url, params={**base_params, "f": "json"}, timeout=25)
     r2.raise_for_status()
     raw = r2.json() or {}
     converted: List[Dict[str, Any]] = []
@@ -201,7 +279,11 @@ def run_spatial_agent(
     layer_fetch_fn: Callable[[str], List[Dict[str, Any]]] = fetch_arcgis_layer_features,
 ) -> SpatialAgentResult:
     """Discovers, selects, validates, and optionally writes municipal district GeoJSON."""
-    candidates = search_fn(jurisdiction_name)
+    candidates: List[Dict[str, Any]] = []
+    for root in _configured_service_roots(jurisdiction_id):
+        candidates.extend(_expand_service_root_candidates(root))
+    if not candidates:
+        candidates = search_fn(jurisdiction_name)
     if not candidates:
         return SpatialAgentResult(
             status="no_candidates",
@@ -271,6 +353,7 @@ def run_spatial_agent(
         json.dumps({"type": "FeatureCollection", "features": norm_feats}, separators=(",", ":")),
         encoding="utf-8",
     )
+    merge_shard_into_boundaries(jurisdiction_id, norm_feats, public_dir / "geo" / "boundaries.geojson")
     return SpatialAgentResult(
         status="ok",
         jurisdiction_id=jurisdiction_id,
