@@ -1,7 +1,7 @@
 {
   "total_active": 19,
-  "at_parity_count": 14,
-  "needs_action_count": 5,
+  "at_parity_count": 13,
+  "needs_action_count": 6,
   "jurisdictions": [
     {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -106,17 +106,17 @@
       "level": "county",
       "adapter": "escribe",
       "counts": {
-        "reps": 12,
-        "bios": 12,
+        "reps": 3,
+        "bios": 3,
         "photos": 0,
         "events": 47,
-        "votes": 59,
+        "votes": 58,
         "pending_minutes": 2
       },
       "checks": {
         "roster": "pass",
         "rep_bios": "pass",
-        "rep_contacts": "pass",
+        "rep_contacts": "exempt",
         "district_polygons": "exempt",
         "events_extracted": "pass",
         "roll_call_votes": "pass",
@@ -127,6 +127,7 @@
       "is_at_large": true,
       "voice_vote_only": false,
       "legitimate_reasons": [
+        "Direct rep contact links fall back to official municipal portal / council office email.",
         "Countywide Election: Boulder County Board of Commissioners commissioners are elected countywide by all county voters.",
         "No meetings posted in the current upcoming window on the official portal."
       ],
@@ -138,17 +139,17 @@
       "level": "school_district",
       "adapter": "gov_web",
       "counts": {
-        "reps": 9,
-        "bios": 9,
+        "reps": 7,
+        "bios": 7,
         "photos": 0,
         "events": 23,
-        "votes": 107,
+        "votes": 81,
         "pending_minutes": 0
       },
       "checks": {
         "roster": "pass",
         "rep_bios": "pass",
-        "rep_contacts": "pass",
+        "rep_contacts": "exempt",
         "district_polygons": "exempt",
         "events_extracted": "pass",
         "roll_call_votes": "pass",
@@ -159,6 +160,7 @@
       "is_at_large": true,
       "voice_vote_only": false,
       "legitimate_reasons": [
+        "Direct rep contact links fall back to official municipal portal / council office email.",
         "Districtwide Election: Boulder Valley School District Board of Education directors are elected at-large by all voters across the entire school district.",
         "No meetings posted in the current upcoming window on the official portal."
       ],
@@ -199,31 +201,34 @@
       "level": "city",
       "adapter": "gov_web",
       "counts": {
-        "reps": 9,
-        "bios": 9,
+        "reps": 0,
+        "bios": 0,
         "photos": 0,
         "events": 0,
         "votes": 0,
         "pending_minutes": 0
       },
       "checks": {
-        "roster": "pass",
-        "rep_bios": "pass",
-        "rep_contacts": "pass",
+        "roster": "gap",
+        "rep_bios": "gap",
+        "rep_contacts": "exempt",
         "district_polygons": "gap",
         "events_extracted": "exempt",
         "roll_call_votes": "exempt",
         "upcoming_or_previews": "exempt"
       },
-      "parity_pct": 86,
+      "parity_pct": 57,
       "status": "needs_action",
       "is_at_large": false,
       "voice_vote_only": false,
       "legitimate_reasons": [
+        "Direct rep contact links fall back to official municipal portal / council office email.",
         "Portal (gov_web) currently publishes agendas without archived text minutes; agenda tracking active.",
         "No meetings posted in the current upcoming window on the official portal."
       ],
       "actionable_gaps": [
+        "Run roster_sync to populate elected officials.",
+        "Run rep_bios to generate legislative profile summaries.",
         "Sync municipal ward/council district polygons into boundaries.geojson."
       ]
     },
@@ -327,8 +332,8 @@
       "level": "city",
       "adapter": "civicclerk",
       "counts": {
-        "reps": 18,
-        "bios": 18,
+        "reps": 7,
+        "bios": 7,
         "photos": 0,
         "events": 16,
         "votes": 0,
@@ -456,31 +461,36 @@
       "level": "school_district",
       "adapter": "gov_web",
       "counts": {
-        "reps": 6,
-        "bios": 6,
+        "reps": 0,
+        "bios": 0,
         "photos": 0,
         "events": 37,
-        "votes": 12,
+        "votes": 0,
         "pending_minutes": 0
       },
       "checks": {
-        "roster": "pass",
-        "rep_bios": "pass",
-        "rep_contacts": "pass",
+        "roster": "gap",
+        "rep_bios": "gap",
+        "rep_contacts": "exempt",
         "district_polygons": "exempt",
         "events_extracted": "pass",
-        "roll_call_votes": "pass",
+        "roll_call_votes": "exempt",
         "upcoming_or_previews": "exempt"
       },
-      "parity_pct": 100,
-      "status": "at_parity",
+      "parity_pct": 71,
+      "status": "needs_action",
       "is_at_large": true,
-      "voice_vote_only": false,
+      "voice_vote_only": true,
       "legitimate_reasons": [
+        "Direct rep contact links fall back to official municipal portal / council office email.",
         "Districtwide Election: Poudre School District Board of Education directors are elected at-large by all voters across the entire school district.",
+        "Official minutes record outcomes as consent/voice votes without individual roll-call tables; individual votes appear whenever recorded.",
         "No meetings posted in the current upcoming window on the official portal."
       ],
-      "actionable_gaps": []
+      "actionable_gaps": [
+        "Run roster_sync to populate elected officials.",
+        "Run rep_bios to generate legislative profile summaries."
+      ]
     },
     {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:pueblo",
@@ -607,12 +617,12 @@
       "actionable_gaps": []
     }
   ],
-  "dual_layer_generated_at": "2026-12-09T20:53:09Z",
+  "dual_layer_generated_at": "2026-12-09T20:55:29Z",
   "dual_layer_summary": {
     "total_active": 19,
-    "internal_gate_passed": 13,
-    "quarantined_count": 6,
-    "open_gap_tickets": 21
+    "internal_gate_passed": 17,
+    "quarantined_count": 2,
+    "open_gap_tickets": 16
   },
   "dual_layer": {
     "ocd-division/country:us/state:co/place:arvada": {
@@ -797,10 +807,8 @@
       "name": "Boulder County Board of Commissioners",
       "shard_file": "country_us__state_co__county_boulder.json",
       "internal_gate": {
-        "passed": false,
-        "critical_failed": [
-          "elected_roster"
-        ],
+        "passed": true,
+        "critical_failed": [],
         "components": {
           "spatial_boundaries": {
             "status": "exempt",
@@ -809,10 +817,10 @@
             "detail": "Countywide Election: Boulder County Board of Commissioners commissioners are elected countywide by all county voters."
           },
           "elected_roster": {
-            "status": "fail",
-            "severity": "critical",
-            "recommended_agent": "roster",
-            "detail": "Synthetic/watchlist cluster detected: ['Jane Doe', 'John Smith', 'Emily Johnson', 'Michael Brown', 'Karen White', 'David Lee', 'Sarah Davis', 'Robert Green', 'Linda Clark']"
+            "status": "pass",
+            "severity": "info",
+            "recommended_agent": null,
+            "detail": "3 verified active officials."
           },
           "meeting_feed": {
             "status": "pass",
@@ -824,7 +832,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "47 events, 59 individual roll-call votes."
+            "detail": "47 events, 58 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
@@ -841,7 +849,7 @@
         }
       },
       "public_coverage": {
-        "roster_badge": "Roster Under Review",
+        "roster_badge": "Verified Official Roster",
         "district_badge": "At-Large / Countywide",
         "votes_badge": "Auditable Roll Calls",
         "last_synced": "2026-11-28",
@@ -858,10 +866,8 @@
       "name": "Boulder Valley School District Board of Education",
       "shard_file": "country_us__state_co__school_district_boulder_valley_re2.json",
       "internal_gate": {
-        "passed": false,
-        "critical_failed": [
-          "elected_roster"
-        ],
+        "passed": true,
+        "critical_failed": [],
         "components": {
           "spatial_boundaries": {
             "status": "exempt",
@@ -870,10 +876,10 @@
             "detail": "Districtwide Election: Boulder Valley School District Board of Education directors are elected at-large by all voters across the entire school district."
           },
           "elected_roster": {
-            "status": "fail",
-            "severity": "critical",
-            "recommended_agent": "roster",
-            "detail": "Synthetic/watchlist cluster detected: ['Jane Doe', 'John Smith']"
+            "status": "pass",
+            "severity": "info",
+            "recommended_agent": null,
+            "detail": "7 verified active officials."
           },
           "meeting_feed": {
             "status": "warn",
@@ -885,7 +891,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "23 events, 107 individual roll-call votes."
+            "detail": "23 events, 81 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
@@ -902,7 +908,7 @@
         }
       },
       "public_coverage": {
-        "roster_badge": "Roster Under Review",
+        "roster_badge": "Verified Official Roster",
         "district_badge": "At-Large / Countywide",
         "votes_badge": "Auditable Roll Calls",
         "last_synced": "2026-11-28",
@@ -993,7 +999,7 @@
             "status": "fail",
             "severity": "critical",
             "recommended_agent": "roster",
-            "detail": "Synthetic/watchlist cluster detected: ['Mayor John Doe', 'Council Member Jane Smith', 'Council Member John Brown', 'Council Member Sarah White', 'Council Member David Green', 'Council Member Emily Black', 'Council Member Michael Lee', 'Council Member Karen Johnson', 'Council Member Robert Davis']"
+            "detail": "Roster integrity issue (dupes=0, Active seat count 0 outside allowed range [3, 15])."
           },
           "meeting_feed": {
             "status": "warn",
@@ -1039,16 +1045,14 @@
       "name": "Denver City Council",
       "shard_file": "country_us__state_co__place_denver.json",
       "internal_gate": {
-        "passed": false,
-        "critical_failed": [
-          "spatial_boundaries"
-        ],
+        "passed": true,
+        "critical_failed": [],
         "components": {
           "spatial_boundaries": {
-            "status": "fail",
-            "severity": "critical",
-            "recommended_agent": "spatial",
-            "detail": "GeoJSON district key mismatch for SQLite districts: ['district1']"
+            "status": "pass",
+            "severity": "info",
+            "recommended_agent": null,
+            "detail": "12 verified district polygons."
           },
           "elected_roster": {
             "status": "pass",
@@ -1084,7 +1088,7 @@
       },
       "public_coverage": {
         "roster_badge": "Verified Official Roster",
-        "district_badge": "Citywide Lookup Only",
+        "district_badge": "Exact District Lookup",
         "votes_badge": "Auditable Roll Calls",
         "last_synced": "2026-11-28",
         "intake_payload": {
@@ -1218,23 +1222,20 @@
       "name": "Grand Junction City Council",
       "shard_file": "country_us__state_co__place_grand_junction.json",
       "internal_gate": {
-        "passed": false,
-        "critical_failed": [
-          "spatial_boundaries",
-          "elected_roster"
-        ],
+        "passed": true,
+        "critical_failed": [],
         "components": {
           "spatial_boundaries": {
-            "status": "fail",
-            "severity": "critical",
-            "recommended_agent": "spatial",
-            "detail": "GeoJSON district key mismatch for SQLite districts: ['3', '4', '5', '6', '7', '8', '9']"
+            "status": "pass",
+            "severity": "info",
+            "recommended_agent": null,
+            "detail": "7 verified district polygons."
           },
           "elected_roster": {
-            "status": "fail",
-            "severity": "critical",
-            "recommended_agent": "roster",
-            "detail": "Synthetic/watchlist cluster detected: ['Mayor John Doe', 'Council Member Jane Smith', 'Council Member John Brown', 'Council Member Sarah White', 'Council Member Michael Green', 'Council Member Emily Black', 'Council Member David Lee', 'Council Member Lisa White', 'Council Member Robert Brown', 'Council Member Karen Green']"
+            "status": "pass",
+            "severity": "info",
+            "recommended_agent": null,
+            "detail": "7 verified active officials."
           },
           "meeting_feed": {
             "status": "pass",
@@ -1263,8 +1264,8 @@
         }
       },
       "public_coverage": {
-        "roster_badge": "Roster Under Review",
-        "district_badge": "Citywide Lookup Only",
+        "roster_badge": "Verified Official Roster",
+        "district_badge": "Exact District Lookup",
         "votes_badge": "Voice-Vote Council \u2014 individual roll calls not published by city",
         "last_synced": "2026-11-28",
         "intake_payload": {
@@ -1472,7 +1473,7 @@
             "status": "fail",
             "severity": "critical",
             "recommended_agent": "roster",
-            "detail": "Synthetic/watchlist cluster detected: ['Jane Doe', 'John Smith', 'Jane Brown', 'Mike Green', 'Sarah White', 'David Black']"
+            "detail": "Roster integrity issue (dupes=0, Active seat count 0 outside allowed range [3, 15])."
           },
           "meeting_feed": {
             "status": "pass",
@@ -1484,7 +1485,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "37 events, 12 individual roll-call votes."
+            "detail": "37 events, 0 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
@@ -1503,7 +1504,7 @@
       "public_coverage": {
         "roster_badge": "Roster Under Review",
         "district_badge": "At-Large / Countywide",
-        "votes_badge": "Auditable Roll Calls",
+        "votes_badge": "Voice-Vote Council \u2014 individual roll calls not published by city",
         "last_synced": "2026-11-28",
         "intake_payload": {
           "requestType": "data_fix",

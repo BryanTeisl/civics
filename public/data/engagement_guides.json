@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09 20:53:09 UTC",
+  "generated_at": "2026-12-09 20:55:29 UTC",
   "guides": {
     "ocd-division/country:us/state:co/place:arvada": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -398,28 +398,12 @@
       ],
       "representatives": [
         {
-          "name": "Jane Doe",
-          "role": "Mayor",
-          "district": "At-Large",
-          "email": null,
-          "phone": null,
-          "website_url": "https://bouldercounty.gov/government/board-of-county-commissioners/"
-        },
-        {
           "name": "Claire Levy",
           "role": "County Commissioner",
           "district": "District 1",
           "email": null,
           "phone": null,
           "website_url": null
-        },
-        {
-          "name": "David Lee",
-          "role": "Trustee",
-          "district": "District 1",
-          "email": null,
-          "phone": null,
-          "website_url": "https://bouldercounty.gov/government/board-of-county-commissioners/"
         },
         {
           "name": "Marta Loachamin",
@@ -430,68 +414,12 @@
           "website_url": null
         },
         {
-          "name": "Sarah Davis",
-          "role": "Trustee",
-          "district": "District 2",
-          "email": null,
-          "phone": null,
-          "website_url": "https://bouldercounty.gov/government/board-of-county-commissioners/"
-        },
-        {
           "name": "Ashley Stoltzmann",
           "role": "County Commissioner",
           "district": "District 3",
           "email": null,
           "phone": null,
           "website_url": null
-        },
-        {
-          "name": "Robert Green",
-          "role": "Trustee",
-          "district": "District 3",
-          "email": null,
-          "phone": null,
-          "website_url": "https://bouldercounty.gov/government/board-of-county-commissioners/"
-        },
-        {
-          "name": "Linda Clark",
-          "role": "Trustee",
-          "district": "District 4",
-          "email": null,
-          "phone": null,
-          "website_url": "https://bouldercounty.gov/government/board-of-county-commissioners/"
-        },
-        {
-          "name": "John Smith",
-          "role": "Council Member",
-          "district": "Ward 1",
-          "email": null,
-          "phone": null,
-          "website_url": "https://bouldercounty.gov/government/board-of-county-commissioners/"
-        },
-        {
-          "name": "Emily Johnson",
-          "role": "Council Member",
-          "district": "Ward 2",
-          "email": null,
-          "phone": null,
-          "website_url": "https://bouldercounty.gov/government/board-of-county-commissioners/"
-        },
-        {
-          "name": "Michael Brown",
-          "role": "Council Member",
-          "district": "Ward 3",
-          "email": null,
-          "phone": null,
-          "website_url": "https://bouldercounty.gov/government/board-of-county-commissioners/"
-        },
-        {
-          "name": "Karen White",
-          "role": "Council Member",
-          "district": "Ward 4",
-          "email": null,
-          "phone": null,
-          "website_url": "https://bouldercounty.gov/government/board-of-county-commissioners/"
         }
       ]
     },
@@ -539,14 +467,6 @@
         }
       ],
       "representatives": [
-        {
-          "name": "Jane Doe",
-          "role": "Mayor",
-          "district": "At-Large",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.bvsd.org/about/board-of-education"
-        },
         {
           "name": "Nicole Rajpal",
           "role": "Board Director",
@@ -602,14 +522,6 @@
           "email": null,
           "phone": null,
           "website_url": null
-        },
-        {
-          "name": "John Smith",
-          "role": "Council Member",
-          "district": "Ward 1",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.bvsd.org/about/board-of-education"
         }
       ]
     },
@@ -774,80 +686,7 @@
           "source_url": "https://www.c3gov.com/files/assets/city/v/1/cd-community-development/documents/doc_ward_2_map_230404.pdf"
         }
       ],
-      "representatives": [
-        {
-          "name": "Mayor John Doe",
-          "role": "Mayor",
-          "district": "At-Large",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.c3gov.com/government/city-council"
-        },
-        {
-          "name": "Council Member Jane Smith",
-          "role": "Council Member",
-          "district": "Ward 1",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.c3gov.com/government/city-council"
-        },
-        {
-          "name": "Council Member John Brown",
-          "role": "Council Member",
-          "district": "Ward 2",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.c3gov.com/government/city-council"
-        },
-        {
-          "name": "Council Member Sarah White",
-          "role": "Council Member",
-          "district": "Ward 3",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.c3gov.com/government/city-council"
-        },
-        {
-          "name": "Council Member David Green",
-          "role": "Council Member",
-          "district": "Ward 4",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.c3gov.com/government/city-council"
-        },
-        {
-          "name": "Council Member Emily Black",
-          "role": "Council Member",
-          "district": "Ward 5",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.c3gov.com/government/city-council"
-        },
-        {
-          "name": "Council Member Michael Lee",
-          "role": "Council Member",
-          "district": "Ward 6",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.c3gov.com/government/city-council"
-        },
-        {
-          "name": "Council Member Karen Johnson",
-          "role": "Council Member",
-          "district": "Ward 7",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.c3gov.com/government/city-council"
-        },
-        {
-          "name": "Council Member Robert Davis",
-          "role": "Council Member",
-          "district": "Ward 8",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.c3gov.com/government/city-council"
-        }
-      ]
+      "representatives": []
     },
     "ocd-division/country:us/state:co/place:denver": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:denver",
@@ -905,6 +744,14 @@
           "name": "Serena Gonzales-Gutierrez",
           "role": "Council member",
           "district": "At-Large",
+          "email": null,
+          "phone": "(720) 337-2000",
+          "website_url": "https://denver.legistar.com/"
+        },
+        {
+          "name": "Amanda Sandoval",
+          "role": "Council member",
+          "district": "District 1",
           "email": null,
           "phone": "(720) 337-2000",
           "website_url": "https://denver.legistar.com/"
@@ -985,14 +832,6 @@
           "name": "Darrell Watson",
           "role": "Council member",
           "district": "District 9",
-          "email": null,
-          "phone": "(720) 337-2000",
-          "website_url": "https://denver.legistar.com/"
-        },
-        {
-          "name": "Amanda Sandoval",
-          "role": "Council member",
-          "district": "District1",
           "email": null,
           "phone": "(720) 337-2000",
           "website_url": "https://denver.legistar.com/"
@@ -1275,14 +1114,6 @@
           "website_url": "https://grandjunctionco.portal.civicclerk.com/event/3826/files#minutes"
         },
         {
-          "name": "Mayor John Doe",
-          "role": "Mayor",
-          "district": "At-Large",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.gjcity.org/166/City-Council"
-        },
-        {
           "name": "Scott Beilfuss",
           "role": "Councilmember",
           "district": "At-Large",
@@ -1299,92 +1130,12 @@
           "website_url": "https://grandjunctionco.portal.civicclerk.com/event/3826/files#minutes"
         },
         {
-          "name": "Laurel Lutz (virtual)",
-          "role": "Council President Pro Tem (virtual)",
-          "district": "At-Large (virtual)",
-          "email": null,
-          "phone": null,
-          "website_url": "https://grandjunctionco.portal.civicclerk.com/event/3826/files#minutes"
-        },
-        {
           "name": "Robert Ballard",
           "role": "Councilmember (virtual)",
           "district": "At-Large (virtual)",
           "email": null,
           "phone": null,
           "website_url": "https://grandjunctionco.portal.civicclerk.com/event/3826/files#minutes"
-        },
-        {
-          "name": "Council Member Jane Smith",
-          "role": "Council Member",
-          "district": "Ward 1",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.gjcity.org/166/City-Council"
-        },
-        {
-          "name": "Council Member John Brown",
-          "role": "Council Member",
-          "district": "Ward 2",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.gjcity.org/166/City-Council"
-        },
-        {
-          "name": "Council Member Sarah White",
-          "role": "Council Member",
-          "district": "Ward 3",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.gjcity.org/166/City-Council"
-        },
-        {
-          "name": "Council Member Michael Green",
-          "role": "Council Member",
-          "district": "Ward 4",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.gjcity.org/166/City-Council"
-        },
-        {
-          "name": "Council Member Emily Black",
-          "role": "Council Member",
-          "district": "Ward 5",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.gjcity.org/166/City-Council"
-        },
-        {
-          "name": "Council Member David Lee",
-          "role": "Council Member",
-          "district": "Ward 6",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.gjcity.org/166/City-Council"
-        },
-        {
-          "name": "Council Member Lisa White",
-          "role": "Council Member",
-          "district": "Ward 7",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.gjcity.org/166/City-Council"
-        },
-        {
-          "name": "Council Member Robert Brown",
-          "role": "Council Member",
-          "district": "Ward 8",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.gjcity.org/166/City-Council"
-        },
-        {
-          "name": "Council Member Karen Green",
-          "role": "Council Member",
-          "district": "Ward 9",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.gjcity.org/166/City-Council"
         }
       ]
     },
@@ -1733,56 +1484,7 @@
           "source_url": "https://www.psdschools.org/fs/resource-manager/view/a866a322-ebef-41a5-a6db-b654c493f352"
         }
       ],
-      "representatives": [
-        {
-          "name": "Jane Doe",
-          "role": "Mayor",
-          "district": "At-Large",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.psdschools.org/your-district/board-of-education"
-        },
-        {
-          "name": "John Smith",
-          "role": "Council Member",
-          "district": "Ward 1",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.psdschools.org/your-district/board-of-education"
-        },
-        {
-          "name": "Jane Brown",
-          "role": "Council Member",
-          "district": "Ward 2",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.psdschools.org/your-district/board-of-education"
-        },
-        {
-          "name": "Mike Green",
-          "role": "Council Member",
-          "district": "Ward 3",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.psdschools.org/your-district/board-of-education"
-        },
-        {
-          "name": "Sarah White",
-          "role": "Council Member",
-          "district": "Ward 4",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.psdschools.org/your-district/board-of-education"
-        },
-        {
-          "name": "David Black",
-          "role": "Council Member",
-          "district": "Ward 5",
-          "email": null,
-          "phone": null,
-          "website_url": "https://www.psdschools.org/your-district/board-of-education"
-        }
-      ]
+      "representatives": []
     },
     "ocd-division/country:us/state:co/place:pueblo": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:pueblo",

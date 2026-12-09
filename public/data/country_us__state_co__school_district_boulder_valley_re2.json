@@ -5,21 +5,11 @@
     "level": "school_district",
     "lat": 40.015,
     "lng": -105.2705,
-    "portal_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
+    "portal_url": "https://www.bvsd.org/about/board-of-education",
     "parent_division_id": "ocd-division/country:us/state:co/county:boulder",
     "status": "active",
     "docs_since": "2026-11-26",
-    "last_updated": "2026-12-03 01:54:46 UTC",
-    "parity": {
-      "status": "at_parity",
-      "parity_pct": 100,
-      "is_at_large": true,
-      "voice_vote_only": false,
-      "notes": [
-        "Districtwide Election: Boulder Valley School District Board of Education directors are elected at-large by all voters across the entire school district.",
-        "No meetings posted in the current upcoming window on the official portal."
-      ]
-    },
+    "last_updated": "2026-12-09 20:55:28 UTC",
     "as_of_date": "2026-11-26",
     "stale_days": 13,
     "is_stale": false,
@@ -36,7 +26,7 @@
       "district": "District A",
       "elected_date": "Active Term",
       "website_url": "",
-      "portal_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
+      "portal_url": "https://www.bvsd.org/about/board-of-education",
       "party": "Nonpartisan",
       "phone": "",
       "email": "",
@@ -46,7 +36,7 @@
         "attendance_rate": 92,
         "present_votes": 11,
         "total_votes": 12,
-        "avg_impact_score": 47.6,
+        "avg_impact_score": 50.4,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -61,7 +51,7 @@
           "event_type": "budget",
           "vote": "No",
           "is_pivotal": false,
-          "impact_score": 67.0,
+          "impact_score": 71.4,
           "rationale_summary": "Voted against approving the Fiscal Year 2024 budget.",
           "verbatim_quote": ""
         },
@@ -73,7 +63,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "Community gardens are beneficial for local residents and can improve neighborhood aesthetics.",
           "verbatim_quote": "Absolutely, we should promote community spaces that benefit the community."
         },
@@ -85,7 +75,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 63.5,
+          "impact_score": 67.9,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -97,7 +87,7 @@
           "event_type": "motion",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 37.8,
+          "impact_score": 40.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -109,7 +99,7 @@
           "event_type": "budget",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 57.8,
+          "impact_score": 60.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -121,7 +111,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -145,7 +135,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -157,7 +147,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -169,7 +159,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -181,7 +171,7 @@
           "event_type": "budget",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 55.6,
+          "impact_score": 60.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -193,7 +183,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 40.6,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         }
@@ -209,7 +199,7 @@
       "district": "District B",
       "elected_date": "Active Term",
       "website_url": "",
-      "portal_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
+      "portal_url": "https://www.bvsd.org/about/board-of-education",
       "party": "Nonpartisan",
       "phone": "",
       "email": "",
@@ -219,7 +209,7 @@
         "attendance_rate": 91,
         "present_votes": 10,
         "total_votes": 11,
-        "avg_impact_score": 48.0,
+        "avg_impact_score": 50.8,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -234,7 +224,7 @@
           "event_type": "budget",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 67.0,
+          "impact_score": 71.4,
           "rationale_summary": "Voted in favor of approving the Fiscal Year 2024 budget.",
           "verbatim_quote": ""
         },
@@ -246,7 +236,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 63.5,
+          "impact_score": 67.9,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -258,7 +248,7 @@
           "event_type": "motion",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 37.8,
+          "impact_score": 40.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -270,7 +260,7 @@
           "event_type": "budget",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 57.8,
+          "impact_score": 60.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -282,7 +272,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -306,7 +296,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -318,7 +308,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -330,7 +320,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -342,7 +332,7 @@
           "event_type": "budget",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 55.6,
+          "impact_score": 60.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -354,7 +344,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 40.6,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         }
@@ -370,7 +360,7 @@
       "district": "District C",
       "elected_date": "Active Term",
       "website_url": "",
-      "portal_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
+      "portal_url": "https://www.bvsd.org/about/board-of-education",
       "party": "Nonpartisan",
       "phone": "",
       "email": "",
@@ -380,7 +370,7 @@
         "attendance_rate": 92,
         "present_votes": 12,
         "total_votes": 13,
-        "avg_impact_score": 49.5,
+        "avg_impact_score": 52.3,
         "pivotal_votes": 1,
         "pivotal_rate": 8,
         "sponsored_count": 0
@@ -395,7 +385,7 @@
           "event_type": "budget",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 67.0,
+          "impact_score": 71.4,
           "rationale_summary": "Voted in favor of approving the Fiscal Year 2024 budget.",
           "verbatim_quote": ""
         },
@@ -407,7 +397,7 @@
           "event_type": "ordinance",
           "vote": "No",
           "is_pivotal": false,
-          "impact_score": 62.8,
+          "impact_score": 65.0,
           "rationale_summary": "The proposed changes are too restrictive and could limit future development opportunities.",
           "verbatim_quote": "I think we should be more flexible with zoning regulations."
         },
@@ -419,7 +409,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 63.5,
+          "impact_score": 67.9,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -431,7 +421,7 @@
           "event_type": "motion",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 37.8,
+          "impact_score": 40.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -443,7 +433,7 @@
           "event_type": "budget",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 57.8,
+          "impact_score": 60.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -455,7 +445,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -467,7 +457,7 @@
           "event_type": "resolution",
           "vote": "No",
           "is_pivotal": true,
-          "impact_score": 52.8,
+          "impact_score": 55.0,
           "rationale_summary": "Main concerns about the approach and addition to BVSD portfolio.",
           "verbatim_quote": ""
         },
@@ -491,7 +481,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -503,7 +493,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -515,7 +505,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -527,7 +517,7 @@
           "event_type": "budget",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 55.6,
+          "impact_score": 60.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -539,7 +529,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 40.6,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         }
@@ -555,7 +545,7 @@
       "district": "District D",
       "elected_date": "Active Term",
       "website_url": "",
-      "portal_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
+      "portal_url": "https://www.bvsd.org/about/board-of-education",
       "party": "Nonpartisan",
       "phone": "",
       "email": "",
@@ -565,7 +555,7 @@
         "attendance_rate": 92,
         "present_votes": 11,
         "total_votes": 12,
-        "avg_impact_score": 49.3,
+        "avg_impact_score": 52.0,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -580,7 +570,7 @@
           "event_type": "budget",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 67.0,
+          "impact_score": 71.4,
           "rationale_summary": "Voted in favor of approving the Fiscal Year 2024 budget.",
           "verbatim_quote": ""
         },
@@ -592,7 +582,7 @@
           "event_type": "ordinance",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 62.8,
+          "impact_score": 65.0,
           "rationale_summary": "Updating zoning laws is necessary to accommodate changing community needs and ensure sustainable development.",
           "verbatim_quote": "We need to adapt our zoning laws to better serve the current population."
         },
@@ -604,7 +594,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 63.5,
+          "impact_score": 67.9,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -616,7 +606,7 @@
           "event_type": "motion",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 37.8,
+          "impact_score": 40.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -628,7 +618,7 @@
           "event_type": "budget",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 57.8,
+          "impact_score": 60.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -640,7 +630,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -664,7 +654,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -676,7 +666,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -688,7 +678,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -700,7 +690,7 @@
           "event_type": "budget",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 55.6,
+          "impact_score": 60.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -712,7 +702,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 40.6,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         }
@@ -728,7 +718,7 @@
       "district": "District E",
       "elected_date": "Active Term",
       "website_url": "",
-      "portal_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
+      "portal_url": "https://www.bvsd.org/about/board-of-education",
       "party": "Nonpartisan",
       "phone": "",
       "email": "",
@@ -738,7 +728,7 @@
         "attendance_rate": 92,
         "present_votes": 11,
         "total_votes": 12,
-        "avg_impact_score": 47.6,
+        "avg_impact_score": 50.4,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -753,7 +743,7 @@
           "event_type": "budget",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 67.0,
+          "impact_score": 71.4,
           "rationale_summary": "Voted in favor of approving the Fiscal Year 2024 budget.",
           "verbatim_quote": ""
         },
@@ -765,7 +755,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "Support for community gardens aligns with the board's commitment to urban greening initiatives.",
           "verbatim_quote": "I support this resolution."
         },
@@ -777,7 +767,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 63.5,
+          "impact_score": 67.9,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -789,7 +779,7 @@
           "event_type": "motion",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 37.8,
+          "impact_score": 40.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -801,7 +791,7 @@
           "event_type": "budget",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 57.8,
+          "impact_score": 60.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -813,7 +803,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -837,7 +827,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -849,7 +839,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -861,7 +851,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -873,7 +863,7 @@
           "event_type": "budget",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 55.6,
+          "impact_score": 60.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -885,7 +875,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 40.6,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         }
@@ -901,7 +891,7 @@
       "district": "District F",
       "elected_date": "Active Term",
       "website_url": "",
-      "portal_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
+      "portal_url": "https://www.bvsd.org/about/board-of-education",
       "party": "Nonpartisan",
       "phone": "",
       "email": "",
@@ -911,7 +901,7 @@
         "attendance_rate": 89,
         "present_votes": 8,
         "total_votes": 9,
-        "avg_impact_score": 48.0,
+        "avg_impact_score": 50.5,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -926,7 +916,7 @@
           "event_type": "budget",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 67.0,
+          "impact_score": 71.4,
           "rationale_summary": "Voted in favor of approving the Fiscal Year 2024 budget.",
           "verbatim_quote": ""
         },
@@ -938,7 +928,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 63.5,
+          "impact_score": 67.9,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -950,7 +940,7 @@
           "event_type": "motion",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 37.8,
+          "impact_score": 40.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -962,7 +952,7 @@
           "event_type": "budget",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 57.8,
+          "impact_score": 60.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -974,7 +964,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -998,7 +988,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1010,7 +1000,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1022,7 +1012,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         }
@@ -1038,7 +1028,7 @@
       "district": "District G",
       "elected_date": "Active Term",
       "website_url": "",
-      "portal_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
+      "portal_url": "https://www.bvsd.org/about/board-of-education",
       "party": "Nonpartisan",
       "phone": "",
       "email": "",
@@ -1048,7 +1038,7 @@
         "attendance_rate": 92,
         "present_votes": 11,
         "total_votes": 12,
-        "avg_impact_score": 49.7,
+        "avg_impact_score": 52.4,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -1063,7 +1053,7 @@
           "event_type": "budget",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 67.0,
+          "impact_score": 71.4,
           "rationale_summary": "Voted in favor of approving the Fiscal Year 2024 budget.",
           "verbatim_quote": ""
         },
@@ -1075,7 +1065,7 @@
           "event_type": "budget",
           "vote": "No",
           "is_pivotal": false,
-          "impact_score": 67.8,
+          "impact_score": 70.0,
           "rationale_summary": "The proposed budget increase is too high for our current financial situation.",
           "verbatim_quote": "I believe we need to find more cost-saving measures before increasing the budget."
         },
@@ -1087,7 +1077,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 63.5,
+          "impact_score": 67.9,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1099,7 +1089,7 @@
           "event_type": "motion",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 37.8,
+          "impact_score": 40.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1111,7 +1101,7 @@
           "event_type": "budget",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 57.8,
+          "impact_score": 60.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1123,7 +1113,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1147,7 +1137,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1159,7 +1149,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1171,7 +1161,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 42.8,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1183,7 +1173,7 @@
           "event_type": "budget",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 55.6,
+          "impact_score": 60.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         },
@@ -1195,7 +1185,7 @@
           "event_type": "resolution",
           "vote": "Yes",
           "is_pivotal": false,
-          "impact_score": 40.6,
+          "impact_score": 45.0,
           "rationale_summary": "",
           "verbatim_quote": ""
         }
@@ -1211,7 +1201,7 @@
       "title": "Budget Update",
       "plain_summary": "The DAC approved the budget update presented by Rob Anderson, including details about full-day kindergarten and other initiatives.",
       "diff_summary": "",
-      "qa_status": "needs_review",
+      "qa_status": "verified",
       "event_type": "resolution",
       "topic": "Budget & Finance",
       "outcome": "Passed",
@@ -1220,7 +1210,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 42.8,
+      "impact_score": 45.0,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/eagxoqzcsn9wrqiy7hjk/2019-04Minutes.pdf",
       "roster_size": 7,
       "attendance_count": 8,
@@ -1304,16 +1294,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 42.8,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 17.8,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 9,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/9 (+17.8 pts) = 42.8/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -1334,7 +1324,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 42.8,
+      "impact_score": 45.0,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/rfbcxsv5fcotlshhdqtf/2019-02Minutes.pdf",
       "roster_size": 7,
       "attendance_count": 8,
@@ -1347,16 +1337,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 42.8,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 17.8,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 9,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/9 (+17.8 pts) = 42.8/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -1377,7 +1367,7 @@
       "abstain_count": 2,
       "absent_count": 0,
       "vote_margin": 5,
-      "impact_score": 40.6,
+      "impact_score": 45.0,
       "source_url": "https://resources.finalsite.net/images/v1564584020/bvsdorg/r1uqihiokc5klzagw4y7/2019-05Minutes.pdf",
       "roster_size": 7,
       "attendance_count": 7,
@@ -1451,16 +1441,16 @@
       "tally": "5-0-2",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 40.6,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 15.6,
+        "turnout": 20.0,
         "votes_cast": 7,
-        "expected_body_size": 9,
+        "expected_body_size": 7,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 7/9 (+15.6 pts) = 40.6/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 7/7 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -1481,7 +1471,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 42.8,
+      "impact_score": 45.0,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/j5cqnixwtwgl3olgtq02/2019-01Minutes.pdf",
       "roster_size": 7,
       "attendance_count": 8,
@@ -1490,20 +1480,20 @@
       "votes": [],
       "business_relevant": false,
       "outcome_status": "Passed",
-      "passage_method": "Roll Call",
+      "passage_method": "Unanimous",
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 42.8,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 17.8,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 9,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/9 (+17.8 pts) = 42.8/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -1524,7 +1514,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 42.8,
+      "impact_score": 45.0,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/rfbcxsv5fcotlshhdqtf/2019-02Minutes.pdf",
       "roster_size": 7,
       "attendance_count": 8,
@@ -1537,16 +1527,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 42.8,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 17.8,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 9,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/9 (+17.8 pts) = 42.8/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -1567,7 +1557,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 6,
-      "impact_score": 62.8,
+      "impact_score": 65.0,
       "source_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
       "roster_size": 7,
       "attendance_count": 8,
@@ -1601,16 +1591,16 @@
       "tally": "7-1",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 62.8,
+        "score": 65.0,
         "legal_weight": 35.0,
         "contestedness": 10.0,
-        "turnout": 17.8,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 9,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Split vote (7-1, +10.0 split pts) | Full-body turnout 8/9 (+17.8 pts) = 62.8/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 35 pts (ordinance) | Split vote (7-1, +10.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 65/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -1631,7 +1621,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 42.8,
+      "impact_score": 45.0,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/rfbcxsv5fcotlshhdqtf/2019-02Minutes.pdf",
       "roster_size": 7,
       "attendance_count": 8,
@@ -1644,16 +1634,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 42.8,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 17.8,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 9,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/9 (+17.8 pts) = 42.8/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -1665,7 +1655,7 @@
       "title": "Budget Presentation",
       "plain_summary": "The district's budget presentation was approved by the DAC with all members voting in favor.",
       "diff_summary": "",
-      "qa_status": "needs_review",
+      "qa_status": "verified",
       "event_type": "budget",
       "topic": "Budget & Finance",
       "outcome": "Passed",
@@ -1674,7 +1664,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 57.8,
+      "impact_score": 60.0,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/cemnv3fieyefgy5izqqx/2018-11-06Minutes.pdf",
       "roster_size": 7,
       "attendance_count": 8,
@@ -1758,16 +1748,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 57.8,
+        "score": 60.0,
         "legal_weight": 40.0,
         "contestedness": 0.0,
-        "turnout": 17.8,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 9,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 40 pts (budget) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/9 (+17.8 pts) = 57.8/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 40 pts (budget) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 60/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -1877,7 +1867,7 @@
         "contestedness": 0.0,
         "turnout": 0.0,
         "votes_cast": 0,
-        "expected_body_size": 9,
+        "expected_body_size": 7,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
@@ -1893,7 +1883,7 @@
       "title": "Full-day K Approval",
       "plain_summary": "The DAC approved the full-day kindergarten initiative, which has been approved by the state and will be implemented in May.",
       "diff_summary": "",
-      "qa_status": "needs_review",
+      "qa_status": "verified",
       "event_type": "resolution",
       "topic": "Budget & Finance",
       "outcome": "Passed",
@@ -1902,7 +1892,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 42.8,
+      "impact_score": 45.0,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/eagxoqzcsn9wrqiy7hjk/2019-04Minutes.pdf",
       "roster_size": 7,
       "attendance_count": 8,
@@ -1986,16 +1976,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 42.8,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 17.8,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 9,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/9 (+17.8 pts) = 42.8/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -2016,7 +2006,7 @@
       "abstain_count": 0,
       "absent_count": 1,
       "vote_margin": 8,
-      "impact_score": 37.8,
+      "impact_score": 40.0,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/ce7n56whllpl0mn8dx1x/2018-10-06Minutes.pdf",
       "roster_size": 7,
       "attendance_count": 8,
@@ -2100,16 +2090,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 37.8,
+        "score": 40.0,
         "legal_weight": 20.0,
         "contestedness": 0.0,
-        "turnout": 17.8,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 9,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/9 (+17.8 pts) = 37.8/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 20 pts (motion) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 40/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -2130,7 +2120,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 6,
-      "impact_score": 52.8,
+      "impact_score": 55.0,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/rfbcxsv5fcotlshhdqtf/2019-02Minutes.pdf",
       "roster_size": 7,
       "attendance_count": 8,
@@ -2143,16 +2133,16 @@
       "tally": "7-1",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 52.8,
+        "score": 55.0,
         "legal_weight": 25.0,
         "contestedness": 10.0,
-        "turnout": 17.8,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 9,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Split vote (7-1, +10.0 split pts) | Full-body turnout 8/9 (+17.8 pts) = 52.8/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Split vote (7-1, +10.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 55/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -2173,7 +2163,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 42.8,
+      "impact_score": 45.0,
       "source_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
       "roster_size": 7,
       "attendance_count": 8,
@@ -2207,16 +2197,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 42.8,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 17.8,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 9,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/9 (+17.8 pts) = 42.8/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -2228,7 +2218,7 @@
       "title": "District Reorganization Plan",
       "plain_summary": "The DAC approved the proposed district reorganization plan, which will create a more flat and efficient structure.",
       "diff_summary": "The previous hierarchical structure was replaced with a new one that emphasizes empowerment and efficiency. Schools are now grouped by region rather than just by level (elementary, middle, etc.).",
-      "qa_status": "needs_review",
+      "qa_status": "verified",
       "event_type": "resolution",
       "topic": "Education & Schools",
       "outcome": "Passed",
@@ -2237,7 +2227,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 42.8,
+      "impact_score": 45.0,
       "source_url": "https://resources.finalsite.net/images/v1564584020/bvsdorg/jotcpjldn54inoonhrtx/2019-03Minutes.pdf",
       "roster_size": 7,
       "attendance_count": 8,
@@ -2321,16 +2311,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 42.8,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 17.8,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 9,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/9 (+17.8 pts) = 42.8/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -2351,7 +2341,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 3,
-      "impact_score": 63.5,
+      "impact_score": 67.9,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/cpr0mz4rvekqqjwty641/2018-09-04Minutes.pdf",
       "roster_size": 7,
       "attendance_count": 7,
@@ -2435,16 +2425,16 @@
       "tally": "5-2",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 63.5,
+        "score": 67.9,
         "legal_weight": 25.0,
         "contestedness": 22.9,
-        "turnout": 15.6,
+        "turnout": 20.0,
         "votes_cast": 7,
-        "expected_body_size": 9,
+        "expected_body_size": 7,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Split vote (5-2, +22.9 split pts) | Full-body turnout 7/9 (+15.6 pts) = 63.5/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Split vote (5-2, +22.9 split pts) | Full-body turnout 7/7 (+20.0 pts) = 67.9/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -2456,7 +2446,7 @@
       "title": "Budget Vote",
       "plain_summary": "The BVSD Board of Education approved the Fiscal Year 2024 budget, with six board members voting in favor and one against.",
       "diff_summary": "",
-      "qa_status": "needs_review",
+      "qa_status": "verified",
       "event_type": "budget",
       "topic": "Budget & Finance",
       "outcome": "Passed",
@@ -2465,7 +2455,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 5,
-      "impact_score": 67.0,
+      "impact_score": 71.4,
       "source_url": "https://bvsd.community.diligentoneplatform.com/Portal/",
       "roster_size": 7,
       "attendance_count": 7,
@@ -2549,16 +2539,16 @@
       "tally": "6-1",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 67.0,
+        "score": 71.4,
         "legal_weight": 40.0,
         "contestedness": 11.4,
-        "turnout": 15.6,
+        "turnout": 20.0,
         "votes_cast": 7,
-        "expected_body_size": 9,
+        "expected_body_size": 7,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 40 pts (budget) | Split vote (6-1, +11.4 split pts) | Full-body turnout 7/9 (+15.6 pts) = 67/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 40 pts (budget) | Split vote (6-1, +11.4 split pts) | Full-body turnout 7/7 (+20.0 pts) = 71.4/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -2579,7 +2569,7 @@
       "abstain_count": 2,
       "absent_count": 0,
       "vote_margin": 5,
-      "impact_score": 55.6,
+      "impact_score": 60.0,
       "source_url": "https://resources.finalsite.net/images/v1564584020/bvsdorg/r1uqihiokc5klzagw4y7/2019-05Minutes.pdf",
       "roster_size": 7,
       "attendance_count": 7,
@@ -2653,16 +2643,16 @@
       "tally": "5-0-2",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 55.6,
+        "score": 60.0,
         "legal_weight": 40.0,
         "contestedness": 0.0,
-        "turnout": 15.6,
+        "turnout": 20.0,
         "votes_cast": 7,
-        "expected_body_size": 9,
+        "expected_body_size": 7,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 40 pts (budget) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 7/9 (+15.6 pts) = 55.6/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 40 pts (budget) | Unanimous (5-0, +0.0 split pts) | Full-body turnout 7/7 (+20.0 pts) = 60/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -2683,7 +2673,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 6,
-      "impact_score": 52.8,
+      "impact_score": 55.0,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/j5cqnixwtwgl3olgtq02/2019-01Minutes.pdf",
       "roster_size": 7,
       "attendance_count": 8,
@@ -2707,16 +2697,16 @@
       "tally": "7-1",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 52.8,
+        "score": 55.0,
         "legal_weight": 25.0,
         "contestedness": 10.0,
-        "turnout": 17.8,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 9,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Split vote (7-1, +10.0 split pts) | Full-body turnout 8/9 (+17.8 pts) = 52.8/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Split vote (7-1, +10.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 55/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -2737,7 +2727,7 @@
       "abstain_count": 0,
       "absent_count": 1,
       "vote_margin": 4,
-      "impact_score": 57.8,
+      "impact_score": 60.0,
       "source_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
       "roster_size": 7,
       "attendance_count": 8,
@@ -2746,20 +2736,20 @@
       "votes": [],
       "business_relevant": false,
       "outcome_status": "Tabled",
-      "passage_method": "Roll Call",
+      "passage_method": "Tally Only",
       "tally": "6-2",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 57.8,
+        "score": 60.0,
         "legal_weight": 20.0,
         "contestedness": 20.0,
-        "turnout": 17.8,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 9,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 20 pts (motion) | Split vote (6-2, +20.0 split pts) | Full-body turnout 8/9 (+17.8 pts) = 57.8/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 20 pts (motion) | Split vote (6-2, +20.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 60/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -2780,7 +2770,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 42.8,
+      "impact_score": 45.0,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/rfbcxsv5fcotlshhdqtf/2019-02Minutes.pdf",
       "roster_size": 7,
       "attendance_count": 8,
@@ -2793,16 +2783,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 42.8,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 17.8,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 9,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/9 (+17.8 pts) = 42.8/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -2823,7 +2813,7 @@
       "abstain_count": 1,
       "absent_count": 0,
       "vote_margin": 3,
-      "impact_score": 54.3,
+      "impact_score": 58.1,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/rfbcxsv5fcotlshhdqtf/2019-02Minutes.pdf",
       "roster_size": 7,
       "attendance_count": 6,
@@ -2836,16 +2826,16 @@
       "tally": "4-1-1",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 54.3,
+        "score": 58.1,
         "legal_weight": 25.0,
         "contestedness": 16.0,
-        "turnout": 13.3,
+        "turnout": 17.1,
         "votes_cast": 6,
-        "expected_body_size": 9,
+        "expected_body_size": 7,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Split vote (4-1, +16.0 split pts) | Full-body turnout 6/9 (+13.3 pts) = 54.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Split vote (4-1, +16.0 split pts) | Full-body turnout 6/7 (+17.1 pts) = 58.1/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -2866,7 +2856,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 6,
-      "impact_score": 67.8,
+      "impact_score": 70.0,
       "source_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
       "roster_size": 7,
       "attendance_count": 8,
@@ -2890,16 +2880,16 @@
       "tally": "7-1",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 67.8,
+        "score": 70.0,
         "legal_weight": 40.0,
         "contestedness": 10.0,
-        "turnout": 17.8,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 9,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 40 pts (budget) | Split vote (7-1, +10.0 split pts) | Full-body turnout 8/9 (+17.8 pts) = 67.8/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 40 pts (budget) | Split vote (7-1, +10.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 70/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -2911,7 +2901,7 @@
       "title": "November Meeting minutes approved by acclamation",
       "plain_summary": "The November meeting minutes were approved unanimously by the DAC members.",
       "diff_summary": "",
-      "qa_status": "needs_review",
+      "qa_status": "verified",
       "event_type": "resolution",
       "topic": "Governance & Elections",
       "outcome": "Passed",
@@ -2920,7 +2910,7 @@
       "abstain_count": 0,
       "absent_count": 0,
       "vote_margin": 8,
-      "impact_score": 42.8,
+      "impact_score": 45.0,
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/h9q7hminrwexsbpjgc13/2018-12-04Minutes1.pdf",
       "roster_size": 7,
       "attendance_count": 8,
@@ -3004,16 +2994,16 @@
       "tally": "8-0",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 42.8,
+        "score": 45.0,
         "legal_weight": 25.0,
         "contestedness": 0.0,
-        "turnout": 17.8,
+        "turnout": 20.0,
         "votes_cast": 8,
-        "expected_body_size": 9,
+        "expected_body_size": 8,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/9 (+17.8 pts) = 42.8/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/8 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"

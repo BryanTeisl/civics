@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0",
-  "generated_at": "2026-12-09 20:53:13 UTC",
+  "generated_at": "2026-12-09 20:55:33 UTC",
   "stats": {
     "total_events": 579,
     "total_split_votes": 105,
@@ -228,39 +228,23 @@
       "qa_status": "needs_review"
     },
     {
-      "event_id": "ev_e8517dc415aa24",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:westminster",
-      "jurisdiction_name": "Westminster City Council",
-      "meeting_date": "2026-11-09",
-      "title": "Pass Councillor\u2019s Bill No. 54 on first reading to amend Title 5, Chapter 7; Title 8, Chapter 1; and to add Title 8, Chapter 14 of the Westminster Municipal Code concerning recycling, compost, and plastic regulations",
-      "topic": "Parks, Water & Environment",
-      "outcome": "Passed",
-      "yes_count": 3,
-      "no_count": 5,
-      "is_split": true,
-      "impact_score": 70,
-      "plain_summary": "The motion to amend the recycling, compost, and plastic regulations was approved by a majority vote.",
-      "source_url": "https://www.westminsterco.gov/DocumentCenter/View/7899/11092026-Vote-Tracking-PDF",
-      "qa_status": "needs_review"
-    }
-  ],
-  "notable_split_votes": [
-    {
-      "event_id": "ev_1590b2a4032fca",
+      "event_id": "ev_49a2e6a2c36bcd",
       "jurisdiction_id": "ocd-division/country:us/state:co/school_district:boulder_valley_re2",
       "jurisdiction_name": "Boulder Valley School District Board of Education",
       "meeting_date": "2026-11-26",
-      "title": "Budget Vote on Public Transportation",
+      "title": "Budget Vote",
       "topic": "Budget & Finance",
       "outcome": "Passed",
-      "yes_count": 7,
+      "yes_count": 6,
       "no_count": 1,
       "is_split": true,
-      "impact_score": 67,
-      "plain_summary": "The board approved a budget increase for public transportation to improve service and reliability.",
-      "source_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
+      "impact_score": 71,
+      "plain_summary": "The BVSD Board of Education approved the Fiscal Year 2024 budget, with six board members voting in favor and one against.",
+      "source_url": "https://bvsd.community.diligentoneplatform.com/Portal/",
       "qa_status": "verified"
-    },
+    }
+  ],
+  "notable_split_votes": [
     {
       "event_id": "ev_49a2e6a2c36bcd",
       "jurisdiction_id": "ocd-division/country:us/state:co/school_district:boulder_valley_re2",
@@ -272,10 +256,26 @@
       "yes_count": 6,
       "no_count": 1,
       "is_split": true,
-      "impact_score": 67,
+      "impact_score": 71,
       "plain_summary": "The BVSD Board of Education approved the Fiscal Year 2024 budget, with six board members voting in favor and one against.",
       "source_url": "https://bvsd.community.diligentoneplatform.com/Portal/",
-      "qa_status": "needs_review"
+      "qa_status": "verified"
+    },
+    {
+      "event_id": "ev_1590b2a4032fca",
+      "jurisdiction_id": "ocd-division/country:us/state:co/school_district:boulder_valley_re2",
+      "jurisdiction_name": "Boulder Valley School District Board of Education",
+      "meeting_date": "2026-11-26",
+      "title": "Budget Vote on Public Transportation",
+      "topic": "Budget & Finance",
+      "outcome": "Passed",
+      "yes_count": 7,
+      "no_count": 1,
+      "is_split": true,
+      "impact_score": 70,
+      "plain_summary": "The board approved a budget increase for public transportation to improve service and reliability.",
+      "source_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
+      "qa_status": "verified"
     },
     {
       "event_id": "ev_5597ad55f700bf",
@@ -288,7 +288,7 @@
       "yes_count": 5,
       "no_count": 2,
       "is_split": true,
-      "impact_score": 63,
+      "impact_score": 67,
       "plain_summary": "The Board of Education passed a resolution supporting Proposition 73, a local ballot measure.",
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/cpr0mz4rvekqqjwty641/2018-09-04Minutes.pdf",
       "qa_status": "needs_review"
@@ -304,7 +304,7 @@
       "yes_count": 7,
       "no_count": 1,
       "is_split": true,
-      "impact_score": 62,
+      "impact_score": 65,
       "plain_summary": "The board approved an ordinance to update zoning regulations for mixed-use developments.",
       "source_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
       "qa_status": "verified"
@@ -320,7 +320,7 @@
       "yes_count": 6,
       "no_count": 2,
       "is_split": true,
-      "impact_score": 57,
+      "impact_score": 60,
       "plain_summary": "The board decided to table a motion for further review regarding employee benefits.",
       "source_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
       "qa_status": "verified"
@@ -336,7 +336,7 @@
       "yes_count": 4,
       "no_count": 1,
       "is_split": true,
-      "impact_score": 54,
+      "impact_score": 58,
       "plain_summary": "The DAC voted to approve the updated language in the Budget Memo, with one abstention.",
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/rfbcxsv5fcotlshhdqtf/2019-02Minutes.pdf",
       "qa_status": "verified"
@@ -352,7 +352,7 @@
       "yes_count": 7,
       "no_count": 1,
       "is_split": true,
-      "impact_score": 52,
+      "impact_score": 55,
       "plain_summary": "The DAC did not approve the application for Ascent Classical Charter.",
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/j5cqnixwtwgl3olgtq02/2019-01Minutes.pdf",
       "qa_status": "verified"
@@ -368,7 +368,7 @@
       "yes_count": 7,
       "no_count": 1,
       "is_split": true,
-      "impact_score": 52,
+      "impact_score": 55,
       "plain_summary": "The board approved the ACA charter application with one abstention.",
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/rfbcxsv5fcotlshhdqtf/2019-02Minutes.pdf",
       "qa_status": "verified"
@@ -440,22 +440,6 @@
   ],
   "business_regulatory_alerts": [
     {
-      "event_id": "ev_1590b2a4032fca",
-      "jurisdiction_id": "ocd-division/country:us/state:co/school_district:boulder_valley_re2",
-      "jurisdiction_name": "Boulder Valley School District Board of Education",
-      "meeting_date": "2026-11-26",
-      "title": "Budget Vote on Public Transportation",
-      "topic": "Budget & Finance",
-      "outcome": "Passed",
-      "yes_count": 7,
-      "no_count": 1,
-      "is_split": true,
-      "impact_score": 67,
-      "plain_summary": "The board approved a budget increase for public transportation to improve service and reliability.",
-      "source_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
-      "qa_status": "verified"
-    },
-    {
       "event_id": "ev_49a2e6a2c36bcd",
       "jurisdiction_id": "ocd-division/country:us/state:co/school_district:boulder_valley_re2",
       "jurisdiction_name": "Boulder Valley School District Board of Education",
@@ -466,10 +450,26 @@
       "yes_count": 6,
       "no_count": 1,
       "is_split": true,
-      "impact_score": 67,
+      "impact_score": 71,
       "plain_summary": "The BVSD Board of Education approved the Fiscal Year 2024 budget, with six board members voting in favor and one against.",
       "source_url": "https://bvsd.community.diligentoneplatform.com/Portal/",
-      "qa_status": "needs_review"
+      "qa_status": "verified"
+    },
+    {
+      "event_id": "ev_1590b2a4032fca",
+      "jurisdiction_id": "ocd-division/country:us/state:co/school_district:boulder_valley_re2",
+      "jurisdiction_name": "Boulder Valley School District Board of Education",
+      "meeting_date": "2026-11-26",
+      "title": "Budget Vote on Public Transportation",
+      "topic": "Budget & Finance",
+      "outcome": "Passed",
+      "yes_count": 7,
+      "no_count": 1,
+      "is_split": true,
+      "impact_score": 70,
+      "plain_summary": "The board approved a budget increase for public transportation to improve service and reliability.",
+      "source_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
+      "qa_status": "verified"
     },
     {
       "event_id": "ev_5597ad55f700bf",
@@ -482,7 +482,7 @@
       "yes_count": 5,
       "no_count": 2,
       "is_split": true,
-      "impact_score": 63,
+      "impact_score": 67,
       "plain_summary": "The Board of Education passed a resolution supporting Proposition 73, a local ballot measure.",
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/cpr0mz4rvekqqjwty641/2018-09-04Minutes.pdf",
       "qa_status": "needs_review"
@@ -498,7 +498,7 @@
       "yes_count": 7,
       "no_count": 1,
       "is_split": true,
-      "impact_score": 62,
+      "impact_score": 65,
       "plain_summary": "The board approved an ordinance to update zoning regulations for mixed-use developments.",
       "source_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
       "qa_status": "verified"
@@ -514,10 +514,10 @@
       "yes_count": 8,
       "no_count": 0,
       "is_split": false,
-      "impact_score": 57,
+      "impact_score": 60,
       "plain_summary": "The district's budget presentation was approved by the DAC with all members voting in favor.",
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/cemnv3fieyefgy5izqqx/2018-11-06Minutes.pdf",
-      "qa_status": "needs_review"
+      "qa_status": "verified"
     },
     {
       "event_id": "ev_4346d50169889e",
@@ -530,7 +530,7 @@
       "yes_count": 5,
       "no_count": 0,
       "is_split": false,
-      "impact_score": 55,
+      "impact_score": 60,
       "plain_summary": "The DAC approved changes to the current budget survey, which will be sent out prior to their September meeting.",
       "source_url": "https://resources.finalsite.net/images/v1564584020/bvsdorg/r1uqihiokc5klzagw4y7/2019-05Minutes.pdf",
       "qa_status": "needs_review"
@@ -546,7 +546,7 @@
       "yes_count": 4,
       "no_count": 1,
       "is_split": true,
-      "impact_score": 54,
+      "impact_score": 58,
       "plain_summary": "The DAC voted to approve the updated language in the Budget Memo, with one abstention.",
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/rfbcxsv5fcotlshhdqtf/2019-02Minutes.pdf",
       "qa_status": "verified"
@@ -562,7 +562,7 @@
       "yes_count": 8,
       "no_count": 0,
       "is_split": false,
-      "impact_score": 42,
+      "impact_score": 45,
       "plain_summary": "The board approved a resolution to support community gardens in the city.",
       "source_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
       "qa_status": "verified"
@@ -578,10 +578,10 @@
       "yes_count": 8,
       "no_count": 0,
       "is_split": false,
-      "impact_score": 42,
+      "impact_score": 45,
       "plain_summary": "The DAC approved the budget update presented by Rob Anderson, including details about full-day kindergarten and other initiatives.",
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/eagxoqzcsn9wrqiy7hjk/2019-04Minutes.pdf",
-      "qa_status": "needs_review"
+      "qa_status": "verified"
     },
     {
       "event_id": "ev_9d13f939536da1",
@@ -594,10 +594,10 @@
       "yes_count": 8,
       "no_count": 0,
       "is_split": false,
-      "impact_score": 42,
+      "impact_score": 45,
       "plain_summary": "The DAC approved the full-day kindergarten initiative, which has been approved by the state and will be implemented in May.",
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/eagxoqzcsn9wrqiy7hjk/2019-04Minutes.pdf",
-      "qa_status": "needs_review"
+      "qa_status": "verified"
     },
     {
       "event_id": "ev_9c1f8f33f2ec09",
@@ -610,7 +610,7 @@
       "yes_count": 8,
       "no_count": 0,
       "is_split": false,
-      "impact_score": 37,
+      "impact_score": 40,
       "plain_summary": "The DAC voted to support Amendment 73, which would raise additional revenue and fix structural issues with funding by the state.",
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/ce7n56whllpl0mn8dx1x/2018-10-06Minutes.pdf",
       "qa_status": "verified"
