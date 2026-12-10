@@ -1001,59 +1001,91 @@ function renderTabReps(container, scopedReps) {
     return;
   }
 
-  const cards = scopedReps
-    .map(({ rep, jurId, jurName, isMyRep }) => {
-      const pid = rep.ocd_person_id || rep.id;
-      const stats = rep.metrics || rep.stats || {};
-      const tv = Number(stats.total_votes ?? 0);
-      const avatar = rep.photo_url
-        ? `<img onerror="window.__cpImgFallback(this)" src="${esc(rep.photo_url)}" alt="${esc(rep.name)}" class="w-11 h-11 rounded-full object-cover border border-slate-200 shrink-0" />`
-        : `<span class="w-11 h-11 rounded-full bg-[#1b3b4e] text-[#faf5eb] text-xs font-bold inline-flex items-center justify-center shrink-0">${esc(initialsFor(rep.name))}</span>`;
+  const groupedReps = new Map();
+  scopedReps.forEach((item) => {
+    const key = item.jurId || item.jurName || "other";
+    if (!groupedReps.has(key)) {
+      groupedReps.set(key, { jurId: item.jurId, jurName: item.jurName || "Jurisdiction", items: [] });
+    }
+    groupedReps.get(key).items.push(item);
+  });
 
-      return `
-        <button
-          type="button"
-          data-open-rep="${esc(pid)}"
-          data-jur-id="${esc(jurId)}"
-          class="text-left cp-card p-4 hover:border-[#c67749] hover:shadow-md transition flex flex-col justify-between gap-3 cursor-pointer ${
-            isMyRep ? "ring-2 ring-[#c67749]/40 bg-[#fffdf9]" : ""
-          }"
-        >
-          <div class="flex items-start gap-3">
-            ${avatar}
-            <div class="min-w-0 flex-1">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-sm font-bold text-[#142834] break-words">${esc(rep.name)}</span>
-                ${
-                  isMyRep
-                    ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#c67749]/15 text-[#9c5128]">★ Your Rep</span>`
-                    : ""
-                }
-              </div>
-              <div class="text-xs text-[#366a8a] font-medium mt-0.5">
-                ${esc(rep.role || "Member")}${rep.district ? ` • ${esc(rep.district)}` : ""}
-              </div>
-              <div class="text-[11px] text-slate-500 mt-0.5">${esc(jurName)}</div>
+  const cleanInitials = (name) => {
+    const stripped = String(name || "")
+      .replace(/^(?:dr|mr|mrs|ms|hon|mayor|council\s*member|commissioner|director)\.?\s+/i, "")
+      .trim();
+    return initialsFor(stripped || name);
+  };
+
+  const renderRepCard = ({ rep, jurId, jurName, isMyRep }) => {
+    const pid = rep.ocd_person_id || rep.id;
+    const stats = rep.metrics || rep.stats || {};
+    const tv = Number(stats.total_votes ?? 0);
+    const rawDist = String(rep.district || "").trim();
+    const cleanDist = /^district$/i.test(rawDist) ? "" : rawDist;
+    const avatar = rep.photo_url
+      ? `<img onerror="window.__cpImgFallback(this)" src="${esc(rep.photo_url)}" alt="${esc(rep.name)}" class="w-11 h-11 rounded-full object-cover border border-slate-200 shrink-0" />`
+      : `<span class="w-11 h-11 rounded-full bg-[#1b3b4e] text-[#faf5eb] text-xs font-bold inline-flex items-center justify-center shrink-0">${esc(cleanInitials(rep.name))}</span>`;
+
+    return `
+      <button
+        type="button"
+        data-open-rep="${esc(pid)}"
+        data-jur-id="${esc(jurId)}"
+        class="text-left cp-card p-4 hover:border-[#c67749] hover:shadow-md transition flex flex-col justify-between gap-3 cursor-pointer ${
+          isMyRep ? "ring-2 ring-[#c67749]/40 bg-[#fffdf9]" : ""
+        }"
+      >
+        <div class="flex items-start gap-3">
+          ${avatar}
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-sm font-bold text-[#142834] break-words">${esc(rep.name)}</span>
+              ${
+                isMyRep
+                  ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#c67749]/15 text-[#9c5128]">&#9733; Your Rep</span>`
+                  : ""
+              }
             </div>
+            <div class="text-xs text-[#366a8a] font-medium mt-0.5">
+              ${esc(rep.role || "Member")}${cleanDist ? ` &bull; ${esc(cleanDist)}` : ""}
+            </div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${esc(jurName)}</div>
           </div>
+        </div>
 
+        ${
+          rep.bio_summary
+            ? `<p class="text-xs text-slate-600 leading-relaxed">${esc(rep.bio_summary.slice(0, 150))}${rep.bio_summary.length > 150 ? "&hellip;" : ""}</p>`
+            : ""
+        }
+
+        <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
           ${
-            rep.bio_summary
-              ? `<p class="text-xs text-slate-600 leading-relaxed">${esc(rep.bio_summary.slice(0, 150))}${rep.bio_summary.length > 150 ? "…" : ""}</p>`
-              : ""
+            tv > 0
+              ? `<span>Attendance: <strong>${stats.attendance_rate ?? 100}%</strong> &bull; Impact: <strong>${Math.round(stats.avg_impact_score ?? 0)}</strong></span>`
+              : `<span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-medium">Pending roll-call votes</span>`
           }
+          <span class="text-[#366a8a] font-semibold shrink-0 ml-2">Profile &amp; Contact &rarr;</span>
+        </div>
+      </button>
+    `;
+  };
 
-          <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
-            ${
-              tv > 0
-                ? `<span>Attendance: <strong>${stats.attendance_rate ?? 100}%</strong> • Impact: <strong>${Math.round(stats.avg_impact_score ?? 0)}</strong></span>`
-                : `<span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-medium">Pending roll-call votes</span>`
-            }
-            <span class="text-[#366a8a] font-semibold shrink-0 ml-2">Profile &amp; Contact →</span>
+  const cards = Array.from(groupedReps.values())
+    .map((grp) => `
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#1b3b4e]/15">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="text-sm font-bold text-[#142834]">${esc(grp.jurName)}</h3>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#1b3b4e]/10 text-[#1b3b4e]">${grp.items.length} ${grp.items.length === 1 ? "representative" : "representatives"}</span>
           </div>
-        </button>
-      `;
-    })
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${grp.items.map(renderRepCard).join("")}
+        </div>
+      </section>
+    `)
     .join("");
 
   const parityNotes = [];
@@ -1077,7 +1109,7 @@ function renderTabReps(container, scopedReps) {
       ${digestBtn}
     </div>
     ${parityBanner}
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${cards}</div>
+    <div class="space-y-6">${cards}</div>
   `;
 
   container.querySelectorAll("[data-open-modal]").forEach((btn) => { btn.addEventListener("click", () => openModal(btn.dataset.openModal)); });
@@ -2673,7 +2705,28 @@ async function boot() {
   });
   renderActiveDirectory();
   renderUnclaimedDirectory();
+  const urlParams = new URLSearchParams(window.location.search);
+  const preJurRaw = urlParams.get("jur");
+  let didPreScope = false;
+  if (preJurRaw) {
+    const requestedIds = preJurRaw.split(",").map((s) => s.trim()).filter(Boolean);
+    const validIds = requestedIds.filter((id) => Boolean(getJurisdictionById(id)));
+    if (validIds.length) {
+      AppState.selectedJurIds.clear();
+      validIds.forEach((id) => AppState.selectedJurIds.add(id));
+      didPreScope = true;
+    }
+  }
   await renderWorkspace();
+  if (didPreScope && !window.location.hash) {
+    const wsEl =
+      document.getElementById("workspaceSection") ||
+      document.getElementById("workspaceTabs") ||
+      document.getElementById("workspaceContent");
+    if (wsEl) {
+      setTimeout(() => wsEl.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+    }
+  }
   await handleHashRoute();
   window.addEventListener("hashchange", handleHashRoute);
 }
