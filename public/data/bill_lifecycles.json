@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09 23:02:45 UTC",
+  "generated_at": "2026-12-10 22:35:00 UTC",
   "by_jurisdiction": {
     "ocd-division/country:us/state:co/place:westminster": [
       {
@@ -13,6 +13,7 @@
             "event_id": "ev_2e436345980204",
             "meeting_date": "2026-11-09",
             "title": "Pass Councillor\u2019s Bill No. 56 on first reading to authorize the City Manager to execute an Economic Development Agreement with the Butterfly Pavilion to provide up to $250,000 in reimbursement support for approved pre-development activities associated with the proposed expansion and renovation of the Butterfly Pavilion campus",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "3-5"
           },
@@ -20,6 +21,7 @@
             "event_id": "ev_dc3cdb81ce3c98",
             "meeting_date": "2026-11-23",
             "title": "Consent Item Pulled: Pass Councillor's Bill No. 56 on second reading authorizing the City Manager to execute an EDA with the Butter\ufb02y Pavilion to provide up to $250,000 in reimbursement support for approved pre-development activities associated with the proposed expansion and renovation of the Butterfly Pavilion campus",
+            "stage_label": "",
             "outcome": "Tabled",
             "tally": "6-1"
           }
@@ -36,6 +38,7 @@
             "event_id": "ev_e8517dc415aa24",
             "meeting_date": "2026-11-09",
             "title": "Pass Councillor\u2019s Bill No. 54 on first reading to amend Title 5, Chapter 7; Title 8, Chapter 1; and to add Title 8, Chapter 14 of the Westminster Municipal Code concerning recycling, compost, and plastic regulations",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "3-5"
           },
@@ -43,6 +46,7 @@
             "event_id": "ev_a253cf400be7e6",
             "meeting_date": "2026-11-23",
             "title": "Consent Item Pulled: Pass Councillor's Bill No. 54 on second reading to amend Title 5, Chapter 7; Title 8, Chapter 1; and to add Title 8, Chapter 14 of the Westminster Municipal Code concerning recycling, compost, and plastic regulations",
+            "stage_label": "",
             "outcome": "Tabled",
             "tally": "6-1"
           }
@@ -59,6 +63,7 @@
             "event_id": "ev_ddff119e5e46ff",
             "meeting_date": "2026-10-26",
             "title": "Approve the Minutes of October 12, 2026",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "6-0"
           },
@@ -66,6 +71,7 @@
             "event_id": "ev_cf92388a96c4e9",
             "meeting_date": "2026-11-09",
             "title": "Approve the Minutes of October 26, 2026",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "5-1"
           }
@@ -82,6 +88,7 @@
             "event_id": "ev_1cd8c1501cf4ad",
             "meeting_date": "2026-10-12",
             "title": "Pass Councillor's Bill No. 50 on first reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "6-0"
           },
@@ -89,6 +96,7 @@
             "event_id": "ev_4c18a325be172d",
             "meeting_date": "2026-10-26",
             "title": "Consent Item Pulled: Councillor\u2019s Bill No. 50 on second reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
+            "stage_label": "",
             "outcome": "Tabled",
             "tally": "1-4"
           }
@@ -105,6 +113,7 @@
             "event_id": "ev_60ee33989ff78e",
             "meeting_date": "2026-10-12",
             "title": "Pass Councillor's Bill No. 48 on first reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "6-0"
           },
@@ -112,6 +121,7 @@
             "event_id": "ev_2b9190cfc122fc",
             "meeting_date": "2026-10-26",
             "title": "Consent Item Pulled: Councillor's Bill No. 48 on second reading amending the 2026 budgets of the General; Utility; Utility Capital Project Reserve; Golf Course; General Capital Outlay Replacement; Investigation Recoveries; Parks, Open Space and Trails; and General Capital Improvement Funds and authorizing a supplemental appropriation from the 2025 carryover and 2026 revised revenues",
+            "stage_label": "",
             "outcome": "Tabled",
             "tally": "1-4"
           }
@@ -128,6 +138,7 @@
             "event_id": "ev_821e20ce00cdcd",
             "meeting_date": "2026-04-13",
             "title": "Motion to allow Councillor Ezeadi to participate virtually",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           },
@@ -135,6 +146,7 @@
             "event_id": "ev_f82eb832251d1d",
             "meeting_date": "2026-04-27",
             "title": "Motion to allow Councillor Ezeadi to participate virtually",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           },
@@ -142,6 +154,7 @@
             "event_id": "ev_37b1784663c052",
             "meeting_date": "2026-10-12",
             "title": "Motion to allow Councillor Ezeadi to participate virtually",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "6-0"
           }
@@ -158,6 +171,7 @@
             "event_id": "ev_1f8a3462f0a274",
             "meeting_date": "2026-09-28",
             "title": "Approve the Minutes of September 14, 2026",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "6-0"
           },
@@ -165,6 +179,7 @@
             "event_id": "ev_0b5d478efb487e",
             "meeting_date": "2026-10-12",
             "title": "Approve the Minutes of September 28, 2026",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "6-0"
           }
@@ -181,6 +196,7 @@
             "event_id": "ev_9037827a05930e",
             "meeting_date": "2026-09-14",
             "title": "Pass Councillor\u2019s Bill No. 41 on first reading to establish Chapter 16, Title II of the Westminster Municipal Code to establish a Utility Affordability Advisory Board",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "5-1"
           },
@@ -188,6 +204,7 @@
             "event_id": "ev_aeb9ff75e20e68",
             "meeting_date": "2026-09-28",
             "title": "Pass Councillor\u2019s Bill No. 41 on second reading creating Chapter 16, Title II, of the Westminster Municipal Code to establish a Utility Affordability Advisory Board",
+            "stage_label": "",
             "outcome": "Failed",
             "tally": "5-1"
           }
@@ -204,6 +221,7 @@
             "event_id": "ev_fb93434c16c7b0",
             "meeting_date": "2026-09-14",
             "title": "Pass Councillor\u2019s Bill No. 40 on first reading to amend Chapters 7, 8, and 12 of Title VIII of the Westminster Municipal Code concerning the implementation of water, sewer, and reclaimed water rates and fees for 2027 and 2028",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "5-1"
           },
@@ -211,6 +229,7 @@
             "event_id": "ev_3762b5ed794070",
             "meeting_date": "2026-09-28",
             "title": "Pass Councillor\u2019s Bill No. 40 on second reading amending Chapters 7, 8, and 12 of Title VIII of the Westminster Municipal Code concerning the implementation of water, sewer, and reclaimed water rates and fees for 2027 and 2028",
+            "stage_label": "",
             "outcome": "Failed",
             "tally": "5-1"
           }
@@ -227,6 +246,7 @@
             "event_id": "ev_8cf2fb53cba943",
             "meeting_date": "2026-08-24",
             "title": "Approve the Minutes of August 10, 2026",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           },
@@ -234,6 +254,7 @@
             "event_id": "ev_396dab7ea08ae8",
             "meeting_date": "2026-09-14",
             "title": "Approve the Minutes of August 24, 2026",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "6-0"
           }
@@ -250,6 +271,7 @@
             "event_id": "ev_7a19ad2b6ed200",
             "meeting_date": "2026-09-14",
             "title": "Public Hearing - 2040 Comprehensive Plan to Establish a Density Bonus and Revised Definition for Affordable Housing (first reading)",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "5-1"
           },
@@ -257,6 +279,7 @@
             "event_id": "ev_b31f04a039018b",
             "meeting_date": "2026-09-14",
             "title": "Public Hearing - 2040 Comprehensive Plan to Establish a Density Bonus and Revised Definition for Affordable Housing (second reading)",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "5-1"
           }
@@ -273,6 +296,7 @@
             "event_id": "ev_ba9e615bb0affc",
             "meeting_date": "2026-04-13",
             "title": "Consent Item Pulled: Authorization to Execute an Agreement with The Community Firm d/b/a Community Economic Defense Project to Prevent Homelessness Through Establishment of the Westminster Community Housing Assistance Program",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-1"
           },
@@ -280,6 +304,7 @@
             "event_id": "ev_75c44845ba41a5",
             "meeting_date": "2026-08-10",
             "title": "Consent Item Pulled - Authorization to Execute an Amendment to the Agreement with SustainAbility Recycling for Recycling Services at the Westminster Sustainability Center",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "6-0"
           }
@@ -296,6 +321,7 @@
             "event_id": "ev_4458374e8bff96",
             "meeting_date": "2026-07-27",
             "title": "Pass Councillor's Bill No. 31 on first reading to amend Title IX, Chapter 8 of the Westminster Municipal Code relating to the modification of the fee structure for non-residential users for the Roadway Improvement Fee",
+            "stage_label": "",
             "outcome": "Failed",
             "tally": "2-5"
           },
@@ -303,6 +329,7 @@
             "event_id": "ev_1e0c97a09c105d",
             "meeting_date": "2026-08-10",
             "title": "Pass Councillor\u2019s Bill No. 31 on second reading to amend Title IX, Chapter 8 of the Westminster Municipal Code relating to the modification of the fee structure for non-residential users for the Roadway Improvement Fee",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "5-1"
           }
@@ -319,6 +346,7 @@
             "event_id": "ev_d958cc8ab98a73",
             "meeting_date": "2026-07-27",
             "title": "Pass Councillor's Bill No. 30 on first reading to execute an EDA with Mi Pueblo Latin Market, Incorporated d/b/a Mi Pueblo Market for the adaptive re-use of the building located at 7170 Federal Boulevard",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "6-1"
           },
@@ -326,6 +354,7 @@
             "event_id": "ev_e2ddaa9d2b1ff4",
             "meeting_date": "2026-08-10",
             "title": "Consent Item Pulled - Second Reading of Councillor\u2019s Bill No. 30 Re: Approving an Economic Development Agreement with Mi Pueblo Market for the Adaptive Re-Use of the Building Located at 7170 Federal Boulevard in the Northgate Shopping Center for a Grocery Store",
+            "stage_label": "",
             "outcome": "Tabled",
             "tally": "5-1"
           }
@@ -342,6 +371,7 @@
             "event_id": "ev_dd748fad7a5f34",
             "meeting_date": "2026-07-27",
             "title": "Approve the Minutes of July 13, 2026",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           },
@@ -349,6 +379,7 @@
             "event_id": "ev_b9d0c28ac6d895",
             "meeting_date": "2026-08-10",
             "title": "Approve the Minutes of July 27, 2026",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "6-0"
           }
@@ -365,6 +396,7 @@
             "event_id": "ev_5b6617a1fbc2e8",
             "meeting_date": "2026-07-13",
             "title": "Approve Councillor\u2019s Bill No. 22 on first reading for the Comp Plan Amendment for Mandalay Gardens, Tract 10, Lot 2, to change the current land use designation from Commercial to Service Commercial with condition of the location of the building and the condition of the signage of freight traffic.",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "4-3"
           },
@@ -372,6 +404,7 @@
             "event_id": "ev_a677d0f92e0c63",
             "meeting_date": "2026-07-27",
             "title": "Pass Councillor's Bill No. 22, with conditions, on second reading for the Comprehensive Plan Amendment for Mandalay Gardens, Tract 10, Lot 2",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "4-3"
           }
@@ -388,6 +421,7 @@
             "event_id": "ev_892f734faab97f",
             "meeting_date": "2026-07-13",
             "title": "Pass Councillor\u2019s Bill No. 28 on first reading, adding Section 20 to Chapter 1 of Title X to the Westminster Municipal Code to provide for traffic regulation through the use of automated vehicle identifications systems conditioned on the use of the funds going toward traffic safety.",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "4-3"
           },
@@ -395,6 +429,7 @@
             "event_id": "ev_333c2ae1c9ee99",
             "meeting_date": "2026-07-27",
             "title": "Pass Councillor's Bill No. 28 on second reading, adding Section 20 to Chapter 1 of Title X to the Westminster Municipal Code to provide for traffic regulation through the use of automated vehicle identification systems",
+            "stage_label": "",
             "outcome": "Failed",
             "tally": "2-5"
           }
@@ -411,6 +446,7 @@
             "event_id": "ev_a4d7cbbadcd118",
             "meeting_date": "2026-07-13",
             "title": "Move to table Councillor's Bill No. 26 to July 27.",
+            "stage_label": "",
             "outcome": "Tabled",
             "tally": "0-7"
           },
@@ -418,6 +454,7 @@
             "event_id": "ev_a6cf150c33e6e5",
             "meeting_date": "2026-07-27",
             "title": "Re-table Councillor's Bill No. 26 concerning amendments to Titles 10 and 16 of the Westminster Municipal Code",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           },
@@ -425,6 +462,7 @@
             "event_id": "ev_d162b4540fcbf2",
             "meeting_date": "2026-07-27",
             "title": "Remove Councillor's Bill No. 26 from the table",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           }
@@ -441,6 +479,7 @@
             "event_id": "ev_a77bc080c8dc79",
             "meeting_date": "2026-06-22",
             "title": "Approve the Minutes of June 8, 2026",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           },
@@ -448,6 +487,7 @@
             "event_id": "ev_054ee33be6edd3",
             "meeting_date": "2026-07-13",
             "title": "Approve the Minutes of June 22, 2026",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           }
@@ -464,6 +504,7 @@
             "event_id": "ev_0ce9d1fd6ee561",
             "meeting_date": "2026-01-12",
             "title": "Motion to allow Councillor Ireland to participate virtually in the public hearing.",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "6-0"
           },
@@ -471,6 +512,7 @@
             "event_id": "ev_7b794e661ac0ea",
             "meeting_date": "2026-06-08",
             "title": "Motion to allow Councillor Ireland to participate virtually",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           }
@@ -487,6 +529,7 @@
             "event_id": "ev_d91cecae62f4f6",
             "meeting_date": "2026-01-12",
             "title": "Approve Consent Items 8A-8G",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "6-0"
           },
@@ -494,6 +537,7 @@
             "event_id": "ev_b6c404cf9ab1f2",
             "meeting_date": "2026-01-26",
             "title": "Approve Consent Items 8A-8C",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           },
@@ -501,6 +545,7 @@
             "event_id": "ev_71c9080842da40",
             "meeting_date": "2026-02-23",
             "title": "Approve Consent Items 8A-8G",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           },
@@ -508,6 +553,7 @@
             "event_id": "ev_fab9f35c068dda",
             "meeting_date": "2026-03-09",
             "title": "Approve Consent Items 8A-8I",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           },
@@ -515,6 +561,7 @@
             "event_id": "ev_f949faac252e97",
             "meeting_date": "2026-03-23",
             "title": "Approve Consent Items 8A-8C",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           },
@@ -522,6 +569,7 @@
             "event_id": "ev_409400bc121983",
             "meeting_date": "2026-06-08",
             "title": "Approve Consent Items 9.A-9.B and 9.D",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           }
@@ -538,6 +586,7 @@
             "event_id": "ev_c3163804b0088a",
             "meeting_date": "2026-05-18",
             "title": "Approve the Minutes of May 11, 2026",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "5-1"
           },
@@ -545,6 +594,7 @@
             "event_id": "ev_831b7c8d8e1412",
             "meeting_date": "2026-06-08",
             "title": "Approve the Minutes of May 18, 2026",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           }
@@ -561,6 +611,7 @@
             "event_id": "ev_610b0d75b38531",
             "meeting_date": "2026-06-08",
             "title": "Consent Item Pulled: Execute a contract amendment with Stantec Consulting Services, Inc. for final engineering design modification services and engineering services during construction for the Reclaimed Water Delivery Structure for Legacy Ridge Golf Course Project in the amount of $97,029, increasing the total contract amount from $505,353 to $602,382, for a total authorized expenditure with this contract not to exceed $602,382.",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           },
@@ -568,6 +619,7 @@
             "event_id": "ev_cd6e742f50422d",
             "meeting_date": "2026-06-08",
             "title": "Consent Item Pulled: Execute a contract with Mid City Corporation for construction of the Reclaimed Water Delivery Structure for Legacy Ridge Golf Course Project in the amount of $865,201, with a City-held contingency of $86,520, for a total authorized expenditure with this contract not to exceed $951,721.",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           }
@@ -584,6 +636,7 @@
             "event_id": "ev_abacf7de0d7256",
             "meeting_date": "2026-06-08",
             "title": "Pass Councillor\u2019s Bill No. 19 on first reading, an Ordinance amending Title XI of the Westminster Municipal Code to provide a regulatory framework for event centers and live entertainment venues and to repeal Ordinance No. 4339",
+            "stage_label": "",
             "outcome": "Tabled",
             "tally": "1-0"
           },
@@ -591,6 +644,7 @@
             "event_id": "ev_fc6dc3508e3337",
             "meeting_date": "2026-06-08",
             "title": "Motion to postpone Councillor\u2019s Bill No 19, the Ordinance regarding Event Centers, indefinitely.",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           }
@@ -607,6 +661,7 @@
             "event_id": "ev_3e8a07192e9a55",
             "meeting_date": "2026-04-27",
             "title": "Approve the Minutes of April 13, 2026",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           },
@@ -614,6 +669,7 @@
             "event_id": "ev_076c450c2d24ec",
             "meeting_date": "2026-05-11",
             "title": "Approve the Minutes of April 27, 2026",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           }
@@ -630,6 +686,7 @@
             "event_id": "ev_6c87e1487db239",
             "meeting_date": "2026-05-11",
             "title": "Consent Item 9A: Authorize the City Manager to execute a Construction Manager at Risk contract with Ulliman Schutte Construction, LLC for the Northwest Treatment Facility Major Repair and Replacement Project in the amount of $2,498,772 plus a 10 percent City-held contingency of $249,877 for a total authorized expenditure amount not to exceed $2,748,649",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           },
@@ -637,6 +694,7 @@
             "event_id": "ev_c85a4916df9f27",
             "meeting_date": "2026-05-11",
             "title": "Consent Item 9A: Authorize the City Manager to execute a contract amendment with J&T Consulting, Inc. for construction management services for the Northwest Treatment Facility Major Repair and Replacement Project in the amount of $805,496 and authorize a 10 percent City-held contingency of $80,550 for a total of $886,046, increasing the total authorized expenditure from $454,949 to $1,340,995",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           }
@@ -653,6 +711,7 @@
             "event_id": "ev_7d72356f0e4365",
             "meeting_date": "2026-04-13",
             "title": "Pass Councillor\u2019s Bill No. 17 on first reading to repeal Section 11-5-6.5 of the Westminster Municipal Code which establishes the Concept Plan Review procedure for projects requiring City Council approval",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "6-1"
           },
@@ -660,6 +719,7 @@
             "event_id": "ev_1d67cb7afe0fc1",
             "meeting_date": "2026-04-27",
             "title": "Second Reading of Councillor\u2019s Bill No. 17 Re: Repeal of Section 11-5-6.5 of the Westminster Municipal Code Titled Concept Plan Review",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "4-2"
           }
@@ -676,6 +736,7 @@
             "event_id": "ev_95f5bb9f01ca36",
             "meeting_date": "2026-04-13",
             "title": "Pass Councillor\u2019s Bill No. 16 on first reading authorizing the City Manager to execute a First Amendment to the Second Amended and Restated Economic Development Agreement with Westminster Hotel, LLC concerning the Origin Hotel",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "6-1"
           },
@@ -683,6 +744,7 @@
             "event_id": "ev_090507adc527d5",
             "meeting_date": "2026-04-27",
             "title": "Pass Councillor\u2019s Bill No. 16 on second reading authorizing the City Manager to execute a First Amendment to the Second Amended and Restated Economic Development Agreement with Westminster Hotel, LLC concerning the Origin Hotel located at 8875 Westminster Boulevard in Downtown Westminster",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "6-1"
           }
@@ -699,6 +761,7 @@
             "event_id": "ev_5bfdba1bba0d26",
             "meeting_date": "2026-03-23",
             "title": "Approve the Minutes of March 9, 2026",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           },
@@ -706,6 +769,7 @@
             "event_id": "ev_079bdbf2a3f68f",
             "meeting_date": "2026-04-13",
             "title": "Approve the Minutes of March 23, 2026",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           }
@@ -722,6 +786,7 @@
             "event_id": "ev_afea6b83fbc5e2",
             "meeting_date": "2026-03-23",
             "title": "Pass Councillor\u2019s Bill No. 13 amending Chapter 15 of Title V of the Westminster Municipal Code to update the regulation of massage parlors.",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           },
@@ -729,6 +794,7 @@
             "event_id": "ev_4cd44b24c5879f",
             "meeting_date": "2026-04-13",
             "title": "Postpone indefinitely Councillor\u2019s Bill No. 13 which would have amended Chapter 15 of Title V of the Westminster Municipal Code to update the regulation of massage parlors",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           }
@@ -745,6 +811,7 @@
             "event_id": "ev_e02b31cb5a088e",
             "meeting_date": "2026-03-23",
             "title": "First Reading of Councillor\u2019s Bill No. 9 Enacting a Six-Month Moratorium on the Issuance of Land Use Approvals, Building Permits, or Business Licenses for New Event Centers Meeting Certain Locational Criteria to Operate in the City of Westminster",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           },
@@ -752,6 +819,7 @@
             "event_id": "ev_268979b128d2b6",
             "meeting_date": "2026-04-13",
             "title": "Consent Item Pulled: Pass Councillor\u2019s Bill 9, with language added",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           }
@@ -768,6 +836,7 @@
             "event_id": "ev_27e4f0d5cefd65",
             "meeting_date": "2026-03-23",
             "title": "Authorize the City Manager to execute an agreement for bond counsel services with Butler Snow, LLP for a fee not to exceed $60,000 in connection with the anticipated issuance of tax exempt COPs.",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           },
@@ -775,6 +844,7 @@
             "event_id": "ev_66bb6f6d7833b9",
             "meeting_date": "2026-03-23",
             "title": "Authorize the City Manager to execute an agreement for bond counsel services with Butler Snow, LLP for a fee not to exceed $60,000 in connection with the anticipated issuance of tax exempt Utility Enterprise Revenue Refunding Bonds.",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           },
@@ -782,6 +852,7 @@
             "event_id": "ev_7ebb6bb966e8cb",
             "meeting_date": "2026-03-23",
             "title": "Authorize the City Manager to execute an agreement for continuing disclosure with Kutak Rock, LLP for a fee not to exceed $52,500 in connection with the anticipated issuance of tax exempt COPs.",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           },
@@ -789,6 +860,7 @@
             "event_id": "ev_d0461877ff67e7",
             "meeting_date": "2026-03-23",
             "title": "Authorize the City Manager to execute an agreement for continuing disclosure with Kutak Rock, LLP for a fee not to exceed $48,500 in connection with the anticipated issuance of tax-exempt Utility Enterprise Revenue Refunding Bonds.",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           }
@@ -805,6 +877,7 @@
             "event_id": "ev_76dec675ee5ae2",
             "meeting_date": "2026-01-26",
             "title": "First Reading of Councillor\u2019s Bill No. 2 Re: Comprehensive Plan Amendment for the Former Zerger Elementary School Site",
+            "stage_label": "",
             "outcome": "Failed",
             "tally": "5-1"
           },
@@ -812,6 +885,7 @@
             "event_id": "ev_8209e1c7a21b6e",
             "meeting_date": "2026-02-09",
             "title": "Second Reading of Councillor\u2019s Bill No. 2 Re: Comprehensive Plan Amendment for the Former Zerger Elementary School Site",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "4-0"
           }
@@ -830,6 +904,7 @@
             "event_id": "ev_c1226345752f4f",
             "meeting_date": "2026-01-12",
             "title": "Motion to Approve Agenda",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "2-0"
           },
@@ -837,6 +912,7 @@
             "event_id": "ev_11c87d9922aa59",
             "meeting_date": "2026-01-21",
             "title": "Motion to Approve Agenda",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "5-1"
           },
@@ -844,6 +920,7 @@
             "event_id": "ev_4122a7fcf91c68",
             "meeting_date": "2026-02-09",
             "title": "Motion to Approve Agenda",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           },
@@ -851,6 +928,7 @@
             "event_id": "ev_5b64226ad435ca",
             "meeting_date": "2026-02-18",
             "title": "Motion to Approve Agenda",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           }
@@ -867,6 +945,7 @@
             "event_id": "ev_0dfa4aad0ce186",
             "meeting_date": "2026-01-21",
             "title": "Approval of Agenda",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "9-0"
           },
@@ -874,6 +953,7 @@
             "event_id": "ev_938270ee95096b",
             "meeting_date": "2026-01-21",
             "title": "Approval of Agenda",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "9-0"
           },
@@ -881,6 +961,7 @@
             "event_id": "ev_41b763474603bb",
             "meeting_date": "2026-02-18",
             "title": "Approval of Agenda",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           }
@@ -897,6 +978,7 @@
             "event_id": "ev_8161b73fcba44f",
             "meeting_date": "2026-01-21",
             "title": "Motion to Admit License Applications and City Clerk's Communication Documents into Evidence",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "5-1"
           },
@@ -904,6 +986,7 @@
             "event_id": "ev_acaa85de62c8cd",
             "meeting_date": "2026-02-18",
             "title": "Motion to Admit License Applications and City Clerk's Communication Documents into Evidence",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           }
@@ -920,6 +1003,7 @@
             "event_id": "ev_027f09eeac48f1",
             "meeting_date": "2026-02-18",
             "title": "Approval of New Hotel and Restaurant Liquor License Application for Golden Pot",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           },
@@ -927,6 +1011,7 @@
             "event_id": "ev_9f532bc4ea59c3",
             "meeting_date": "2026-02-18",
             "title": "Approval of New Hotel and Restaurant Liquor License Application for Oue Rico",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           }
@@ -943,6 +1028,7 @@
             "event_id": "ev_535aa9836fe291",
             "meeting_date": "2026-02-18",
             "title": "Motion to Approve Hotel and Restaurant Liquor License Application by Golden Pot DBA Hot Pot Spot",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           },
@@ -950,6 +1036,7 @@
             "event_id": "ev_f490a8ff6e9618",
             "meeting_date": "2026-02-18",
             "title": "Motion to Approve Hotel and Restaurant Liquor License Application by Oue Rico LLC DBA CJue Rico",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           }
@@ -966,6 +1053,7 @@
             "event_id": "ev_3589343722d8b4",
             "meeting_date": "2026-01-21",
             "title": "Approval of Minutes from October 15, 2025",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "9-0"
           },
@@ -973,6 +1061,7 @@
             "event_id": "ev_df982a3f24548c",
             "meeting_date": "2026-01-21",
             "title": "Approval of Minutes from October 15, 2025",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "9-0"
           }
@@ -989,6 +1078,7 @@
             "event_id": "ev_432b2347289140",
             "meeting_date": "2026-01-21",
             "title": "Discussion of 55+ Organization Updates",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-1"
           },
@@ -996,6 +1086,7 @@
             "event_id": "ev_66e434e892cb98",
             "meeting_date": "2026-01-21",
             "title": "Discussion of 55+ Organization Updates",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-1"
           }
@@ -1012,6 +1103,7 @@
             "event_id": "ev_5d576d4b2f0ab6",
             "meeting_date": "2026-01-21",
             "title": "Discussion of Board Member Transitions",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-1"
           },
@@ -1019,6 +1111,7 @@
             "event_id": "ev_b89d33e40295c2",
             "meeting_date": "2026-01-21",
             "title": "Discussion of Board Member Transitions",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-1"
           }
@@ -1035,6 +1128,7 @@
             "event_id": "ev_867a40faa2fc29",
             "meeting_date": "2026-01-21",
             "title": "Discussion of ACAN Updates",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-1"
           },
@@ -1042,6 +1136,7 @@
             "event_id": "ev_f8c75db4a12064",
             "meeting_date": "2026-01-21",
             "title": "Discussion of ACAN Updates",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-1"
           }
@@ -1058,6 +1153,7 @@
             "event_id": "ev_e9f4063ce186a7",
             "meeting_date": "2026-01-21",
             "title": "Discussion of DrCOG-Transportation and Planning Meeting",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-1"
           },
@@ -1065,6 +1161,7 @@
             "event_id": "ev_f9a882b3d388a8",
             "meeting_date": "2026-01-21",
             "title": "Discussion of DrCOG-Transportation and Planning Meeting",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-1"
           }
@@ -1083,6 +1180,7 @@
             "event_id": "ev_0aef48b084a145",
             "meeting_date": "2026-04-28",
             "title": "Consent Agenda Motion",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "6-0"
           },
@@ -1090,6 +1188,7 @@
             "event_id": "ev_9a40bd977f41fe",
             "meeting_date": "2026-08-11",
             "title": "Consent Agenda",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "4-0"
           }
@@ -1106,6 +1205,7 @@
             "event_id": "ev_3e0695ec0ba1a2",
             "meeting_date": "2026-06-08",
             "title": "Executive Session Motion",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "4-0"
           },
@@ -1113,6 +1213,7 @@
             "event_id": "ev_5b9b5916fbe25e",
             "meeting_date": "2026-06-11",
             "title": "Executive Session Motion",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           }
@@ -1131,6 +1232,7 @@
             "event_id": "ev_d238b69fe986f8",
             "meeting_date": "2026-01-14",
             "title": "Approval of Agenda",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "5-0"
           },
@@ -1138,6 +1240,7 @@
             "event_id": "ev_ba91f8809ac982",
             "meeting_date": "2026-01-27",
             "title": "Approval of Agenda",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           },
@@ -1145,6 +1248,7 @@
             "event_id": "ev_f1a4672fea3d94",
             "meeting_date": "2026-01-27",
             "title": "Approval of Agenda",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "5-0"
           }
@@ -1161,6 +1265,7 @@
             "event_id": "ev_3f43f4df1b4b7c",
             "meeting_date": "2026-01-21",
             "title": "Cancellation of March 18, 2026 Museum Advisory Board Meeting",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "3-0"
           },
@@ -1168,6 +1273,7 @@
             "event_id": "ev_6deda9a5f41285",
             "meeting_date": "2026-01-21",
             "title": "Cancellation of March 18, 2026 Museum Advisory Board Meeting",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "3-0"
           }
@@ -1184,6 +1290,7 @@
             "event_id": "ev_36aedfb498aa6a",
             "meeting_date": "2026-01-15",
             "title": "Motion to allocate up to $150,000 for the Longmont Museum public art project",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "11-0"
           },
@@ -1191,6 +1298,7 @@
             "event_id": "ev_4963f39a87e535",
             "meeting_date": "2026-01-15",
             "title": "Motion to allocate up to $150,000 for the Longmont Museum public art project",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "11-0"
           }
@@ -1209,6 +1317,7 @@
             "event_id": "ev_cae2728c3f69c0",
             "meeting_date": "2026-08-18",
             "title": "Commissioners' Consent Items",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "2-1"
           },
@@ -1216,6 +1325,7 @@
             "event_id": "ev_285cb09b01b453",
             "meeting_date": "2026-10-27",
             "title": "Commissioners' Consent Items",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "4-0"
           },
@@ -1223,6 +1333,7 @@
             "event_id": "ev_cf02ecc19e4726",
             "meeting_date": "2026-10-27",
             "title": "Commissioners' Consent Items",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           }
@@ -1239,6 +1350,7 @@
             "event_id": "ev_0a832e4af84ee9",
             "meeting_date": "2026-10-27",
             "title": "Resolution 2026-071 - In Support of HR 10115 to Expand and Improve the Radiation Exposure Compensation Act",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           },
@@ -1246,6 +1358,7 @@
             "event_id": "ev_44c99245b74712",
             "meeting_date": "2026-10-27",
             "title": "Resolution 2026-071 - In Support of HR 10115 to Expand and Improve the Radiation Exposure Compensation Act",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "4-0"
           }
@@ -1262,6 +1375,7 @@
             "event_id": "ev_2b094bcea2cfbb",
             "meeting_date": "2026-04-02",
             "title": "Call to Order",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           },
@@ -1269,6 +1383,7 @@
             "event_id": "ev_f5a87c2aa30b7b",
             "meeting_date": "2026-09-17",
             "title": "Call to Order",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           },
@@ -1276,6 +1391,7 @@
             "event_id": "ev_3a7a3a62bee984",
             "meeting_date": "2026-10-22",
             "title": "Call to Order",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           }
@@ -1292,6 +1408,7 @@
             "event_id": "ev_8b33e9c011453f",
             "meeting_date": "2026-09-17",
             "title": "Boulder County Housing Authority Moving to Work Supplement",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           },
@@ -1299,6 +1416,7 @@
             "event_id": "ev_b5236c956ea320",
             "meeting_date": "2026-09-17",
             "title": "Boulder County Housing Authority Moving to Work Supplement to Annual Plan",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           }
@@ -1315,6 +1433,7 @@
             "event_id": "ev_01cc028e810631",
             "meeting_date": "2026-08-04",
             "title": "County Attorney's Office - Boulder County Community Planning & Permitting Docket ZON-25-0038: 856 Klondyke Avenue",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           },
@@ -1322,6 +1441,7 @@
             "event_id": "ev_0b7dd020f14c1e",
             "meeting_date": "2026-08-04",
             "title": "County Attorney's Office - Boulder County Community Planning & Permitting Docket ZON-25-0037: 878 Klondyke Avenue",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           },
@@ -1329,6 +1449,7 @@
             "event_id": "ev_8e413eb5780ae2",
             "meeting_date": "2026-08-04",
             "title": "County Attorney's Office - Boulder County Community Planning & Permitting Docket LU-26-0006: Apple Valley Stream Restoration",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           },
@@ -1336,6 +1457,7 @@
             "event_id": "ev_91416772f56bf7",
             "meeting_date": "2026-08-04",
             "title": "County Attorney's Office - Boulder County Community Planning & Permitting Docket LU-26-0006: Apple Valley Stream Restoration",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           },
@@ -1343,6 +1465,7 @@
             "event_id": "ev_d3ed3e9f70e719",
             "meeting_date": "2026-08-04",
             "title": "County Attorney's Office - Boulder County Community Planning & Permitting Docket ZON-25-0038: 856 Klondyke Avenue",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           },
@@ -1350,6 +1473,7 @@
             "event_id": "ev_f4fcad472f169e",
             "meeting_date": "2026-08-04",
             "title": "County Attorney's Office - Boulder County Community Planning & Permitting Docket ZON-25-0037: 878 Klondyke Avenue",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           }
@@ -1366,6 +1490,7 @@
             "event_id": "ev_c6d3611484b735",
             "meeting_date": "2026-08-04",
             "title": "Commissioners' Consent Items (Sitting as the Boulder County Housing Authority Board of Directors)",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           },
@@ -1373,6 +1498,7 @@
             "event_id": "ev_cbb6df9ba98f47",
             "meeting_date": "2026-08-04",
             "title": "Commissioners' Consent Items (Sitting as the Boulder County Housing Authority Board of Directors)",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           }
@@ -1389,6 +1515,7 @@
             "event_id": "ev_7ef7114f716675",
             "meeting_date": "2026-04-15",
             "title": "Conditionally approve Coyote Trailhead Earthwork",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "6-0"
           },
@@ -1396,6 +1523,7 @@
             "event_id": "ev_b9c081c45ee0c6",
             "meeting_date": "2026-04-15",
             "title": "Conditionally Approve Coyote Trailhead Earthwork",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "6-0"
           }
@@ -1412,6 +1540,7 @@
             "event_id": "ev_81755e16b0a016",
             "meeting_date": "2026-04-15",
             "title": "Approval of meeting minutes from March 18, 2026",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "5-0"
           },
@@ -1419,6 +1548,7 @@
             "event_id": "ev_d1bd85e9d5ba6a",
             "meeting_date": "2026-04-15",
             "title": "Approval of Meeting Minutes from March 18, 2026",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "5-0"
           }
@@ -1435,6 +1565,7 @@
             "event_id": "ev_03c7bf760fdfe3",
             "meeting_date": "2026-04-02",
             "title": "Community Planning and Permitting - Public Hearing on Shelly\u2019s Cottages",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "2-0"
           },
@@ -1442,6 +1573,7 @@
             "event_id": "ev_93d749eb29c652",
             "meeting_date": "2026-04-02",
             "title": "Community Planning and Permitting - Public Hearing on Amendment to Shannon Farm",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "2-0"
           }
@@ -1458,6 +1590,7 @@
             "event_id": "ev_1453ed63293458",
             "meeting_date": "2026-03-10",
             "title": "Commissioners' Consent Items - Public Works - Bid Waiver for Sheriff\u2019s Jail Local Controls Upgrade",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "3-0"
           },
@@ -1465,6 +1598,7 @@
             "event_id": "ev_b2fc91c44d840c",
             "meeting_date": "2026-03-10",
             "title": "Commissioners' Consent Items - Public Works - Grant Application for Colorado Circular Communities Enterprise",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "3-0"
           }
@@ -1483,6 +1617,7 @@
             "event_id": "ev_a678bbb8c3a15d",
             "meeting_date": "2026-09-14",
             "title": "Amendment of the Agenda",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           },
@@ -1490,6 +1625,7 @@
             "event_id": "ev_bfa8246b0de713",
             "meeting_date": "2026-11-09",
             "title": "Amendment of Agenda",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "5-2"
           }
@@ -1506,6 +1642,7 @@
             "event_id": "ev_f5ff6a1ef17cf6",
             "meeting_date": "2026-10-13",
             "title": "Resolution ratifying an emergency construction contract for sanitary sewer point repairs",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "6-0"
           },
@@ -1513,6 +1650,7 @@
             "event_id": "ev_c64eb6265fddd2",
             "meeting_date": "2026-11-09",
             "title": "Resolution Ratifying Emergency Construction Contract",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "6-0"
           }
@@ -1529,6 +1667,7 @@
             "event_id": "ev_05688144c18e0a",
             "meeting_date": "2026-11-09",
             "title": "Ordinance Levying and Certifying Special Improvement District Property Tax Mill Levy",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "6-0"
           },
@@ -1536,6 +1675,7 @@
             "event_id": "ev_32f833c471d49f",
             "meeting_date": "2026-11-09",
             "title": "Ordinance Levying and Certifying Special Improvement District Property Tax Mill Levy",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "6-0"
           }
@@ -1552,6 +1692,7 @@
             "event_id": "ev_48bb4265a30494",
             "meeting_date": "2026-09-14",
             "title": "Resolution Authorizing Permit Issuance",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           },
@@ -1559,6 +1700,7 @@
             "event_id": "ev_eb6bd0338629bc",
             "meeting_date": "2026-09-14",
             "title": "Resolution Authorizing Permit Issuance",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           }
@@ -1577,6 +1719,7 @@
             "event_id": "ev_84d682f467c393",
             "meeting_date": "2026-10-05",
             "title": "2027 City Manager's Recommended Budget",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "6-0"
           },
@@ -1584,6 +1727,7 @@
             "event_id": "ev_88b07afc3817b2",
             "meeting_date": "2026-10-26",
             "title": "2027 City Manager's Recommended Budget",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "6-0"
           }
@@ -1602,6 +1746,7 @@
             "event_id": "ev_546be4751f86eb",
             "meeting_date": "2026-11-18",
             "title": "Amendment and Rejection of Ordinance No. 0819, Series of 2017",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "4-0"
           },
@@ -1609,6 +1754,7 @@
             "event_id": "legistar-13053-240459",
             "meeting_date": "2026-11-18",
             "title": "To amend, restate and supersede Ordinance No. 0819, Series of 2017, as previously amended, restated and superseded by Ordinance No. 0291, Series of 2022, and by Ordinance No. 0275, Series of 2024, designating the project",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "4-0"
           }
@@ -1625,6 +1771,7 @@
             "event_id": "ev_cb1b799f1f4ec6",
             "meeting_date": "2026-11-18",
             "title": "Amendment and Rejection of Ordinance No. 0868, Series of 2021",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "4-0"
           },
@@ -1632,6 +1779,7 @@
             "event_id": "legistar-13053-240460",
             "meeting_date": "2026-11-18",
             "title": "To amend, restate and supersede Ordinance No. 0868, Series of 2021, as previously amended, restated and superseded by Ordinance No. 0276, Series of 2024, designating the projects to be undertaken and funded with the proc",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "4-0"
           }
@@ -1648,6 +1796,7 @@
             "event_id": "ev_29dcfc6147cc64",
             "meeting_date": "2026-11-17",
             "title": "Approves Master Purchase Order with WoodRiver Energy, LLC",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "9-0"
           },
@@ -1655,6 +1804,7 @@
             "event_id": "ev_9242423f96607f",
             "meeting_date": "2026-11-17",
             "title": "Approves Master Purchase Order with Graybar Electric Company, Inc.",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "9-0"
           }
@@ -1671,6 +1821,7 @@
             "event_id": "ev_04f920d18bd1b5",
             "meeting_date": "2026-11-11",
             "title": "Approves the 2027 annual costs of the continuing care, operation, repair, maintenance and replacement for the South Broadway Streetscape (Iowa to Wesley) Local Maintenance District, in Council District 7",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "10-0"
           },
@@ -1678,6 +1829,7 @@
             "event_id": "ev_90ef3464687368",
             "meeting_date": "2026-11-11",
             "title": "Approves the 2027 annual costs of the continuing care, operation, repair, maintenance and replacement for the Local Maintenance District (South Broadway Streetscape) in Council District 8",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "10-0"
           },
@@ -1685,6 +1837,7 @@
             "event_id": "ev_930ee64d3fb3ae",
             "meeting_date": "2026-11-11",
             "title": "Approves the 2027 annual costs of the continuing care, operation, repair, maintenance and replacement for the South Broadway Streetscape (Wesley to Yale) Local Maintenance District, in Council District 7",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "10-0"
           }
@@ -1701,6 +1854,7 @@
             "event_id": "ev_2cf3c59a28a742",
             "meeting_date": "2026-11-11",
             "title": "Dedicates a City-owned parcel of land as Public Right-of-Way as Public Alley, bounded by California Street, 29th Street, Welton Street and 30th Street, in Council District 9",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "10-0"
           },
@@ -1708,6 +1862,7 @@
             "event_id": "ev_f39302abeb36a4",
             "meeting_date": "2026-11-11",
             "title": "Dedicates a city-owned parcel of land as public right-of-way as East Smith Road, located at the intersection of East Smith Road and North Ulster Street, in Council District 8",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "10-0"
           }
@@ -1724,6 +1879,7 @@
             "event_id": "ev_0feab3acabdc1c",
             "meeting_date": "2026-11-02",
             "title": "Mayor's Proposed 2027 Budget Amendments",
+            "stage_label": "26-1662 \u2014 Lewis Amendment #3",
             "outcome": "Passed",
             "tally": "11-1"
           },
@@ -1731,6 +1887,7 @@
             "event_id": "ev_17d89a9a7661c7",
             "meeting_date": "2026-11-02",
             "title": "Mayor's Proposed 2027 Budget Amendments",
+            "stage_label": "",
             "outcome": "Failed",
             "tally": "5-8"
           },
@@ -1738,6 +1895,7 @@
             "event_id": "ev_5eeaf9e19ef9e4",
             "meeting_date": "2026-11-02",
             "title": "Mayor's Proposed 2027 Budget Amendments",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-5"
           },
@@ -1745,6 +1903,7 @@
             "event_id": "ev_8afbd4dbfcad0f",
             "meeting_date": "2026-11-02",
             "title": "Mayor's Proposed 2027 Budget Amendments",
+            "stage_label": "26-1669 \u2014 Gonzales-Gutierrez and Lewis Amendment #1",
             "outcome": "Failed",
             "tally": "5-7"
           },
@@ -1752,6 +1911,7 @@
             "event_id": "ev_9b51a3aded38ef",
             "meeting_date": "2026-11-02",
             "title": "Mayor's Proposed 2027 Budget Amendments",
+            "stage_label": "26-1671 \u2014 Lewis, Torres, and Gonzales-Gutierrez Amendment #1",
             "outcome": "Passed",
             "tally": "7-5"
           },
@@ -1759,6 +1919,7 @@
             "event_id": "ev_cc948fe949acab",
             "meeting_date": "2026-11-02",
             "title": "Mayor's Proposed 2027 Budget Amendments",
+            "stage_label": "26-1665 \u2014 Lewis Amendment #6",
             "outcome": "Failed",
             "tally": "6-6"
           }
@@ -1775,6 +1936,7 @@
             "event_id": "ev_989ccedf683513",
             "meeting_date": "2026-10-05",
             "title": "Approval of Amendatory Agreement with Slalom, Inc.",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "11-0"
           },
@@ -1782,6 +1944,7 @@
             "event_id": "ev_cfa38f3babd18a",
             "meeting_date": "2026-10-13",
             "title": "Approval of Amendatory Agreement with Slalom, Inc. for On-Call Professional Services",
+            "stage_label": "",
             "outcome": "Failed",
             "tally": "2-10"
           }
@@ -1798,6 +1961,7 @@
             "event_id": "ev_dbf2c8051ba664",
             "meeting_date": "2026-10-05",
             "title": "Approval of Amendatory Agreement with Citibot, Inc.",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "12-0"
           },
@@ -1805,6 +1969,7 @@
             "event_id": "ev_668b9a409813c9",
             "meeting_date": "2026-10-13",
             "title": "Approval of Amendatory Agreement with Citibot, Inc. for AI Chatbot Use and Support",
+            "stage_label": "",
             "outcome": "Failed",
             "tally": "3-9"
           }
@@ -1823,6 +1988,7 @@
             "event_id": "doc-1-4db9d8ce",
             "meeting_date": "2026-11-24",
             "title": "Motion to go into Executive Session for Annual Evaluations",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           },
@@ -1830,6 +1996,7 @@
             "event_id": "ev_0bce6b4189f1de",
             "meeting_date": "2026-11-24",
             "title": "Motion to go into Executive Session for Annual Evaluations",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "8-0"
           }
@@ -1846,6 +2013,7 @@
             "event_id": "doc-13-1f39dc4d",
             "meeting_date": "2026-11-03",
             "title": "Ordinance No. 020",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           },
@@ -1853,6 +2021,7 @@
             "event_id": "doc-5-ff36d12f",
             "meeting_date": "2026-11-17",
             "title": "Second Reading of Ordinance No. 020",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           }
@@ -1869,6 +2038,7 @@
             "event_id": "ev_6d76e14b6937d6",
             "meeting_date": "2026-10-20",
             "title": "Resolution Declaring the Month of October 2026 as Arts and Humanities Month",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           },
@@ -1876,6 +2046,7 @@
             "event_id": "ev_efb181c31bb8af",
             "meeting_date": "2026-10-20",
             "title": "Resolution Declaring the Month of October 2026 as Domestic Violence Awareness Month",
+            "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
           }

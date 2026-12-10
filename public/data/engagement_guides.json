@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09 23:02:45 UTC",
+  "generated_at": "2026-12-10 22:35:00 UTC",
   "guides": {
     "ocd-division/country:us/state:co/place:arvada": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -467,6 +467,14 @@
         }
       ],
       "representatives": [
+        {
+          "name": "Laura Takmajian Shafer",
+          "role": "Specialist/Mgr., Building Monitor",
+          "district": "720-561-5114",
+          "email": "laura.shafer@bvsd.org",
+          "phone": "",
+          "website_url": ""
+        },
         {
           "name": "Nicole Rajpal",
           "role": "Board Director",
@@ -1209,6 +1217,14 @@
           "email": null,
           "phone": null,
           "website_url": "https://grandjunctionco.portal.civicclerk.com/event/3826/files#minutes"
+        },
+        {
+          "name": "Grand Junction Fire Department",
+          "role": "Fire Department",
+          "district": "Grand Junction, CO",
+          "email": "none",
+          "phone": "none",
+          "website_url": ""
         }
       ]
     },
@@ -1731,6 +1747,77 @@
           "email": null,
           "phone": null,
           "website_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
+        }
+      ]
+    },
+    "ocd-division/country:us/state:co/place:sterling": {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:sterling",
+      "name": "Sterling City Council",
+      "portal_url": "http://www.sterlingcolo.com/government/council_boards_and_commissions_agendas_and_minutes.php",
+      "checklist": [
+        "Review the posted meeting agenda before the session to identify ordinances, budgets, or zoning items affecting your neighborhood.",
+        "Check the official portal for public comment sign-up rules, speaker time limits, or written correspondence deadlines.",
+        "Share concise, factual points with your district and at-large representatives.",
+        "Follow up after the vote to check the final roll call and implementation timeline."
+      ],
+      "upcoming_meetings": [],
+      "recent_agendas_and_docs": [],
+      "representatives": [
+        {
+          "name": "Kristi Knowles",
+          "role": "Council Member",
+          "district": "Ward 1",
+          "email": "kknowles@sterlingcolo.com",
+          "phone": "",
+          "website_url": ""
+        },
+        {
+          "name": "Mark Fuller",
+          "role": "Mayor",
+          "district": "Ward 1",
+          "email": "mfuller@sterlingcolo.com",
+          "phone": "",
+          "website_url": ""
+        },
+        {
+          "name": "Megan Wolf",
+          "role": "Council Member",
+          "district": "Ward 1",
+          "email": "meganw@sterlingcolo.com",
+          "phone": "",
+          "website_url": ""
+        },
+        {
+          "name": "Joshua Clift",
+          "role": "Council Member",
+          "district": "Ward 2",
+          "email": "jclift@sterlingcolo.com",
+          "phone": "",
+          "website_url": ""
+        },
+        {
+          "name": "Marty Smock",
+          "role": "Council Member",
+          "district": "Ward 2",
+          "email": "msmock@sterlingcolo.com",
+          "phone": "",
+          "website_url": ""
+        },
+        {
+          "name": "Dean Haynes",
+          "role": "Council Member",
+          "district": "Ward 3",
+          "email": "dhaynes@sterlingcolo.com",
+          "phone": "",
+          "website_url": ""
+        },
+        {
+          "name": "Steve Lively",
+          "role": "Council Member",
+          "district": "Ward 3",
+          "email": "slively@sterlingcolo.com",
+          "phone": "",
+          "website_url": ""
         }
       ]
     },

@@ -36,7 +36,7 @@ def build_bill_lifecycles(
     try:
         rows = conn.execute(
             """
-            SELECT event_id, jurisdiction_id, meeting_date, title, outcome, yes_count, no_count
+            SELECT event_id, jurisdiction_id, meeting_date, title, outcome, yes_count, no_count, summary_details_json
             FROM events
             ORDER BY meeting_date ASC, event_id ASC
             """
@@ -68,16 +68,25 @@ def build_bill_lifecycles(
             for key, items in buckets.items():
                 if len(items) < 2:
                     continue
-                stages = [
-                    {
-                        "event_id": it["event_id"],
-                        "meeting_date": it["meeting_date"],
-                        "title": it["title"],
-                        "outcome": it["outcome"] or "Recorded",
-                        "tally": f"{it['yes_count'] or 0}-{it['no_count'] or 0}",
-                    }
-                    for it in items
-                ]
+                stages = []
+                for it in items:
+                    stage_label = ""
+                    raw_sd = it["summary_details_json"] if "summary_details_json" in it.keys() else None
+                    if raw_sd:
+                        try:
+                            stage_label = str(json.loads(raw_sd).get("stage_label") or "").strip()
+                        except Exception:
+                            stage_label = ""
+                    stages.append(
+                        {
+                            "event_id": it["event_id"],
+                            "meeting_date": it["meeting_date"],
+                            "title": it["title"],
+                            "stage_label": stage_label,
+                            "outcome": it["outcome"] or "Recorded",
+                            "tally": f"{it['yes_count'] or 0}-{it['no_count'] or 0}",
+                        }
+                    )
                 chains.append(
                     {
                         "chain_key": key,

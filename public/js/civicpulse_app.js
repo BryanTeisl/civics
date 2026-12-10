@@ -1740,6 +1740,37 @@ async function openBillModal(jurId, eventId) {
     sourceUrl: ev.source_url,
   });
 
+  const allPayloadEvents = getEventsFromPayload(payload);
+  const payloadEventIds = new Set(allPayloadEvents.map((e) => String(e.event_id)));
+  const summaryDetails = ev.summary_details || {};
+  const highLevelTopics = Array.isArray(ev.high_level_topics || summaryDetails.high_level_topics)
+    ? (ev.high_level_topics || summaryDetails.high_level_topics).filter(Boolean)
+    : [];
+  const potentialImpacts = Array.isArray(ev.potential_impacts || summaryDetails.potential_impacts)
+    ? (ev.potential_impacts || summaryDetails.potential_impacts).filter(Boolean)
+    : [];
+  const fiscalScope = ev.fiscal_scope || summaryDetails.fiscal_scope || "";
+  const isBudgetItem = /budget|amendment|appropriation|tax|fee/i.test(`${ev.topic || ""} ${ev.title || ""}`);
+
+  const eventComments = Array.isArray(ev.key_comments || summaryDetails.key_comments)
+    ? (ev.key_comments || summaryDetails.key_comments).filter(Boolean)
+    : [];
+  const publicCommentThemes = Array.isArray(ev.public_comment_themes || summaryDetails.public_comment_themes)
+    ? (ev.public_comment_themes || summaryDetails.public_comment_themes).filter(Boolean)
+    : [];
+  const repRemarks = votes
+    .filter((v) => v.quote || v.rationale || v.rationale_summary)
+    .map((v) => {
+      const repObj = entitiesById.get(v.entity_id);
+      return {
+        speaker: v.name || repObj?.name || v.entity_id,
+        vote: v.vote || "",
+        text: v.quote || v.rationale || v.rationale_summary,
+        isQuote: Boolean(v.quote),
+      };
+    });
+  const hasAnyComments = eventComments.length > 0 || publicCommentThemes.length > 0 || repRemarks.length > 0;
+
   const body = document.getElementById("billModalBody");
   body.innerHTML = `
     <div class="flex items-start justify-between gap-4">
@@ -1756,10 +1787,35 @@ async function openBillModal(jurId, eventId) {
     </div>
 
     ${
-      ev.plain_summary
-        ? `<div class="p-4 rounded-xl bg-[#f4ecdc]/75 border border-[#1b3b4e]/15 space-y-1">
-             <div class="text-xs font-bold uppercase tracking-wide text-[#1b3b4e]">Plain-English Summary</div>
-             <p class="text-sm text-[#142834] leading-relaxed">${esc(ev.plain_summary)}</p>
+      ev.plain_summary || highLevelTopics.length || potentialImpacts.length || fiscalScope
+        ? `<div class="p-4 rounded-xl bg-[#f4ecdc]/75 border border-[#1b3b4e]/15 space-y-2.5">
+             <div class="flex flex-wrap items-center justify-between gap-2">
+               <div class="text-xs font-bold uppercase tracking-wide text-[#1b3b4e]">Plain-English Summary</div>
+               ${fiscalScope ? `<span class="px-2 py-0.5 rounded-md bg-white/90 border border-[#1b3b4e]/20 text-[11px] font-semibold text-[#1b3b4e]">${esc(fiscalScope)}</span>` : ""}
+             </div>
+             ${ev.plain_summary ? `<p class="text-sm text-[#142834] leading-relaxed">${esc(ev.plain_summary)}</p>` : ""}
+             ${
+               highLevelTopics.length
+                 ? `<div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                      <span class="text-[11px] font-semibold text-slate-600 mr-0.5">Key Topics:</span>
+                      ${highLevelTopics
+                        .map((t) => `<span class="px-2 py-0.5 rounded-full bg-white border border-[#1b3b4e]/15 text-[11px] font-semibold text-[#1b3b4e]">${esc(t)}</span>`)
+                        .join("")}
+                    </div>`
+                 : ""
+             }
+             ${
+               potentialImpacts.length
+                 ? `<div class="pt-2 border-t border-[#1b3b4e]/10 space-y-1">
+                      <div class="text-[11px] font-bold uppercase tracking-wide text-[#1b3b4e]">Potential Impacts</div>
+                      <ul class="list-disc pl-4 space-y-1 text-xs text-[#142834] leading-relaxed">
+                        ${potentialImpacts.map((imp) => `<li>${esc(imp)}</li>`).join("")}
+                      </ul>
+                    </div>`
+                 : isBudgetItem
+                 ? `<p class="text-[11px] text-slate-600 pt-1 border-t border-[#1b3b4e]/10">Line-item budget topics and fiscal impacts have not been extracted from the amendment packet yet ? see Official Minutes / PDF below.</p>`
+                 : ""
+             }
            </div>`
         : ""
     }
@@ -1772,18 +1828,74 @@ async function openBillModal(jurId, eventId) {
     ${
       chain
         ? `<div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200 space-y-2">
-             <div class="text-xs font-bold text-indigo-900">Multi-Meeting Lifecycle (${esc(chain.match_basis || "Tracked Measure")})</div>
-             <div class="space-y-1.5 border-l-2 border-indigo-300 pl-3 text-xs">
+             <div class="flex flex-wrap items-center justify-between gap-2">
+               <div class="text-xs font-bold text-indigo-900">Multi-Meeting Lifecycle (${esc(chain.match_basis || "Tracked Measure")})</div>
+               <span class="text-[11px] text-indigo-700">Click any linked stage to inspect</span>
+             </div>
+             <div class="space-y-1 border-l-2 border-indigo-300 pl-2.5 text-xs">
                ${(chain.stages || [])
-                 .map(
-                   (st) => `
-                   <div class="${String(st.event_id) === String(eventId) ? "font-bold text-indigo-950" : "text-slate-700"}">
-                     ${esc(st.meeting_date)} — ${esc(st.outcome)} (${esc(st.tally || "")}): ${esc(st.title)}
-                   </div>
-                 `
-                 )
+                 .map((st) => {
+                   const isCurrent = String(st.event_id) === String(eventId);
+                   const canOpen = Boolean(st.event_id) && payloadEventIds.has(String(st.event_id));
+                   const tallyTxt = st.tally ? ` (${st.tally})` : "";
+                   const stageTitle = st.stage_label || st.title || "";
+                   const rowLabel = `${st.meeting_date || ""} \u2014 ${st.outcome || "Recorded"}${tallyTxt}: ${stageTitle}`;
+                   if (isCurrent) {
+                     return `<div aria-current="step" class="px-2 py-1.5 rounded-lg bg-indigo-100/80 text-indigo-950 font-bold flex items-center justify-between gap-2">
+                       <span>${esc(rowLabel)}</span>
+                       <span class="shrink-0 text-[10px] uppercase tracking-wide text-indigo-700">Viewing</span>
+                     </div>`;
+                   }
+                   if (canOpen) {
+                     return `<button type="button" data-open-lifecycle-event="${esc(st.event_id)}" class="w-full text-left px-2 py-1.5 rounded-lg text-slate-700 hover:bg-white hover:text-indigo-950 hover:shadow-xs transition flex items-center justify-between gap-2 cursor-pointer">
+                       <span>${esc(rowLabel)}</span>
+                       <span class="shrink-0 text-[11px] font-semibold text-indigo-700">View \u2192</span>
+                     </button>`;
+                   }
+                   return `<div class="px-2 py-1 text-slate-500">${esc(rowLabel)}</div>`;
+                 })
                  .join("")}
              </div>
+           </div>`
+        : ""
+    }
+
+    ${
+      hasAnyComments
+        ? `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+             <div class="text-xs font-bold uppercase tracking-wide text-[#1b3b4e]">Key Comments &amp; Floor Remarks</div>
+             ${
+               eventComments.length
+                 ? `<ul class="list-disc pl-4 space-y-1 text-xs text-slate-800 leading-relaxed">
+                      ${eventComments.map((c) => `<li>${esc(typeof c === "string" ? c : (c.summary || c.text || ""))}</li>`).join("")}
+                    </ul>`
+                 : ""
+             }
+             ${
+               publicCommentThemes.length
+                 ? `<div class="space-y-1 pt-1 border-t border-slate-200">
+                      <div class="text-[11px] font-bold text-slate-700">Public Comment Themes</div>
+                      <ul class="list-disc pl-4 space-y-1 text-xs text-slate-700 leading-relaxed">
+                        ${publicCommentThemes.map((c) => `<li>${esc(c)}</li>`).join("")}
+                      </ul>
+                    </div>`
+                 : ""
+             }
+             ${
+               repRemarks.length
+                 ? `<div class="space-y-1.5 pt-1 ${eventComments.length || publicCommentThemes.length ? "border-t border-slate-200" : ""}">
+                      ${repRemarks
+                        .slice(0, 6)
+                        .map(
+                          (r) => `<div class="p-2.5 rounded-lg bg-white border border-slate-200/80 text-xs space-y-0.5">
+                            <div class="font-semibold text-[#142834]">${esc(r.speaker)}${r.vote ? ` <span class="text-slate-500 font-normal">(${esc(r.vote)})</span>` : ""}</div>
+                            <div class="${r.isQuote ? "italic text-slate-700" : "text-slate-600"}">${r.isQuote ? `&ldquo;${esc(r.text)}&rdquo;` : esc(r.text)}</div>
+                          </div>`
+                        )
+                        .join("")}
+                    </div>`
+                 : ""
+             }
            </div>`
         : ""
     }
@@ -1832,6 +1944,12 @@ async function openBillModal(jurId, eventId) {
     btn.addEventListener("click", () => {
       closeModal("billModal");
       openRepModal(btn.dataset.jurId, btn.dataset.openRep);
+    });
+  });
+
+  body.querySelectorAll("[data-open-lifecycle-event]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openBillModal(jurId, btn.dataset.openLifecycleEvent);
     });
   });
 

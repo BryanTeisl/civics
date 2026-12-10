@@ -228,6 +228,16 @@ def export_all(
                 att_count = yes_c + no_c + abs_c
                 att_rate = round((att_count / roster_size) * 100) if roster_size > 0 else None
 
+                summary_details = {}
+                raw_sd = ev["summary_details_json"] if "summary_details_json" in ev.keys() else None
+                if raw_sd:
+                    try:
+                        parsed_sd = json.loads(raw_sd)
+                        if isinstance(parsed_sd, dict):
+                            summary_details = parsed_sd
+                    except Exception:
+                        summary_details = {}
+
                 ev_dict = {
                     "event_id": ev_id,
                     "jurisdiction_id": div_id,
@@ -235,6 +245,7 @@ def export_all(
                     "title": ev["title"],
                     "plain_summary": ev["plain_summary"] or "",
                     "diff_summary": ev["diff_summary"] or "",
+                    "summary_details": summary_details,
                     "qa_status": ev["qa_status"] or "verified",
                     "event_type": ev["event_type"] or "ordinance",
                     "topic": ev["topic"] or "General",

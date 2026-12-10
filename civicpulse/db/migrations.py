@@ -145,12 +145,20 @@ def _m_add_last_roster_synced_at(conn: sqlite3.Connection) -> None:
     _add_column_if_missing(conn, "jurisdictions", "last_roster_synced_at", "TEXT")
 
 
+
+def _m_add_event_summary_details(conn) -> None:
+    cols = {row["name"] for row in conn.execute("PRAGMA table_info(events)").fetchall()}
+    if "summary_details_json" not in cols:
+        conn.execute("ALTER TABLE events ADD COLUMN summary_details_json TEXT")
+
+
 MIGRATIONS: List[Tuple[str, Callable[[sqlite3.Connection], None]]] = [
     ("001_initial_schema", _migration_001_initial_schema),
     ("002_ensure_extended_columns", _migration_002_ensure_extended_columns),
     ("003_indexes", _migration_003_indexes),
     ("add_jurisdiction_roster_url", _m_add_jurisdiction_roster_url),
     ("add_last_roster_synced_at", _m_add_last_roster_synced_at),
+    ("add_event_summary_details", _m_add_event_summary_details),
 ]
 
 
