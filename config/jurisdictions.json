@@ -245,7 +245,9 @@
       "is_at_large": false,
       "gis": {
         "label_prefix": "Ward",
-        "service_roots": [],
+        "service_roots": [
+          "https://gis.greeleygov.com/arcgis_svr/rest/services/Data_Services/VotingInfo/MapServer/1"
+        ],
         "layer_keywords": [
           "ward",
           "council"
@@ -306,7 +308,9 @@
       "is_at_large": false,
       "gis": {
         "label_prefix": "Ward",
-        "service_roots": [],
+        "service_roots": [
+          "https://maps.ci.longmont.co.us/arcgis_public/rest/services/Longmont/CityMapOverlays/FeatureServer/3"
+        ],
         "layer_keywords": [
           "ward",
           "council"
@@ -363,10 +367,13 @@
       "is_at_large": false,
       "gis": {
         "label_prefix": "District",
-        "service_roots": [],
+        "service_roots": [
+          "https://eags.erieco.gov/arcgis/rest/services/OpenData/MapServer/20"
+        ],
         "layer_keywords": [
-          "council",
-          "district"
+          "home rule",
+          "district",
+          "council"
         ],
         "arcgis_item_ids": [],
         "search_queries": [
@@ -391,7 +398,9 @@
       "is_at_large": false,
       "gis": {
         "label_prefix": "Ward",
-        "service_roots": [],
+        "service_roots": [
+          "https://gisserver.c3gov.com/gisserver/rest/services/Open_Data/Commerce_City_Open_Data/MapServer/10"
+        ],
         "layer_keywords": [
           "ward",
           "council"

@@ -1,0 +1,10 @@
+{
+  "jurisdiction_id": "ocd-division/country:us/state:co/place:lakewood",
+  "jurisdiction_name": "Lakewood City Council",
+  "landing_url": "https://lakewoodco.portal.civicclerk.com/",
+  "proposed_adapter_type": "civicclerk",
+  "proposed_portal_url": "https://lakewoodco.portal.civicclerk.com/",
+  "evidence": "The landing page https://lakewoodco.portal.civicclerk.com/ contains links to the municipal meeting portal.",
+  "detection_method": "local_llm",
+  "requires_human_approval": true
+}
