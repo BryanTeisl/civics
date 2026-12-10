@@ -123,40 +123,6 @@ def _poll_intake_sources(ctrl: Dict[str, Any], state: Dict[str, Any]) -> List[Di
         except Exception as exc:
             _log_event(state, "WARN", f"Failed reading simulated intake queue: {exc}")
 
-    # 2. Cloudflare D1 /api/intake JSON endpoint (if configured)
-    intake_url = str(ctrl.get("intake_url") or "").strip()
-    if intake_url:
-        hdrs = {}
-        token = str(ctrl.get("intake_token") or os.environ.get("CIVICPULSE_INTAKE_TOKEN") or "").strip()
-        if token:
-            hdrs["Authorization"] = f"Bearer {token}"
-        try:
-            payload = _fetch_json(intake_url, headers=hdrs)
-            items = payload if isinstance(payload, list) else (
-                payload.get("requests") or payload.get("items") or payload.get("results") or []
-            )
-            for it in items:
-                if not isinstance(it, dict):
-                    continue
-                rtype = str(it.get("request_type") or it.get("type") or "new_jurisdiction").lower()
-                if rtype not in ("new_jurisdiction", "jurisdiction_request", "coverage_request", "location_request"):
-                    continue
-                place = str(it.get("jurisdiction_name") or it.get("location") or it.get("name") or "").strip()
-                jid = str(it.get("jurisdiction_id") or "").strip()
-                req_id = str(it.get("id") or it.get("request_id") or _slugify(place))
-                if place or jid:
-                    discovered.append({
-                        "request_key": f"d1:{req_id}",
-                        "source": "site_intake_api",
-                        "jurisdiction_id": jid or f"ocd-division/country:us/state:co/place:{_slugify(place)}",
-                        "jurisdiction_name": place or jid.split(":")[-1].replace("_", " ").title(),
-                        "portal_url": str(it.get("portal_url") or it.get("url") or "").strip(),
-                    })
-        except urllib.error.HTTPError as exc:
-            _log_event(state, "WARN", f"Intake API HTTP {exc.code}: {intake_url}")
-        except Exception as exc:
-            _log_event(state, "WARN", f"Intake API unreachable: {str(exc)[:140]}")
-
     # 3. Optional GitHub Issues coverage-request poll
     if ctrl.get("poll_github_issues") and ctrl.get("github_repo"):
         repo = str(ctrl["github_repo"]).strip()
@@ -184,13 +150,23 @@ def _poll_intake_sources(ctrl: Dict[str, Any], state: Dict[str, Any]) -> List[Di
     if ctrl.get("intake_url"):
         try:
             from civicpulse.agents.swarm_handlers import sync_intake_to_swarm
+            tok = str(
+                ctrl.get("intake_token")
+                or os.environ.get("ADMIN_API_TOKEN")
+                or os.environ.get("DIGEST_API_SECRET")
+                or os.environ.get("CIVICPULSE_DIGEST_SECRET")
+                or os.environ.get("CIVICPULSE_INTAKE_TOKEN")
+                or ""
+            ).strip()
             res = sync_intake_to_swarm(
                 DEFAULT_DB,
                 intake_url=str(ctrl["intake_url"]).strip(),
-                admin_token=str(ctrl.get("intake_token") or os.environ.get("ADMIN_API_TOKEN") or "").strip(),
+                admin_token=tok,
             )
-            if res.get("workflows_enqueued", 0) > 0:
-                _log_event(state, "INFO", f"Synced {res['workflows_enqueued']} new onboarding workflow(s) from /api/intake")
+            wfs = int(res.get("workflows_enqueued") or 0)
+            reps = int(res.get("repair_jobs_enqueued") or 0)
+            if wfs > 0 or reps > 0:
+                _log_event(state, "INFO", f"Synced {wfs} onboarding workflow(s) and {reps} repair job(s) from /api/intake")
         except Exception as exc:
             _log_event(state, "WARN", f"sync_intake_to_swarm failed: {str(exc)[:140]}")
 
@@ -279,8 +255,8 @@ def _run_swarm_batch(ctrl: Dict[str, Any], state: Dict[str, Any]) -> bool:
     limit = max(1, int(ctrl.get("max_jobs_per_cycle") or 3))
     profile = str(ctrl.get("profile") or "desktop")
     cmd = [
-        sys.executable, "-m", "civicpulse.cli", "agent",
-        "--component", "all",
+        sys.executable, "-m", "civicpulse.cli", "swarm",
+        "--sync-intake",
         "--limit", str(limit),
         "--profile", profile,
     ]

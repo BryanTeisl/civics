@@ -179,6 +179,193 @@ def extract_roster_with_local_llm(roster_url: str, div_id: str, portal_url: str)
         return []
 
 
+
+
+_STATE_NAMES = {
+    "co": "Colorado", "wy": "Wyoming", "ut": "Utah", "nm": "New Mexico",
+    "ks": "Kansas", "ne": "Nebraska", "az": "Arizona", "tx": "Texas",
+}
+
+
+def discover_official_website(place_name: str, state_abbr: str = "CO") -> Optional[str]:
+    """Looks up a municipality's official website via Wikidata P856, with municipal domain fallback."""
+    clean = re.sub(
+        r"\b(city|town|village|borough|county|board|council|trustees|of|the|municipality|school|district)\b",
+        "",
+        place_name,
+        flags=re.I,
+    )
+    clean = re.sub(r"\s+", " ", clean).strip() or place_name.strip()
+    st = state_abbr.strip().lower()
+    st_full = _STATE_NAMES.get(st, state_abbr.upper())
+
+    # 1. Wikidata entity search -> P856 (official website)
+    try:
+        sr = requests.get(
+            "https://www.wikidata.org/w/api.php",
+            params={
+                "action": "wbsearchentities",
+                "search": f"{clean}, {st_full}",
+                "language": "en",
+                "limit": 5,
+                "format": "json",
+            },
+            headers={"User-Agent": SETTINGS.user_agent},
+            timeout=6,
+        )
+        if sr.status_code == 200:
+            hits = (sr.json() or {}).get("search") or []
+            # Prefer hits whose description explicitly mentions the target state
+            ordered = sorted(
+                hits,
+                key=lambda h: 0 if st_full.lower() in (h.get("description") or "").lower() else 1,
+            )
+            qids = [h["id"] for h in ordered if h.get("id")][:3]
+            if qids:
+                er = requests.get(
+                    "https://www.wikidata.org/w/api.php",
+                    params={
+                        "action": "wbgetentities",
+                        "ids": "|".join(qids),
+                        "props": "claims|descriptions",
+                        "format": "json",
+                    },
+                    headers={"User-Agent": SETTINGS.user_agent},
+                    timeout=6,
+                )
+                if er.status_code == 200:
+                    entities = (er.json() or {}).get("entities") or {}
+                    for qid in qids:
+                        ent = entities.get(qid) or {}
+                        desc = ((ent.get("descriptions") or {}).get("en") or {}).get("value", "").lower()
+                        if st_full.lower() not in desc and len(qids) > 1:
+                            continue
+                        p856 = (ent.get("claims") or {}).get("P856") or []
+                        for claim in p856:
+                            val = (((claim.get("mainsnak") or {}).get("datavalue") or {}).get("value") or "").strip()
+                            if val.startswith("http://") or val.startswith("https://"):
+                                return val
+    except Exception:
+        pass
+
+    # 2. Lightweight municipal domain probe fallback
+    compact = re.sub(r"[^a-z0-9]", "", clean.lower())
+    if not compact:
+        return None
+    candidates = [
+        f"https://www.{compact}{st}.gov/",
+        f"https://www.{compact}.gov/",
+        f"https://www.cityof{compact}.org/",
+        f"https://www.{compact}colo.com/" if st == "co" else f"https://www.{compact}{st}.com/",
+    ]
+    for url in candidates:
+        try:
+            r = requests.get(url, headers=SETTINGS.headers, timeout=4, allow_redirects=True)
+            if r.status_code == 200 and "text/html" in (r.headers.get("content-type") or "").lower():
+                return r.url
+        except Exception:
+            continue
+    return None
+
+
+def discover_portal_and_roster_from_website(
+    base_url: str,
+    year: int,
+) -> Tuple[Optional[ProbeResult], Optional[str]]:
+    """Scans an official city website for a vendor portal, agendas/minutes page, and council roster page."""
+    try:
+        r = requests.get(base_url, headers=SETTINGS.headers, timeout=10, allow_redirects=True)
+        if r.status_code != 200:
+            return None, None
+        final_base = r.url
+        from bs4 import BeautifulSoup
+        soup = BeautifulSoup(r.text, "html.parser")
+    except Exception:
+        return None, None
+
+    agenda_candidates: List[Tuple[int, str]] = []
+    roster_candidates: List[Tuple[int, str]] = []
+    gov_hub: Optional[str] = None
+
+    def _scan_links(page_soup, page_url: str):
+        nonlocal gov_hub
+        for a in page_soup.find_all("a", href=True):
+            raw_href = (a["href"] or "").strip()
+            if not raw_href or raw_href.startswith(("#", "mailto:", "tel:", "javascript:")):
+                continue
+            href = urljoin(page_url, raw_href)
+            if not href.startswith(("http://", "https://")):
+                continue
+            low_href = href.lower()
+            low_text = (a.get_text(" ", strip=True) or "").lower()
+            combo = f"{low_text} {low_href}"
+
+            # Embedded structured vendor portal wins immediately
+            detected = detect_adapter_for_url(href)
+            if detected != "civicplus":
+                sub = probe_portal(href, year, preferred_adapter=detected)
+                if sub.ok:
+                    return sub
+
+            if low_href.endswith(".pdf"):
+                continue
+
+            if any(k in combo for k in ("agenda", "minutes", "agendacenter", "council_boards", "meetings")):
+                score = 0
+                if "agenda" in combo:
+                    score += 3
+                if "minutes" in combo:
+                    score += 3
+                if "council" in combo:
+                    score += 2
+                if "agendacenter" in low_href:
+                    score += 3
+                agenda_candidates.append((score, href))
+
+            if any(k in combo for k in ("city council", "city_council", "city-council", "town council", "elected official", "mayor", "commissioners", "trustees")):
+                rscore = 0
+                if "city council" in low_text or "city_council" in low_href or "city-council" in low_href:
+                    rscore += 5
+                if "mayor" in combo or "elected" in combo or "members" in combo:
+                    rscore += 2
+                if "agenda" in combo or "minutes" in combo:
+                    rscore -= 2
+                roster_candidates.append((rscore, href))
+
+            if not gov_hub and any(k in low_text for k in ("government", "city government", "your government")):
+                gov_hub = href
+        return None
+
+    vendor_hit = _scan_links(soup, final_base)
+    if vendor_hit:
+        roster_candidates.sort(key=lambda x: x[0], reverse=True)
+        return vendor_hit, (roster_candidates[0][1] if roster_candidates else None)
+
+    # 1-hop fallback into /government hub if homepage didn't expose agenda/roster links
+    if (not agenda_candidates or not roster_candidates) and gov_hub and gov_hub != final_base:
+        try:
+            gr = requests.get(gov_hub, headers=SETTINGS.headers, timeout=8, allow_redirects=True)
+            if gr.status_code == 200:
+                from bs4 import BeautifulSoup
+                vh2 = _scan_links(BeautifulSoup(gr.text, "html.parser"), gr.url)
+                if vh2:
+                    roster_candidates.sort(key=lambda x: x[0], reverse=True)
+                    return vh2, (roster_candidates[0][1] if roster_candidates else None)
+        except Exception:
+            pass
+
+    agenda_candidates.sort(key=lambda x: x[0], reverse=True)
+    roster_candidates.sort(key=lambda x: x[0], reverse=True)
+    best_agenda = agenda_candidates[0][1] if agenda_candidates else final_base
+    best_roster = roster_candidates[0][1] if roster_candidates else None
+
+    adapter_type = "gov_web" if get_adapter("gov_web") else "civicplus"
+    return (
+        ProbeResult(True, "200", 0, "Discovered municipal website/agenda portal", adapter_type, best_agenda),
+        best_roster,
+    )
+
+
 def onboard_jurisdiction(
     name: str,
     state: str = "CO",
@@ -191,14 +378,33 @@ def onboard_jurisdiction(
     init_db(db_path)
     year = datetime.now(timezone.utc).year
     div_id = build_ocd_id(name, state, level)
-    lat, lng = geocode_jurisdiction(f"{name}, {state}, USA")
+    geo_place = re.sub(
+        r"\b(city|town|village|borough|board|council|trustees|of|the|municipality|school|district)\b",
+        "",
+        name,
+        flags=re.I,
+    )
+    geo_place = re.sub(r"\s+", " ", geo_place).strip() or name
+    geo_state = _STATE_NAMES.get(state.strip().lower(), state)
+    lat, lng = geocode_jurisdiction(f"{geo_place}, {geo_state}, USA")
 
+    discovered_roster_url = roster_url
     if portal_url:
         probe = probe_portal(portal_url, year)
     else:
-        probe = auto_discover_structured(name, state, year) or ProbeResult(
-            False, "N/A", 0, "No structured API auto-matched; queued as unclaimed", "unclaimed", ""
-        )
+        probe = auto_discover_structured(name, state, year)
+        if not probe:
+            official_site = discover_official_website(name, state)
+            if official_site:
+                web_probe, found_roster = discover_portal_and_roster_from_website(official_site, year)
+                if web_probe:
+                    probe = web_probe
+                if found_roster and not discovered_roster_url:
+                    discovered_roster_url = found_roster
+        if not probe:
+            probe = ProbeResult(
+                False, "N/A", 0, "No structured API auto-matched; queued as unclaimed", "unclaimed", ""
+            )
 
     adapter_obj = get_adapter(probe.adapter_type)
     is_structured_ok = bool(adapter_obj and adapter_obj.is_structured and probe.ok and probe.item_count > 0)
@@ -213,30 +419,55 @@ def onboard_jurisdiction(
         if existing:
             # Never downgrade an already-active jurisdiction
             final_status = "active" if (existing["status"] or "").lower() == "active" else status
-            conn.execute(
-                """
-                UPDATE jurisdictions
-                SET name = ?, level = ?, lat = COALESCE(?, lat), lng = COALESCE(?, lng),
-                    portal_url = COALESCE(NULLIF(?, ''), portal_url),
-                    adapter_type = ?, status = ?
-                WHERE ocd_division_id = ?
-                """,
-                (name, level, lat, lng, probe.normalized_portal_url, probe.adapter_type, final_status, div_id),
-            )
+            jcols = {r[1] for r in conn.execute("PRAGMA table_info(jurisdictions)").fetchall()}
+            if "roster_url" in jcols:
+                conn.execute(
+                    """
+                    UPDATE jurisdictions
+                    SET name = ?, level = ?, lat = COALESCE(?, lat), lng = COALESCE(?, lng),
+                        portal_url = COALESCE(NULLIF(?, ''), portal_url),
+                        roster_url = COALESCE(NULLIF(?, ''), roster_url),
+                        adapter_type = ?, status = ?
+                    WHERE ocd_division_id = ?
+                    """,
+                    (name, level, lat, lng, probe.normalized_portal_url, discovered_roster_url or "", probe.adapter_type, final_status, div_id),
+                )
+            else:
+                conn.execute(
+                    """
+                    UPDATE jurisdictions
+                    SET name = ?, level = ?, lat = COALESCE(?, lat), lng = COALESCE(?, lng),
+                        portal_url = COALESCE(NULLIF(?, ''), portal_url),
+                        adapter_type = ?, status = ?
+                    WHERE ocd_division_id = ?
+                    """,
+                    (name, level, lat, lng, probe.normalized_portal_url, probe.adapter_type, final_status, div_id),
+                )
             status = final_status
         else:
-            conn.execute(
-                """
-                INSERT INTO jurisdictions
-                (ocd_division_id, name, level, lat, lng, portal_url, adapter_type, poll_tier, status)
-                VALUES (?, ?, ?, ?, ?, ?, ?, 'standard', ?)
-                """,
-                (div_id, name, level, lat or 0.0, lng or 0.0, probe.normalized_portal_url, probe.adapter_type, status),
-            )
+            jcols = {r[1] for r in conn.execute("PRAGMA table_info(jurisdictions)").fetchall()}
+            if "roster_url" in jcols:
+                conn.execute(
+                    """
+                    INSERT INTO jurisdictions
+                    (ocd_division_id, name, level, lat, lng, portal_url, roster_url, adapter_type, poll_tier, status)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'standard', ?)
+                    """,
+                    (div_id, name, level, lat or 0.0, lng or 0.0, probe.normalized_portal_url, discovered_roster_url or "", probe.adapter_type, status),
+                )
+            else:
+                conn.execute(
+                    """
+                    INSERT INTO jurisdictions
+                    (ocd_division_id, name, level, lat, lng, portal_url, adapter_type, poll_tier, status)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, 'standard', ?)
+                    """,
+                    (div_id, name, level, lat or 0.0, lng or 0.0, probe.normalized_portal_url, probe.adapter_type, status),
+                )
 
         roster_added = 0
-        if roster_url:
-            for m in extract_roster_with_local_llm(roster_url, div_id, probe.normalized_portal_url):
+        if discovered_roster_url:
+            for m in extract_roster_with_local_llm(discovered_roster_url, div_id, probe.normalized_portal_url):
                 cur = conn.execute(
                     """
                     INSERT OR IGNORE INTO entities
@@ -265,6 +496,7 @@ def onboard_jurisdiction(
             "adapter_type": probe.adapter_type,
             "status": status,
             "portal_url": probe.normalized_portal_url,
+            "roster_url": discovered_roster_url or "",
             "roster_added": roster_added,
         }
     finally:

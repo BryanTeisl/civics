@@ -301,8 +301,28 @@ def run_swarm_cli(
 
     if sync_intake:
         import os
-        i_url = intake_url or os.environ.get("CIVICPULSE_INTAKE_URL")
-        i_tok = intake_token or os.environ.get("ADMIN_API_TOKEN")
+        ctrl_cfg = {}
+        ctrl_path = Path("build/ops_control.json")
+        if ctrl_path.exists():
+            try:
+                ctrl_cfg = json.loads(ctrl_path.read_text(encoding="utf-8"))
+            except Exception:
+                ctrl_cfg = {}
+        i_url = (
+            intake_url
+            or os.environ.get("CIVICPULSE_INTAKE_URL")
+            or ctrl_cfg.get("intake_url")
+            or None
+        )
+        i_tok = (
+            intake_token
+            or os.environ.get("ADMIN_API_TOKEN")
+            or os.environ.get("DIGEST_API_SECRET")
+            or os.environ.get("CIVICPULSE_DIGEST_SECRET")
+            or os.environ.get("CIVICPULSE_INTAKE_TOKEN")
+            or ctrl_cfg.get("intake_token")
+            or None
+        )
         i_res = sync_intake_to_swarm(db_path, intake_url=i_url, admin_token=i_tok, dry_run=dry_run)
         print(f"[SWARM][INTAKE] {json.dumps(i_res)}")
 

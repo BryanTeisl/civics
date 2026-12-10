@@ -291,12 +291,25 @@ def make_roster_job_handler(
 ):
     def _handler(job: Dict[str, Any]) -> Tuple[bool, Dict[str, Any], str]:
         payload = json.loads(job.get("payload_json") or "{}")
+        r_url = payload.get("roster_url") or ""
+        if not r_url and db_path:
+            try:
+                _c = sqlite3.connect(str(db_path))
+                _row = _c.execute(
+                    "SELECT roster_url FROM jurisdictions WHERE ocd_division_id = ?",
+                    (job["jurisdiction_id"],),
+                ).fetchone()
+                _c.close()
+                if _row and _row[0]:
+                    r_url = str(_row[0]).strip()
+            except Exception:
+                pass
         r = run_roster_agent(
             jurisdiction_id=job["jurisdiction_id"],
             jurisdiction_name=payload.get("jurisdiction_name") or job["jurisdiction_id"],
             existing_entities=payload.get("existing_entities") or [],
             source_text=payload.get("source_text") or "",
-            roster_url=payload.get("roster_url") or "",
+            roster_url=r_url,
             deactivate_missing=bool(payload.get("deactivate_missing", False)),
             dry_run=dry_run,
             db_path=db_path,

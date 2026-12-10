@@ -224,6 +224,14 @@ def run_orchestrator(
     conn = sqlite3.connect(str(db_path))
     conn.row_factory = sqlite3.Row
     try:
+        _cols = {r[1] for r in conn.execute("PRAGMA table_info(agent_jobs)").fetchall()}
+        _dep_guard = (
+            "AND (depends_on_job_id IS NULL OR EXISTS ("
+            "SELECT 1 FROM agent_jobs p WHERE p.job_id = agent_jobs.depends_on_job_id AND p.status = 'approved'"
+            "))"
+            if "depends_on_job_id" in _cols
+            else ""
+        )
         for _ in range(max_jobs):
             if time.perf_counter() >= deadline:
                 break
@@ -235,6 +243,7 @@ def run_orchestrator(
                 f"""
                 SELECT * FROM agent_jobs
                 WHERE status = 'queued' AND job_type IN ({_ph})
+                {_dep_guard}
                 ORDER BY priority_score DESC, job_id ASC
                 LIMIT 1
                 """,

@@ -32,12 +32,12 @@ def _utc_now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def connect_swarm_db(db_path: Path | str, timeout: float = 10.0) -> sqlite3.Connection:
+def connect_swarm_db(db_path: Path | str, timeout: float = 30.0) -> sqlite3.Connection:
     """Opens a SQLite connection configured for safe multi-worker swarm access."""
     conn = sqlite3.connect(str(db_path), timeout=timeout, isolation_level=None)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA journal_mode=WAL;")
-    conn.execute("PRAGMA busy_timeout=5000;")
+    conn.execute("PRAGMA busy_timeout=30000;")
     return conn
 
 
@@ -222,53 +222,64 @@ def enqueue_onboarding_workflow(
 
 
 def _merge_parent_handoff(conn: sqlite3.Connection, job: Dict[str, Any]) -> Dict[str, Any]:
-    """Copies structured handoff fields from a completed parent job into the child's payload."""
+    """Copies structured handoff fields from approved ancestor jobs (oldest -> newest) into the child payload."""
     dep_id = job.get("depends_on_job_id")
     if not dep_id:
         return job
 
-    parent = conn.execute(
-        "SELECT result_json FROM agent_jobs WHERE job_id = ?",
-        (dep_id,),
-    ).fetchone()
-    if not parent or not parent["result_json"]:
+    chain: List[Dict[str, Any]] = []
+    seen: set[int] = set()
+    curr_id = dep_id
+    while curr_id and curr_id not in seen and len(chain) < 10:
+        seen.add(int(curr_id))
+        row = conn.execute(
+            "SELECT job_id, depends_on_job_id, result_json FROM agent_jobs WHERE job_id = ?",
+            (curr_id,),
+        ).fetchone()
+        if not row:
+            break
+        if row["result_json"]:
+            try:
+                parsed = json.loads(row["result_json"])
+                if isinstance(parsed, dict):
+                    chain.append(parsed)
+            except Exception:
+                pass
+        curr_id = row["depends_on_job_id"]
+
+    if not chain:
         return job
 
     try:
-        parent_res = json.loads(parent["result_json"])
         payload = json.loads(job.get("payload_json") or "{}")
     except Exception:
         return job
 
-    if isinstance(parent_res, dict):
-        # Parent-resolved portal/adapter discoveries supersede initial seed values
+    # Apply oldest ancestor (e.g., scout) -> immediate parent (e.g., adapter) so scout URLs
+    # propagate across multi-hop DAG stages while newer non-empty discoveries still win.
+    for ancestor_res in reversed(chain):
         for src_key, dst_key in [
             ("landing_url", "landing_url"),
             ("portal_url", "portal_url"),
             ("proposed_portal_url", "portal_url"),
             ("detected_adapter", "adapter_type"),
             ("proposed_adapter_type", "adapter_type"),
-        ]:
-            val = parent_res.get(src_key)
-            if val:
-                if payload.get(dst_key) and payload.get(dst_key) != val:
-                    payload.setdefault(f"seed_{dst_key}", payload[dst_key])
-                payload[dst_key] = val
-
-        # Preserve explicit roster/district overrides unless missing
-        for src_key, dst_key in [
             ("roster_url", "roster_url"),
             ("sqlite_districts", "sqlite_districts"),
         ]:
-            val = parent_res.get(src_key)
-            if val and not payload.get(dst_key):
-                payload[dst_key] = val
-        payload["parent_result"] = parent_res
+            val = ancestor_res.get(src_key)
+            if not val:
+                continue
+            if dst_key == "adapter_type" and str(val).lower() in ("unknown", "unclaimed") and payload.get(dst_key):
+                continue
+            if dst_key == "landing_url" and payload.get("landing_url") and payload["landing_url"] != val and not payload.get("seed_landing_url"):
+                payload["seed_landing_url"] = payload["landing_url"]
+            payload[dst_key] = val
 
+    payload["parent_result"] = chain[0]
     updated = dict(job)
     updated["payload_json"] = json.dumps(payload)
     return updated
-
 
 def propagate_blocked_jobs(db_path: Path | str) -> int:
     """Marks queued jobs as 'blocked' if their upstream dependency terminated in failure."""
@@ -295,7 +306,8 @@ def propagate_blocked_jobs(db_path: Path | str) -> int:
         conn.execute("COMMIT;")
         return int(cur.rowcount)
     except Exception:
-        conn.execute("ROLLBACK;")
+        if conn.in_transaction:
+            conn.execute("ROLLBACK;")
         raise
     finally:
         conn.close()
@@ -397,7 +409,8 @@ def claim_next_ready_job(
         conn.execute("COMMIT;")
         return hydrated
     except Exception:
-        conn.execute("ROLLBACK;")
+        if conn.in_transaction:
+            conn.execute("ROLLBACK;")
         raise
     finally:
         conn.close()
@@ -439,7 +452,8 @@ def _finish_job(
         )
         conn.execute("COMMIT;")
     except Exception:
-        conn.execute("ROLLBACK;")
+        if conn.in_transaction:
+            conn.execute("ROLLBACK;")
         raise
     finally:
         conn.close()
