@@ -1,0 +1,10 @@
+{
+  "jurisdiction_id": "ocd-division/country:us/state:co/place:sterling",
+  "jurisdiction_name": "Sterling City Council",
+  "landing_url": "http://www.sterlingcolo.com/government/council_boards_and_commissions_agendas_and_minutes.php",
+  "proposed_adapter_type": "unknown",
+  "proposed_portal_url": "http://www.sterlingcolo.com/government/council_boards_and_commissions_agendas_and_minutes.php",
+  "evidence": "The landing page URL http://www.sterlingcolo.com/government/council_boards_and_commissions_agendas_and_minutes.php contains relevant links to council agendas, packets, and minutes, indicating it is a public meetings portal.",
+  "detection_method": "local_llm",
+  "requires_human_approval": true
+}

@@ -106,13 +106,26 @@ def build_dual_layer_report(
     upcoming_raw = _load_json_safe(data_dir / "upcoming_meetings.json")
     previews_raw = _load_json_safe(data_dir / "agenda_previews.json")
 
+    ward_map_needed_jids: set[str] = set()
     geo_districts: Dict[str, Dict[str, Any]] = {}
     district_features = list(boundaries.get("features") or [])
     districts_dir = public_dir / "geo" / "districts"
     if districts_dir.exists():
         for df in sorted(districts_dir.glob("*.geojson")):
             ddoc = _load_json_safe(df) or {}
-            district_features.extend(ddoc.get("features") or [])
+            doc_warn = bool(ddoc.get("needs_ward_map") or ddoc.get("fallback") == "municipal_boundary")
+            for feat in (ddoc.get("features") or []):
+                fprops = feat.get("properties") or {}
+                fparent = (
+                    fprops.get("parent_ocd_id")
+                    or fprops.get("parent_division_id")
+                    or fprops.get("parent_id")
+                    or fprops.get("jurisdiction_id")
+                    or fprops.get("city_ocd_id")
+                )
+                if doc_warn and fparent:
+                    ward_map_needed_jids.add(str(fparent))
+                district_features.append(feat)
 
     seen_geo_keys: set[tuple[str, str]] = set()
     for feat in district_features:
@@ -134,6 +147,8 @@ def build_dual_layer_report(
             or ""
         )
         norm_lbl = _norm_district_label(str(label))
+        if props.get("needs_ward_map") or props.get("boundary_fallback") == "municipal_boundary":
+            ward_map_needed_jids.add(str(parent))
         dedupe_key = (str(parent), norm_lbl or str(len(seen_geo_keys)))
         if dedupe_key in seen_geo_keys:
             continue
@@ -406,6 +421,13 @@ def build_dual_layer_report(
                     "detail": f"Shard {shard_path.name} and embed.html verified.",
                 }
 
+            if jid in ward_map_needed_jids and isinstance(c_spatial, dict):
+                c_spatial = {
+                    **c_spatial,
+                    "status": "warn",
+                    "severity": "warn",
+                    "detail": (c_spatial.get("detail") or "Municipal boundary fallback active") + " [needs_ward_map]",
+                }
             components = {
                 "spatial_boundaries": c_spatial,
                 "elected_roster": c_roster,

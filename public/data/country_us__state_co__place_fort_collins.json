@@ -14,7 +14,14 @@
     "stale_days": 15,
     "is_stale": true,
     "formula_version": "2.0.0",
-    "health_status": "healthy"
+    "health_status": "healthy",
+    "parity": {
+      "status": "at_parity",
+      "parity_pct": 100,
+      "is_at_large": false,
+      "voice_vote_only": false,
+      "notes": []
+    }
   },
   "entities": [
     {

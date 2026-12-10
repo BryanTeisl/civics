@@ -14,7 +14,18 @@
     "stale_days": 0,
     "is_stale": false,
     "formula_version": "2.0.0",
-    "health_status": "healthy"
+    "health_status": "healthy",
+    "parity": {
+      "status": "at_parity",
+      "parity_pct": 100,
+      "is_at_large": true,
+      "voice_vote_only": false,
+      "notes": [
+        "At-Large Council: all 9 Boulder councilmembers represent every resident citywide.",
+        "Portal (primegov) currently publishes agendas without archived text minutes; agenda tracking active.",
+        "No meetings posted in the current upcoming window on the official portal."
+      ]
+    }
   },
   "entities": [
     {

@@ -14,7 +14,18 @@
     "stale_days": 43,
     "is_stale": true,
     "formula_version": "2.0.0",
-    "health_status": "healthy"
+    "health_status": "healthy",
+    "parity": {
+      "status": "at_parity",
+      "parity_pct": 100,
+      "is_at_large": true,
+      "voice_vote_only": false,
+      "notes": [
+        "Direct rep contact links fall back to official municipal portal / council office email.",
+        "Countywide Election: Boulder County Board of Commissioners commissioners are elected countywide by all county voters.",
+        "No meetings posted in the current upcoming window on the official portal."
+      ]
+    }
   },
   "entities": [
     {

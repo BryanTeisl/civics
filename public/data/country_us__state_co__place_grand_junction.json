@@ -14,7 +14,16 @@
     "stale_days": 35,
     "is_stale": true,
     "formula_version": "2.0.0",
-    "health_status": "healthy"
+    "health_status": "healthy",
+    "parity": {
+      "status": "needs_action",
+      "parity_pct": 86,
+      "is_at_large": false,
+      "voice_vote_only": true,
+      "notes": [
+        "Official minutes record outcomes as consent/voice votes without individual roll-call tables; individual votes appear whenever recorded."
+      ]
+    }
   },
   "entities": [
     {

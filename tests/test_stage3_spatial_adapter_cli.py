@@ -149,3 +149,45 @@ def test_unified_cli_agent_dry_run_previews_gap_queue(tmp_path: Path, capsys):
     assert "[AGENT][DRY-RUN] 2 queued job(s) matched" in out
     assert "agent_adapter" in out
     assert "agent_spatial" in out
+
+
+def test_spatial_agent_falls_back_to_municipal_boundary_from_state_shard(tmp_path: Path):
+    shard_dir = tmp_path / "geo" / "states"
+    shard_dir.mkdir(parents=True, exist_ok=True)
+    (shard_dir / "co.geojson").write_text(
+        json.dumps({
+            "type": "FeatureCollection",
+            "features": [
+                {
+                    "type": "Feature",
+                    "properties": {
+                        "ocd_division_id": "ocd-division/country:us/state:co/place:sterling",
+                        "name": "Sterling",
+                        "level": "municipal",
+                    },
+                    "geometry": {
+                        "type": "Polygon",
+                        "coordinates": [[[-103.24, 40.60], [-103.18, 40.60], [-103.18, 40.65], [-103.24, 40.60]]],
+                    },
+                }
+            ],
+        }),
+        encoding="utf-8",
+    )
+
+    res = run_spatial_agent(
+        jurisdiction_id="ocd-division/country:us/state:co/place:sterling",
+        jurisdiction_name="Sterling City Council",
+        sqlite_districts=["Ward 1", "Ward 2", "Ward 3"],
+        public_dir=tmp_path,
+        dry_run=False,
+        search_fn=lambda city: [],
+    )
+    assert res.status == "ok"
+    assert res.fallback_mode == "municipal_boundary"
+    assert res.needs_ward_map is True
+    assert res.feature_count == 1
+    out_doc = json.loads(Path(res.output_path).read_text(encoding="utf-8"))
+    assert out_doc["fallback"] == "municipal_boundary"
+    assert out_doc["needs_ward_map"] is True
+    assert out_doc["features"][0]["properties"]["needs_ward_map"] is True

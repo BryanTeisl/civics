@@ -13,6 +13,10 @@ from civicpulse.agents.local_runner import LLMCallable, RunnerConfig, run_struct
 
 COLORADO_BBOX = (-109.1, 36.9, -102.0, 41.1)  # min_lon, min_lat, max_lon, max_lat
 ARCGIS_SEARCH_URL = "https://www.arcgis.com/sharing/rest/search"
+TIGERWEB_PLACES_URL = (
+    "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/"
+    "Places_CouSub_ConCity_SubMCD/MapServer/4/query"
+)
 HEADERS = {"User-Agent": "CivicPulse/2.0 (https://civics-d03.pages.dev)"}
 
 
@@ -35,6 +39,8 @@ class SpatialAgentResult:
     output_path: str = ""
     model_used: str = ""
     error: str = ""
+    fallback_mode: str = ""
+    needs_ward_map: bool = False
 
 
 def _slug_from_jur_id(jurisdiction_id: str) -> str:
@@ -265,6 +271,157 @@ def _normalize_district_features(
     return normalized, labels
 
 
+
+def _state_abbr_from_jur_id(jurisdiction_id: str) -> str:
+    m = re.search(r"/state:([a-z]{2})(?:/|$)", (jurisdiction_id or "").lower())
+    return m.group(1) if m else "co"
+
+
+def fetch_municipal_boundary_fallback(
+    jurisdiction_id: str,
+    jurisdiction_name: str,
+    public_dir: Path = Path("public"),
+    *,
+    allow_network: bool = True,
+) -> Optional[Tuple[Dict[str, Any], str]]:
+    """
+    Returns (GeoJSON Feature, source_url) for a municipality's official city-limit boundary.
+    1. Checks local state shard public/geo/states/{st}.geojson (0 ms, offline).
+    2. Falls back to US Census TIGERweb Places ArcGIS REST API when allow_network=True.
+    """
+    st = _state_abbr_from_jur_id(jurisdiction_id)
+    shard_path = Path(public_dir) / "geo" / "states" / f"{st}.geojson"
+    if shard_path.exists():
+        try:
+            doc = json.loads(shard_path.read_text(encoding="utf-8"))
+            for feat in doc.get("features") or []:
+                props = feat.get("properties") or {}
+                if props.get("ocd_division_id") == jurisdiction_id and feat.get("geometry"):
+                    return (
+                        {
+                            "type": "Feature",
+                            "properties": {
+                                "parent_ocd_id": jurisdiction_id,
+                                "jurisdiction_id": jurisdiction_id,
+                                "district": "Citywide (Needs Ward Map)",
+                                "level": "municipal_fallback",
+                                "boundary_fallback": "municipal_boundary",
+                                "needs_ward_map": True,
+                                "source": "state_shard",
+                            },
+                            "geometry": feat["geometry"],
+                        },
+                        f"local://{shard_path.as_posix()}",
+                    )
+        except Exception:
+            pass
+
+    if not allow_network:
+        return None
+
+    # Query Census TIGERweb Places REST API
+    try:
+        from civicpulse.pipeline.build_us_map_shards import STATE_BY_ABBR
+        fips = STATE_BY_ABBR.get(st, ("08", "Colorado"))[0]
+    except Exception:
+        fips = "08"
+
+    clean_city = re.sub(
+        r"\b(city|town|village|borough|council|board|trustees|of|the|municipality)\b",
+        "",
+        jurisdiction_name,
+        flags=re.I,
+    )
+    clean_city = re.sub(r"\s+", " ", clean_city).strip() or jurisdiction_id.split(":")[-1].replace("_", " ")
+    safe_city = clean_city.replace("'", "''").upper()
+
+    try:
+        r = requests.get(
+            TIGERWEB_PLACES_URL,
+            params={
+                "where": f"STATE='{fips}' AND UPPER(BASENAME)='{safe_city}'",
+                "outFields": "GEOID,NAME,BASENAME",
+                "outSR": "4326",
+                "maxAllowableOffset": "0.0008",
+                "geometryPrecision": "4",
+                "f": "geojson",
+            },
+            headers=HEADERS,
+            timeout=20,
+        )
+        if r.ok:
+            feats = (r.json() or {}).get("features") or []
+            if feats and feats[0].get("geometry"):
+                return (
+                    {
+                        "type": "Feature",
+                        "properties": {
+                            "parent_ocd_id": jurisdiction_id,
+                            "jurisdiction_id": jurisdiction_id,
+                            "district": "Citywide (Needs Ward Map)",
+                            "level": "municipal_fallback",
+                            "boundary_fallback": "municipal_boundary",
+                            "needs_ward_map": True,
+                            "source": "census_tigerweb",
+                        },
+                        "geometry": feats[0]["geometry"],
+                    },
+                    r.url,
+                )
+    except Exception:
+        pass
+    return None
+
+
+def _emit_municipal_fallback(
+    *,
+    jurisdiction_id: str,
+    jurisdiction_name: str,
+    public_dir: Path,
+    dry_run: bool,
+    fallback_fetch_fn: Optional[Callable[[str, str, Path], Optional[Tuple[Dict[str, Any], str]]]],
+    allow_network: bool,
+) -> Optional[SpatialAgentResult]:
+    hit = (
+        fallback_fetch_fn(jurisdiction_id, jurisdiction_name, public_dir)
+        if fallback_fetch_fn is not None
+        else fetch_municipal_boundary_fallback(
+            jurisdiction_id, jurisdiction_name, public_dir, allow_network=allow_network
+        )
+    )
+    if not hit:
+        return None
+    feat, src_url = hit
+    slug = _slug_from_jur_id(jurisdiction_id)
+    out_shard = Path(public_dir) / "geo" / "districts" / f"{slug}.geojson"
+    if not dry_run:
+        out_shard.parent.mkdir(parents=True, exist_ok=True)
+        out_shard.write_text(
+            json.dumps(
+                {
+                    "type": "FeatureCollection",
+                    "fallback": "municipal_boundary",
+                    "needs_ward_map": True,
+                    "features": [feat],
+                },
+                separators=(",", ":"),
+            ),
+            encoding="utf-8",
+        )
+    return SpatialAgentResult(
+        status="dry_run" if dry_run else "ok",
+        jurisdiction_id=jurisdiction_id,
+        selected_url=src_url,
+        district_field="MUNICIPAL_BOUNDARY",
+        feature_count=1,
+        district_labels=["Citywide (Needs Ward Map)"],
+        output_path=str(out_shard),
+        model_used="deterministic_fallback",
+        fallback_mode="municipal_boundary",
+        needs_ward_map=True,
+    )
+
+
 def run_spatial_agent(
     *,
     jurisdiction_id: str,
@@ -277,14 +434,28 @@ def run_spatial_agent(
     llm_fn: Optional[LLMCallable] = None,
     search_fn: Callable[[str], List[Dict[str, Any]]] = search_arcgis_candidates,
     layer_fetch_fn: Callable[[str], List[Dict[str, Any]]] = fetch_arcgis_layer_features,
+    allow_municipal_fallback: bool = True,
+    fallback_fetch_fn: Optional[Callable[[str, str, Path], Optional[Tuple[Dict[str, Any], str]]]] = None,
 ) -> SpatialAgentResult:
     """Discovers, selects, validates, and optionally writes municipal district GeoJSON."""
     candidates: List[Dict[str, Any]] = []
     for root in _configured_service_roots(jurisdiction_id):
         candidates.extend(_expand_service_root_candidates(root))
     if not candidates:
-        candidates = search_fn(jurisdiction_name)
+        is_mocked = (search_fn is not search_arcgis_candidates) or (layer_fetch_fn is not fetch_arcgis_layer_features)
+    candidates = search_fn(jurisdiction_name)
     if not candidates:
+        if allow_municipal_fallback:
+            fb = _emit_municipal_fallback(
+                jurisdiction_id=jurisdiction_id,
+                jurisdiction_name=jurisdiction_name,
+                public_dir=public_dir,
+                dry_run=dry_run,
+                fallback_fetch_fn=fallback_fetch_fn,
+                allow_network=not is_mocked,
+            )
+            if fb is not None:
+                return fb
         return SpatialAgentResult(
             status="no_candidates",
             jurisdiction_id=jurisdiction_id,
@@ -323,6 +494,17 @@ def run_spatial_agent(
         jurisdiction_id, raw_feats, choice.district_field, choice.label_prefix
     )
     if len(labels) < min_districts:
+        if allow_municipal_fallback:
+            fb = _emit_municipal_fallback(
+                jurisdiction_id=jurisdiction_id,
+                jurisdiction_name=jurisdiction_name,
+                public_dir=public_dir,
+                dry_run=dry_run,
+                fallback_fetch_fn=fallback_fetch_fn,
+                allow_network=not is_mocked,
+            )
+            if fb is not None:
+                return fb
         return SpatialAgentResult(
             status="needs_review",
             jurisdiction_id=jurisdiction_id,

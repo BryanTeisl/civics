@@ -18,7 +18,16 @@
       "last_updated": "2026-12-09 23:02:45 UTC",
       "as_of_date": "2026-12-09",
       "stale_days": 0,
-      "is_stale": false
+      "is_stale": false,
+      "parity": {
+        "status": "at_parity",
+        "parity_pct": 100,
+        "is_at_large": false,
+        "voice_vote_only": false,
+        "notes": [
+          "Portal (civicclerk) currently publishes agendas without archived text minutes; agenda tracking active."
+        ]
+      }
     },
     {
       "ocd_division_id": "ocd-division/country:us/state:co/place:aurora",
@@ -37,7 +46,18 @@
       "last_updated": "2026-12-09 23:02:45 UTC",
       "as_of_date": "2026-12-09",
       "stale_days": 0,
-      "is_stale": false
+      "is_stale": false,
+      "parity": {
+        "status": "at_parity",
+        "parity_pct": 100,
+        "is_at_large": false,
+        "voice_vote_only": false,
+        "notes": [
+          "Direct rep contact links fall back to official municipal portal / council office email.",
+          "Portal (gov_web) currently publishes agendas without archived text minutes; agenda tracking active.",
+          "No meetings posted in the current upcoming window on the official portal."
+        ]
+      }
     },
     {
       "ocd_division_id": "ocd-division/country:us/state:co/place:boulder",
@@ -56,7 +76,18 @@
       "last_updated": "2026-12-09 23:02:45 UTC",
       "as_of_date": "2026-12-09",
       "stale_days": 0,
-      "is_stale": false
+      "is_stale": false,
+      "parity": {
+        "status": "at_parity",
+        "parity_pct": 100,
+        "is_at_large": true,
+        "voice_vote_only": false,
+        "notes": [
+          "At-Large Council: all 9 Boulder councilmembers represent every resident citywide.",
+          "Portal (primegov) currently publishes agendas without archived text minutes; agenda tracking active.",
+          "No meetings posted in the current upcoming window on the official portal."
+        ]
+      }
     },
     {
       "ocd_division_id": "ocd-division/country:us/state:co/county:boulder",
@@ -75,7 +106,18 @@
       "last_updated": "2026-12-09 23:02:45 UTC",
       "as_of_date": "2026-10-27",
       "stale_days": 43,
-      "is_stale": true
+      "is_stale": true,
+      "parity": {
+        "status": "at_parity",
+        "parity_pct": 100,
+        "is_at_large": true,
+        "voice_vote_only": false,
+        "notes": [
+          "Direct rep contact links fall back to official municipal portal / council office email.",
+          "Countywide Election: Boulder County Board of Commissioners commissioners are elected countywide by all county voters.",
+          "No meetings posted in the current upcoming window on the official portal."
+        ]
+      }
     },
     {
       "ocd_division_id": "ocd-division/country:us/state:co/school_district:boulder_valley_re2",
@@ -94,7 +136,17 @@
       "last_updated": "2026-12-09 23:02:45 UTC",
       "as_of_date": "2026-11-26",
       "stale_days": 13,
-      "is_stale": false
+      "is_stale": false,
+      "parity": {
+        "status": "needs_action",
+        "parity_pct": 86,
+        "is_at_large": true,
+        "voice_vote_only": false,
+        "notes": [
+          "Districtwide Election: Boulder Valley School District Board of Education directors are elected at-large by all voters across the entire school district.",
+          "No meetings posted in the current upcoming window on the official portal."
+        ]
+      }
     },
     {
       "ocd_division_id": "ocd-division/country:us/state:co/place:colorado_springs",
@@ -113,7 +165,14 @@
       "last_updated": "2026-12-09 23:02:45 UTC",
       "as_of_date": "2026-11-20",
       "stale_days": 19,
-      "is_stale": true
+      "is_stale": true,
+      "parity": {
+        "status": "at_parity",
+        "parity_pct": 100,
+        "is_at_large": false,
+        "voice_vote_only": false,
+        "notes": []
+      }
     },
     {
       "ocd_division_id": "ocd-division/country:us/state:co/place:commerce_city",
@@ -132,7 +191,18 @@
       "last_updated": "2026-12-09 23:02:45 UTC",
       "as_of_date": "2026-12-09",
       "stale_days": 0,
-      "is_stale": false
+      "is_stale": false,
+      "parity": {
+        "status": "at_parity",
+        "parity_pct": 100,
+        "is_at_large": false,
+        "voice_vote_only": false,
+        "notes": [
+          "Direct rep contact links fall back to official municipal portal / council office email.",
+          "Portal (gov_web) currently publishes agendas without archived text minutes; agenda tracking active.",
+          "No meetings posted in the current upcoming window on the official portal."
+        ]
+      }
     },
     {
       "ocd_division_id": "ocd-division/country:us/state:co/place:denver",
@@ -151,7 +221,16 @@
       "last_updated": "2026-12-09 23:02:45 UTC",
       "as_of_date": "2026-11-18",
       "stale_days": 21,
-      "is_stale": true
+      "is_stale": true,
+      "parity": {
+        "status": "at_parity",
+        "parity_pct": 100,
+        "is_at_large": false,
+        "voice_vote_only": false,
+        "notes": [
+          "No meetings posted in the current upcoming window on the official portal."
+        ]
+      }
     },
     {
       "ocd_division_id": "ocd-division/country:us/state:co/place:erie",
@@ -170,7 +249,17 @@
       "last_updated": "2026-12-09 23:02:45 UTC",
       "as_of_date": "2026-06-03",
       "stale_days": 189,
-      "is_stale": true
+      "is_stale": true,
+      "parity": {
+        "status": "at_parity",
+        "parity_pct": 100,
+        "is_at_large": false,
+        "voice_vote_only": true,
+        "notes": [
+          "Official minutes record outcomes as consent/voice votes without individual roll-call tables; individual votes appear whenever recorded.",
+          "No meetings posted in the current upcoming window on the official portal."
+        ]
+      }
     },
     {
       "ocd_division_id": "ocd-division/country:us/state:co/place:fort_collins",
@@ -189,7 +278,14 @@
       "last_updated": "2026-12-09 23:02:45 UTC",
       "as_of_date": "2026-11-24",
       "stale_days": 15,
-      "is_stale": true
+      "is_stale": true,
+      "parity": {
+        "status": "at_parity",
+        "parity_pct": 100,
+        "is_at_large": false,
+        "voice_vote_only": false,
+        "notes": []
+      }
     },
     {
       "ocd_division_id": "ocd-division/country:us/state:co/place:grand_junction",
@@ -208,7 +304,16 @@
       "last_updated": "2026-12-09 23:02:45 UTC",
       "as_of_date": "2026-11-04",
       "stale_days": 35,
-      "is_stale": true
+      "is_stale": true,
+      "parity": {
+        "status": "needs_action",
+        "parity_pct": 86,
+        "is_at_large": false,
+        "voice_vote_only": true,
+        "notes": [
+          "Official minutes record outcomes as consent/voice votes without individual roll-call tables; individual votes appear whenever recorded."
+        ]
+      }
     },
     {
       "ocd_division_id": "ocd-division/country:us/state:co/place:greeley",
@@ -227,7 +332,14 @@
       "last_updated": "2026-12-09 23:02:45 UTC",
       "as_of_date": "2026-10-27",
       "stale_days": 43,
-      "is_stale": true
+      "is_stale": true,
+      "parity": {
+        "status": "needs_action",
+        "parity_pct": 86,
+        "is_at_large": false,
+        "voice_vote_only": false,
+        "notes": []
+      }
     },
     {
       "ocd_division_id": "ocd-division/country:us/state:co/place:lakewood",
@@ -246,7 +358,17 @@
       "last_updated": "2026-12-09 23:02:45 UTC",
       "as_of_date": "2026-12-09",
       "stale_days": 0,
-      "is_stale": false
+      "is_stale": false,
+      "parity": {
+        "status": "needs_action",
+        "parity_pct": 86,
+        "is_at_large": false,
+        "voice_vote_only": false,
+        "notes": [
+          "Portal (civicclerk) currently publishes agendas without archived text minutes; agenda tracking active.",
+          "No meetings posted in the current upcoming window on the official portal."
+        ]
+      }
     },
     {
       "ocd_division_id": "ocd-division/country:us/state:co/place:longmont",
@@ -265,7 +387,16 @@
       "last_updated": "2026-12-09 23:02:45 UTC",
       "as_of_date": "2026-01-27",
       "stale_days": 316,
-      "is_stale": true
+      "is_stale": true,
+      "parity": {
+        "status": "needs_action",
+        "parity_pct": 86,
+        "is_at_large": false,
+        "voice_vote_only": true,
+        "notes": [
+          "Official minutes record outcomes as consent/voice votes without individual roll-call tables; individual votes appear whenever recorded."
+        ]
+      }
     },
     {
       "ocd_division_id": "ocd-division/country:us/state:co/school_district:poudre_r1",
@@ -284,7 +415,19 @@
       "last_updated": "2026-12-09 23:02:45 UTC",
       "as_of_date": "2026-09-22",
       "stale_days": 78,
-      "is_stale": true
+      "is_stale": true,
+      "parity": {
+        "status": "at_parity",
+        "parity_pct": 100,
+        "is_at_large": true,
+        "voice_vote_only": true,
+        "notes": [
+          "Direct rep contact links fall back to official municipal portal / council office email.",
+          "Districtwide Election: Poudre School District Board of Education directors are elected at-large by all voters across the entire school district.",
+          "Official minutes record outcomes as consent/voice votes without individual roll-call tables; individual votes appear whenever recorded.",
+          "No meetings posted in the current upcoming window on the official portal."
+        ]
+      }
     },
     {
       "ocd_division_id": "ocd-division/country:us/state:co/place:pueblo",
@@ -303,7 +446,17 @@
       "last_updated": "2026-12-09 23:02:45 UTC",
       "as_of_date": "2026-11-09",
       "stale_days": 30,
-      "is_stale": true
+      "is_stale": true,
+      "parity": {
+        "status": "at_parity",
+        "parity_pct": 100,
+        "is_at_large": false,
+        "voice_vote_only": true,
+        "notes": [
+          "Official minutes record outcomes as consent/voice votes without individual roll-call tables; individual votes appear whenever recorded.",
+          "No meetings posted in the current upcoming window on the official portal."
+        ]
+      }
     },
     {
       "ocd_division_id": "ocd-division/country:us/state:co/place:thornton",
@@ -322,7 +475,14 @@
       "last_updated": "2026-12-09 23:02:45 UTC",
       "as_of_date": "2026-02-18",
       "stale_days": 294,
-      "is_stale": true
+      "is_stale": true,
+      "parity": {
+        "status": "at_parity",
+        "parity_pct": 100,
+        "is_at_large": false,
+        "voice_vote_only": false,
+        "notes": []
+      }
     },
     {
       "ocd_division_id": "ocd-division/country:us/state:co/place:westminster",
@@ -341,7 +501,17 @@
       "last_updated": "2026-12-09 23:02:45 UTC",
       "as_of_date": "2026-11-23",
       "stale_days": 16,
-      "is_stale": true
+      "is_stale": true,
+      "parity": {
+        "status": "at_parity",
+        "parity_pct": 100,
+        "is_at_large": true,
+        "voice_vote_only": false,
+        "notes": [
+          "At-Large Council: all 7 Westminster councilmembers represent every resident citywide.",
+          "No meetings posted in the current upcoming window on the official portal."
+        ]
+      }
     },
     {
       "ocd_division_id": "ocd-division/country:us/state:co/place:windsor",
@@ -360,7 +530,16 @@
       "last_updated": "2026-12-09 23:02:45 UTC",
       "as_of_date": "2026-11-09",
       "stale_days": 30,
-      "is_stale": true
+      "is_stale": true,
+      "parity": {
+        "status": "at_parity",
+        "parity_pct": 100,
+        "is_at_large": true,
+        "voice_vote_only": false,
+        "notes": [
+          "At-Large / Small Town Board: town board seats represent residents townwide."
+        ]
+      }
     },
     {
       "ocd_division_id": "ocd-division/country:us/state:co/school_district:academy_school_district_20",
@@ -8682,7 +8861,17 @@
       "last_updated": "2026-12-09 23:02:45 UTC",
       "as_of_date": "2026-12-09",
       "stale_days": 0,
-      "is_stale": false
+      "is_stale": false,
+      "parity": {
+        "status": "needs_action",
+        "parity_pct": 71,
+        "is_at_large": false,
+        "voice_vote_only": false,
+        "notes": [
+          "Portal (gov_web) currently publishes agendas without archived text minutes; agenda tracking active.",
+          "No meetings posted in the current upcoming window on the official portal."
+        ]
+      }
     },
     {
       "ocd_division_id": "ocd-division/country:us/state:co/school_district:strasburg_school_district_31j",
