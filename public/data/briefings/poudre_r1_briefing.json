@@ -1,0 +1,111 @@
+{
+  "jurisdiction_id": "ocd-division/country:us/state:co/school_district:poudre_r1",
+  "jurisdiction_name": "Poudre School District Board of Education",
+  "previews": [],
+  "lifecycles": [
+    {
+      "lifecycle_key": "code:IN",
+      "title": "Resolution in Opposition to Proposition 134",
+      "stage_count": 13,
+      "stages": [
+        {
+          "event_id": "ev_00cfc9179ce59c",
+          "meeting_date": "2026-04-14",
+          "title": "Resolution in Support of the Week of the Exceptional Child",
+          "outcome": "Passed"
+        },
+        {
+          "event_id": "ev_6c9197c923db04",
+          "meeting_date": "2026-04-14",
+          "title": "Resolution in Support of National Arab American Heritage Month",
+          "outcome": "Passed"
+        },
+        {
+          "event_id": "ev_f1b75c5d4f9b3a",
+          "meeting_date": "2026-04-14",
+          "title": "Resolution in Support of National Bilingual Multicultural Learner Advocacy Month",
+          "outcome": "Passed"
+        },
+        {
+          "event_id": "ev_0e63582d64fc6c",
+          "meeting_date": "2026-04-28",
+          "title": "Resolution in Support of Mental Health Awareness Month",
+          "outcome": "Passed"
+        },
+        {
+          "event_id": "ev_3b5526af948cee",
+          "meeting_date": "2026-04-28",
+          "title": "Resolution in Support of Military Appreciation Month",
+          "outcome": "Passed"
+        },
+        {
+          "event_id": "ev_5c29cdbb7efd8e",
+          "meeting_date": "2026-05-12",
+          "title": "Resolution in Support of National Teacher Appreciation Week",
+          "outcome": "Passed"
+        },
+        {
+          "event_id": "ev_ff3f604a8e827d",
+          "meeting_date": "2026-05-12",
+          "title": "Resolution in Support of Asian American, Native Hawaiian, and Pacific Islander American Heritage Month",
+          "outcome": "Passed"
+        },
+        {
+          "event_id": "ev_a838bfe97190d8",
+          "meeting_date": "2026-06-09",
+          "title": "Resolution in Support of Juneteenth",
+          "outcome": "Passed"
+        },
+        {
+          "event_id": "ev_c1087ef795b8e4",
+          "meeting_date": "2026-06-09",
+          "title": "Resolution in Support of Pride Month",
+          "outcome": "Passed"
+        },
+        {
+          "event_id": "ev_005c0d2d1ba372",
+          "meeting_date": "2026-09-08",
+          "title": "Resolution in Support of Suicide Prevention Awareness Month",
+          "outcome": "Passed"
+        },
+        {
+          "event_id": "ev_aed8f3cff9cb6b",
+          "meeting_date": "2026-09-08",
+          "title": "Resolution in Support of Attendance Awareness Month",
+          "outcome": "Passed"
+        },
+        {
+          "event_id": "ev_ee52fcadf8440b",
+          "meeting_date": "2026-09-08",
+          "title": "Resolution in Support of Hispanic/LatinX Heritage Month",
+          "outcome": "Passed"
+        },
+        {
+          "event_id": "ev_6c1a043f0f43ba",
+          "meeting_date": "2026-09-22",
+          "title": "Resolution in Opposition to Proposition 134",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "lifecycle_key": "title:executive session motion",
+      "title": "Executive Session Motion",
+      "stage_count": 2,
+      "stages": [
+        {
+          "event_id": "ev_3e0695ec0ba1a2",
+          "meeting_date": "2026-06-08",
+          "title": "Executive Session Motion",
+          "outcome": "Passed"
+        },
+        {
+          "event_id": "ev_5b9b5916fbe25e",
+          "meeting_date": "2026-06-11",
+          "title": "Executive Session Motion",
+          "outcome": "Passed"
+        }
+      ]
+    }
+  ]
+}

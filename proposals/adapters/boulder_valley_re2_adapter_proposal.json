@@ -1,0 +1,10 @@
+{
+  "jurisdiction_id": "ocd-division/country:us/state:co/school_district:boulder_valley_re2",
+  "jurisdiction_name": "Boulder Valley School District Board of Education",
+  "landing_url": "https://www.bvsd.org/about/board-of-education",
+  "proposed_adapter_type": "diligent",
+  "proposed_portal_url": "https://bvsd.community.diligentoneplatform.com/Portal/",
+  "evidence": "Meeting Agendas & Minutes",
+  "detection_method": "deterministic",
+  "requires_human_approval": true
+}

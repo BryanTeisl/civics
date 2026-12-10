@@ -1,0 +1,10 @@
+{
+  "jurisdiction_id": "ocd-division/country:us/state:co/place:aurora",
+  "jurisdiction_name": "Aurora City Council",
+  "landing_url": "https://www.auroragov.org/city_hall/mayor___city_council/council_meetings",
+  "proposed_adapter_type": "granicus",
+  "proposed_portal_url": "https://www.auroragov.org/city_hall/mayor___city_council/council_meetings",
+  "evidence": "The landing page for Aurora City Council meeting portal is https://www.auroragov.org/city_hall/mayor___city_council/council_meetings, which matches the extracted links JSON.",
+  "detection_method": "local_llm",
+  "requires_human_approval": true
+}

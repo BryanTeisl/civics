@@ -1,0 +1,10 @@
+{
+  "jurisdiction_id": "ocd-division/country:us/state:co/place:commerce_city",
+  "jurisdiction_name": "Commerce City Council",
+  "landing_url": "https://www.c3gov.com/government/city-council",
+  "proposed_adapter_type": "unknown",
+  "proposed_portal_url": "https://www.c3gov.com/Government/City-Council",
+  "evidence": "The landing page URL https://www.c3gov.com/Government/City-Council is provided with multiple language options and contains links to meetings and council voting records, suggesting it is a public meetings portal.",
+  "detection_method": "local_llm",
+  "requires_human_approval": true
+}
