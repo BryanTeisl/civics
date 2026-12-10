@@ -180,6 +180,20 @@ def _poll_intake_sources(ctrl: Dict[str, Any], state: Dict[str, Any]) -> List[Di
         except Exception as exc:
             _log_event(state, "WARN", f"GitHub issues poll error: {str(exc)[:140]}")
 
+
+    if ctrl.get("intake_url"):
+        try:
+            from civicpulse.agents.swarm_handlers import sync_intake_to_swarm
+            res = sync_intake_to_swarm(
+                DEFAULT_DB,
+                intake_url=str(ctrl["intake_url"]).strip(),
+                admin_token=str(ctrl.get("intake_token") or os.environ.get("ADMIN_API_TOKEN") or "").strip(),
+            )
+            if res.get("workflows_enqueued", 0) > 0:
+                _log_event(state, "INFO", f"Synced {res['workflows_enqueued']} new onboarding workflow(s) from /api/intake")
+        except Exception as exc:
+            _log_event(state, "WARN", f"sync_intake_to_swarm failed: {str(exc)[:140]}")
+
     return discovered
 
 
