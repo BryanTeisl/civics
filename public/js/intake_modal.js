@@ -2,6 +2,7 @@
   "use strict";
 
   var modalEl = null;
+  function escText(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   var currentPayload = {};
 
   function ensureModal() {
@@ -78,16 +79,39 @@
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
     })
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, data: j }; }); })
+      .then(function (r) {
+        return r.text().then(function (rawText) {
+          var parsed = {};
+          if (rawText) {
+            try {
+              parsed = JSON.parse(rawText);
+            } catch (_) {
+              var plain = rawText.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 120);
+              throw new Error(
+                "Intake API returned non-JSON (HTTP " + r.status + ")" + (plain ? ": " + plain : "")
+              );
+            }
+          }
+          return { ok: r.ok, status: r.status, data: parsed };
+        });
+      })
       .then(function (res) {
-        if (!res.ok) throw new Error(res.data.error || "Submission failed");
+        if (!res.ok) {
+          throw new Error((res.data && res.data.error) || ("Submission failed (HTTP " + res.status + ")"));
+        }
         statusEl.style.color = "#15803d";
-        statusEl.textContent = "✓ Logged! Your request is now in the CivicPulse queue.";
+        statusEl.textContent = "Logged! Your request is now in the CivicPulse queue.";
         setTimeout(closeModal, 1400);
       })
       .catch(function (err) {
         statusEl.style.color = "#b91c1c";
-        statusEl.textContent = err.message || "Could not submit right now.";
+        var msg = (err && err.message) || "Could not submit right now.";
+        var ghUrl =
+          "https://github.com/BryanTeisl/civics/issues/new?labels=jurisdiction-request&title=" +
+          encodeURIComponent("Request coverage: " + (currentPayload.jurisdiction_name || currentPayload.jurisdiction_id || "Jurisdiction"));
+        statusEl.innerHTML =
+          escText(msg) +
+          ' <a href="' + ghUrl + '" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;text-decoration:underline;margin-left:4px;">Submit via GitHub instead</a>';
         btn.disabled = false;
       });
   }
