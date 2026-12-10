@@ -228,13 +228,17 @@ def run_orchestrator(
             if time.perf_counter() >= deadline:
                 break
 
+            if not handlers:
+                break
+            _ph = ",".join("?" for _ in handlers)
             row = conn.execute(
-                """
+                f"""
                 SELECT * FROM agent_jobs
-                WHERE status = 'queued'
-                ORDER BY priority_score DESC, created_at ASC
+                WHERE status = 'queued' AND job_type IN ({_ph})
+                ORDER BY priority_score DESC, job_id ASC
                 LIMIT 1
-                """
+                """,
+                tuple(handlers.keys()),
             ).fetchone()
             if not row:
                 break
