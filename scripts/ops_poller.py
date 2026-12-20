@@ -22,6 +22,8 @@ from typing import Any, Dict, List, Optional
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 BUILD_DIR = REPO_ROOT / "build"
 CONTROL_PATH = BUILD_DIR / "ops_control.json"
 STATE_PATH = BUILD_DIR / "ops_poller_state.json"
