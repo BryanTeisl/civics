@@ -514,9 +514,9 @@
         "reps": 7,
         "bios": 7,
         "photos": 0,
-        "events": 94,
-        "votes": 548,
-        "pending_minutes": 26
+        "events": 142,
+        "votes": 770,
+        "pending_minutes": 16
       },
       "checks": {
         "roster": "pass",
@@ -628,7 +628,7 @@
       "actionable_gaps": []
     }
   ],
-  "dual_layer_generated_at": "2026-12-20T19:19:58Z",
+  "dual_layer_generated_at": "2026-12-20T19:44:25Z",
   "dual_layer_summary": {
     "total_active": 20,
     "internal_gate_passed": 20,
@@ -1610,7 +1610,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "94 events, 548 individual roll-call votes."
+            "detail": "142 events, 770 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "warn",

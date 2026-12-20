@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20 19:19:58 UTC",
+  "generated_at": "2026-12-20 19:44:23 UTC",
   "by_jurisdiction": {
     "ocd-division/country:us/state:co/place:westminster": [
       {
@@ -1609,10 +1609,18 @@
       {
         "chain_key": "topic:consent agenda",
         "match_basis": "Related Agenda Topic Match",
-        "first_date": "2026-10-27",
+        "first_date": "2026-05-26",
         "latest_date": "2026-12-22",
-        "stage_count": 2,
+        "stage_count": 3,
         "stages": [
+          {
+            "event_id": "ev_284dc339ec83c2",
+            "meeting_date": "2026-05-26",
+            "title": "Consent Agenda",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
           {
             "event_id": "ev_e9601a2bdae3fc",
             "meeting_date": "2026-10-27",
@@ -1773,12 +1781,45 @@
         ]
       },
       {
+        "chain_key": "topic:unscheduled public comment",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-05-26",
+        "latest_date": "2026-10-27",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_b3bb9e32893e1f",
+            "meeting_date": "2026-05-26",
+            "title": "Unscheduled Public Comment",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_e395a3ded518d5",
+            "meeting_date": "2026-10-27",
+            "title": "Unscheduled Public Comment",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-1"
+          }
+        ]
+      },
+      {
         "chain_key": "topic:consent agenda approval regular city",
         "match_basis": "Related Agenda Topic Match",
-        "first_date": "2026-06-23",
+        "first_date": "2026-05-12",
         "latest_date": "2026-10-13",
-        "stage_count": 3,
+        "stage_count": 4,
         "stages": [
+          {
+            "event_id": "ev_ec23a374339cc8",
+            "meeting_date": "2026-05-12",
+            "title": "Consent Agenda - Approval of Regular City Council Minutes",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
           {
             "event_id": "ev_a861e91f9b0be8",
             "meeting_date": "2026-06-23",
@@ -2138,6 +2179,352 @@
             "event_id": "ev_7612b522aef4f3",
             "meeting_date": "2026-07-14",
             "title": "Motion to appoint Thor Nelson, Cindy Johnson Horner, and Dennis Foxhoven to the Citizen's Advisory Board",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:ordinance_5",
+        "match_basis": "Measure ID #5",
+        "first_date": "2026-05-12",
+        "latest_date": "2026-06-23",
+        "stage_count": 6,
+        "stages": [
+          {
+            "event_id": "ev_0c9502eaa0672b",
+            "meeting_date": "2026-05-12",
+            "title": "First Reading of Ordinance No. 5, Series of 2026 - Amending the Sterling City Code, Chapter 2, Article VI, Sec. 2-271",
+            "stage_label": "",
+            "outcome": "Tabled",
+            "tally": "0-0"
+          },
+          {
+            "event_id": "ev_e6874f84c5a48e",
+            "meeting_date": "2026-05-12",
+            "title": "Ordinance No. 5, Series of 2026, amending the Sterling City Code, Chapter 2, Article VI, Sec. 2-271, Custodian of city records and documents",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_aa6a5fd3924ad3",
+            "meeting_date": "2026-05-26",
+            "title": "First Reading of Ordinance No. 5, Series of 2026",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_304220113eb322",
+            "meeting_date": "2026-06-09",
+            "title": "Ordinance No. 5, Series of 2026, 2nd Reading",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_bc8795a9b770f9",
+            "meeting_date": "2026-06-09",
+            "title": "Ordinance No. 5, amending Code to reflect correct Custodian of Records",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_92fca606b6fb3c",
+            "meeting_date": "2026-06-23",
+            "title": "Ordinance No. 5, Series of 2026 - Custodian of City Records and Documents",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:ordinance_6",
+        "match_basis": "Measure ID #6",
+        "first_date": "2026-05-12",
+        "latest_date": "2026-06-23",
+        "stage_count": 6,
+        "stages": [
+          {
+            "event_id": "ev_5554194b2c27c0",
+            "meeting_date": "2026-05-12",
+            "title": "First Reading of Ordinance No. 6, Series of 2026 - Amending the Sterling City Code, Chapter 14, Article III, Division 2, Sec. 14-95",
+            "stage_label": "",
+            "outcome": "Tabled",
+            "tally": "0-0"
+          },
+          {
+            "event_id": "ev_d689b451d73623",
+            "meeting_date": "2026-05-12",
+            "title": "Ordinance No. 6, Series of 2026, amending the Sterling City Code, Chapter 14, Article III, Division 2, Sec. 14-95, Oath of police officers and firefighters",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_815e1423fdbdb2",
+            "meeting_date": "2026-05-26",
+            "title": "First Reading of Ordinance No. 6, Series of 2026",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_6d460f7f3ebed2",
+            "meeting_date": "2026-06-09",
+            "title": "Ordinance No. 6, Series of 2026, 2nd Reading",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_ac12072c4fea9a",
+            "meeting_date": "2026-06-09",
+            "title": "Ordinance No. 6, amending Code to reflect correct employee in administration of oaths",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_6aabbb43320211",
+            "meeting_date": "2026-06-23",
+            "title": "Ordinance No. 6, Series of 2026 - Oath of Police Officers and Firefighters",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "topic:consent agenda regular city council",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-05-26",
+        "latest_date": "2026-06-23",
+        "stage_count": 3,
+        "stages": [
+          {
+            "event_id": "ev_31f815fe7bd9b8",
+            "meeting_date": "2026-05-26",
+            "title": "Consent Agenda - Consideration of Regular City Council Minutes",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_9cf02a0844e2d7",
+            "meeting_date": "2026-06-09",
+            "title": "Consent Agenda - Consideration of Regular City Council Minutes",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_215161e09f2bb7",
+            "meeting_date": "2026-06-23",
+            "title": "Consent Agenda - Consideration of Regular City Council Minutes",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:resolution_6-2",
+        "match_basis": "Measure ID #6-2",
+        "first_date": "2026-06-09",
+        "latest_date": "2026-06-23",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_a8d669d690cbfb",
+            "meeting_date": "2026-06-09",
+            "title": "Resolution No. 6-2-26 - Designation of New Authorized Signatore for DOLA REDI Grant",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_c69b01cee0e803",
+            "meeting_date": "2026-06-23",
+            "title": "Resolution No. 6-2-26, Series of 2026 - Amendment to Authorized Signatore for REDI Grant",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:resolution_6-1",
+        "match_basis": "Measure ID #6-1",
+        "first_date": "2026-06-09",
+        "latest_date": "2026-06-23",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_b14b0c6bc26172",
+            "meeting_date": "2026-06-09",
+            "title": "Resolution No. 6-1-26 - Approval of Agreement for Transfer of Entitlements",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_28bee2ba52b557",
+            "meeting_date": "2026-06-23",
+            "title": "Resolution No. 6-1-26, Series of 2026 - Approval of Agreement for Transfer of Entitlements",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:ordinance_4",
+        "match_basis": "Measure ID #4",
+        "first_date": "2026-05-26",
+        "latest_date": "2026-06-09",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_bfbe3099127ac1",
+            "meeting_date": "2026-05-26",
+            "title": "Ordinance No. 4, Series of 2026, An Ordinance amending the Sterling City Code, Chapter 3.5, Marijuana, Section 3.5-14, License and application fees to align with the State of Colorado Fee Schedule",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_f348b79f20f72a",
+            "meeting_date": "2026-06-09",
+            "title": "Ordinance No. 4, Series of 2026 - Amendment to Sterling City Code, Chapter 3.5, Marijuana, Section 3.5-14, License and application fees",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:resolution_5-6",
+        "match_basis": "Measure ID #5-6",
+        "first_date": "2026-05-26",
+        "latest_date": "2026-06-09",
+        "stage_count": 3,
+        "stages": [
+          {
+            "event_id": "ev_cf17a59aa6c3fb",
+            "meeting_date": "2026-05-26",
+            "title": "Resolution No. 5-6-26, Series of 2026, a Resolution before the City of Sterling, Logan County, Colorado, accepting a bid from Concrete Specialties and Utilities Construction, Inc., for the City of Sterling 2026 Sanitary Sewer Project #26-002",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_06bbb640b577ab",
+            "meeting_date": "2026-06-09",
+            "title": "Resolution No. 5-6-26, Series of 2026",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_3115b4cf4f0a00",
+            "meeting_date": "2026-06-09",
+            "title": "Resolution No. 5-6-26, Series of 2026 - Acceptance of bid from Concrete Specialties and Utilities Construction Inc. for the City of Sterling 2026 Sanitary Sewer Project #26-002",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:resolution_5-2",
+        "match_basis": "Measure ID #5-2",
+        "first_date": "2026-05-12",
+        "latest_date": "2026-05-26",
+        "stage_count": 3,
+        "stages": [
+          {
+            "event_id": "ev_17fddfcf9a8992",
+            "meeting_date": "2026-05-12",
+            "title": "Resolution No 5-2-26, approving the proposal from ERO Resources Corporation to conduct mitigation monitoring for the City of Sterling Wastewater Treatment System Improvement Project",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_ea29e227731cfb",
+            "meeting_date": "2026-05-12",
+            "title": "Public Hearing - Discussion and Possible Action on Resolution No 5-2-26",
+            "stage_label": "",
+            "outcome": "Tabled",
+            "tally": "0-0"
+          },
+          {
+            "event_id": "ev_23753b9befacd2",
+            "meeting_date": "2026-05-26",
+            "title": "Resolution No. 5-2-26, a Resolution approving the proposal from ERO Resources Corporation",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:resolution_5-1",
+        "match_basis": "Measure ID #5-1",
+        "first_date": "2026-05-12",
+        "latest_date": "2026-05-26",
+        "stage_count": 3,
+        "stages": [
+          {
+            "event_id": "ev_51b9ed0d5203b1",
+            "meeting_date": "2026-05-12",
+            "title": "Resolution No 5-1-26, extending a temporary moratorium on the use of shipping containers in residential and commercial areas",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_7a11ef5abcb068",
+            "meeting_date": "2026-05-12",
+            "title": "Public Hearing - Discussion and Possible Action on Resolution No 5-1-26",
+            "stage_label": "",
+            "outcome": "Tabled",
+            "tally": "0-0"
+          },
+          {
+            "event_id": "ev_31e49ea5565110",
+            "meeting_date": "2026-05-26",
+            "title": "Resolution No. 5-1-26, a Resolution extending a temporary moratorium on the use of shipping containers",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "topic:consent agenda application renewal fermented",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-05-26",
+        "latest_date": "2026-05-26",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_0ee64166be173c",
+            "meeting_date": "2026-05-26",
+            "title": "Consent Agenda - Application for the Renewal of a Fermented Malt Beverage and Wine Liquor License - Eagle Travel Stops & Convenience Stores",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_8128c6bccee01a",
+            "meeting_date": "2026-05-26",
+            "title": "Consent Agenda - Application for the Renewal of a Fermented Malt Beverage and Wine Liquor License - Family Food Market",
             "stage_label": "",
             "outcome": "Passed",
             "tally": "6-0"
