@@ -59,6 +59,87 @@ def _existing_targets(conn: sqlite3.Connection) -> Set[Tuple[str, str, str]]:
     return {(str(r[0]), str(r[1]), str(r[2])) for r in rows}
 
 
+def resolve_healed_triage_jobs(
+    conn: sqlite3.Connection,
+    *,
+    parity_path: Optional[Path | str] = None,
+    dry_run: bool = False,
+) -> List[Dict[str, Any]]:
+    """
+    Closed-loop self-healing verification: automatically marks open `triage:*` jobs
+    as `approved` once their underlying condition has been resolved.
+    """
+    if not _table_exists(conn, "agent_jobs"):
+        return []
+
+    open_jobs = conn.execute(
+        """
+        SELECT job_id, job_type, jurisdiction_id, target_ref, status
+        FROM agent_jobs
+        WHERE target_ref LIKE 'triage:%'
+          AND status IN ('queued', 'dead_letter', 'failed', 'quarantined', 'needs_review')
+        """
+    ).fetchall()
+    if not open_jobs:
+        return []
+
+    parity_dual: Dict[str, Any] = {}
+    if parity_path and Path(parity_path).exists():
+        try:
+            parity_dual = (json.loads(Path(parity_path).read_text(encoding="utf-8")) or {}).get("dual_layer") or {}
+        except Exception:
+            parity_dual = {}
+
+    jcols = _table_cols(conn, "jurisdictions")
+    healed: List[Dict[str, Any]] = []
+    now = _utc_now()
+
+    for job in open_jobs:
+        jid = str(job["jurisdiction_id"] or "")
+        tref = str(job["target_ref"] or "")
+        reason = ""
+
+        if tref.startswith("triage:zero_events:") and _table_exists(conn, "events"):
+            ev_cnt = int(conn.execute("SELECT COUNT(*) FROM events WHERE jurisdiction_id = ?", (jid,)).fetchone()[0])
+            if ev_cnt > 0:
+                reason = f"Jurisdiction now has {ev_cnt} event(s)"
+
+        elif tref.startswith("triage:adapter:") and _table_exists(conn, "jurisdictions") and "consecutive_failures" in jcols:
+            row = conn.execute(
+                "SELECT consecutive_failures, COALESCE(health_status,'') FROM jurisdictions WHERE ocd_division_id = ?",
+                (jid,),
+            ).fetchone()
+            if row and int(row[0] or 0) == 0 and str(row[1]).lower() not in ("error", "failing", "broken"):
+                reason = "Portal health recovered (consecutive_failures=0)"
+
+        elif tref.startswith("triage:votes:doc:") and _table_exists(conn, "documents"):
+            try:
+                doc_id = int(tref.split(":")[-1])
+                row = conn.execute("SELECT status FROM documents WHERE doc_id = ?", (doc_id,)).fetchone()
+                if row and str(row[0]).lower() == "processed":
+                    reason = f"Document {doc_id} is now processed"
+            except Exception:
+                pass
+
+        elif tref.startswith("triage:parity:"):
+            parts = tref.split(":")
+            if len(parts) >= 4:
+                comp = parts[3]
+                cval = ((parity_dual.get(jid) or {}).get("internal_gate") or {}).get("components", {}).get(comp)
+                if isinstance(cval, dict) and str(cval.get("status") or "").lower() in ("pass", "exempt"):
+                    reason = f"Parity component '{comp}' now passes"
+
+        if reason:
+            if not dry_run:
+                conn.execute(
+                    "UPDATE agent_jobs SET status = 'approved', error_log = ?, updated_at = ? WHERE job_id = ?",
+                    (f"[AUTO-HEALED] {reason}", now, job["job_id"]),
+                )
+            healed.append({"job_id": job["job_id"], "target_ref": tref, "reason": reason})
+
+    return healed
+
+
 def _classify_doc_error(err: str) -> str:
     low = (err or "").lower()
     if "403" in low or "forbidden" in low:
@@ -89,7 +170,9 @@ def triage_failures(
 
     conn = connect_swarm_db(db_p)
     candidates: List[Dict[str, Any]] = []
+    auto_healed: List[Dict[str, Any]] = []
     try:
+        auto_healed = resolve_healed_triage_jobs(conn, parity_path=parity_path, dry_run=dry_run)
         active_targets = _existing_targets(conn)
         jcols = _table_cols(conn, "jurisdictions")
 
@@ -282,6 +365,8 @@ def triage_failures(
     report: Dict[str, Any] = {
         "generated_at": _utc_now(),
         "dry_run": bool(dry_run),
+        "auto_healed_count": len(auto_healed),
+        "auto_healed": auto_healed,
         "candidates_found": len(seen_in_batch),
         "enqueued_count": len(enqueued),
         "skipped_existing_count": len(skipped_existing),
@@ -316,7 +401,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     )
     mode = "DRY-RUN" if rep["dry_run"] else "ENQUEUED"
     print(
-        f"[TRIAGE:{mode}] candidates={rep['candidates_found']} | "
+        f"[TRIAGE:{mode}] auto_healed={rep['auto_healed_count']} | candidates={rep['candidates_found']} | "
         f"enqueued={rep['enqueued_count']} | already_active={rep['skipped_existing_count']} | "
         f"categories={json.dumps(rep['by_category'])}"
     )

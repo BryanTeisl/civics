@@ -1573,6 +1573,7 @@ function ensureAdminShell() {
               <label class="check-row"><input type="checkbox" id="adm-daily-skipwatch" /> SkipWatch</label>
               <label class="check-row"><input type="checkbox" id="adm-daily-skipwork" /> SkipWork</label>
               <label class="check-row"><input type="checkbox" id="adm-daily-push" /> Git Push</label>
+              <label class="check-row"><input type="checkbox" id="adm-daily-direct" /> Deploy Direct (Wrangler)</label>
             </div>
           </div>
           <button class="btn-primary" id="btn-adm-daily">Run Daily Pipeline</button>
@@ -1629,6 +1630,8 @@ function ensureAdminShell() {
             <button class="btn-sm btn-primary" onclick="launchTask('agenda_briefings', {fetch_missing:true, use_ollama:true})">Agenda Briefings</button>
             <button class="btn-sm btn-good" onclick="launchTask('validate_exports', {})">Validate Exports</button>
             <button class="btn-sm" onclick="launchTask('verify_ui', {})">Verify UI</button>
+            <button class="btn-sm btn-good" onclick="launchTask('health_check', {notify:true})">Health &amp; Heartbeat</button>
+            <button class="btn-sm" onclick="launchTask('build_css', {swap:true})">Build Static CSS</button>
             <button class="btn-sm" onclick="launchTask('init', {})">DB Migrate</button>
             <button class="btn-sm" onclick="launchTask('backup', {})">Backup DB</button>
             <button class="btn-sm btn-warn" onclick="launchTask('pytest', {})">Run pytest</button>
@@ -1679,6 +1682,7 @@ function ensureAdminShell() {
       skip_watch: document.getElementById("adm-daily-skipwatch").checked,
       skip_work: document.getElementById("adm-daily-skipwork").checked,
       push: document.getElementById("adm-daily-push").checked,
+      deploy_direct: document.getElementById("adm-daily-direct").checked,
     });
   });
   document.getElementById("btn-adm-watch").addEventListener("click", () => {

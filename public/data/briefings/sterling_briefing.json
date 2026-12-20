@@ -1,0 +1,114 @@
+{
+  "jurisdiction_id": "ocd-division/country:us/state:co/place:sterling",
+  "jurisdiction_name": "Sterling City Council",
+  "previews": [],
+  "lifecycles": [
+    {
+      "lifecycle_key": "code:15",
+      "title": "Public Hearing \u2013 Ordinance No. 15, Series of 2026, 2nd Reading",
+      "stage_count": 3,
+      "stages": [
+        {
+          "event_id": "ev_fba9b5183ec02b",
+          "meeting_date": "2026-11-24",
+          "title": "First Reading of Ordinance No. 15, Series of 2026",
+          "outcome": "Passed"
+        },
+        {
+          "event_id": "ev_283e1566b76845",
+          "meeting_date": "2026-12-08",
+          "title": "First Reading of Ordinance No. 15, Series of 2026",
+          "outcome": "Passed"
+        },
+        {
+          "event_id": "ev_c7e7c24c52585f",
+          "meeting_date": "2026-12-22",
+          "title": "Public Hearing \u2013 Ordinance No. 15, Series of 2026, 2nd Reading",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "lifecycle_key": "code:16",
+      "title": "Public Hearing \u2013 Ordinance No. 16, Series of 2026, 2nd Reading",
+      "stage_count": 3,
+      "stages": [
+        {
+          "event_id": "ev_814a50a8674b8f",
+          "meeting_date": "2026-11-24",
+          "title": "First Reading of Ordinance No. 16, Series of 2026",
+          "outcome": "Passed"
+        },
+        {
+          "event_id": "ev_e907b3f2bdcb71",
+          "meeting_date": "2026-12-08",
+          "title": "First Reading of Ordinance No. 16, Series of 2026",
+          "outcome": "Passed"
+        },
+        {
+          "event_id": "ev_6d37d0dcccc41d",
+          "meeting_date": "2026-12-22",
+          "title": "Public Hearing \u2013 Ordinance No. 16, Series of 2026, 2nd Reading",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "lifecycle_key": "title:consent agenda",
+      "title": "Consent Agenda",
+      "stage_count": 2,
+      "stages": [
+        {
+          "event_id": "ev_e9601a2bdae3fc",
+          "meeting_date": "2026-10-27",
+          "title": "Consent Agenda",
+          "outcome": "Passed"
+        },
+        {
+          "event_id": "ev_926dbc1dcee880",
+          "meeting_date": "2026-12-22",
+          "title": "Consent Agenda",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "lifecycle_key": "code:13",
+      "title": "Public Hearing - Ordinance No. 13, Series of 2026, 2nd Reading \u2013 An Ordinance repealing Chapter 2, Article III, Division 3 of the City Code of the City of Sterling, Colorado, and Reenacting Division 3 regarding the Sterling Planning Commission",
+      "stage_count": 2,
+      "stages": [
+        {
+          "event_id": "ev_914cdd36f7274f",
+          "meeting_date": "2026-12-08",
+          "title": "Ordinance No. 13, Series of 2026 - Repealing Chapter 2, Article III, Division 3 and Reenacting Division 3 Regarding the Sterling Planning Commission",
+          "outcome": "Passed"
+        },
+        {
+          "event_id": "ev_1a593c05a41695",
+          "meeting_date": "2026-12-22",
+          "title": "Public Hearing - Ordinance No. 13, Series of 2026, 2nd Reading \u2013 An Ordinance repealing Chapter 2, Article III, Division 3 of the City Code of the City of Sterling, Colorado, and Reenacting Division 3 regarding the Sterling Planning Commission",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "lifecycle_key": "code:14",
+      "title": "Public Hearing - Ordinance No. 14, Series of 2026, 2nd Reading \u2013 An Ordinance repealing Chapter 2, Article III, Division 4 of the City Code of the City of Sterling, Colorado, and Reenacting Division 4 regarding the Citizen\u2019s Advisory Board",
+      "stage_count": 2,
+      "stages": [
+        {
+          "event_id": "ev_059b637351a209",
+          "meeting_date": "2026-12-08",
+          "title": "Ordinance No. 14, Series of 2026 - Repealing Chapter 2, Article III, Division 4 and Reenacting Division 4 Regarding the Citizen\u2019s Advisory Board",
+          "outcome": "Passed"
+        },
+        {
+          "event_id": "ev_ce31bb384c2766",
+          "meeting_date": "2026-12-22",
+          "title": "Public Hearing - Ordinance No. 14, Series of 2026, 2nd Reading \u2013 An Ordinance repealing Chapter 2, Article III, Division 4 of the City Code of the City of Sterling, Colorado, and Reenacting Division 4 regarding the Citizen\u2019s Advisory Board",
+          "outcome": "Passed"
+        }
+      ]
+    }
+  ]
+}

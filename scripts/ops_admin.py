@@ -656,14 +656,18 @@ def build_task_command(
             cmd.append("-SkipWatch")
         if p.get("skip_work"):
             cmd.append("-SkipWork")
-        if p.get("push"):
+        if p.get("deploy_direct"):
+            cmd.append("-DeployDirect")
+        elif p.get("push"):
             cmd.append("-Push")
         flags = []
         if p.get("skip_watch"):
             flags.append("SkipWatch")
         if p.get("skip_work"):
             flags.append("SkipWork")
-        if p.get("push"):
+        if p.get("deploy_direct"):
+            flags.append("DeployDirect")
+        elif p.get("push"):
             flags.append("Push")
         suffix = f" ({', '.join(flags)})" if flags else ""
         return cmd, f"Daily Pipeline run_daily.ps1{suffix}"
@@ -783,7 +787,25 @@ def build_task_command(
     if task_id == "eval_sample_golden":
         return [
             py, str(repo_root / "evals" / "sample_golden.py"),
-        ], "Sample Golden Eval Candidates"
+            "--all-jurisdictions", "--limit", "20",
+        ], "Sample Multi-City Golden Eval Candidates"
+
+    if task_id == "health_check":
+        cmd = [
+            py, "-m", "civicpulse.pipeline.health_monitor",
+            "--db", db,
+            "--data-dir", str(repo_root / "public" / "data"),
+            "--out", str(repo_root / "public" / "data" / "health_status.json"),
+        ]
+        if p.get("notify"):
+            cmd.append("--notify")
+        return cmd, "Run Health Check & Heartbeat"
+
+    if task_id == "build_css":
+        cmd = [py, str(repo_root / "scripts" / "build_frontend_css.py"), "--build"]
+        if p.get("swap"):
+            cmd.append("--swap")
+        return cmd, "Compile Static Tailwind CSS (No Node)"
 
     if task_id == "run_agent":
         comp = str(p.get("component") or "all").strip().lower()

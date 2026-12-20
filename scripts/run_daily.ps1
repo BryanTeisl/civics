@@ -2,6 +2,7 @@
     [switch]$SkipWatch,
     [switch]$SkipWork,
     [switch]$Push,
+    [switch]$DeployDirect,
     [int]$WorkLimit = 10
 )
 
@@ -123,8 +124,26 @@ try {
         Invoke-Py -m civicpulse.pipeline.failure_triage --db core_civic.db --parity public\data\parity_report.json --out build\last_triage_report.json
     }
 
-    $PushStatus = "skipped (-Push not set)"
-    if ($Push) {
+    if (Test-Path "civicpulse\pipeline\health_monitor.py") {
+        Write-Step "[Health] Writing public/data/health_status.json & pinging heartbeat..."
+        $prevEap = $ErrorActionPreference
+        $ErrorActionPreference = "Continue"
+        & $PythonExe -m civicpulse.pipeline.health_monitor --db core_civic.db --data-dir public\data --out public\data\health_status.json --notify 2>&1 | Tee-Object -FilePath $LogFile -Append
+        $ErrorActionPreference = $prevEap
+    }
+
+    $PushStatus = "skipped (neither -Push nor -DeployDirect set)"
+    if ($DeployDirect) {
+        $WranglerCmd = Get-Command wrangler -ErrorAction SilentlyContinue
+        if (-not $WranglerCmd) {
+            throw "wrangler CLI not found. Install with 'npm install -g wrangler' and run 'wrangler login' to use -DeployDirect."
+        }
+        Write-Step "[Deploy] Deploying public/ directly to Cloudflare Pages via wrangler (no Git bloat)..."
+        & wrangler pages deploy public --project-name=civics 2>&1 | Tee-Object -FilePath $LogFile -Append
+        if ($LASTEXITCODE -ne 0) { throw "wrangler pages deploy failed (exit=$LASTEXITCODE)" }
+        $PushStatus = "deployed directly via wrangler"
+    }
+    elseif ($Push) {
         $Branch = (git rev-parse --abbrev-ref HEAD).Trim()
         if ($LASTEXITCODE -ne 0) {
             throw "Failed to determine current git branch."
@@ -159,5 +178,8 @@ try {
 catch {
     Write-Error "Daily pipeline failed: $_"
     Add-Content -Path $LogFile -Value "ERROR: $_"
+    if ($env:CIVICPULSE_HEARTBEAT_URL) {
+        try { Invoke-WebRequest -UseBasicParsing -Method Post -Uri ($env:CIVICPULSE_HEARTBEAT_URL.TrimEnd("/") + "/fail") -Body ("Daily pipeline failed: " + $_) -TimeoutSec 5 | Out-Null } catch {}
+    }
     exit 1
 }

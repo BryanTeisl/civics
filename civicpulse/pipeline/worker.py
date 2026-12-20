@@ -497,6 +497,76 @@ def _call_ollama_extract(
 
 
 
+def prioritize_pending_documents(
+    docs: List[Any],
+    *,
+    limit: int,
+    recent_days: int = 30,
+    max_backfill_per_jur: Optional[int] = 2,
+    today_iso: Optional[str] = None,
+) -> List[Any]:
+    """
+    Orders pending documents so fresh meetings (last `recent_days`) always run first,
+    while older historical backfill is interleaved fairly across jurisdictions with a
+    per-jurisdiction cap (`max_backfill_per_jur`) so one town's backfill never starves others.
+    """
+    if not docs or limit <= 0:
+        return []
+    if max_backfill_per_jur is None or max_backfill_per_jur <= 0:
+        return list(docs[:limit])
+
+    from datetime import date, timedelta
+
+    ref_date = date.fromisoformat(today_iso) if today_iso else datetime.now(timezone.utc).date()
+    cutoff_iso = (ref_date - timedelta(days=recent_days)).isoformat()
+
+    recent: List[Any] = []
+    backfill_by_jur: Dict[str, List[Any]] = {}
+    jur_order: List[str] = []
+
+    for d in docs:
+        mdate = str(d["meeting_date"] or "")[:10]
+        if mdate and mdate >= cutoff_iso:
+            recent.append(d)
+        else:
+            jid = str(d["jurisdiction_id"] or "")
+            if jid not in backfill_by_jur:
+                backfill_by_jur[jid] = []
+                jur_order.append(jid)
+            backfill_by_jur[jid].append(d)
+
+    selected: List[Any] = list(recent[:limit])
+    if len(selected) >= limit:
+        return selected
+
+    # Round-robin across jurisdictions up to max_backfill_per_jur each
+    picked_per_jur: Dict[str, int] = {j: 0 for j in jur_order}
+    overflow: List[Any] = []
+    while len(selected) < limit:
+        progressed = False
+        for jid in jur_order:
+            if len(selected) >= limit:
+                break
+            queue = backfill_by_jur[jid]
+            if not queue:
+                continue
+            if picked_per_jur[jid] >= max_backfill_per_jur:
+                continue
+            selected.append(queue.pop(0))
+            picked_per_jur[jid] += 1
+            progressed = True
+        if not progressed:
+            break
+
+    # If capacity remains (e.g. only 1 city has backfill), fill from overflow so GPU stays utilized
+    if len(selected) < limit:
+        for jid in jur_order:
+            overflow.extend(backfill_by_jur[jid])
+        selected.extend(overflow[: limit - len(selected)])
+
+    return selected
+
+
 def run_worker(
     db_path: Optional[str] = None,
     limit: int = 10,
@@ -505,6 +575,7 @@ def run_worker(
     doc_type: Optional[str] = None,
     fetch_only: bool = False,
     requeue_skipped: bool = False,
+    max_backfill_per_jur: Optional[int] = None,
 ) -> Dict[str, Any]:
     """Fetches missing document text (PDF/HTML/CivicClerk) and extracts structured votes via local Ollama."""
     init_db(db_path)
@@ -535,7 +606,9 @@ def run_worker(
         if doc_type:
             where_clauses.append("LOWER(doc_type) = ?")
             params.append(doc_type.lower())
-        params.append(limit)
+
+        pool_limit = limit if jurisdiction_id else max(limit * 8, 120)
+        params.append(pool_limit)
 
         # Prioritize minutes over agendas since minutes contain final roll-call tallies
         query = f"""
@@ -546,7 +619,13 @@ def run_worker(
                      doc_id ASC
             LIMIT ?
         """
-        docs = conn.execute(query, params).fetchall()
+        raw_docs = conn.execute(query, params).fetchall()
+        bf_cap = (
+            max_backfill_per_jur
+            if max_backfill_per_jur is not None
+            else (None if jurisdiction_id else int(os.getenv("CIVICPULSE_MAX_BACKFILL_PER_JUR", "2")))
+        )
+        docs = prioritize_pending_documents(raw_docs, limit=limit, max_backfill_per_jur=bf_cap)
         total_docs = len(docs)
         if total_docs == 0:
             print("[WORK] No pending documents matched.", flush=True)
