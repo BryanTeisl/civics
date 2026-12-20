@@ -50,13 +50,13 @@ def _table_cols(conn: sqlite3.Connection, name: str) -> Set[str]:
     return {r[1] for r in conn.execute(f"PRAGMA table_info({name})").fetchall()}
 
 
-def _existing_active_targets(conn: sqlite3.Connection) -> Set[Tuple[str, str]]:
+def _existing_targets(conn: sqlite3.Connection) -> Set[Tuple[str, str, str]]:
     if not _table_exists(conn, "agent_jobs"):
         return set()
     rows = conn.execute(
-        "SELECT job_type, target_ref FROM agent_jobs WHERE status IN ('queued', 'running')"
+        "SELECT job_type, COALESCE(jurisdiction_id, ''), target_ref FROM agent_jobs"
     ).fetchall()
-    return {(str(r[0]), str(r[1])) for r in rows}
+    return {(str(r[0]), str(r[1]), str(r[2])) for r in rows}
 
 
 def _classify_doc_error(err: str) -> str:
@@ -90,7 +90,7 @@ def triage_failures(
     conn = connect_swarm_db(db_p)
     candidates: List[Dict[str, Any]] = []
     try:
-        active_targets = _existing_active_targets(conn)
+        active_targets = _existing_targets(conn)
         jcols = _table_cols(conn, "jurisdictions")
 
         # 1. Failing / unhealthy active portals -> agent_adapter
@@ -234,11 +234,11 @@ def triage_failures(
 
     enqueued: List[Dict[str, Any]] = []
     skipped_existing: List[Dict[str, Any]] = []
-    seen_in_batch: Set[Tuple[str, str]] = set()
+    seen_in_batch: Set[Tuple[str, str, str]] = set()
     by_category: Dict[str, int] = {}
 
     for cand in candidates:
-        key = (cand["job_type"], cand["target_ref"])
+        key = (cand["job_type"], str(cand["jurisdiction_id"] or ""), cand["target_ref"])
         if key in seen_in_batch:
             continue
         seen_in_batch.add(key)
@@ -254,14 +254,22 @@ def triage_failures(
 
         job_id: Optional[int] = None
         if not dry_run:
-            job_id = enqueue_swarm_job(
-                db_p,
-                job_type=cand["job_type"],
-                jurisdiction_id=cand["jurisdiction_id"],
-                target_ref=cand["target_ref"],
-                priority_score=cand["priority_score"],
-                payload=cand["payload"],
-            )
+            try:
+                job_id = enqueue_swarm_job(
+                    db_p,
+                    job_type=cand["job_type"],
+                    jurisdiction_id=cand["jurisdiction_id"],
+                    target_ref=cand["target_ref"],
+                    priority_score=cand["priority_score"],
+                    payload=cand["payload"],
+                )
+            except sqlite3.IntegrityError:
+                skipped_existing.append({
+                    "job_type": cand["job_type"],
+                    "target_ref": cand["target_ref"],
+                    "category": cand["category"],
+                })
+                continue
         enqueued.append({
             "job_id": job_id,
             "job_type": cand["job_type"],

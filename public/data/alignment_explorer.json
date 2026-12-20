@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0",
-  "generated_at": "2026-12-20 18:37:50 UTC",
+  "generated_at": "2026-12-20 19:20:04 UTC",
   "jurisdiction_count": 15,
   "by_jurisdiction": {
     "ocd-division/country:us/state:co/county:boulder": {
@@ -625,10 +625,10 @@
     "ocd-division/country:us/state:co/place:sterling": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:sterling",
       "jurisdiction_name": "Sterling City Council",
-      "total_events": 53,
-      "unanimous_events": 43,
-      "split_events": 10,
-      "split_rate_pct": 18.9,
+      "total_events": 94,
+      "unanimous_events": 82,
+      "split_events": 12,
+      "split_rate_pct": 12.8,
       "dissent_leaderboard": [],
       "most_aligned_pairs": [],
       "most_divergent_pairs": [],

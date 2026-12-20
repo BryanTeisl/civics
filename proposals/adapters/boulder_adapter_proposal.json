@@ -1,0 +1,10 @@
+{
+  "jurisdiction_id": "ocd-division/country:us/state:co/place:boulder",
+  "jurisdiction_name": "Boulder City Council",
+  "landing_url": "https://bouldercolorado.primegov.com/",
+  "proposed_adapter_type": "primegov",
+  "proposed_portal_url": "https://bouldercolorado.primegov.com/login",
+  "evidence": "Sign In",
+  "detection_method": "deterministic",
+  "requires_human_approval": true
+}

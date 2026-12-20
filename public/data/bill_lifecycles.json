@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20 18:37:45 UTC",
+  "generated_at": "2026-12-20 19:19:58 UTC",
   "by_jurisdiction": {
     "ocd-division/country:us/state:co/place:westminster": [
       {
@@ -1605,133 +1605,6 @@
         ]
       }
     ],
-    "ocd-division/country:us/state:co/place:pueblo": [
-      {
-        "chain_key": "topic:approval agenda",
-        "match_basis": "Related Agenda Topic Match",
-        "first_date": "2026-08-24",
-        "latest_date": "2026-11-23",
-        "stage_count": 2,
-        "stages": [
-          {
-            "event_id": "ev_998f56fa219eee",
-            "meeting_date": "2026-08-24",
-            "title": "Approval of Agenda",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "6-1"
-          },
-          {
-            "event_id": "ev_b4585323f99401",
-            "meeting_date": "2026-11-23",
-            "title": "Approval of Agenda",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "5-2"
-          }
-        ]
-      },
-      {
-        "chain_key": "topic:amendment agenda",
-        "match_basis": "Related Agenda Topic Match",
-        "first_date": "2026-09-14",
-        "latest_date": "2026-11-09",
-        "stage_count": 2,
-        "stages": [
-          {
-            "event_id": "ev_a678bbb8c3a15d",
-            "meeting_date": "2026-09-14",
-            "title": "Amendment of the Agenda",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "7-0"
-          },
-          {
-            "event_id": "ev_bfa8246b0de713",
-            "meeting_date": "2026-11-09",
-            "title": "Amendment of Agenda",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "5-2"
-          }
-        ]
-      },
-      {
-        "chain_key": "topic:resolution ratifying emergency construction contract",
-        "match_basis": "Related Agenda Topic Match",
-        "first_date": "2026-10-13",
-        "latest_date": "2026-11-09",
-        "stage_count": 2,
-        "stages": [
-          {
-            "event_id": "ev_f5ff6a1ef17cf6",
-            "meeting_date": "2026-10-13",
-            "title": "Resolution ratifying an emergency construction contract for sanitary sewer point repairs",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "6-0"
-          },
-          {
-            "event_id": "ev_c64eb6265fddd2",
-            "meeting_date": "2026-11-09",
-            "title": "Resolution Ratifying Emergency Construction Contract",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "6-0"
-          }
-        ]
-      },
-      {
-        "chain_key": "topic:ordinance levying certifying special improvement",
-        "match_basis": "Related Agenda Topic Match",
-        "first_date": "2026-11-09",
-        "latest_date": "2026-11-09",
-        "stage_count": 2,
-        "stages": [
-          {
-            "event_id": "ev_05688144c18e0a",
-            "meeting_date": "2026-11-09",
-            "title": "Ordinance Levying and Certifying Special Improvement District Property Tax Mill Levy",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "6-0"
-          },
-          {
-            "event_id": "ev_32f833c471d49f",
-            "meeting_date": "2026-11-09",
-            "title": "Ordinance Levying and Certifying Special Improvement District Property Tax Mill Levy",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "6-0"
-          }
-        ]
-      },
-      {
-        "chain_key": "topic:resolution authorizing permit issuance",
-        "match_basis": "Related Agenda Topic Match",
-        "first_date": "2026-09-14",
-        "latest_date": "2026-09-14",
-        "stage_count": 2,
-        "stages": [
-          {
-            "event_id": "ev_48bb4265a30494",
-            "meeting_date": "2026-09-14",
-            "title": "Resolution Authorizing Permit Issuance",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "7-0"
-          },
-          {
-            "event_id": "ev_eb6bd0338629bc",
-            "meeting_date": "2026-09-14",
-            "title": "Resolution Authorizing Permit Issuance",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "7-0"
-          }
-        ]
-      }
-    ],
     "ocd-division/country:us/state:co/place:sterling": [
       {
         "chain_key": "topic:consent agenda",
@@ -1902,10 +1775,18 @@
       {
         "chain_key": "topic:consent agenda approval regular city",
         "match_basis": "Related Agenda Topic Match",
-        "first_date": "2026-09-22",
+        "first_date": "2026-06-23",
         "latest_date": "2026-10-13",
-        "stage_count": 2,
+        "stage_count": 3,
         "stages": [
+          {
+            "event_id": "ev_a861e91f9b0be8",
+            "meeting_date": "2026-06-23",
+            "title": "Consent Agenda - Approval of Regular City Council Minutes",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
           {
             "event_id": "ev_75952125d9f89e",
             "meeting_date": "2026-09-22",
@@ -1977,10 +1858,26 @@
       {
         "chain_key": "id:ordinance_9",
         "match_basis": "Measure ID #9",
-        "first_date": "2026-08-25",
+        "first_date": "2026-08-11",
         "latest_date": "2026-09-22",
-        "stage_count": 3,
+        "stage_count": 5,
         "stages": [
+          {
+            "event_id": "ev_2bc7e08f416f62",
+            "meeting_date": "2026-08-11",
+            "title": "First Reading of Ordinance No. 9, Series of 2026, an Ordinance amending the Sterling City Code, Chapter 3, Article I, Section 3-15, School distance restriction exemption",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_ce43f7db54e98c",
+            "meeting_date": "2026-08-11",
+            "title": "Ordinance No. 9",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
           {
             "event_id": "ev_8f4a01ed51c286",
             "meeting_date": "2026-08-25",
@@ -2010,10 +1907,26 @@
       {
         "chain_key": "id:ordinance_8",
         "match_basis": "Measure ID #8",
-        "first_date": "2026-08-25",
+        "first_date": "2026-07-28",
         "latest_date": "2026-09-08",
-        "stage_count": 2,
+        "stage_count": 4,
         "stages": [
+          {
+            "event_id": "ev_797d65029b6f65",
+            "meeting_date": "2026-07-28",
+            "title": "First Reading of Ordinance No. 8, Series of 2026",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_b9ec1079cfcba0",
+            "meeting_date": "2026-08-11",
+            "title": "Motion to introduce Ordinance No. 8 for a first reading",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
           {
             "event_id": "ev_c35809108fe0a6",
             "meeting_date": "2026-08-25",
@@ -2026,6 +1939,332 @@
             "event_id": "ev_0455f8e048f0c3",
             "meeting_date": "2026-09-08",
             "title": "Ordinance No. 8, Series of 2026 - Zoning Amendments for Veterinary Clinics and Hospitals",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:resolution_8-1",
+        "match_basis": "Measure ID #8-1",
+        "first_date": "2026-08-11",
+        "latest_date": "2026-08-25",
+        "stage_count": 3,
+        "stages": [
+          {
+            "event_id": "ev_6f388614fa647d",
+            "meeting_date": "2026-08-11",
+            "title": "Resolution 8-1-26, Series of 2026, a Resolution before the City of Sterling, Logan County, Colorado accepting a bid from Hard Rock Civil, LLC for the 2026 Waterline Replacement Project #26-001",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_a493e8b5157162",
+            "meeting_date": "2026-08-11",
+            "title": "Discussion and possible action regarding Resolution 8-1-26, Series of 2026, a Resolution before the City of Sterling, Logan County, Colorado accepting a bid from Hard Rock Civil, LLC for the 2026 Waterline Replacement Project #26-001",
+            "stage_label": "",
+            "outcome": "Tabled",
+            "tally": "5-1"
+          },
+          {
+            "event_id": "ev_574095f8caa214",
+            "meeting_date": "2026-08-25",
+            "title": "Resolution No. 8-1-26, Series of 2026 - Acceptance of Bid for Waterline Replacement Project #26-001",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:resolution_7-6",
+        "match_basis": "Measure ID #7-6",
+        "first_date": "2026-07-28",
+        "latest_date": "2026-08-11",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_77f0df18264ba8",
+            "meeting_date": "2026-07-28",
+            "title": "Resolution 7-6-26, Series of 2026",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_af49ff31a4d17e",
+            "meeting_date": "2026-08-11",
+            "title": "Resolution 7-6-26, Series of 2026, declaring a Local Disaster Emergency",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:resolution_7-5",
+        "match_basis": "Measure ID #7-5",
+        "first_date": "2026-07-28",
+        "latest_date": "2026-08-11",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_78e8830ad5c201",
+            "meeting_date": "2026-07-28",
+            "title": "Resolution No. 7-5-26, Series of 2026",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_1debcc62e8c492",
+            "meeting_date": "2026-08-11",
+            "title": "Resolution No. 7-5-26, Series of 2026, approving an Intergovernmental Agreement",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:ordinance_7",
+        "match_basis": "Measure ID #7",
+        "first_date": "2026-06-23",
+        "latest_date": "2026-07-28",
+        "stage_count": 4,
+        "stages": [
+          {
+            "event_id": "ev_7dfa6c3469a0b1",
+            "meeting_date": "2026-06-23",
+            "title": "Ordinance No. 7",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_febf00931028b3",
+            "meeting_date": "2026-06-23",
+            "title": "First Reading of Ordinance No. 7, Series of 2026 - Accessory Building Structures and Uses",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_3debd26dd277fa",
+            "meeting_date": "2026-07-14",
+            "title": "Ordinance No. 7, Series of 2026, An Ordinance amending the Sterling City Code, Appendix A, Zoning, Chapter VII, Special Regulations - Section 703, Accessory Building, Structures and Uses to add a category for Shipping Containers",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_75118c58d25557",
+            "meeting_date": "2026-07-28",
+            "title": "Motion to Approve Ordinance No. 7, Series of 2026",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:resolution_7-3",
+        "match_basis": "Measure ID #7-3",
+        "first_date": "2026-07-14",
+        "latest_date": "2026-07-28",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_10c1e1314353ee",
+            "meeting_date": "2026-07-14",
+            "title": "Public Hearing - Resolution 7-3-26, Series of 2026, a Resolution before the City of Sterling, Logan County, Colorado approving an Intergovernmental Agreement between the City of Sterling and Phillips County for the County of Phillips to utilize and record its law, fire, and EMS radio transmission on the City of Sterling\u2019s Emergency Operations AIS Radio Logger",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_df1a1db9e9db5d",
+            "meeting_date": "2026-07-28",
+            "title": "Resolution 7-3-26, Series of 2026 - Agreement with Concrete Specialties and Utilities Construction, Inc. for Curb Ramp Services Contract",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:resolution_7-1",
+        "match_basis": "Measure ID #7-1",
+        "first_date": "2026-07-14",
+        "latest_date": "2026-07-28",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_cea5a7b92a1cbd",
+            "meeting_date": "2026-07-14",
+            "title": "Public Hearing - Resolution 7-1-26, Series of 2026, a Resolution before the City of Sterling, Logan County, Colorado authorizing an updated membership agreement and a Master Service Agreement with Highline Electric Association (HEA) and delegating administrative authority for project-specific statements of work",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_5f96cc9e8156ff",
+            "meeting_date": "2026-07-28",
+            "title": "Resolution 7-1-26, Series of 2026 - Special Election for November 3, 2026",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "topic:appoint thor nelson cindy johnson",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-07-14",
+        "latest_date": "2026-07-14",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_1c95068ccfafa6",
+            "meeting_date": "2026-07-14",
+            "title": "Motion to appoint Thor Nelson, Cindy Johnson Horner, and Dennis Foxhoven to the Citizen's Advisory Board (repeated for clarity)",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_7612b522aef4f3",
+            "meeting_date": "2026-07-14",
+            "title": "Motion to appoint Thor Nelson, Cindy Johnson Horner, and Dennis Foxhoven to the Citizen's Advisory Board",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          }
+        ]
+      }
+    ],
+    "ocd-division/country:us/state:co/place:pueblo": [
+      {
+        "chain_key": "topic:approval agenda",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-08-24",
+        "latest_date": "2026-11-23",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_998f56fa219eee",
+            "meeting_date": "2026-08-24",
+            "title": "Approval of Agenda",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-1"
+          },
+          {
+            "event_id": "ev_b4585323f99401",
+            "meeting_date": "2026-11-23",
+            "title": "Approval of Agenda",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "5-2"
+          }
+        ]
+      },
+      {
+        "chain_key": "topic:amendment agenda",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-09-14",
+        "latest_date": "2026-11-09",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_a678bbb8c3a15d",
+            "meeting_date": "2026-09-14",
+            "title": "Amendment of the Agenda",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_bfa8246b0de713",
+            "meeting_date": "2026-11-09",
+            "title": "Amendment of Agenda",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "5-2"
+          }
+        ]
+      },
+      {
+        "chain_key": "topic:resolution ratifying emergency construction contract",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-10-13",
+        "latest_date": "2026-11-09",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_f5ff6a1ef17cf6",
+            "meeting_date": "2026-10-13",
+            "title": "Resolution ratifying an emergency construction contract for sanitary sewer point repairs",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_c64eb6265fddd2",
+            "meeting_date": "2026-11-09",
+            "title": "Resolution Ratifying Emergency Construction Contract",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "topic:ordinance levying certifying special improvement",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-11-09",
+        "latest_date": "2026-11-09",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_05688144c18e0a",
+            "meeting_date": "2026-11-09",
+            "title": "Ordinance Levying and Certifying Special Improvement District Property Tax Mill Levy",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_32f833c471d49f",
+            "meeting_date": "2026-11-09",
+            "title": "Ordinance Levying and Certifying Special Improvement District Property Tax Mill Levy",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "topic:resolution authorizing permit issuance",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-09-14",
+        "latest_date": "2026-09-14",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_48bb4265a30494",
+            "meeting_date": "2026-09-14",
+            "title": "Resolution Authorizing Permit Issuance",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_eb6bd0338629bc",
+            "meeting_date": "2026-09-14",
+            "title": "Resolution Authorizing Permit Issuance",
             "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"

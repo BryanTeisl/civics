@@ -106,3 +106,14 @@ def test_triage_enqueues_typed_jobs_and_deduplicates(tmp_path: Path) -> None:
     second = triage_failures(db, parity_path=parity, out_summary_path=out_report, dry_run=False)
     assert second["enqueued_count"] == 0
     assert second["skipped_existing_count"] == 4
+
+    # Even after jobs move to terminal statuses (dead_letter / approved), re-running never raises IntegrityError
+    conn = sqlite3.connect(str(db))
+    conn.execute("UPDATE agent_jobs SET status = 'dead_letter' WHERE job_type = 'agent_votes'")
+    conn.execute("UPDATE agent_jobs SET status = 'approved' WHERE job_type = 'agent_spatial'")
+    conn.commit()
+    conn.close()
+
+    third = triage_failures(db, parity_path=parity, out_summary_path=out_report, dry_run=False)
+    assert third["enqueued_count"] == 0
+    assert third["skipped_existing_count"] == 4
