@@ -1,12 +1,12 @@
 {
   "schema_version": "3.0",
-  "generated_at": "2026-12-20 18:32:43 UTC",
+  "generated_at": "2026-12-20 18:37:50 UTC",
   "stats": {
-    "total_events": 711,
-    "total_split_votes": 121,
-    "split_vote_pct": 17.0,
+    "total_events": 721,
+    "total_split_votes": 123,
+    "split_vote_pct": 17.1,
     "active_jurisdictions_with_events": 15,
-    "business_relevant_events": 334
+    "business_relevant_events": 340
   },
   "top_topics": [
     {
@@ -15,7 +15,7 @@
     },
     {
       "topic": "Governance & Elections",
-      "count": 124
+      "count": 126
     },
     {
       "topic": "Budget & Finance",
@@ -23,15 +23,15 @@
     },
     {
       "topic": "Housing & Development",
-      "count": 78
+      "count": 79
     },
     {
       "topic": "Contracts & Procurement",
-      "count": 71
+      "count": 72
     },
     {
       "topic": "Zoning & Land Use",
-      "count": 47
+      "count": 50
     },
     {
       "topic": "Permits & Licensing",
@@ -39,11 +39,11 @@
     },
     {
       "topic": "Taxes, Fees & Utilities",
-      "count": 25
+      "count": 26
     },
     {
       "topic": "Education & Schools",
-      "count": 23
+      "count": 25
     },
     {
       "topic": "Infrastructure & Transit",

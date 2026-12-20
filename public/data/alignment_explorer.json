@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0",
-  "generated_at": "2026-12-20 18:32:43 UTC",
+  "generated_at": "2026-12-20 18:37:50 UTC",
   "jurisdiction_count": 15,
   "by_jurisdiction": {
     "ocd-division/country:us/state:co/county:boulder": {
@@ -625,10 +625,10 @@
     "ocd-division/country:us/state:co/place:sterling": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:sterling",
       "jurisdiction_name": "Sterling City Council",
-      "total_events": 43,
-      "unanimous_events": 35,
-      "split_events": 8,
-      "split_rate_pct": 18.6,
+      "total_events": 53,
+      "unanimous_events": 43,
+      "split_events": 10,
+      "split_rate_pct": 18.9,
       "dissent_leaderboard": [],
       "most_aligned_pairs": [],
       "most_divergent_pairs": [],
@@ -728,6 +728,30 @@
           "yes_voters": [],
           "no_voters": [],
           "source_url": "http://www.sterlingcolo.com/City Council/Agenda, Packet, Minutes/2026/10-27-2026 Packet.pdf?t=202610261608160"
+        },
+        {
+          "event_id": "ev_c35809108fe0a6",
+          "meeting_date": "2026-08-25",
+          "title": "Ordinance No. 8, Series of 2026 - Veterinary Clinics and Hospitals",
+          "topic": "Zoning & Land Use",
+          "outcome": "Passed",
+          "tally": "5-1",
+          "impact_score": 65,
+          "yes_voters": [],
+          "no_voters": [],
+          "source_url": "http://www.sterlingcolo.com/City Council/Agenda, Packet, Minutes/2026/08-25-2026 Agenda.pdf?t=202608211146250"
+        },
+        {
+          "event_id": "ev_193e814e6e6b53",
+          "meeting_date": "2026-08-25",
+          "title": "Resolution 8-2-26, Series of 2026 - Ballot Question for Sales Tax Increase",
+          "topic": "Taxes, Fees & Utilities",
+          "outcome": "Passed",
+          "tally": "5-1",
+          "impact_score": 55,
+          "yes_voters": [],
+          "no_voters": [],
+          "source_url": "http://www.sterlingcolo.com/City Council/Agenda, Packet, Minutes/2026/08-25-2026 Agenda.pdf?t=202608211146250"
         }
       ]
     },

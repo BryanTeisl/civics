@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20 18:32:38 UTC",
+  "generated_at": "2026-12-20 18:37:45 UTC",
   "by_jurisdiction": {
     "ocd-division/country:us/state:co/place:westminster": [
       {
@@ -1732,58 +1732,6 @@
         ]
       }
     ],
-    "ocd-division/country:us/state:co/place:grand_junction": [
-      {
-        "chain_key": "topic:ordinance supplemental appropriation",
-        "match_basis": "Related Agenda Topic Match",
-        "first_date": "2026-10-21",
-        "latest_date": "2026-12-02",
-        "stage_count": 2,
-        "stages": [
-          {
-            "event_id": "ev_129ba2de4418e1",
-            "meeting_date": "2026-10-21",
-            "title": "An Ordinance for Supplemental Appropriation",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "6-0"
-          },
-          {
-            "event_id": "ev_3a8025d5663a99",
-            "meeting_date": "2026-12-02",
-            "title": "An Ordinance for Supplemental Appropriation",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "8-0"
-          }
-        ]
-      },
-      {
-        "chain_key": "topic:2027 city manager recommended budget",
-        "match_basis": "Related Agenda Topic Match",
-        "first_date": "2026-10-05",
-        "latest_date": "2026-10-26",
-        "stage_count": 2,
-        "stages": [
-          {
-            "event_id": "ev_84d682f467c393",
-            "meeting_date": "2026-10-05",
-            "title": "2027 City Manager's Recommended Budget",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "6-0"
-          },
-          {
-            "event_id": "ev_88b07afc3817b2",
-            "meeting_date": "2026-10-26",
-            "title": "2027 City Manager's Recommended Budget",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "6-0"
-          }
-        ]
-      }
-    ],
     "ocd-division/country:us/state:co/place:sterling": [
       {
         "chain_key": "topic:consent agenda",
@@ -2023,6 +1971,116 @@
             "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:ordinance_9",
+        "match_basis": "Measure ID #9",
+        "first_date": "2026-08-25",
+        "latest_date": "2026-09-22",
+        "stage_count": 3,
+        "stages": [
+          {
+            "event_id": "ev_8f4a01ed51c286",
+            "meeting_date": "2026-08-25",
+            "title": "First Reading of Ordinance No. 9, Series of 2026 - School Distance Restriction Exemption",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_0b324dd37e79d0",
+            "meeting_date": "2026-09-08",
+            "title": "Ordinance No 9, Series of 2026, 2nd Reading - School distance restriction exemption",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_c352d7b850cef7",
+            "meeting_date": "2026-09-22",
+            "title": "Public Hearing - Ordinance No. 9, Series of 2026, School Distance Restriction",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:ordinance_8",
+        "match_basis": "Measure ID #8",
+        "first_date": "2026-08-25",
+        "latest_date": "2026-09-08",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_c35809108fe0a6",
+            "meeting_date": "2026-08-25",
+            "title": "Ordinance No. 8, Series of 2026 - Veterinary Clinics and Hospitals",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "5-1"
+          },
+          {
+            "event_id": "ev_0455f8e048f0c3",
+            "meeting_date": "2026-09-08",
+            "title": "Ordinance No. 8, Series of 2026 - Zoning Amendments for Veterinary Clinics and Hospitals",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          }
+        ]
+      }
+    ],
+    "ocd-division/country:us/state:co/place:grand_junction": [
+      {
+        "chain_key": "topic:ordinance supplemental appropriation",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-10-21",
+        "latest_date": "2026-12-02",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_129ba2de4418e1",
+            "meeting_date": "2026-10-21",
+            "title": "An Ordinance for Supplemental Appropriation",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_3a8025d5663a99",
+            "meeting_date": "2026-12-02",
+            "title": "An Ordinance for Supplemental Appropriation",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "8-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "topic:2027 city manager recommended budget",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-10-05",
+        "latest_date": "2026-10-26",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_84d682f467c393",
+            "meeting_date": "2026-10-05",
+            "title": "2027 City Manager's Recommended Budget",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_88b07afc3817b2",
+            "meeting_date": "2026-10-26",
+            "title": "2027 City Manager's Recommended Budget",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
           }
         ]
       }
