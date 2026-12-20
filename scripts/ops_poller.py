@@ -231,11 +231,20 @@ def _enqueue_onboarding_swarm(db_path: Path, req: Dict[str, Any]) -> List[int]:
             )
             return int(cur.lastrowid)
 
-        adapter_id = _insert_job("agent_adapter", f"intake:{req['request_key']}", 92.0)
+        portal_url = str(req.get("portal_url") or "").strip()
+        if portal_url:
+            adapter_id = _insert_job("agent_adapter", f"intake:{req['request_key']}", 92.0)
+            roster_id = _insert_job("agent_roster", f"intake:{req['request_key']}:roster", 88.0, depends_on=adapter_id)
+            spatial_id = _insert_job("agent_spatial", f"intake:{req['request_key']}:spatial", 86.0, depends_on=adapter_id)
+            conn.commit()
+            return [adapter_id, roster_id, spatial_id]
+
+        scout_id = _insert_job("agent_scout", f"intake:{req['request_key']}:scout", 94.0)
+        adapter_id = _insert_job("agent_adapter", f"intake:{req['request_key']}", 92.0, depends_on=scout_id)
         roster_id = _insert_job("agent_roster", f"intake:{req['request_key']}:roster", 88.0, depends_on=adapter_id)
         spatial_id = _insert_job("agent_spatial", f"intake:{req['request_key']}:spatial", 86.0, depends_on=adapter_id)
         conn.commit()
-        return [adapter_id, roster_id, spatial_id]
+        return [scout_id, adapter_id, roster_id, spatial_id]
     finally:
         conn.close()
 

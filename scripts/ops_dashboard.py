@@ -799,6 +799,20 @@ function fmtSec(sec) {
   return `${Math.floor(n / 60)}m ${(n % 60).toFixed(0)}s`;
 }
 
+function fmtLocalTime(isoStr) {
+  if (!isoStr || isoStr === "never") return isoStr || "never";
+  const d = new Date(isoStr);
+  if (Number.isNaN(d.getTime())) return String(isoStr);
+  return d.toLocaleString(undefined, {
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    second: "2-digit",
+    timeZoneName: "short",
+  });
+}
+
 async function getJson(url) {
   const r = await fetch(url, { cache: "no-store" });
   return r.json();
@@ -1920,7 +1934,7 @@ function renderAutomation(d) {
         <h2 class="swarm-title">Recent Poller Events</h2>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Time (UTC)</th><th>Level</th><th>Message</th></tr></thead>
+            <thead><tr><th>Time (Local)</th><th>Level</th><th>Message</th></tr></thead>
             <tbody id="poller-events-body"></tbody>
           </table>
         </div>
@@ -1978,12 +1992,12 @@ function renderAutomation(d) {
 
   document.getElementById("auto-summary").innerHTML = `
     <div><strong>Daemon:</strong> ${pst.daemon_alive ? "Online (PID " + esc(pst.pid) + ")" : "Not running — start <code>scripts\\start_ops_console.bat</code> or <code>python scripts\\ops_poller.py</code>"}</div>
-    <div class="muted">Last Poll: ${esc(pst.last_poll_at || "never")} &bull; Last Trigger: ${esc(pst.last_trigger_at || "never")} &bull; ${esc(pst.last_summary || "")}</div>
+    <div class="muted">Last Poll: <span title="${esc(pst.last_poll_at || "")}">${esc(fmtLocalTime(pst.last_poll_at || "never"))}</span> &bull; Last Trigger: <span title="${esc(pst.last_trigger_at || "")}">${esc(fmtLocalTime(pst.last_trigger_at || "never"))}</span> &bull; ${esc(pst.last_summary || "")}</div>
   `;
 
   const evRows = (pst.recent_events || []).map(ev => `
     <tr>
-      <td style="white-space:nowrap;" class="muted">${esc(ev.ts)}</td>
+      <td style="white-space:nowrap;" class="muted" title="${esc(ev.ts)}">${esc(fmtLocalTime(ev.ts))}</td>
       <td><span class="badge st-${ev.level === "ERROR" ? "ERROR" : ev.level === "WARN" ? "WARN" : "OK"}">${esc(ev.level)}</span></td>
       <td style="overflow-wrap:anywhere;">${esc(ev.message)}</td>
     </tr>
