@@ -1,4 +1,4 @@
-"""QA Reconciliation & Cleanup Tool for CivicPulse v2 Clean Baseline.
+"""QA Reconciliation & Cleanup Tool for CivicPulse.
 
 Fixes common structural causes of QA downgrades without lowering accuracy standards:
   1. Normalizes variant vote values in entity_actions ('aye'->'Yes', 'nay'->'No',

@@ -339,6 +339,12 @@ def main(argv: Optional[List[str]] = None) -> int:
         )
         return 0
 
+    if args.command == "status":
+        from civicpulse.pipeline.progress_monitor import watch_progress
+
+        watch_progress(db_path=db_path, interval_sec=args.interval, once=not args.watch)
+        return 0
+
     if args.command == "swarm":
         if not args.onboard and not args.parity and not args.sync_intake:
             parser.error("Provide --onboard <name>, --parity, and/or --sync-intake")

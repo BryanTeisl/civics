@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "civicpulse"
 version = "2.0.0"
-description = "Zero-hosting-cost municipal, county, and school board civic data pipeline and static exporter."
+description = "Zero-hosting-cost local government transparency pipeline, multi-agent onboarding swarm, and static/edge exporter."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

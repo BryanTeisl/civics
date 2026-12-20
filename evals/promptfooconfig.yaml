@@ -1,0 +1,39 @@
+# evals/promptfooconfig.yaml
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: "CivicPulse extraction benchmark: qwen2.5:3b vs qwen2.5:7b"
+
+prompts:
+  - file://prompt.txt
+
+providers:
+  - id: ollama:chat:qwen2.5:3b
+    label: "qwen2.5:3b (baseline)"
+    config:
+      temperature: 0
+      keep_alive: 0
+  - id: ollama:chat:qwen2.5:7b
+    label: "qwen2.5:7b (challenger)"
+    config:
+      temperature: 0
+      keep_alive: 0
+
+defaultTest:
+  assert:
+    # 1. Strict JSON syntax
+    - type: is-json
+    # 2. Required top-level keys match your CivicPulse contract
+    - type: javascript
+      value: |
+        const data = JSON.parse(output);
+        return Array.isArray(data.events) && Array.isArray(data.votes);
+    # 3. Deterministic grounding check: every extracted voter name must appear in source_text
+    - type: javascript
+      value: |
+        const data = JSON.parse(output);
+        const src = context.vars.source_text.toLowerCase();
+        return data.votes.every(v => {
+          const name = (v.member_name || "").trim().toLowerCase();
+          return name.length > 0 && src.includes(name.split(" ").pop());
+        });
+
+tests: file://golden_dataset.jsonl

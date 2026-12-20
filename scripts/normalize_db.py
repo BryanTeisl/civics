@@ -1,4 +1,4 @@
-"""Idempotent SQLite normalization & cleanup script for CivicPulse v2.
+"""Idempotent SQLite normalization & cleanup script for CivicPulse.
 
 Fixes:
   1. Unifies jurisdiction levels (municipal -> city, school_board -> school_district)

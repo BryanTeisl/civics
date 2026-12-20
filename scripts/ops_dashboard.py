@@ -1,9 +1,16 @@
-﻿"""Local-only CivicPulse Current State & Agent Swarm Reporting Dashboard.
+﻿"""Local-only CivicPulse Admin, Ingestion & Agent Swarm Ops Console.
 
-Strictly for local operator visibility (lives in scripts/, never deployed to public/).
+Strictly for local operator visibility and administration (lives in scripts/,
+never deployed to public/).
 Features:
-- Persistent UI state (open <details> dropdowns, active tab, auto-refresh toggle) via localStorage
-- Responsive non-overflowing tables & full job-status badge styling
+- Swarm management: launch onboarding DAGs, parity self-heal, intake sync,
+  component agents, and manage agent_jobs (requeue, approve, dismiss, delete)
+- Ingestion administration: per-jurisdiction health & quick Watch/Work actions,
+  filterable documents queue explorer (requeue, skip, fix malformed doc_type, delete)
+- Daily admin task runner: allowlisted one-click runners for run_daily.ps1, watch,
+  work, sync-rosters, normalize, QA, export, validate, backup, and pytest with
+  live log streaming and stop/kill support
+- Persistent UI state (open <details> dropdowns, active tab, auto-refresh toggle)
 - Live ON/OFF control panel & test-request simulator for scripts/ops_poller.py
 """
 from __future__ import annotations
@@ -11,6 +18,8 @@ from __future__ import annotations
 import argparse
 import json
 import sqlite3
+import sys
+import urllib.parse
 import urllib.request
 import webbrowser
 from datetime import datetime, timezone
@@ -18,8 +27,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-
 REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import ops_admin  # noqa: E402
+
 BUILD_DIR = REPO_ROOT / "build"
 CONTROL_PATH = BUILD_DIR / "ops_control.json"
 POLLER_STATE_PATH = BUILD_DIR / "ops_poller_state.json"
@@ -108,7 +121,7 @@ SWARM_DEFINITIONS: List[Dict[str, Any]] = [
             {
                 "id": "parity_gate",
                 "name": "Dual-Layer Parity & Quarantine Gate",
-                "job_types": ["parity_audit", "dual_checklist", "lifecycles_and_distribution"],
+                "job_types": ["parity_audit", "dual_checklist", "lifecycles_and_distribution", "agent_parity_gate"],
                 "worker_names": ["parity_audit", "run_daily", "quarantine_gate"],
                 "role": "Blocks critical failures from public/ and emits typed gap tickets into agent_jobs.",
             },
@@ -280,6 +293,7 @@ def collect_snapshot(
     parity_path: Path = DEFAULT_PARITY,
     proposals_dir: Path = DEFAULT_PROPOSALS,
     stall_threshold_sec: float = 45.0,
+    runner: Optional[ops_admin.TaskRunner] = None,
 ) -> Dict[str, Any]:
     now = datetime.now(timezone.utc)
     ollama = _probe_ollama()
@@ -290,7 +304,6 @@ def collect_snapshot(
         POLLER_STATE_PATH,
         {"status": "NOT_RUNNING", "last_summary": "Start scripts/start_ops_console.bat or scripts/ops_poller.py", "recent_events": []},
     )
-    # Mark daemon stale if no state update in > max(120s, 2.5 * poll_interval)
     poller_alive = False
     if poller_state.get("updated_at"):
         try:
@@ -305,6 +318,8 @@ def collect_snapshot(
         "present": db_path.exists(),
         "jurisdictions": {},
         "documents_minutes": {},
+        "documents_agenda": {},
+        "documents_malformed": 0,
         "events_qa": {},
         "total_events": 0,
         "total_votes": 0,
@@ -326,6 +341,16 @@ def collect_snapshot(
                     conn.execute(
                         "SELECT status, COUNT(*) FROM documents WHERE LOWER(doc_type)='minutes' GROUP BY status"
                     ).fetchall()
+                )
+                db_summary["documents_agenda"] = dict(
+                    conn.execute(
+                        "SELECT status, COUNT(*) FROM documents WHERE LOWER(doc_type)='agenda' GROUP BY status"
+                    ).fetchall()
+                )
+                db_summary["documents_malformed"] = int(
+                    conn.execute(
+                        "SELECT COUNT(*) FROM documents WHERE LOWER(COALESCE(doc_type,'')) NOT IN ('minutes','agenda')"
+                    ).fetchone()[0]
                 )
             if _table_exists(conn, "events"):
                 ev_cols = _table_cols(conn, "events")
@@ -467,10 +492,13 @@ def collect_snapshot(
             "total": len(wjobs),
             "approved": sum(1 for x in wjobs if x["status"] == "approved"),
             "running": sum(1 for x in wjobs if x["status"] == "running"),
-            "failed_or_dl": sum(1 for x in wjobs if x["status"] in ("dead_letter", "quarantined", "failed")),
+            "queued": sum(1 for x in wjobs if x["status"] == "queued"),
+            "failed_or_dl": sum(1 for x in wjobs if x["status"] in ("dead_letter", "quarantined", "failed", "blocked")),
         }
         for wid, wjobs in sorted(workflows.items())
     ]
+
+    active_runs = [r for r in (runner.list_runs() if runner else []) if r["status"] == "running"]
 
     return {
         "generated_at": now.isoformat(),
@@ -482,6 +510,7 @@ def collect_snapshot(
         "swarms": swarms_out,
         "workflow_runs": workflow_runs,
         "poller": {"control": poller_control, "state": poller_state},
+        "running_tasks": len(active_runs),
     }
 
 
@@ -490,7 +519,7 @@ HTML_PAGE = r"""<!doctype html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>CivicPulse Local Agent &amp; Swarm Ops Console</title>
+<title>CivicPulse Local Admin &amp; Swarm Ops Console</title>
 <style>
   :root {
     --bg: #0b1020;
@@ -503,6 +532,7 @@ HTML_PAGE = r"""<!doctype html>
     --amber: #f59e0b;
     --red: #ef4444;
     --blue: #38bdf8;
+    --purple: #a78bfa;
     --slate: #64748b;
   }
   * { box-sizing: border-box; }
@@ -515,7 +545,7 @@ HTML_PAGE = r"""<!doctype html>
   }
   header {
     position: sticky; top: 0; z-index: 20;
-    background: rgba(11, 16, 32, 0.95);
+    background: rgba(11, 16, 32, 0.96);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border);
     padding: 12px 24px;
@@ -531,43 +561,60 @@ HTML_PAGE = r"""<!doctype html>
   .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   button {
     background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
-    border-radius: 8px; padding: 7px 12px; font-size: 12px; cursor: pointer; font-weight: 600;
+    border-radius: 8px; padding: 6px 11px; font-size: 12px; cursor: pointer; font-weight: 600;
   }
   button:hover { border-color: var(--blue); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  button.btn-sm { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
   button.btn-on { background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.5); color: #4ade80; }
   button.btn-off { background: rgba(100, 116, 139, 0.16); border-color: rgba(100, 116, 139, 0.45); color: #cbd5e1; }
   button.btn-primary { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; }
+  button.btn-warn { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; }
+  button.btn-danger { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+  button.btn-good { background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.5); color: #86efac; }
+  a.link { color: var(--blue); text-decoration: none; font-size: 11px; }
+  a.link:hover { text-decoration: underline; }
   .muted { color: var(--muted); font-size: 12px; }
-  main { max-width: 1480px; margin: 0 auto; padding: 20px 24px 48px; }
+  main { max-width: 1540px; margin: 0 auto; padding: 18px 24px 56px; }
   .kpis {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 14px; margin-bottom: 20px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px; margin-bottom: 18px;
   }
   .kpi {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; min-width: 0;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 13px 16px; min-width: 0;
   }
   .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
-  .kpi-val { font-size: 24px; font-weight: 700; margin: 4px 0 2px; overflow: hidden; text-overflow: ellipsis; }
+  .kpi-val { font-size: 22px; font-weight: 700; margin: 4px 0 2px; overflow: hidden; text-overflow: ellipsis; }
   .kpi-sub { font-size: 12px; color: var(--muted); }
-  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-  .tab { background: transparent; border: 1px solid transparent; color: var(--muted); font-size: 13px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  .tab { background: transparent; border: 1px solid transparent; color: var(--muted); font-size: 13px; padding: 7px 13px; }
   .tab.active { background: var(--panel-2); border-color: var(--border); color: var(--text); }
   .swarm-card {
     background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
-    padding: 18px; margin-bottom: 18px; min-width: 0; overflow: hidden;
+    padding: 16px 18px; margin-bottom: 16px; min-width: 0; overflow: hidden;
   }
   .swarm-head {
     display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
-    margin-bottom: 14px; flex-wrap: wrap;
+    margin-bottom: 12px; flex-wrap: wrap;
   }
-  .swarm-title { margin: 0; font-size: 16px; }
+  .swarm-title { margin: 0; font-size: 15.5px; }
   .agent-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 14px;
   }
+  .action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 12px;
+  }
+  .action-card {
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 11px; padding: 14px;
+    display: flex; flex-direction: column; gap: 8px; justify-content: space-between;
+  }
+  .action-card h3 { margin: 0; font-size: 13.5px; }
   .agent-card {
-    background: var(--panel-2); border: 1px solid var(--border); border-radius: 11px; padding: 15px;
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 11px; padding: 14px;
     display: flex; flex-direction: column; gap: 10px; min-width: 0; overflow: hidden;
   }
   .agent-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
@@ -581,16 +628,16 @@ HTML_PAGE = r"""<!doctype html>
     background: rgba(34, 197, 94, 0.18); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.5);
     animation: pulse 1.6s infinite;
   }
-  .st-OK, .st-HEALTHY, .st-PASS, .st-APPROVED, .st-COMPLETED, .st-DONE, .st-ACTIVE, .st-ENABLED {
+  .st-OK, .st-HEALTHY, .st-PASS, .st-APPROVED, .st-COMPLETED, .st-DONE, .st-ACTIVE, .st-ENABLED, .st-PROCESSED {
     background: rgba(34, 197, 94, 0.13); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35);
   }
-  .st-QUEUED, .st-WARN, .st-REQUEUED, .st-EVAL_PENDING, .st-QUARANTINED, .st-PAUSED {
+  .st-QUEUED, .st-WARN, .st-REQUEUED, .st-EVAL_PENDING, .st-QUARANTINED, .st-PAUSED, .st-PENDING, .st-NEEDS_REVIEW {
     background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.42);
   }
-  .st-DEGRADED, .st-STALLED, .st-FAIL, .st-FAILED, .st-DEAD_LETTER, .st-ERROR {
+  .st-DEGRADED, .st-STALLED, .st-FAIL, .st-FAILED, .st-DEAD_LETTER, .st-ERROR, .st-BLOCKED {
     background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.45);
   }
-  .st-IDLE, .st-EXEMPT, .st-DISABLED, .st-NOT_RUNNING, .st-STOPPED {
+  .st-IDLE, .st-EXEMPT, .st-DISABLED, .st-NOT_RUNNING, .st-STOPPED, .st-SKIPPED, .st-UNKNOWN {
     background: rgba(100, 116, 139, 0.18); color: #cbd5e1; border: 1px solid rgba(100, 116, 139, 0.38);
   }
   @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.55; } }
@@ -606,43 +653,60 @@ HTML_PAGE = r"""<!doctype html>
     background: rgba(11, 16, 32, 0.65); border: 1px solid var(--border); color: var(--muted);
   }
   .chip strong { color: var(--text); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .toolbar input[type="text"], .toolbar input[type="number"], .toolbar select {
+    width: auto; min-width: 120px; padding: 6px 9px; font-size: 12px;
+  }
   details { font-size: 12px; min-width: 0; }
   summary { cursor: pointer; color: var(--blue); font-weight: 600; user-select: none; }
   .table-wrap {
     width: 100%; overflow-x: auto; margin-top: 8px;
     border: 1px solid var(--border); border-radius: 8px; background: rgba(11, 16, 32, 0.45);
   }
-  table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
   th, td {
-    text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border);
+    text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--border);
     vertical-align: top;
   }
   tbody tr:last-child td { border-bottom: none; }
   th { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; white-space: nowrap; }
-  .col-id { white-space: nowrap; width: 58px; color: var(--muted); }
-  .col-target { white-space: nowrap; max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+  .col-id { white-space: nowrap; color: var(--muted); }
+  .col-target { white-space: nowrap; max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
   .col-status { white-space: nowrap; }
-  .col-tries { white-space: nowrap; text-align: center; width: 52px; }
+  .col-tries { white-space: nowrap; text-align: center; }
   .err {
     color: #fca5a5; font-family: ui-monospace, Consolas, monospace; font-size: 11px;
-    overflow-wrap: anywhere; word-break: break-word; min-width: 160px;
+    overflow-wrap: anywhere; word-break: break-word; max-width: 340px;
   }
-  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
-  label.field { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--muted); }
+  .log-box {
+    background: #060913; border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px; font-family: ui-monospace, Consolas, "Courier New", monospace;
+    font-size: 11.5px; line-height: 1.5; color: #dbeafe;
+    max-height: 360px; overflow: auto; white-space: pre-wrap; word-break: break-word;
+  }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+  label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
   input[type="text"], input[type="number"], select {
     background: #0b1020; color: var(--text); border: 1px solid var(--border);
-    border-radius: 8px; padding: 8px 10px; font-size: 13px; width: 100%;
+    border-radius: 8px; padding: 7px 9px; font-size: 12.5px; width: 100%;
   }
-  .check-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text); margin-top: 6px; }
+  .check-row { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text); cursor: pointer; }
+  .row-actions { display: flex; gap: 4px; flex-wrap: nowrap; }
+  .toast {
+    position: fixed; bottom: 18px; right: 20px; z-index: 60;
+    background: #19223c; border: 1px solid var(--blue); color: var(--text);
+    padding: 10px 14px; border-radius: 10px; font-size: 12.5px; box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+  }
   .hidden { display: none; }
 </style>
 </head>
 <body>
 <header>
   <div class="brand">
-    <h1>CivicPulse Agent &amp; Swarm Ops Console</h1>
+    <h1>CivicPulse Admin &amp; Swarm Ops Console</h1>
     <span class="local-pill">Local Only</span>
     <span id="poller-pill" class="badge st-DISABLED">Poller: OFF</span>
+    <button id="active-tasks-pill" class="btn-primary hidden" style="border-radius:999px;padding:3px 10px;">0 tasks running</button>
   </div>
   <div class="controls">
     <span id="last-updated" class="muted">Loading...</span>
@@ -658,22 +722,36 @@ HTML_PAGE = r"""<!doctype html>
 
   <div class="tabs">
     <button class="tab" data-tab="swarms">Swarms &amp; Agents</button>
-    <button class="tab" data-tab="parity">Current State &amp; Parity Matrix</button>
-    <button class="tab" data-tab="automation">Auto-Polling &amp; Site Intake</button>
+    <button class="tab" data-tab="ingestion">Ingestion Admin</button>
+    <button class="tab" data-tab="admin">Daily Admin &amp; Runner</button>
+    <button class="tab" data-tab="parity">Parity Matrix</button>
+    <button class="tab" data-tab="automation">Auto-Polling &amp; Intake</button>
     <button class="tab" data-tab="heartbeats">Heartbeats &amp; Proposals</button>
   </div>
 
   <section id="view-swarms"></section>
+  <section id="view-ingestion" class="hidden"></section>
+  <section id="view-admin" class="hidden"></section>
   <section id="view-parity" class="hidden"></section>
   <section id="view-automation" class="hidden"></section>
   <section id="view-heartbeats" class="hidden"></section>
 </main>
 
+<div id="toast" class="toast hidden"></div>
+
 <script>
-const STORAGE_KEY = "civicpulse_ops_ui_v2";
+const STORAGE_KEY = "civicpulse_ops_ui_v3";
 let uiState = loadUiState();
 let lastSnapshot = null;
+let systemInfo = { active_jurisdictions: [] };
 let automationFormBound = false;
+let swarmControlsBound = false;
+let ingestionBound = false;
+let adminBound = false;
+let selectedRunId = null;
+let selectedDocIds = new Set();
+let selectedJobIds = new Set();
+let toastTimer = null;
 
 function loadUiState() {
   try {
@@ -687,14 +765,11 @@ function loadUiState() {
     return { activeTab: "swarms", autoPoll: true, openDetails: {} };
   }
 }
-
 function saveUiState() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(uiState)); } catch (_) {}
 }
-
 function isDetailsOpen(key) { return Boolean(uiState.openDetails[key]); }
 
-// Persist <details> open/close state across every auto-refresh (capture=true because toggle doesn't bubble)
 document.addEventListener("toggle", (e) => {
   const el = e.target;
   if (el && el.tagName === "DETAILS" && el.dataset.persistKey) {
@@ -702,6 +777,15 @@ document.addEventListener("toggle", (e) => {
     saveUiState();
   }
 }, true);
+
+function showToast(msg, isErr = false) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.style.borderColor = isErr ? "#ef4444" : "#38bdf8";
+  el.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+}
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, c => ({
@@ -715,13 +799,62 @@ function fmtSec(sec) {
   return `${Math.floor(n / 60)}m ${(n % 60).toFixed(0)}s`;
 }
 
+async function getJson(url) {
+  const r = await fetch(url, { cache: "no-store" });
+  return r.json();
+}
+
+async function postJson(url, body) {
+  const r = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body || {}),
+  });
+  return r.json();
+}
+
 function applyActiveTab() {
   document.querySelectorAll(".tab").forEach(b => {
     b.classList.toggle("active", b.dataset.tab === uiState.activeTab);
   });
-  ["swarms", "parity", "automation", "heartbeats"].forEach(id => {
+  ["swarms", "ingestion", "admin", "parity", "automation", "heartbeats"].forEach(id => {
     document.getElementById("view-" + id).classList.toggle("hidden", id !== uiState.activeTab);
   });
+  if (uiState.activeTab === "ingestion") loadIngestion();
+  if (uiState.activeTab === "swarms") loadAgentJobs();
+  if (uiState.activeTab === "admin") loadTaskRuns();
+}
+
+function jurOptionsHtml(includeAll = true) {
+  const list = systemInfo.active_jurisdictions || [];
+  let h = includeAll ? `<option value="all">All Active Jurisdictions</option>` : "";
+  for (const j of list) {
+    h += `<option value="${esc(j.ocd_division_id)}">${esc(j.name)} (${esc(j.adapter_type || "n/a")})</option>`;
+  }
+  return h;
+}
+
+async function launchTask(taskId, params = {}, jumpToAdmin = false) {
+  try {
+    const res = await postJson("/api/tasks/run", { task_id: taskId, params });
+    if (!res.ok) {
+      showToast(res.error || "Failed to launch task", true);
+      return null;
+    }
+    selectedRunId = res.run.run_id;
+    showToast(`Started: ${res.run.label}`);
+    if (jumpToAdmin) {
+      uiState.activeTab = "admin";
+      saveUiState();
+      applyActiveTab();
+    } else {
+      loadTaskRuns();
+    }
+    return res.run;
+  } catch (e) {
+    showToast("Task launch error: " + e.message, true);
+    return null;
+  }
 }
 
 function renderHeaderPoller(d) {
@@ -744,11 +877,21 @@ function renderHeaderPoller(d) {
   }
   btn.textContent = enabled ? "Auto-Poller: ON" : "Auto-Poller: OFF";
   btn.className = enabled ? "btn-on" : "btn-off";
+
+  const rtPill = document.getElementById("active-tasks-pill");
+  const running = Number(d.running_tasks || 0);
+  if (running > 0) {
+    rtPill.classList.remove("hidden");
+    rtPill.textContent = `${running} task${running > 1 ? "s" : ""} running — view logs`;
+  } else {
+    rtPill.classList.add("hidden");
+  }
 }
 
 function renderKpis(d) {
   const ps = d.parity?.summary || {};
   const minQ = d.db?.documents_minutes || {};
+  const agQ = d.db?.documents_agenda || {};
   const qa = d.db?.events_qa || {};
   const ollamaModels = d.ollama?.active_models || [];
   const ollamaText = !d.ollama?.reachable
@@ -761,7 +904,7 @@ function renderKpis(d) {
     <div class="kpi">
       <div class="kpi-label">Active Gate Parity</div>
       <div class="kpi-val">${ps.internal_gate_passed ?? 0} / ${ps.total_active ?? (d.db?.jurisdictions?.active ?? 0)}</div>
-      <div class="kpi-sub">${ps.critical_failures ?? 0} critical &bull; ${ps.open_gap_tickets ?? 0} non-critical gaps</div>
+      <div class="kpi-sub">${ps.critical_failures ?? 0} critical &bull; ${ps.open_gap_tickets ?? 0} open gaps</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">Events &amp; QA Trust</div>
@@ -771,12 +914,12 @@ function renderKpis(d) {
     <div class="kpi">
       <div class="kpi-label">Minutes Queue</div>
       <div class="kpi-val">${minQ.pending ?? 0} pending</div>
-      <div class="kpi-sub">${minQ.processed ?? 0} processed &bull; ${minQ.skipped ?? 0} skipped</div>
+      <div class="kpi-sub">${minQ.processed ?? 0} processed &bull; ${minQ.dead_letter ?? 0} dead-letter &bull; ${agQ.pending ?? 0} agendas</div>
     </div>
     <div class="kpi">
-      <div class="kpi-label">Live Workers</div>
+      <div class="kpi-label">Live Workers &amp; Tasks</div>
       <div class="kpi-val">${runningCount} active${stalledCount ? ` (${stalledCount} stalled)` : ""}</div>
-      <div class="kpi-sub">${(d.proposals || []).length} proposal(s) in proposals/</div>
+      <div class="kpi-sub">${d.running_tasks ?? 0} runner task(s) &bull; ${d.db?.documents_malformed ?? 0} malformed docs</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">Local Ollama Engine</div>
@@ -786,7 +929,266 @@ function renderKpis(d) {
   `;
 }
 
+// =========================================================================
+// TAB 1: SWARMS & AGENTS (+ LAUNCH CONTROLS + JOB QUEUE MANAGER)
+// =========================================================================
+function ensureSwarmsShell() {
+  if (swarmControlsBound) return;
+  document.getElementById("view-swarms").innerHTML = `
+    <div class="swarm-card">
+      <div class="swarm-head">
+        <div>
+          <h2 class="swarm-title">Swarm Management Controls</h2>
+          <div class="muted">Launch onboarding DAGs, parity self-healing, D1 intake sync, or single-component agents (runs in the live background runner).</div>
+        </div>
+      </div>
+      <div class="action-grid">
+        <div class="action-card">
+          <div>
+            <h3>Onboard New Jurisdiction DAG</h3>
+            <div class="muted">scout &rarr; adapter &rarr; roster + spatial &rarr; parity_gate</div>
+            <div class="form-grid" style="grid-template-columns:1fr 70px;">
+              <input type="text" id="sw-onboard-name" placeholder="e.g. Loveland City Council" />
+              <input type="text" id="sw-onboard-state" value="CO" maxlength="2" />
+            </div>
+            <div class="form-grid" style="grid-template-columns:1fr 1fr;margin-top:6px;">
+              <select id="sw-onboard-level">
+                <option value="city">city</option>
+                <option value="county">county</option>
+                <option value="school_district">school_district</option>
+              </select>
+              <select id="sw-onboard-profile">
+                <option value="desktop">desktop</option>
+                <option value="laptop">laptop (4GB VRAM)</option>
+              </select>
+            </div>
+            <input type="text" id="sw-onboard-portal" placeholder="Optional portal URL" style="margin-top:6px;" />
+            <label class="check-row" style="margin-top:6px;"><input type="checkbox" id="sw-onboard-dry" checked /> Dry-run</label>
+          </div>
+          <button id="btn-sw-onboard" class="btn-primary">Launch Onboarding Swarm</button>
+        </div>
+
+        <div class="action-card">
+          <div>
+            <h3>Parity Self-Heal &amp; D1 Intake Sync</h3>
+            <div class="muted">Audit dual-layer gaps and drain queued tickets or Cloudflare D1 citizen requests.</div>
+            <div class="form-grid" style="grid-template-columns:1fr 80px;">
+              <select id="sw-run-profile">
+                <option value="laptop">laptop (max-llm=1)</option>
+                <option value="desktop">desktop</option>
+              </select>
+              <input type="number" id="sw-run-limit" value="5" min="1" max="50" />
+            </div>
+            <label class="check-row" style="margin-top:6px;"><input type="checkbox" id="sw-run-dry" checked /> Dry-run</label>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btn-sw-parity" class="btn-primary" style="flex:1;">Run Parity Swarm</button>
+            <button id="btn-sw-intake" class="btn-good" style="flex:1;">Sync D1 Intake</button>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div>
+            <h3>Run Single Component Agent</h3>
+            <div class="muted">Target one agent component directly with optional gap-only scope.</div>
+            <div class="form-grid" style="grid-template-columns:1fr 80px;">
+              <select id="sw-agent-comp">
+                <option value="all">all</option>
+                <option value="adapter">adapter</option>
+                <option value="roster">roster</option>
+                <option value="spatial">spatial</option>
+                <option value="votes">votes</option>
+                <option value="briefing">briefing</option>
+              </select>
+              <input type="number" id="sw-agent-limit" value="5" min="1" max="50" />
+            </div>
+            <div style="display:flex;gap:14px;margin-top:6px;">
+              <label class="check-row"><input type="checkbox" id="sw-agent-gaps" checked /> Only gaps</label>
+              <label class="check-row"><input type="checkbox" id="sw-agent-dry" checked /> Dry-run</label>
+            </div>
+          </div>
+          <button id="btn-sw-agent" class="btn-primary">Run Component Agent</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="swarms-cards-host"></div>
+
+    <div class="swarm-card">
+      <div class="swarm-head">
+        <div>
+          <h2 class="swarm-title">Agent Job Queue Manager (agent_jobs)</h2>
+          <div class="muted" id="jobs-summary-text">Loading jobs...</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button id="btn-jobs-bulk-requeue" class="btn-warn btn-sm">Requeue All Failed / Dead-Letter</button>
+          <button id="btn-jobs-refresh" class="btn-sm">Refresh Jobs</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <select id="jobs-filter-status">
+          <option value="all">All Statuses</option>
+          <option value="dead_letter">dead_letter</option>
+          <option value="queued">queued</option>
+          <option value="running">running</option>
+          <option value="quarantined">quarantined</option>
+          <option value="blocked">blocked</option>
+          <option value="needs_review">needs_review</option>
+          <option value="approved">approved</option>
+        </select>
+        <select id="jobs-filter-type"><option value="all">All Job Types</option></select>
+        <input type="text" id="jobs-filter-search" placeholder="Search target / workflow / error..." style="min-width:220px;" />
+        <button id="btn-jobs-sel-requeue" class="btn-primary btn-sm">Requeue Selected</button>
+        <button id="btn-jobs-sel-approve" class="btn-good btn-sm">Approve Selected</button>
+        <button id="btn-jobs-sel-delete" class="btn-danger btn-sm">Delete Selected</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:32px;"><input type="checkbox" id="jobs-check-all" /></th>
+              <th>ID</th><th>Type</th><th>Target / Workflow</th><th>Status</th>
+              <th style="text-align:center;">Tries</th><th>Error</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="jobs-table-body"><tr><td colspan="8" class="muted">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("btn-sw-onboard").addEventListener("click", () => {
+    const name = document.getElementById("sw-onboard-name").value.trim();
+    if (!name) { showToast("Enter a jurisdiction name first.", true); return; }
+    launchTask("swarm_onboard", {
+      name,
+      state: document.getElementById("sw-onboard-state").value.trim() || "CO",
+      level: document.getElementById("sw-onboard-level").value,
+      profile: document.getElementById("sw-onboard-profile").value,
+      portal_url: document.getElementById("sw-onboard-portal").value.trim(),
+      dry_run: document.getElementById("sw-onboard-dry").checked,
+      max_llm: 1,
+    }, true);
+  });
+  document.getElementById("btn-sw-parity").addEventListener("click", () => {
+    launchTask("swarm_parity", {
+      profile: document.getElementById("sw-run-profile").value,
+      limit: Number(document.getElementById("sw-run-limit").value || 5),
+      dry_run: document.getElementById("sw-run-dry").checked,
+      max_llm: 1,
+    }, true);
+  });
+  document.getElementById("btn-sw-intake").addEventListener("click", () => {
+    launchTask("swarm_sync_intake", {
+      profile: document.getElementById("sw-run-profile").value,
+      limit: Number(document.getElementById("sw-run-limit").value || 5),
+      dry_run: document.getElementById("sw-run-dry").checked,
+      max_llm: 1,
+    }, true);
+  });
+  document.getElementById("btn-sw-agent").addEventListener("click", () => {
+    launchTask("run_agent", {
+      component: document.getElementById("sw-agent-comp").value,
+      limit: Number(document.getElementById("sw-agent-limit").value || 5),
+      only_gaps: document.getElementById("sw-agent-gaps").checked,
+      dry_run: document.getElementById("sw-agent-dry").checked,
+    }, true);
+  });
+
+  ["jobs-filter-status", "jobs-filter-type"].forEach(id =>
+    document.getElementById(id).addEventListener("change", loadAgentJobs)
+  );
+  document.getElementById("jobs-filter-search").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") loadAgentJobs();
+  });
+  document.getElementById("btn-jobs-refresh").addEventListener("click", loadAgentJobs);
+  document.getElementById("jobs-check-all").addEventListener("change", (e) => {
+    document.querySelectorAll(".job-row-chk").forEach(chk => {
+      chk.checked = e.target.checked;
+      const id = Number(chk.value);
+      if (chk.checked) selectedJobIds.add(id); else selectedJobIds.delete(id);
+    });
+  });
+  document.getElementById("btn-jobs-bulk-requeue").addEventListener("click", async () => {
+    const res = await postJson("/api/jobs/bulk_requeue", {
+      statuses: ["dead_letter", "failed", "quarantined", "blocked"],
+      job_type: document.getElementById("jobs-filter-type").value,
+    });
+    showToast(`Requeued ${res.affected || 0} failed/dead-letter job(s).`);
+    loadAgentJobs();
+    refresh();
+  });
+  document.getElementById("btn-jobs-sel-requeue").addEventListener("click", () => actSelectedJobs("requeue"));
+  document.getElementById("btn-jobs-sel-approve").addEventListener("click", () => actSelectedJobs("approve"));
+  document.getElementById("btn-jobs-sel-delete").addEventListener("click", () => actSelectedJobs("delete"));
+
+  swarmControlsBound = true;
+}
+
+async function actSelectedJobs(action, singleId = null) {
+  const ids = singleId ? [singleId] : Array.from(selectedJobIds);
+  if (!ids.length) { showToast("Select at least one job first.", true); return; }
+  if (action === "delete" && !confirm(`Delete ${ids.length} agent job(s)?`)) return;
+  const res = await postJson("/api/jobs/action", { job_ids: ids, action });
+  if (!res.ok) { showToast(res.error || "Job action failed", true); return; }
+  if (!singleId) selectedJobIds.clear();
+  showToast(`${action}: updated ${res.affected} job(s).`);
+  loadAgentJobs();
+  refresh();
+}
+
+async function loadAgentJobs() {
+  ensureSwarmsShell();
+  const status = document.getElementById("jobs-filter-status").value;
+  const jobType = document.getElementById("jobs-filter-type").value;
+  const search = document.getElementById("jobs-filter-search").value.trim();
+  const q = new URLSearchParams({ status, job_type: jobType, search, limit: "120" });
+  const data = await getJson("/api/jobs?" + q.toString());
+
+  const typeSel = document.getElementById("jobs-filter-type");
+  const curType = typeSel.value;
+  typeSel.innerHTML = `<option value="all">All Job Types</option>` +
+    (data.job_types || []).map(t => `<option value="${esc(t)}"${t === curType ? " selected" : ""}>${esc(t)}</option>`).join("");
+
+  const counts = Object.entries(data.counts_by_status || {}).map(([k, v]) => `${k}: ${v}`).join(" · ");
+  document.getElementById("jobs-summary-text").textContent = `${data.total} matching job(s) (${counts || "empty"})`;
+
+  const tbody = document.getElementById("jobs-table-body");
+  tbody.innerHTML = (data.rows || []).map(j => {
+    const chk = selectedJobIds.has(j.job_id) ? "checked" : "";
+    return `
+      <tr>
+        <td><input type="checkbox" class="job-row-chk" value="${j.job_id}" ${chk} /></td>
+        <td class="col-id">#${j.job_id}</td>
+        <td><strong>${esc(j.job_type)}</strong></td>
+        <td class="col-target" title="${esc(j.jurisdiction_id)} / ${esc(j.workflow_id || j.target_ref)}">
+          ${esc(j.jurisdiction_slug || j.target_ref)}
+          ${j.workflow_id ? `<div class="muted">${esc(j.workflow_id)}</div>` : ""}
+        </td>
+        <td class="col-status"><span class="badge st-${esc(j.status).toUpperCase()}">${esc(j.status)}</span></td>
+        <td class="col-tries">${j.attempts ?? 0}/${j.max_attempts ?? 2}</td>
+        <td class="err">${esc(j.error_log || "")}</td>
+        <td>
+          <div class="row-actions">
+            <button class="btn-sm btn-primary" onclick="actSelectedJobs('requeue', ${j.job_id})">Requeue</button>
+            <button class="btn-sm btn-good" onclick="actSelectedJobs('approve', ${j.job_id})">Approve</button>
+            <button class="btn-sm btn-danger" onclick="actSelectedJobs('delete', ${j.job_id})">Del</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join("") || `<tr><td colspan="8" class="muted">No matching agent jobs.</td></tr>`;
+
+  tbody.querySelectorAll(".job-row-chk").forEach(chk => {
+    chk.addEventListener("change", () => {
+      const id = Number(chk.value);
+      if (chk.checked) selectedJobIds.add(id); else selectedJobIds.delete(id);
+    });
+  });
+}
+
 function renderSwarms(d) {
+  ensureSwarmsShell();
   let html = "";
   for (const sw of (d.swarms || [])) {
     const cards = (sw.agents || []).map(a => {
@@ -834,7 +1236,7 @@ function renderSwarms(d) {
               <summary>Recent Jobs (${a.recent_jobs.length} of ${a.total_jobs})</summary>
               <div class="table-wrap">
                 <table>
-                  <thead><tr><th style="width:62px;">ID</th><th style="width:140px;">Target</th><th style="width:118px;">Status</th><th style="width:58px;text-align:center;">Tries</th><th>Error</th></tr></thead>
+                  <thead><tr><th>ID</th><th>Target</th><th>Status</th><th style="text-align:center;">Tries</th><th>Error</th></tr></thead>
                   <tbody>${jobRows}</tbody>
                 </table>
               </div>
@@ -863,25 +1265,495 @@ function renderSwarms(d) {
       <tr>
         <td><strong>${esc(w.workflow_id)}</strong></td>
         <td>${w.approved}/${w.total}</td>
+        <td>${w.queued}</td>
         <td>${w.running}</td>
         <td>${w.failed_or_dl}</td>
       </tr>
     `).join("");
     html += `
       <div class="swarm-card">
-        <h2 class="swarm-title">Active Workflow DAG Runs (workflow_id)</h2>
+        <h2 class="swarm-title">Workflow DAG Runs (workflow_id)</h2>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Workflow</th><th>Approved</th><th>Running</th><th>Failed / Dead-Letter</th></tr></thead>
+            <thead><tr><th>Workflow</th><th>Approved</th><th>Queued</th><th>Running</th><th>Failed / Dead-Letter</th></tr></thead>
             <tbody>${wrows}</tbody>
           </table>
         </div>
       </div>
     `;
   }
-  document.getElementById("view-swarms").innerHTML = html;
+  document.getElementById("swarms-cards-host").innerHTML = html;
 }
 
+// =========================================================================
+// TAB 2: INGESTION ADMIN & STATUS
+// =========================================================================
+function ensureIngestionShell() {
+  if (ingestionBound) return;
+  document.getElementById("view-ingestion").innerHTML = `
+    <div id="ing-summary-cards" class="kpis"></div>
+
+    <div class="swarm-card">
+      <div class="swarm-head">
+        <div>
+          <h2 class="swarm-title">Per-Jurisdiction Ingestion Status</h2>
+          <div class="muted">Active Colorado jurisdictions with live queue counts and quick Watch / Work triggers.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-primary btn-sm" onclick="launchTask('watch', {limit:25}, true)">Watch All Active</button>
+          <button class="btn-good btn-sm" onclick="launchTask('work', {doc_type:'minutes', limit:10}, true)">Work 10 Minutes</button>
+          <button class="btn-sm" onclick="loadIngestion()">Refresh Ingestion</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Jurisdiction</th><th>Adapter</th><th>Health</th><th>Reps</th>
+              <th>Events (V/NR)</th><th>Minutes (P/Done/DL)</th><th>Agendas (P)</th><th>Other</th><th>Quick Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ing-jur-body"><tr><td colspan="9" class="muted">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="swarm-card">
+      <div class="swarm-head">
+        <div>
+          <h2 class="swarm-title">Document Queue Explorer &amp; Admin</h2>
+          <div class="muted" id="ing-docs-summary">Filter, requeue, skip, delete, or fix malformed doc_type rows.</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button id="btn-ing-bulk-dl" class="btn-warn btn-sm">Requeue All Dead-Letter Minutes</button>
+          <button id="btn-ing-search" class="btn-sm">Apply Filters</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <select id="ing-filter-status">
+          <option value="all">All Statuses</option>
+          <option value="pending" selected>pending</option>
+          <option value="dead_letter">dead_letter</option>
+          <option value="skipped">skipped</option>
+          <option value="processed">processed</option>
+        </select>
+        <select id="ing-filter-type">
+          <option value="all">All Types</option>
+          <option value="minutes">minutes</option>
+          <option value="agenda">agenda</option>
+          <option value="malformed">malformed doc_type</option>
+        </select>
+        <select id="ing-filter-jur">${jurOptionsHtml(true)}</select>
+        <input type="text" id="ing-filter-q" placeholder="Search title / URL / error..." style="min-width:210px;" />
+      </div>
+      <div class="toolbar">
+        <button id="btn-doc-sel-requeue" class="btn-primary btn-sm">Requeue Selected</button>
+        <button id="btn-doc-sel-skip" class="btn-sm">Skip Selected</button>
+        <button id="btn-doc-sel-minutes" class="btn-good btn-sm">Set Type: minutes</button>
+        <button id="btn-doc-sel-agenda" class="btn-good btn-sm">Set Type: agenda</button>
+        <button id="btn-doc-sel-del" class="btn-danger btn-sm">Delete Selected</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:32px;"><input type="checkbox" id="docs-check-all" /></th>
+              <th>ID</th><th>Date</th><th>Jurisdiction</th><th>Type</th><th>Status</th>
+              <th>Title / Source</th><th>Tries</th><th>Error</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ing-docs-body"><tr><td colspan="10" class="muted">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  ["ing-filter-status", "ing-filter-type", "ing-filter-jur"].forEach(id =>
+    document.getElementById(id).addEventListener("change", loadIngestionDocs)
+  );
+  document.getElementById("ing-filter-q").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") loadIngestionDocs();
+  });
+  document.getElementById("btn-ing-search").addEventListener("click", loadIngestionDocs);
+  document.getElementById("docs-check-all").addEventListener("change", (e) => {
+    document.querySelectorAll(".doc-row-chk").forEach(chk => {
+      chk.checked = e.target.checked;
+      const id = Number(chk.value);
+      if (chk.checked) selectedDocIds.add(id); else selectedDocIds.delete(id);
+    });
+  });
+  document.getElementById("btn-ing-bulk-dl").addEventListener("click", async () => {
+    const jur = document.getElementById("ing-filter-jur").value;
+    const res = await postJson("/api/ingestion/bulk_requeue", {
+      status: "dead_letter",
+      doc_type: "minutes",
+      jurisdiction_id: jur === "all" ? "" : jur,
+    });
+    showToast(`Requeued ${res.affected || 0} dead-letter minutes doc(s).`);
+    loadIngestion();
+    refresh();
+  });
+  document.getElementById("btn-doc-sel-requeue").addEventListener("click", () => actSelectedDocs("requeue"));
+  document.getElementById("btn-doc-sel-skip").addEventListener("click", () => actSelectedDocs("skip"));
+  document.getElementById("btn-doc-sel-minutes").addEventListener("click", () => actSelectedDocs("set_doc_type", null, "minutes"));
+  document.getElementById("btn-doc-sel-agenda").addEventListener("click", () => actSelectedDocs("set_doc_type", null, "agenda"));
+  document.getElementById("btn-doc-sel-del").addEventListener("click", () => actSelectedDocs("delete"));
+
+  ingestionBound = true;
+}
+
+async function actSelectedDocs(action, singleId = null, newDocType = null) {
+  const ids = singleId ? [singleId] : Array.from(selectedDocIds);
+  if (!ids.length) { showToast("Select at least one document first.", true); return; }
+  if (action === "delete" && !confirm(`Delete ${ids.length} document row(s) from SQLite?`)) return;
+  const payload = { doc_ids: ids, action };
+  if (newDocType) payload.new_doc_type = newDocType;
+  const res = await postJson("/api/ingestion/documents/action", payload);
+  if (!res.ok) { showToast(res.error || "Document action failed", true); return; }
+  if (!singleId) selectedDocIds.clear();
+  showToast(`${action}: updated ${res.affected} document(s).`);
+  loadIngestion();
+  refresh();
+}
+
+async function loadIngestion() {
+  ensureIngestionShell();
+  const jurSel = document.getElementById("ing-filter-jur");
+  const prevJur = jurSel.value;
+  jurSel.innerHTML = jurOptionsHtml(true);
+  if (prevJur) jurSel.value = prevJur;
+
+  const ov = await getJson("/api/ingestion/overview");
+  const s = ov.summary || {};
+  const min = s.minutes || {};
+  const ag = s.agenda || {};
+  const all = s.all || {};
+  document.getElementById("ing-summary-cards").innerHTML = `
+    <div class="kpi">
+      <div class="kpi-label">Minutes Queue</div>
+      <div class="kpi-val">${min.pending ?? 0} pending</div>
+      <div class="kpi-sub">${min.processed ?? 0} processed &bull; ${min.dead_letter ?? 0} dead-letter &bull; ${min.skipped ?? 0} skipped</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Agenda Queue</div>
+      <div class="kpi-val">${ag.pending ?? 0} pending</div>
+      <div class="kpi-sub">${ag.skipped ?? 0} skipped &bull; ${ag.processed ?? 0} processed</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Dead-Letter Total</div>
+      <div class="kpi-val" style="color:${(all.dead_letter ?? 0) > 0 ? '#f87171' : '#4ade80'};">${all.dead_letter ?? 0}</div>
+      <div class="kpi-sub">Failed extraction attempts needing review</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Malformed doc_type</div>
+      <div class="kpi-val" style="color:${(ov.malformed_count ?? 0) > 0 ? '#fbbf24' : '#4ade80'};">${ov.malformed_count ?? 0}</div>
+      <div class="kpi-sub">Filter "malformed doc_type" below to clean up</div>
+    </div>
+  `;
+
+  const jbody = document.getElementById("ing-jur-body");
+  jbody.innerHTML = (ov.jurisdictions || []).map(j => {
+    const hcls = (j.health_status === "healthy" || j.health_status === "ok") ? "PASS"
+      : (j.health_status === "error" || j.health_status === "failing") ? "FAIL" : "IDLE";
+    const evCls = j.events_total === 0 ? "color:#fbbf24;font-weight:700;" : "";
+    return `
+      <tr>
+        <td><strong>${esc(j.name)}</strong><div class="muted">${esc(j.level)}</div></td>
+        <td><span class="chip">${esc(j.adapter_type || "n/a")}</span></td>
+        <td><span class="badge st-${hcls}" title="${esc(j.last_error)}">${esc(j.health_status || "unknown")}</span></td>
+        <td>${j.active_reps}</td>
+        <td style="${evCls}">${j.events_total} <span class="muted">(${j.events_verified}/${j.events_needs_review})</span></td>
+        <td>${j.minutes_pending} / ${j.minutes_processed} / <span style="${j.minutes_dead_letter ? 'color:#f87171;font-weight:700;' : ''}">${j.minutes_dead_letter}</span></td>
+        <td>${j.agenda_pending}</td>
+        <td>${j.other_docs > 0 ? `<span style="color:#fbbf24;font-weight:700;">${j.other_docs}</span>` : "0"}</td>
+        <td>
+          <div class="row-actions">
+            <button class="btn-sm btn-primary" onclick='launchTask("watch", {jurisdiction:${JSON.stringify(j.jurisdiction_id)}, limit:25, force:true}, true)'>Watch</button>
+            <button class="btn-sm btn-good" onclick='launchTask("work", {jurisdiction:${JSON.stringify(j.jurisdiction_id)}, doc_type:"minutes", limit:5}, true)'>Work</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join("") || `<tr><td colspan="9" class="muted">No active jurisdictions found.</td></tr>`;
+
+  await loadIngestionDocs();
+}
+
+async function loadIngestionDocs() {
+  ensureIngestionShell();
+  const status = document.getElementById("ing-filter-status").value;
+  const docType = document.getElementById("ing-filter-type").value;
+  const jur = document.getElementById("ing-filter-jur").value;
+  const search = document.getElementById("ing-filter-q").value.trim();
+  const q = new URLSearchParams({
+    status, doc_type: docType, jurisdiction_id: jur === "all" ? "" : jur, search, limit: "120",
+  });
+  const data = await getJson("/api/ingestion/documents?" + q.toString());
+  document.getElementById("ing-docs-summary").textContent = `Showing ${(data.rows || []).length} of ${data.total} matching document(s).`;
+
+  const tbody = document.getElementById("ing-docs-body");
+  tbody.innerHTML = (data.rows || []).map(doc => {
+    const isMalformed = doc.doc_type !== "minutes" && doc.doc_type !== "agenda";
+    const chk = selectedDocIds.has(doc.doc_id) ? "checked" : "";
+    return `
+      <tr>
+        <td><input type="checkbox" class="doc-row-chk" value="${doc.doc_id}" ${chk} /></td>
+        <td class="col-id">#${doc.doc_id}</td>
+        <td style="white-space:nowrap;">${esc(doc.meeting_date || "-")}</td>
+        <td class="col-target">${esc(doc.jurisdiction_name || doc.jurisdiction_id)}</td>
+        <td><span class="badge st-${isMalformed ? 'WARN' : 'IDLE'}">${esc(doc.doc_type)}</span></td>
+        <td class="col-status"><span class="badge st-${esc(doc.status).toUpperCase()}">${esc(doc.status)}</span></td>
+        <td style="max-width:260px;overflow-wrap:anywhere;">
+          ${esc((doc.title || "(untitled)").slice(0, 90))}
+          ${doc.source_url ? `<div><a class="link" href="${esc(doc.source_url)}" target="_blank" rel="noopener">source ↗</a></div>` : ""}
+        </td>
+        <td class="col-tries">${doc.retry_count ?? 0}</td>
+        <td class="err">${esc((doc.error_message || "").slice(0, 140))}</td>
+        <td>
+          <div class="row-actions">
+            <button class="btn-sm btn-primary" onclick="actSelectedDocs('requeue', ${doc.doc_id})">Requeue</button>
+            <button class="btn-sm" onclick="actSelectedDocs('skip', ${doc.doc_id})">Skip</button>
+            <button class="btn-sm btn-danger" onclick="actSelectedDocs('delete', ${doc.doc_id})">Del</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join("") || `<tr><td colspan="10" class="muted">No matching documents.</td></tr>`;
+
+  tbody.querySelectorAll(".doc-row-chk").forEach(chk => {
+    chk.addEventListener("change", () => {
+      const id = Number(chk.value);
+      if (chk.checked) selectedDocIds.add(id); else selectedDocIds.delete(id);
+    });
+  });
+}
+
+// =========================================================================
+// TAB 3: DAILY ADMIN & LIVE TASK RUNNER
+// =========================================================================
+function ensureAdminShell() {
+  if (adminBound) return;
+  document.getElementById("view-admin").innerHTML = `
+    <div id="admin-sys-strip" class="swarm-card" style="padding:12px 18px;"></div>
+
+    <div class="swarm-card">
+      <div class="swarm-head">
+        <div>
+          <h2 class="swarm-title">Daily Admin Actions</h2>
+          <div class="muted">All commands use an allowlisted Python/PowerShell registry — output streams live below.</div>
+        </div>
+      </div>
+
+      <div class="action-grid">
+        <div class="action-card">
+          <div>
+            <h3>Full Daily Pipeline (run_daily.ps1)</h3>
+            <div class="muted">Backup &rarr; migrate &rarr; watch &rarr; work &rarr; normalize &rarr; QA &rarr; quarantine export &rarr; validate.</div>
+            <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+              <label class="field">Work Limit <input type="number" id="adm-daily-limit" value="10" min="1" max="100" /></label>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+              <label class="check-row"><input type="checkbox" id="adm-daily-skipwatch" /> SkipWatch</label>
+              <label class="check-row"><input type="checkbox" id="adm-daily-skipwork" /> SkipWork</label>
+              <label class="check-row"><input type="checkbox" id="adm-daily-push" /> Git Push</label>
+            </div>
+          </div>
+          <button class="btn-primary" id="btn-adm-daily">Run Daily Pipeline</button>
+        </div>
+
+        <div class="action-card">
+          <div>
+            <h3>Poll Portals &amp; Extract Worker</h3>
+            <div class="muted">Run targeted <code>watch</code> or <code>work</code> against one or all jurisdictions.</div>
+            <label class="field" style="margin-top:6px;">Jurisdiction <select id="adm-ww-jur">${jurOptionsHtml(true)}</select></label>
+            <div class="form-grid" style="grid-template-columns:1fr 80px;">
+              <select id="adm-ww-doctype">
+                <option value="minutes">minutes</option>
+                <option value="agenda">agenda</option>
+              </select>
+              <input type="number" id="adm-ww-limit" value="10" min="1" max="200" />
+            </div>
+            <div style="display:flex;gap:12px;margin-top:6px;">
+              <label class="check-row"><input type="checkbox" id="adm-ww-force" /> Force watch</label>
+              <label class="check-row"><input type="checkbox" id="adm-ww-fetchonly" /> Fetch-only</label>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-primary" style="flex:1;" id="btn-adm-watch">Watch</button>
+            <button class="btn-good" style="flex:1;" id="btn-adm-work">Work</button>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div>
+            <h3>Rosters &amp; Data Quality</h3>
+            <div class="muted">Sync council rosters, normalize topics/outcomes, and calibrate QA trust tiers.</div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+              <label class="check-row"><input type="checkbox" id="adm-qa-dry" checked /> Dry-run where supported</label>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn-sm btn-primary" id="btn-adm-rosters">Sync Rosters</button>
+            <button class="btn-sm" onclick="launchTask('normalize_db', {apply:true})">Normalize DB</button>
+            <button class="btn-sm" onclick="launchTask('calibrate_qa', {apply:true})">Calibrate QA</button>
+            <button class="btn-sm" id="btn-adm-reconcile">Reconcile QA</button>
+            <button class="btn-sm" onclick="launchTask('recalculate_impact', {})">Recalc Impact</button>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div>
+            <h3>Export, Verify, Backup &amp; Tests</h3>
+            <div class="muted">Rebuild static JSON/RSS feeds, validate schemas, check UI integrity, back up SQLite, or run pytest.</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn-sm btn-primary" onclick="launchTask('export', {no_backup:true})">Export JSON</button>
+            <button class="btn-sm" onclick="launchTask('export_enhancements', {})">Export RSS/Formula</button>
+            <button class="btn-sm btn-good" onclick="launchTask('validate_exports', {})">Validate Exports</button>
+            <button class="btn-sm" onclick="launchTask('verify_ui', {})">Verify UI</button>
+            <button class="btn-sm" onclick="launchTask('init', {})">DB Migrate</button>
+            <button class="btn-sm" onclick="launchTask('backup', {})">Backup DB</button>
+            <button class="btn-sm btn-warn" onclick="launchTask('pytest', {})">Run pytest</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="swarm-card">
+      <div class="swarm-head">
+        <div>
+          <h2 class="swarm-title">Live Task Runner &amp; Logs</h2>
+          <div class="muted" id="runner-status-sub">Select a run below to inspect live stdout/stderr output.</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="btn-run-stop" class="btn-danger btn-sm hidden">Stop Selected</button>
+          <button id="btn-run-clear" class="btn-sm">Clear Finished</button>
+          <button id="btn-run-refresh" class="btn-sm">Refresh Logs</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:minmax(240px, 340px) 1fr;gap:14px;">
+        <div class="table-wrap" style="margin-top:0;max-height:360px;overflow-y:auto;">
+          <table>
+            <thead><tr><th>Run</th><th>Status</th><th>Time</th></tr></thead>
+            <tbody id="runner-list-body"><tr><td colspan="3" class="muted">No tasks run yet in this session.</td></tr></tbody>
+          </table>
+        </div>
+        <div id="runner-log-box" class="log-box">Click any action button above to run a command and stream its live output here.</div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("btn-adm-daily").addEventListener("click", () => {
+    launchTask("run_daily", {
+      work_limit: Number(document.getElementById("adm-daily-limit").value || 10),
+      skip_watch: document.getElementById("adm-daily-skipwatch").checked,
+      skip_work: document.getElementById("adm-daily-skipwork").checked,
+      push: document.getElementById("adm-daily-push").checked,
+    });
+  });
+  document.getElementById("btn-adm-watch").addEventListener("click", () => {
+    launchTask("watch", {
+      jurisdiction: document.getElementById("adm-ww-jur").value,
+      limit: Number(document.getElementById("adm-ww-limit").value || 25),
+      force: document.getElementById("adm-ww-force").checked,
+    });
+  });
+  document.getElementById("btn-adm-work").addEventListener("click", () => {
+    launchTask("work", {
+      jurisdiction: document.getElementById("adm-ww-jur").value,
+      doc_type: document.getElementById("adm-ww-doctype").value,
+      limit: Number(document.getElementById("adm-ww-limit").value || 10),
+      fetch_only: document.getElementById("adm-ww-fetchonly").checked,
+    });
+  });
+  document.getElementById("btn-adm-rosters").addEventListener("click", () => {
+    launchTask("sync_rosters", {
+      jurisdiction: document.getElementById("adm-ww-jur").value,
+      dry_run: document.getElementById("adm-qa-dry").checked,
+    });
+  });
+  document.getElementById("btn-adm-reconcile").addEventListener("click", () => {
+    launchTask("reconcile_qa", { apply: !document.getElementById("adm-qa-dry").checked });
+  });
+  document.getElementById("btn-run-stop").addEventListener("click", async () => {
+    if (!selectedRunId) return;
+    await postJson("/api/tasks/stop", { run_id: selectedRunId });
+    showToast("Stop signal sent.");
+    loadTaskRuns();
+  });
+  document.getElementById("btn-run-clear").addEventListener("click", async () => {
+    await postJson("/api/tasks/clear", {});
+    loadTaskRuns();
+  });
+  document.getElementById("btn-run-refresh").addEventListener("click", loadTaskRuns);
+
+  adminBound = true;
+}
+
+function renderSystemStrip() {
+  ensureAdminShell();
+  const s = systemInfo || {};
+  const jurSel = document.getElementById("adm-ww-jur");
+  if (jurSel && jurSel.options.length <= 1) {
+    jurSel.innerHTML = jurOptionsHtml(true);
+  }
+  document.getElementById("admin-sys-strip").innerHTML = `
+    <div class="chips" style="align-items:center;justify-content:space-between;">
+      <div class="chips">
+        <span class="chip">DB: <strong>${esc(s.db_size_mb ?? 0)} MB</strong></span>
+        <span class="chip">Branch: <strong>${esc(s.git_branch || "n/a")}</strong></span>
+        <span class="chip">Dirty files: <strong>${esc(s.git_dirty_count ?? 0)}</strong></span>
+        <span class="chip">Last commit: <strong>${esc(s.git_last_commit || "n/a")}</strong></span>
+      </div>
+      <span class="muted">${esc(s.repo_root || "")}</span>
+    </div>
+  `;
+}
+
+async function loadTaskRuns() {
+  ensureAdminShell();
+  const data = await getJson("/api/tasks");
+  const runs = data.runs || [];
+  if (!selectedRunId && runs.length) selectedRunId = runs[0].run_id;
+
+  const listBody = document.getElementById("runner-list-body");
+  listBody.innerHTML = runs.map(r => {
+    const active = r.run_id === selectedRunId ? "background:rgba(56,189,248,0.12);" : "";
+    return `
+      <tr style="cursor:pointer;${active}" onclick="selectTaskRun('${esc(r.run_id)}')">
+        <td><strong>${esc(r.label)}</strong><div class="muted">#${esc(r.run_id)} &bull; ${r.line_count} lines</div></td>
+        <td><span class="badge st-${esc(r.status).toUpperCase()}">${esc(r.status)}</span></td>
+        <td style="white-space:nowrap;">${fmtSec(r.elapsed_sec)}</td>
+      </tr>
+    `;
+  }).join("") || `<tr><td colspan="3" class="muted">No tasks run yet in this session.</td></tr>`;
+
+  const stopBtn = document.getElementById("btn-run-stop");
+  if (selectedRunId) {
+    const detail = await getJson(`/api/tasks/${encodeURIComponent(selectedRunId)}`);
+    if (detail && detail.run) {
+      const r = detail.run;
+      document.getElementById("runner-status-sub").textContent =
+        `${r.label} — ${r.status.toUpperCase()} (elapsed ${fmtSec(r.elapsed_sec)}${r.exit_code !== null ? `, exit=${r.exit_code}` : ""})`;
+      const box = document.getElementById("runner-log-box");
+      const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
+      box.textContent = (r.logs || []).join("\n") || "(waiting for output...)";
+      if (atBottom) box.scrollTop = box.scrollHeight;
+      stopBtn.classList.toggle("hidden", r.status !== "running");
+      return;
+    }
+  }
+  stopBtn.classList.add("hidden");
+}
+
+function selectTaskRun(runId) {
+  selectedRunId = runId;
+  loadTaskRuns();
+}
+
+// =========================================================================
+// TAB 4: PARITY MATRIX
+// =========================================================================
 function renderParity(d) {
   const jurs = d.parity?.jurisdictions || [];
   if (!jurs.length) {
@@ -917,6 +1789,7 @@ function renderParity(d) {
           <h2 class="swarm-title">Jurisdiction Dual-Layer Parity Matrix (${jurs.length} active)</h2>
           <div class="muted">Source: public/data/parity_report.json (${esc(d.parity.generated_at || "")})</div>
         </div>
+        <button class="btn-primary btn-sm" onclick="launchTask('swarm_parity', {dry_run:true, profile:'laptop', limit:5}, true)">Run Parity Check</button>
       </div>
       <div class="table-wrap">
         <table>
@@ -933,19 +1806,21 @@ function renderParity(d) {
   `;
 }
 
+// =========================================================================
+// TAB 5: AUTO-POLLING & SITE INTAKE
+// =========================================================================
 function renderAutomation(d) {
   const host = document.getElementById("view-automation");
   const ctrl = d.poller?.control || {};
   const pst = d.poller?.state || {};
 
-  // Build form shell once so auto-refresh never clobbers text you are typing
   if (!automationFormBound) {
     host.innerHTML = `
       <div class="swarm-card">
         <div class="swarm-head">
           <div>
             <h2 class="swarm-title">Site Intake Poller &amp; Auto-Swarm Trigger</h2>
-            <div class="muted">Controls <code>build/ops_control.json</code> read by <code>scripts/ops_poller.py</code>. When ON, new location requests automatically enqueue an onboarding swarm (adapter &rarr; roster + spatial) and run the orchestrator.</div>
+            <div class="muted">Controls <code>build/ops_control.json</code> read by <code>scripts/ops_poller.py</code>. When ON, new location requests automatically enqueue an onboarding swarm and run the orchestrator.</div>
           </div>
           <span id="auto-status-badge" class="badge st-DISABLED">OFF</span>
         </div>
@@ -1038,8 +1913,7 @@ function renderAutomation(d) {
         auto_export_after_swarm: document.getElementById("cfg-auto-export").checked,
       };
       await postJson("/api/poller/control", payload);
-      document.getElementById("save-cfg-msg").textContent = "Saved!";
-      setTimeout(() => { document.getElementById("save-cfg-msg").textContent = ""; }, 2000);
+      showToast("Poller settings saved.");
       refresh();
     });
 
@@ -1050,15 +1924,13 @@ function renderAutomation(d) {
       await postJson("/api/poller/simulate", { place_name: place, portal_url: url });
       document.getElementById("sim-place").value = "";
       document.getElementById("sim-url").value = "";
-      document.getElementById("sim-msg").textContent = `Queued test request for "${place}"!`;
-      setTimeout(() => { document.getElementById("sim-msg").textContent = ""; }, 3000);
+      showToast(`Queued test request for "${place}".`);
       refresh();
     });
 
     automationFormBound = true;
   }
 
-  // Update dynamic status & event table without touching user-editable inputs
   const badge = document.getElementById("auto-status-badge");
   const stLabel = pst.daemon_alive ? (pst.status || "ACTIVE") : (ctrl.enabled ? "DAEMON_STOPPED" : "OFF");
   badge.textContent = stLabel;
@@ -1080,6 +1952,9 @@ function renderAutomation(d) {
   document.getElementById("poller-events-body").innerHTML = evRows;
 }
 
+// =========================================================================
+// TAB 6: HEARTBEATS & PROPOSALS
+// =========================================================================
 function renderHeartbeats(d) {
   const hbRows = (d.heartbeats || []).map(h => `
     <tr>
@@ -1128,7 +2003,7 @@ function buildMarkdownReport(d) {
     "",
     `- **Active Jurisdictions Promoted:** ${ps.internal_gate_passed ?? 0}/${ps.total_active ?? 0} (${ps.critical_failures ?? 0} critical, ${ps.open_gap_tickets ?? 0} non-critical gaps)`,
     `- **Events & Votes:** ${d.db?.total_events ?? 0} events (${qa.verified ?? 0} verified, ${qa.needs_review ?? 0} needs_review), ${d.db?.total_votes ?? 0} roll-call votes`,
-    `- **Minutes Queue:** ${minQ.pending ?? 0} pending / ${minQ.processed ?? 0} processed / ${minQ.skipped ?? 0} skipped`,
+    `- **Minutes Queue:** ${minQ.pending ?? 0} pending / ${minQ.processed ?? 0} processed / ${minQ.dead_letter ?? 0} dead_letter / ${minQ.skipped ?? 0} skipped`,
     `- **Auto-Poller:** ${d.poller?.control?.enabled ? "ON" : "OFF"} (${d.poller?.state?.status || "unknown"})`,
     "",
     "## Agent Swarms",
@@ -1142,19 +2017,9 @@ function buildMarkdownReport(d) {
   return lines.join("\n");
 }
 
-async function postJson(url, body) {
-  const r = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  return r.json();
-}
-
 async function refresh() {
   try {
-    const r = await fetch("/api/snapshot", { cache: "no-store" });
-    const d = await r.json();
+    const d = await getJson("/api/snapshot");
     lastSnapshot = d;
     renderHeaderPoller(d);
     renderKpis(d);
@@ -1162,10 +2027,18 @@ async function refresh() {
     renderParity(d);
     renderAutomation(d);
     renderHeartbeats(d);
+    if (uiState.activeTab === "admin") loadTaskRuns();
     document.getElementById("last-updated").textContent = "Updated " + new Date().toLocaleTimeString();
   } catch (e) {
     document.getElementById("last-updated").textContent = "Refresh error: " + e.message;
   }
+}
+
+async function loadSystemInfo() {
+  try {
+    systemInfo = await getJson("/api/admin/system");
+    renderSystemStrip();
+  } catch (_) {}
 }
 
 document.querySelectorAll(".tab").forEach(btn => {
@@ -1174,6 +2047,12 @@ document.querySelectorAll(".tab").forEach(btn => {
     saveUiState();
     applyActiveTab();
   });
+});
+
+document.getElementById("active-tasks-pill").addEventListener("click", () => {
+  uiState.activeTab = "admin";
+  saveUiState();
+  applyActiveTab();
 });
 
 document.getElementById("toggle-poller").addEventListener("click", async () => {
@@ -1192,7 +2071,14 @@ pollBtn.addEventListener("click", () => {
   syncPollBtn();
 });
 
-document.getElementById("refresh-now").addEventListener("click", refresh);
+document.getElementById("refresh-now").addEventListener("click", () => {
+  refresh();
+  loadSystemInfo();
+  if (uiState.activeTab === "ingestion") loadIngestion();
+  if (uiState.activeTab === "swarms") loadAgentJobs();
+  if (uiState.activeTab === "admin") loadTaskRuns();
+});
+
 document.getElementById("copy-md").addEventListener("click", async () => {
   if (!lastSnapshot) return;
   await navigator.clipboard.writeText(buildMarkdownReport(lastSnapshot));
@@ -1201,17 +2087,30 @@ document.getElementById("copy-md").addEventListener("click", async () => {
   setTimeout(() => { btn.textContent = "Copy Markdown"; }, 1500);
 });
 
-applyActiveTab();
-syncPollBtn();
-refresh();
-setInterval(() => { if (uiState.autoPoll) refresh(); }, 3000);
+loadSystemInfo().then(() => {
+  ensureSwarmsShell();
+  ensureIngestionShell();
+  ensureAdminShell();
+  renderSystemStrip();
+  applyActiveTab();
+  syncPollBtn();
+  refresh();
+  setInterval(() => { if (uiState.autoPoll) refresh(); }, 3000);
+});
 </script>
 </body>
 </html>
 """
 
 
-def make_handler(db_path: Path, parity_path: Path, proposals_dir: Path):
+def make_handler(
+    db_path: Path,
+    parity_path: Path,
+    proposals_dir: Path,
+    runner: Optional[ops_admin.TaskRunner] = None,
+):
+    task_runner = runner or ops_admin.TaskRunner(repo_root=REPO_ROOT)
+
     class OpsHandler(BaseHTTPRequestHandler):
         def log_message(self, format: str, *args: Any) -> None:
             return
@@ -1225,9 +2124,65 @@ def make_handler(db_path: Path, parity_path: Path, proposals_dir: Path):
             self.wfile.write(payload)
 
         def do_GET(self) -> None:
-            if self.path.startswith("/api/snapshot"):
-                self._send_json(collect_snapshot(db_path, parity_path, proposals_dir))
+            parsed = urllib.parse.urlparse(self.path)
+            path = parsed.path
+            qs = urllib.parse.parse_qs(parsed.query)
+
+            def q(key: str, default: str = "") -> str:
+                return (qs.get(key) or [default])[0]
+
+            if path == "/api/snapshot":
+                self._send_json(collect_snapshot(db_path, parity_path, proposals_dir, runner=task_runner))
                 return
+
+            if path == "/api/admin/system":
+                self._send_json(ops_admin.get_admin_system_info(db_path, REPO_ROOT))
+                return
+
+            if path == "/api/ingestion/overview":
+                self._send_json(ops_admin.get_ingestion_overview(db_path))
+                return
+
+            if path == "/api/ingestion/documents":
+                self._send_json(
+                    ops_admin.query_documents(
+                        db_path,
+                        status=q("status", "all"),
+                        doc_type=q("doc_type", "all"),
+                        jurisdiction_id=q("jurisdiction_id", ""),
+                        search=q("search", ""),
+                        limit=int(q("limit", "100") or 100),
+                        offset=int(q("offset", "0") or 0),
+                    )
+                )
+                return
+
+            if path == "/api/jobs":
+                self._send_json(
+                    ops_admin.query_agent_jobs(
+                        db_path,
+                        status=q("status", "all"),
+                        job_type=q("job_type", "all"),
+                        jurisdiction_id=q("jurisdiction_id", ""),
+                        search=q("search", ""),
+                        limit=int(q("limit", "120") or 120),
+                    )
+                )
+                return
+
+            if path == "/api/tasks":
+                self._send_json({"runs": task_runner.list_runs(include_logs=False)})
+                return
+
+            if path.startswith("/api/tasks/"):
+                run_id = path.split("/api/tasks/", 1)[1].strip("/")
+                run = task_runner.get_run(run_id)
+                if run is None:
+                    self._send_json({"ok": False, "error": "Unknown run_id"}, status=404)
+                else:
+                    self._send_json({"ok": True, "run": run})
+                return
+
             body = HTML_PAGE.encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -1242,20 +2197,81 @@ def make_handler(db_path: Path, parity_path: Path, proposals_dir: Path):
             except Exception:
                 self._send_json({"ok": False, "error": "Invalid JSON"}, status=400)
                 return
+            if not isinstance(body, dict):
+                body = {}
 
             if self.path == "/api/poller/control":
-                ctrl = _save_control(body if isinstance(body, dict) else {})
+                ctrl = _save_control(body)
                 self._send_json({"ok": True, "control": ctrl})
                 return
 
             if self.path == "/api/poller/simulate":
-                place = str((body or {}).get("place_name") or "").strip()
-                url = str((body or {}).get("portal_url") or "").strip()
+                place = str(body.get("place_name") or "").strip()
+                url = str(body.get("portal_url") or "").strip()
                 if not place:
                     self._send_json({"ok": False, "error": "place_name required"}, status=400)
                     return
                 item = _queue_simulated_request(place, url)
                 self._send_json({"ok": True, "queued": item})
+                return
+
+            if self.path == "/api/ingestion/documents/action":
+                res = ops_admin.update_documents(
+                    db_path,
+                    body.get("doc_ids") or [],
+                    str(body.get("action") or ""),
+                    new_doc_type=body.get("new_doc_type"),
+                )
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if self.path == "/api/ingestion/bulk_requeue":
+                res = ops_admin.bulk_requeue_documents(
+                    db_path,
+                    status=str(body.get("status") or "dead_letter"),
+                    doc_type=str(body.get("doc_type") or "minutes"),
+                    jurisdiction_id=str(body.get("jurisdiction_id") or ""),
+                )
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if self.path == "/api/jobs/action":
+                res = ops_admin.update_agent_jobs(
+                    db_path,
+                    body.get("job_ids") or [],
+                    str(body.get("action") or ""),
+                )
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if self.path == "/api/jobs/bulk_requeue":
+                res = ops_admin.bulk_requeue_agent_jobs(
+                    db_path,
+                    statuses=body.get("statuses") or ("dead_letter", "failed", "quarantined", "blocked"),
+                    job_type=str(body.get("job_type") or ""),
+                    jurisdiction_id=str(body.get("jurisdiction_id") or ""),
+                )
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if self.path == "/api/tasks/run":
+                task_id = str(body.get("task_id") or "").strip()
+                params = body.get("params") if isinstance(body.get("params"), dict) else {}
+                try:
+                    run = task_runner.start(task_id, params, db_path=db_path)
+                    self._send_json({"ok": True, "run": run})
+                except ValueError as exc:
+                    self._send_json({"ok": False, "error": str(exc)}, status=400)
+                return
+
+            if self.path == "/api/tasks/stop":
+                res = task_runner.stop(str(body.get("run_id") or ""))
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if self.path == "/api/tasks/clear":
+                removed = task_runner.clear_finished()
+                self._send_json({"ok": True, "removed": removed})
                 return
 
             self._send_json({"ok": False, "error": "Unknown endpoint"}, status=404)
@@ -1264,7 +2280,7 @@ def make_handler(db_path: Path, parity_path: Path, proposals_dir: Path):
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run CivicPulse local Agent & Swarm Ops Console.")
+    parser = argparse.ArgumentParser(description="Run CivicPulse local Admin, Ingestion & Swarm Ops Console.")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--db", type=Path, default=DEFAULT_DB)
@@ -1277,7 +2293,7 @@ def main() -> None:
         (args.host, args.port),
         make_handler(args.db, args.parity, DEFAULT_PROPOSALS),
     )
-    print(f"[OPS-UI] CivicPulse Local Agent & Swarm Console running at {url} (Ctrl+C to stop)")
+    print(f"[OPS-UI] CivicPulse Local Admin & Swarm Ops Console running at {url} (Ctrl+C to stop)")
     if not args.no_browser:
         webbrowser.open(url)
     try:

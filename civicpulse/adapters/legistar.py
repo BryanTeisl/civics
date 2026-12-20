@@ -22,9 +22,22 @@ def _extract_client(portal_url: str) -> str:
     return host.split(".")[0]
 
 
+LEGISTAR_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "application/json",
+}
+
+
 @register_adapter("legistar")
 class LegistarAdapter(BaseAdapter):
     is_structured = True
+
+    @property
+    def _legistar_headers(self) -> dict[str, str]:
+        return {**self.headers, **LEGISTAR_HEADERS}
 
     def normalize_portal_url(self, portal_url: str) -> str:
         client = _extract_client(portal_url)
@@ -35,7 +48,7 @@ class LegistarAdapter(BaseAdapter):
         norm_url = self.normalize_portal_url(portal_url)
         api_url = f"https://webapi.legistar.com/v1/{client}/events?$top=5&$orderby=EventDate%20desc"
         try:
-            r = requests.get(api_url, headers=self.headers, timeout=self.timeout)
+            r = requests.get(api_url, headers=self._legistar_headers, timeout=self.timeout)
             if r.status_code == 200 and isinstance(r.json(), list):
                 data = r.json()
                 sample = (data[0].get("EventBodyName") or "Legistar Event") if data else ""
@@ -51,10 +64,10 @@ class LegistarAdapter(BaseAdapter):
         norm_url = self.normalize_portal_url(portal_url)
         fetch_top = max(limit * 4, 100)
         api_url = f"https://webapi.legistar.com/v1/{client}/events?$top={fetch_top}&$orderby=EventDate%20desc"
-        r = requests.get(api_url, headers=self.headers, timeout=self.timeout)
+        r = requests.get(api_url, headers=self._legistar_headers, timeout=self.timeout)
         if r.status_code == 500:
             api_url = f"https://webapi.legistar.com/v1/{client}/events?$top={fetch_top}"
-            r = requests.get(api_url, headers=self.headers, timeout=self.timeout)
+            r = requests.get(api_url, headers=self._legistar_headers, timeout=self.timeout)
         r.raise_for_status()
         events = r.json() if isinstance(r.json(), list) else []
 
