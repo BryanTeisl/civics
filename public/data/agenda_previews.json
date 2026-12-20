@@ -1,31 +1,81 @@
 [
   {
-    "doc_id": 677,
-    "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
-    "jurisdiction_name": "Colorado Springs City Council",
-    "meeting_date": "2026-12-07",
-    "meeting_title": "City Council",
-    "source_url": "https://coloradosprings.legistar.com/MeetingDetail.aspx?LEGID=2918&GID=442&G=0C831C09-83B3-41C4-A204-FF6090168F3E",
+    "doc_id": 9287,
+    "jurisdiction_id": "ocd-division/country:us/state:co/place:denver",
+    "jurisdiction_name": "Denver City Council",
+    "meeting_date": "2026-12-14",
+    "meeting_title": "City Council Agenda",
+    "source_url": "https://denver.legistar1.com/denver/meetings/2026/12/13100_A_City_Council_26-12-14_Council_Agenda.pdf",
     "items": [],
     "has_extracted_items": false
   },
   {
-    "doc_id": 350,
-    "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
-    "jurisdiction_name": "Colorado Springs City Council",
-    "meeting_date": "2026-12-07",
-    "meeting_title": "2026-12-07 City Council: Special Meeting for an Open Executive Session",
-    "source_url": "https://coloradosprings.legistar.com/",
+    "doc_id": 9100,
+    "jurisdiction_id": "ocd-division/country:us/state:co/place:windsor",
+    "jurisdiction_name": "Windsor Town Board",
+    "meeting_date": "2026-12-14",
+    "meeting_title": "Town Board Work Session (Agenda)",
+    "source_url": "https://windsorco.portal.civicclerk.com/event/3723/files",
     "items": [],
     "has_extracted_items": false
   },
   {
-    "doc_id": 768,
-    "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
-    "jurisdiction_name": "Greeley City Council",
-    "meeting_date": "2026-12-11",
-    "meeting_title": "Liquor License Authority Hearing",
-    "source_url": "https://greeleyco.portal.civicclerk.com/event/3265/files",
+    "doc_id": 9099,
+    "jurisdiction_id": "ocd-division/country:us/state:co/place:windsor",
+    "jurisdiction_name": "Windsor Town Board",
+    "meeting_date": "2026-12-14",
+    "meeting_title": "Town Board Regular Meeting (Agenda)",
+    "source_url": "https://windsorco.portal.civicclerk.com/event/3689/files",
+    "items": [],
+    "has_extracted_items": false
+  },
+  {
+    "doc_id": 9051,
+    "jurisdiction_id": "ocd-division/country:us/state:co/place:westminster",
+    "jurisdiction_name": "Westminster City Council",
+    "meeting_date": "2026-12-14",
+    "meeting_title": "City Council Meeting \u2014 HTML Packet",
+    "source_url": "https://cityofwestminster.primegov.com/Portal/Meeting?meetingTemplateId=11637",
+    "items": [],
+    "has_extracted_items": false
+  },
+  {
+    "doc_id": 9050,
+    "jurisdiction_id": "ocd-division/country:us/state:co/place:westminster",
+    "jurisdiction_name": "Westminster City Council",
+    "meeting_date": "2026-12-14",
+    "meeting_title": "City Council Post-Meeting Study Session \u2014 HTML Packet",
+    "source_url": "https://cityofwestminster.primegov.com/Portal/Meeting?meetingTemplateId=11643",
+    "items": [],
+    "has_extracted_items": false
+  },
+  {
+    "doc_id": 8978,
+    "jurisdiction_id": "ocd-division/country:us/state:co/place:pueblo",
+    "jurisdiction_name": "Pueblo City Council",
+    "meeting_date": "2026-12-14",
+    "meeting_title": "City Council Meeting (Agenda)",
+    "source_url": "https://puebloco.portal.civicclerk.com/event/1680/files",
+    "items": [],
+    "has_extracted_items": false
+  },
+  {
+    "doc_id": 8906,
+    "jurisdiction_id": "ocd-division/country:us/state:co/place:lakewood",
+    "jurisdiction_name": "Lakewood City Council",
+    "meeting_date": "2026-12-14",
+    "meeting_title": "Regular City Council Meeting (Agenda)",
+    "source_url": "https://lakewoodco.portal.civicclerk.com/event/325/files",
+    "items": [],
+    "has_extracted_items": false
+  },
+  {
+    "doc_id": 8864,
+    "jurisdiction_id": "ocd-division/country:us/state:co/place:grand_junction",
+    "jurisdiction_name": "Grand Junction City Council",
+    "meeting_date": "2026-12-14",
+    "meeting_title": "City Council - 2026 - December 14 - Workshop (Agenda)",
+    "source_url": "https://grandjunctionco.portal.civicclerk.com/event/3817/files",
     "items": [],
     "has_extracted_items": false
   },
@@ -40,6 +90,76 @@
     "has_extracted_items": false
   },
   {
+    "doc_id": 9025,
+    "jurisdiction_id": "ocd-division/country:us/state:co/place:thornton",
+    "jurisdiction_name": "Thornton City Council",
+    "meeting_date": "2026-12-15",
+    "meeting_title": "12/15/26 Council Meeting \u2014 HTML Agenda",
+    "source_url": "https://thorntonco.primegov.com/Portal/Meeting?meetingTemplateId=21937",
+    "items": [],
+    "has_extracted_items": false
+  },
+  {
+    "doc_id": 9024,
+    "jurisdiction_id": "ocd-division/country:us/state:co/place:thornton",
+    "jurisdiction_name": "Thornton City Council",
+    "meeting_date": "2026-12-15",
+    "meeting_title": "12/15/26 Special Council Meeting \u2014 HTML Agenda",
+    "source_url": "https://thorntonco.primegov.com/Portal/Meeting?meetingTemplateId=21891",
+    "items": [],
+    "has_extracted_items": false
+  },
+  {
+    "doc_id": 8917,
+    "jurisdiction_id": "ocd-division/country:us/state:co/place:longmont",
+    "jurisdiction_name": "Longmont City Council",
+    "meeting_date": "2026-12-15",
+    "meeting_title": "City Council Regular Session \u2014 Agenda",
+    "source_url": "https://longmont.primegov.com/Portal/Meeting?meetingTemplateId=19202",
+    "items": [],
+    "has_extracted_items": false
+  },
+  {
+    "doc_id": 8916,
+    "jurisdiction_id": "ocd-division/country:us/state:co/place:longmont",
+    "jurisdiction_name": "Longmont City Council",
+    "meeting_date": "2026-12-15",
+    "meeting_title": "City Council Regular Session \u2014 HTML Agenda",
+    "source_url": "https://longmont.primegov.com/Portal/Meeting?meetingTemplateId=19201",
+    "items": [],
+    "has_extracted_items": false
+  },
+  {
+    "doc_id": 8915,
+    "jurisdiction_id": "ocd-division/country:us/state:co/place:longmont",
+    "jurisdiction_name": "Longmont City Council",
+    "meeting_date": "2026-12-15",
+    "meeting_title": "City Council Executive Session \u2014 Agenda",
+    "source_url": "https://longmont.primegov.com/Portal/Meeting?meetingTemplateId=19168",
+    "items": [],
+    "has_extracted_items": false
+  },
+  {
+    "doc_id": 8886,
+    "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
+    "jurisdiction_name": "Greeley City Council",
+    "meeting_date": "2026-12-15",
+    "meeting_title": "City Council Meeting (Agenda)",
+    "source_url": "https://greeleyco.portal.civicclerk.com/event/3344/files",
+    "items": [],
+    "has_extracted_items": false
+  },
+  {
+    "doc_id": 8716,
+    "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
+    "jurisdiction_name": "Arvada City Council",
+    "meeting_date": "2026-12-15",
+    "meeting_title": "City Council Business Meeting (Agenda)",
+    "source_url": "https://arvadaco.portal.civicclerk.com/event/2083/files",
+    "items": [],
+    "has_extracted_items": false
+  },
+  {
     "doc_id": 766,
     "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
     "jurisdiction_name": "Greeley City Council",
@@ -50,12 +170,82 @@
     "has_extracted_items": false
   },
   {
+    "doc_id": 9229,
+    "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
+    "jurisdiction_name": "Colorado Springs City Council",
+    "meeting_date": "2026-12-16",
+    "meeting_title": "City Council Agenda",
+    "source_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/12/2917_A_City_Council_26-12-16_Special_Meeting.pdf",
+    "items": [],
+    "has_extracted_items": false
+  },
+  {
+    "doc_id": 8863,
+    "jurisdiction_id": "ocd-division/country:us/state:co/place:grand_junction",
+    "jurisdiction_name": "Grand Junction City Council",
+    "meeting_date": "2026-12-16",
+    "meeting_title": "City Council - 2026 - December 16 - Regular Meeting (Agenda)",
+    "source_url": "https://grandjunctionco.portal.civicclerk.com/event/3829/files",
+    "items": [],
+    "has_extracted_items": false
+  },
+  {
+    "doc_id": 8206,
+    "jurisdiction_id": "ocd-division/country:us/state:co/county:boulder",
+    "jurisdiction_name": "Boulder County Board of Commissioners",
+    "meeting_date": "2026-12-16",
+    "meeting_title": "Planning Commission - Regular Meeting",
+    "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=16fdca30-21a5-454c-9b97-9f1b73f9aeb1&Agenda=Agenda&lang=English",
+    "items": [],
+    "has_extracted_items": false
+  },
+  {
     "doc_id": 765,
     "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
     "jurisdiction_name": "Greeley City Council",
     "meeting_date": "2026-12-16",
     "meeting_title": "Water & Sewer Board",
     "source_url": "https://greeleyco.portal.civicclerk.com/event/3642/files",
+    "items": [],
+    "has_extracted_items": false
+  },
+  {
+    "doc_id": 8733,
+    "jurisdiction_id": "ocd-division/country:us/state:co/place:boulder",
+    "jurisdiction_name": "Boulder City Council",
+    "meeting_date": "2026-12-17",
+    "meeting_title": "City Council Regular Meeting \u2014 Agenda",
+    "source_url": "https://bouldercolorado.primegov.com/Portal/Meeting?meetingTemplateId=2553",
+    "items": [],
+    "has_extracted_items": false
+  },
+  {
+    "doc_id": 8732,
+    "jurisdiction_id": "ocd-division/country:us/state:co/place:boulder",
+    "jurisdiction_name": "Boulder City Council",
+    "meeting_date": "2026-12-17",
+    "meeting_title": "City Council Regular Meeting \u2014 HTML Agenda",
+    "source_url": "https://bouldercolorado.primegov.com/Portal/Meeting?meetingTemplateId=2552",
+    "items": [],
+    "has_extracted_items": false
+  },
+  {
+    "doc_id": 8205,
+    "jurisdiction_id": "ocd-division/country:us/state:co/county:boulder",
+    "jurisdiction_name": "Boulder County Board of Commissioners",
+    "meeting_date": "2026-12-17",
+    "meeting_title": "Parks and Open Space Advisory Committee",
+    "source_url": "https://pub-bouldercounty.escribemeetings.com/Meeting.aspx?Id=cc967703-69ac-41dd-aa9a-5bbd57c0809d&Agenda=Agenda&lang=English",
+    "items": [],
+    "has_extracted_items": false
+  },
+  {
+    "doc_id": 9286,
+    "jurisdiction_id": "ocd-division/country:us/state:co/place:denver",
+    "jurisdiction_name": "Denver City Council",
+    "meeting_date": "2026-12-21",
+    "meeting_title": "City Council Agenda",
+    "source_url": "https://denver.legistar1.com/denver/meetings/2026/12/13112_A_City_Council_26-12-21_Council_Agenda.pdf",
     "items": [],
     "has_extracted_items": false
   },

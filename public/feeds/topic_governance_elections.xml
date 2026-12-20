@@ -1,5 +1,29 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0"><channel><title>CivicPulse Topic — Governance &amp; Elections</title><link>https://civics-d03.pages.dev</link><description>All tracked local government measures related to Governance &amp; Elections.</description><language>en-us</language><lastBuildDate>Wed, 09 Dec 2026 23:02:48 +0000</lastBuildDate><item><title>[Boulder Valley School District Board of Education] Ascent Classical Charter (20 mins) (Failed 7-1)</title><link>https://civics-d03.pages.dev/#/bill/ev_36c03c1a095a11</link><guid isPermaLink="false">ev_36c03c1a095a11</guid><pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The DAC did not approve the application for Ascent Classical Charter.
+<rss version="2.0"><channel><title>CivicPulse Topic — Governance &amp; Elections</title><link>https://civics-d03.pages.dev</link><description>All tracked local government measures related to Governance &amp; Elections.</description><language>en-us</language><lastBuildDate>Sun, 20 Dec 2026 18:12:09 +0000</lastBuildDate><item><title>[Fort Collins City Council] Consideration and Approval of the Minutes of the November 24, 2026, Special Meeting and the December 1, 2026, Regular Meeting (Passed 7-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_1ddba3ae094f9d</link><guid isPermaLink="false">ev_1ddba3ae094f9d</guid><pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The council approved the minutes of two previous meetings.
+
+Topic: Governance &amp; Elections | Outcome: Passed | Tally: 7-0 | Impact Score: 45.0/100 | Source: ai_minutes_pdf
+
+Official Document: https://fortcollinsco.portal.civicclerk.com/event/36/files#minutes</description></item><item><title>[Westminster City Council] Approve the Minutes of December 7, 2026 (Passed 7-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_fa7ddcddb1c2ed</link><guid isPermaLink="false">ev_fa7ddcddb1c2ed</guid><pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The council approved the minutes of their previous meeting.
+
+Topic: Governance &amp; Elections | Outcome: Passed | Tally: 7-0 | Impact Score: 45.0/100 | Source: ai_minutes_pdf
+
+Official Document: https://www.westminsterco.gov/DocumentCenter/View/7999/12142026-Vote-Tracking-PDF</description></item><item><title>[Sterling City Council] Approval of Regular City Council Minutes (Passed 7-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_6ab8fa7b9fa1d8</link><guid isPermaLink="false">ev_6ab8fa7b9fa1d8</guid><pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The Council approved the minutes of their previous meeting.
+
+Topic: Governance &amp; Elections | Outcome: Passed | Tally: 7-0 | Impact Score: 45.0/100 | Source: ai_minutes_pdf
+
+Official Document: http://www.sterlingcolo.com/City Council/Agenda, Packet, Minutes/2026/12-08-2026 Packet.pdf?t=202612041234480</description></item><item><title>[Fort Collins City Council] Motion to go into Executive Session (Passed 6-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_dc74c84e9256bd</link><guid isPermaLink="false">ev_dc74c84e9256bd</guid><pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The City Council voted to enter executive session to discuss strategic negotiations for an economic development project.
+
+Topic: Governance &amp; Elections | Outcome: Passed | Tally: 6-0 | Impact Score: 37.1/100 | Source: ai_minutes_pdf
+
+Official Document: https://fortcollinsco.portal.civicclerk.com/event/2605/files#minutes</description></item><item><title>[Fort Collins City Council] Consideration and Approval of the Minutes of the November 17, 2026, Regular Meeting (Passed 6-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_ea59d43357df4d</link><guid isPermaLink="false">ev_ea59d43357df4d</guid><pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The council approved the minutes of their previous meeting, ensuring transparency and accountability.
+
+Topic: Governance &amp; Elections | Outcome: Passed | Tally: 6-0 | Impact Score: 42.1/100 | Source: ai_minutes_pdf
+
+Official Document: https://fortcollinsco.portal.civicclerk.com/event/29/files#minutes</description></item><item><title>[Grand Junction City Council] Resolution Naming a Finalist for the Position of City Attorney and Authorizing Employment (Passed 8-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_dc5e2c715de3db</link><guid isPermaLink="false">ev_dc5e2c715de3db</guid><pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The council approved a resolution naming Jeremiah Boies as the finalist for the City Attorney position and authorizing his hiring.
+
+Topic: Governance &amp; Elections | Outcome: Passed | Tally: 8-0 | Impact Score: 45.0/100 | Source: ai_minutes_pdf
+
+Official Document: https://grandjunctionco.portal.civicclerk.com/event/3998/files#minutes</description></item><item><title>[Boulder Valley School District Board of Education] Ascent Classical Charter (20 mins) (Failed 7-1)</title><link>https://civics-d03.pages.dev/#/bill/ev_36c03c1a095a11</link><guid isPermaLink="false">ev_36c03c1a095a11</guid><pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The DAC did not approve the application for Ascent Classical Charter.
 
 Topic: Governance &amp; Elections | Outcome: Failed | Tally: 7-1 | Impact Score: 55.0/100 | Source: ai_minutes_pdf
 
@@ -35,7 +59,11 @@ Official Document: https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeeti
 
 Topic: Governance &amp; Elections | Outcome: Passed | Tally: 7-0 | Impact Score: 45.0/100 | Source: ai_minutes_pdf
 
-Official Document: https://www.westminsterco.gov/DocumentCenter/View/7919/11232026-Vote-Tracking-PDF</description></item><item><title>[Fort Collins City Council] Consideration and Approval of the Minutes (Passed 7-0)</title><link>https://civics-d03.pages.dev/#/bill/doc-5-3accb3aa</link><guid isPermaLink="false">doc-5-3accb3aa</guid><pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The resolution considered and approved the minutes of previous meetings. It affects all members who attended and were part of the meetings covered by the minutes.
+Official Document: https://www.westminsterco.gov/DocumentCenter/View/7919/11232026-Vote-Tracking-PDF</description></item><item><title>[Pueblo City Council] Resolution Confirming Appointment of Commissioners (Passed 5-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_5eaeadaf804af4</link><guid isPermaLink="false">ev_5eaeadaf804af4</guid><pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The council confirmed the appointments of commissioners to various committees.
+
+Topic: Governance &amp; Elections | Outcome: Passed | Tally: 5-0 | Impact Score: 36.1/100 | Source: ai_minutes_pdf
+
+Official Document: https://puebloco.portal.civicclerk.com/event/1691/files#minutes</description></item><item><title>[Fort Collins City Council] Consideration and Approval of the Minutes (Passed 7-0)</title><link>https://civics-d03.pages.dev/#/bill/doc-5-3accb3aa</link><guid isPermaLink="false">doc-5-3accb3aa</guid><pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The resolution considered and approved the minutes of previous meetings. It affects all members who attended and were part of the meetings covered by the minutes.
 
 Topic: Governance &amp; Elections | Outcome: Passed | Tally: 7-0 | Impact Score: 45.0/100 | Source: ai_minutes_pdf
 
@@ -47,7 +75,15 @@ Official Document: https://denver.legistar1.com/denver/meetings/2026/11/13051_M_
 
 Topic: Governance &amp; Elections | Outcome: Passed | Tally: 11-2 | Impact Score: 57.3/100 | Source: ai_minutes_pdf
 
-Official Document: https://denver.legistar1.com/denver/meetings/2026/11/13049_M_City_Council_26-11-16_Council_Minutes.pdf</description></item><item><title>[Windsor Town Board] Proclamation for Colorado Law Enforcement Records Personnel Week (Passed 6-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_5ab64d3e5d1aca</link><guid isPermaLink="false">ev_5ab64d3e5d1aca</guid><pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>Mayor Pro Tem Hallett proclaimed November 9 through November 13, 2026 as Colorado Law Enforcement Records Personnel Week.
+Official Document: https://denver.legistar1.com/denver/meetings/2026/11/13049_M_City_Council_26-11-16_Council_Minutes.pdf</description></item><item><title>[Grand Junction City Council] Motion to convene Executive Session for consideration of City Attorney position (Passed 7-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_bdfde1b491942f</link><guid isPermaLink="false">ev_bdfde1b491942f</guid><pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>Council members voted to convene an executive session to discuss and consider candidates for the position of City Attorney.
+
+Topic: Governance &amp; Elections | Outcome: Passed | Tally: 7-0 | Impact Score: 40.0/100 | Source: ai_minutes_pdf
+
+Official Document: https://grandjunctionco.portal.civicclerk.com/event/3995/files#minutes</description></item><item><title>[Sterling City Council] Resolution 10-5-26, Series of 2026 (Passed 6-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_cb7b7bfbee4f68</link><guid isPermaLink="false">ev_cb7b7bfbee4f68</guid><pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The council approved a resolution adopting the City of Sterling Boards and Commissions Manual.
+
+Topic: Governance &amp; Elections | Outcome: Passed | Tally: 6-0 | Impact Score: 42.1/100 | Source: ai_minutes_pdf
+
+Official Document: http://www.sterlingcolo.com/City Council/Agenda, Packet, Minutes/2026/11-10-2026 Packet.pdf?t=202611061304300</description></item><item><title>[Windsor Town Board] Proclamation for Colorado Law Enforcement Records Personnel Week (Passed 6-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_5ab64d3e5d1aca</link><guid isPermaLink="false">ev_5ab64d3e5d1aca</guid><pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>Mayor Pro Tem Hallett proclaimed November 9 through November 13, 2026 as Colorado Law Enforcement Records Personnel Week.
 
 Topic: Governance &amp; Elections | Outcome: Passed | Tally: 6-0 | Impact Score: 52.1/100 | Source: ai_minutes_pdf
 
@@ -67,7 +103,15 @@ Official Document: https://puebloco.portal.civicclerk.com/event/1679/files#minut
 
 Topic: Governance &amp; Elections | Outcome: Passed | Tally: 6-0 | Impact Score: 38.3/100 | Source: ai_minutes_pdf
 
-Official Document: https://puebloco.portal.civicclerk.com/event/1679/files#minutes</description></item><item><title>[Greeley City Council] Reauthorization of Boards (Passed 6-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_82ebe2a8568d19</link><guid isPermaLink="false">ev_82ebe2a8568d19</guid><pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The City Council reauthorized four boards for another three-year term.
+Official Document: https://puebloco.portal.civicclerk.com/event/1679/files#minutes</description></item><item><title>[Grand Junction City Council] Convene into Executive Session for Personnel Matters (Passed 7-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_e4351e4d70345e</link><guid isPermaLink="false">ev_e4351e4d70345e</guid><pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The council voted to convene an executive session for personnel matters related to city attorney applicant interviews.
+
+Topic: Governance &amp; Elections | Outcome: Passed | Tally: 7-0 | Impact Score: 45.0/100 | Source: ai_minutes_pdf
+
+Official Document: https://grandjunctionco.portal.civicclerk.com/event/3991/files#minutes</description></item><item><title>[Grand Junction City Council] Adjourn Executive Session (Passed 7-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_1a97bbd6714f96</link><guid isPermaLink="false">ev_1a97bbd6714f96</guid><pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The council voted to adjourn the executive session for personnel matters.
+
+Topic: Governance &amp; Elections | Outcome: Passed | Tally: 7-0 | Impact Score: 45.0/100 | Source: ai_minutes_pdf
+
+Official Document: https://grandjunctionco.portal.civicclerk.com/event/3991/files#minutes</description></item><item><title>[Greeley City Council] Reauthorization of Boards (Passed 6-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_82ebe2a8568d19</link><guid isPermaLink="false">ev_82ebe2a8568d19</guid><pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The City Council reauthorized four boards for another three-year term.
 
 Topic: Governance &amp; Elections | Outcome: Passed | Tally: 6-0 | Impact Score: 42.1/100 | Source: ai_minutes_pdf
 
@@ -151,52 +195,8 @@ Official Document: https://puebloco.portal.civicclerk.com/event/1678/files#minut
 
 Topic: Governance &amp; Elections | Outcome: Passed | Tally: 6-0 | Impact Score: 38.3/100 | Source: ai_minutes_pdf
 
-Official Document: https://puebloco.portal.civicclerk.com/event/1678/files#minutes</description></item><item><title>[Westminster City Council] Approve the Minutes of September 28, 2026 (Passed 6-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_0b5d478efb487e</link><guid isPermaLink="false">ev_0b5d478efb487e</guid><pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The motion to approve the minutes of September 28, 2026 was approved by all present members of the council.
+Official Document: https://puebloco.portal.civicclerk.com/event/1678/files#minutes</description></item><item><title>[Sterling City Council] Consent Agenda - Approval of Regular City Council Minutes (Passed 7-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_cab27b6294796f</link><guid isPermaLink="false">ev_cab27b6294796f</guid><pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The council approved the minutes of a previous meeting without further discussion.
 
-Topic: Governance &amp; Elections | Outcome: Passed | Tally: 6-0 | Impact Score: 37.1/100 | Source: ai_minutes_pdf
+Topic: Governance &amp; Elections | Outcome: Passed | Tally: 7-0 | Impact Score: 32.0/100 | Source: ai_minutes_pdf
 
-Official Document: https://www.westminsterco.gov/DocumentCenter/View/7679/10122026-Vote-Tracking-PDF</description></item><item><title>[Westminster City Council] Pass Councillor's Bill No. 48 on first reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law (Passed 6-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_60ee33989ff78e</link><guid isPermaLink="false">ev_60ee33989ff78e</guid><pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The motion to make appropriations for the year 2027 was approved by all present members of the council.
-
-Topic: Governance &amp; Elections | Outcome: Passed | Tally: 6-0 | Impact Score: 37.1/100 | Source: ai_minutes_pdf
-
-Official Document: https://www.westminsterco.gov/DocumentCenter/View/7679/10122026-Vote-Tracking-PDF</description></item><item><title>[Westminster City Council] Pass Councillor's Bill No. 50 on first reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law (Passed 6-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_1cd8c1501cf4ad</link><guid isPermaLink="false">ev_1cd8c1501cf4ad</guid><pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The motion to make appropriations for the year 2027 was approved by all present members of the council.
-
-Topic: Governance &amp; Elections | Outcome: Passed | Tally: 6-0 | Impact Score: 37.1/100 | Source: ai_minutes_pdf
-
-Official Document: https://www.westminsterco.gov/DocumentCenter/View/7679/10122026-Vote-Tracking-PDF</description></item><item><title>[Denver City Council] Adoption of Proclamation Recognizing the El Grito 5k Run/Walk (Passed 12-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_296c47926d3dae</link><guid isPermaLink="false">ev_296c47926d3dae</guid><pubDate>Mon, 05 Oct 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>Council adopted a proclamation recognizing the El Grito 5k Run/Walk event.
-
-Topic: Governance &amp; Elections | Outcome: Passed | Tally: 12-0 | Impact Score: 28.5/100 | Source: ai_minutes_pdf
-
-Official Document: https://denver.legistar1.com/denver/meetings/2026/10/12975_M_City_Council_26-10-05_Council_Minutes.pdf</description></item><item><title>[Denver City Council] Proclamation Honoring Suicide Prevention Month (Passed 10-0-2)</title><link>https://civics-d03.pages.dev/#/bill/ev_47992f1c639b02</link><guid isPermaLink="false">ev_47992f1c639b02</guid><pubDate>Mon, 28 Sep 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>Council members adopted a proclamation recognizing September as Suicide Prevention Month.
-
-Topic: Governance &amp; Elections | Outcome: Passed | Tally: 10-0-2 | Impact Score: 43.5/100 | Source: ai_minutes_pdf
-
-Official Document: https://denver.legistar1.com/denver/meetings/2026/9/12963_M_City_Council_26-09-28_Council_Minutes.pdf</description></item><item><title>[Denver City Council] Proclamation Celebrating Hispanic, Latino/a/x, and Chicano/a Heritage Month (Passed 10-0-2)</title><link>https://civics-d03.pages.dev/#/bill/ev_4ece6bfdf27f9c</link><guid isPermaLink="false">ev_4ece6bfdf27f9c</guid><pubDate>Mon, 28 Sep 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>Council members adopted a proclamation celebrating Hispanic, Latino/a/x, and Chicano/a Heritage Month.
-
-Topic: Governance &amp; Elections | Outcome: Passed | Tally: 10-0-2 | Impact Score: 43.5/100 | Source: ai_minutes_pdf
-
-Official Document: https://denver.legistar1.com/denver/meetings/2026/9/12963_M_City_Council_26-09-28_Council_Minutes.pdf</description></item><item><title>[Westminster City Council] Approve the Minutes of September 14, 2026 (Passed 6-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_1f8a3462f0a274</link><guid isPermaLink="false">ev_1f8a3462f0a274</guid><pubDate>Mon, 28 Sep 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The council approved the minutes of the previous meeting.
-
-Topic: Governance &amp; Elections | Outcome: Passed | Tally: 6-0 | Impact Score: 42.1/100 | Source: ai_minutes_pdf
-
-Official Document: https://www.westminsterco.gov/DocumentCenter/View/7636/09282026-Vote-Tracking-PDF</description></item><item><title>[Colorado Springs City Council] Closed Executive Session (Passed 7-1)</title><link>https://civics-d03.pages.dev/#/bill/ev_63221bcc415ff8</link><guid isPermaLink="false">ev_63221bcc415ff8</guid><pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The City Council approved holding a closed executive session to discuss legal advice regarding Wilson Ranch Park and sales/use tax refunds.
-
-Topic: Governance &amp; Elections | Outcome: Passed | Tally: 7-1 | Impact Score: 39.8/100 | Source: ai_minutes_pdf
-
-Official Document: https://legistar2.granicus.com/coloradosprings/meetings/2026/9/2857_M_City_Council_26-09-21_Meeting_Minutes.pdf</description></item><item><title>[Grand Junction City Council] Proclamation of Constitution Week (Passed 6-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_185b9795906a0c</link><guid isPermaLink="false">ev_185b9795906a0c</guid><pubDate>Wed, 16 Sep 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>Council proclaimed September 17-23, 2026 as Constitution Week in Grand Junction.
-
-Topic: Governance &amp; Elections | Outcome: Passed | Tally: 6-0 | Impact Score: 42.1/100 | Source: ai_minutes_pdf
-
-Official Document: https://grandjunctionco.portal.civicclerk.com/event/3823/files#minutes</description></item><item><title>[Westminster City Council] Proclamation for Constitution Week (Passed 6-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_935b3fd8e6fe8f</link><guid isPermaLink="false">ev_935b3fd8e6fe8f</guid><pubDate>Mon, 14 Sep 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>A proclamation for Constitution Week was passed.
-
-Topic: Governance &amp; Elections | Outcome: Passed | Tally: 6-0 | Impact Score: 42.1/100 | Source: ai_minutes_pdf
-
-Official Document: https://www.westminsterco.gov/DocumentCenter/View/7538/09142026-Vote-Tracking-PDF</description></item><item><title>[Pueblo City Council] Resolution Appointing City Clerk as Election Official (Passed 7-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_3c506363dff2fa</link><guid isPermaLink="false">ev_3c506363dff2fa</guid><pubDate>Mon, 14 Sep 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The city clerk was appointed as the designated election official for a special municipal election.
-
-Topic: Governance &amp; Elections | Outcome: Passed | Tally: 7-0 | Impact Score: 40.6/100 | Source: ai_minutes_pdf
-
-Official Document: https://puebloco.portal.civicclerk.com/event/1677/files#minutes</description></item><item><title>[Pueblo City Council] Resolution Confirming Appointment (Passed 7-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_c37fddea954b9f</link><guid isPermaLink="false">ev_c37fddea954b9f</guid><pubDate>Mon, 14 Sep 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>Robert Esser was appointed to the ADA Advisory Committee for a four-year term.
-
-Topic: Governance &amp; Elections | Outcome: Passed | Tally: 7-0 | Impact Score: 40.6/100 | Source: ai_minutes_pdf
-
-Official Document: https://puebloco.portal.civicclerk.com/event/1677/files#minutes</description></item></channel></rss>
+Official Document: http://www.sterlingcolo.com/City Council/Agenda, Packet, Minutes/2026/10-13-2026 Packet.pdf?t=202610091557210</description></item></channel></rss>

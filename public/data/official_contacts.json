@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0",
-  "generated_at": "2026-12-09 23:02:50 UTC",
+  "generated_at": "2026-12-20 18:12:11 UTC",
   "by_jurisdiction": {
     "ocd-division/country:us/state:co/place:arvada": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -267,7 +267,9 @@
       "jurisdiction_name": "Boulder Valley School District Board of Education",
       "council_comment_email": "bvsd.board@bvsd.org",
       "clerk_url": "https://www.bvsd.org/about/board-of-education",
-      "representative_emails": [],
+      "representative_emails": [
+        "laura.shafer@bvsd.org"
+      ],
       "representatives": [
         {
           "name": "Alex Medler",
@@ -302,6 +304,13 @@
           "role": "Board Director",
           "district": "District D",
           "email": "",
+          "phone": ""
+        },
+        {
+          "name": "Laura Takmajian Shafer",
+          "role": "Specialist/Mgr., Building Monitor",
+          "district": "720-561-5114",
+          "email": "laura.shafer@bvsd.org",
           "phone": ""
         },
         {
@@ -1102,6 +1111,72 @@
           "role": "Council Member",
           "district": "Ward 1",
           "email": "",
+          "phone": ""
+        }
+      ]
+    },
+    "ocd-division/country:us/state:co/place:sterling": {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:sterling",
+      "jurisdiction_name": "Sterling City Council",
+      "council_comment_email": "dhaynes@sterlingcolo.com",
+      "clerk_url": "http://www.sterlingcolo.com/government/council_boards_and_commissions_agendas_and_minutes.php",
+      "representative_emails": [
+        "dhaynes@sterlingcolo.com",
+        "jclift@sterlingcolo.com",
+        "kknowles@sterlingcolo.com",
+        "mfuller@sterlingcolo.com",
+        "msmock@sterlingcolo.com",
+        "meganw@sterlingcolo.com",
+        "slively@sterlingcolo.com"
+      ],
+      "representatives": [
+        {
+          "name": "Dean Haynes",
+          "role": "Council Member",
+          "district": "Ward 3",
+          "email": "dhaynes@sterlingcolo.com",
+          "phone": ""
+        },
+        {
+          "name": "Joshua Clift",
+          "role": "Council Member",
+          "district": "Ward 2",
+          "email": "jclift@sterlingcolo.com",
+          "phone": ""
+        },
+        {
+          "name": "Kristi Knowles",
+          "role": "Council Member",
+          "district": "Ward 1",
+          "email": "kknowles@sterlingcolo.com",
+          "phone": ""
+        },
+        {
+          "name": "Mark Fuller",
+          "role": "Mayor",
+          "district": "Ward 1",
+          "email": "mfuller@sterlingcolo.com",
+          "phone": ""
+        },
+        {
+          "name": "Marty Smock",
+          "role": "Council Member",
+          "district": "Ward 2",
+          "email": "msmock@sterlingcolo.com",
+          "phone": ""
+        },
+        {
+          "name": "Megan Wolf",
+          "role": "Council Member",
+          "district": "Ward 1",
+          "email": "meganw@sterlingcolo.com",
+          "phone": ""
+        },
+        {
+          "name": "Steve Lively",
+          "role": "Council Member",
+          "district": "Ward 3",
+          "email": "slively@sterlingcolo.com",
           "phone": ""
         }
       ]

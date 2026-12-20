@@ -1,49 +1,16 @@
 {
-  "as_of": "2026-12-09",
-  "count": 80,
+  "as_of": "2026-12-20",
+  "count": 79,
   "meetings": [
     {
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
-      "jurisdiction_name": "Greeley City Council",
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:denver",
+      "jurisdiction_name": "Denver City Council",
       "level": "city",
-      "meeting_date": "2026-12-11",
-      "title": "Liquor License Authority Hearing",
+      "meeting_date": "2026-12-21",
+      "title": "City Council Agenda",
       "doc_type": "agenda",
-      "agenda_url": "https://greeleyco.portal.civicclerk.com/event/3265/files",
-      "portal_url": "https://greeleyco.portal.civicclerk.com/",
-      "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
-    },
-    {
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
-      "jurisdiction_name": "Greeley City Council",
-      "level": "city",
-      "meeting_date": "2026-12-14",
-      "title": "Museum Advisory Board Facilitated Work Session",
-      "doc_type": "agenda",
-      "agenda_url": "https://greeleyco.portal.civicclerk.com/event/3750/files",
-      "portal_url": "https://greeleyco.portal.civicclerk.com/",
-      "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
-    },
-    {
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
-      "jurisdiction_name": "Greeley City Council",
-      "level": "city",
-      "meeting_date": "2026-12-15",
-      "title": "City Council Meeting",
-      "doc_type": "agenda",
-      "agenda_url": "https://greeleyco.portal.civicclerk.com/event/3344/files",
-      "portal_url": "https://greeleyco.portal.civicclerk.com/",
-      "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
-    },
-    {
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
-      "jurisdiction_name": "Greeley City Council",
-      "level": "city",
-      "meeting_date": "2026-12-16",
-      "title": "Water & Sewer Board",
-      "doc_type": "agenda",
-      "agenda_url": "https://greeleyco.portal.civicclerk.com/event/3642/files",
-      "portal_url": "https://greeleyco.portal.civicclerk.com/",
+      "agenda_url": "https://denver.legistar1.com/denver/meetings/2026/12/13112_A_City_Council_26-12-21_Council_Agenda.pdf",
+      "portal_url": "https://denver.legistar.com/",
       "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
     },
     {
@@ -99,6 +66,28 @@
       "doc_type": "agenda",
       "agenda_url": "https://greeleyco.portal.civicclerk.com/event/3455/files",
       "portal_url": "https://greeleyco.portal.civicclerk.com/",
+      "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
+    },
+    {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:sterling",
+      "jurisdiction_name": "Sterling City Council",
+      "level": "city",
+      "meeting_date": "2026-12-22",
+      "title": "Agenda",
+      "doc_type": "minutes",
+      "agenda_url": "http://www.sterlingcolo.com/City Council/Agenda, Packet, Minutes/2026/12-22-2026 Agenda.pdf?t=202612181837540",
+      "portal_url": "http://www.sterlingcolo.com/government/council_boards_and_commissions_agendas_and_minutes.php",
+      "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
+    },
+    {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:sterling",
+      "jurisdiction_name": "Sterling City Council",
+      "level": "city",
+      "meeting_date": "2026-12-22",
+      "title": "Packet",
+      "doc_type": "minutes",
+      "agenda_url": "http://www.sterlingcolo.com/City Council/Agenda, Packet, Minutes/2026/12-22-2026 Packet.pdf?t=202612181838090",
+      "portal_url": "http://www.sterlingcolo.com/government/council_boards_and_commissions_agendas_and_minutes.php",
       "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
     },
     {

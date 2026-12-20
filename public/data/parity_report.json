@@ -1,7 +1,7 @@
 {
   "total_active": 20,
-  "at_parity_count": 14,
-  "needs_action_count": 6,
+  "at_parity_count": 16,
+  "needs_action_count": 4,
   "jurisdictions": [
     {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -109,9 +109,9 @@
         "reps": 3,
         "bios": 3,
         "photos": 0,
-        "events": 54,
-        "votes": 66,
-        "pending_minutes": 0
+        "events": 55,
+        "votes": 68,
+        "pending_minutes": 7
       },
       "checks": {
         "roster": "pass",
@@ -140,7 +140,7 @@
       "adapter": "gov_web",
       "counts": {
         "reps": 8,
-        "bios": 7,
+        "bios": 8,
         "photos": 0,
         "events": 23,
         "votes": 81,
@@ -148,24 +148,22 @@
       },
       "checks": {
         "roster": "pass",
-        "rep_bios": "gap",
+        "rep_bios": "pass",
         "rep_contacts": "pass",
         "district_polygons": "exempt",
         "events_extracted": "pass",
         "roll_call_votes": "pass",
         "upcoming_or_previews": "exempt"
       },
-      "parity_pct": 86,
-      "status": "needs_action",
+      "parity_pct": 100,
+      "status": "at_parity",
       "is_at_large": true,
       "voice_vote_only": false,
       "legitimate_reasons": [
         "Districtwide Election: Boulder Valley School District Board of Education directors are elected at-large by all voters across the entire school district.",
         "No meetings posted in the current upcoming window on the official portal."
       ],
-      "actionable_gaps": [
-        "Run rep_bios to generate legislative profile summaries."
-      ]
+      "actionable_gaps": []
     },
     {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:colorado_springs",
@@ -239,8 +237,8 @@
         "bios": 13,
         "photos": 0,
         "events": 90,
-        "votes": 642,
-        "pending_minutes": 0
+        "votes": 665,
+        "pending_minutes": 3
       },
       "checks": {
         "roster": "pass",
@@ -301,8 +299,8 @@
         "reps": 7,
         "bios": 7,
         "photos": 0,
-        "events": 22,
-        "votes": 124,
+        "events": 29,
+        "votes": 171,
         "pending_minutes": 0
       },
       "checks": {
@@ -327,32 +325,28 @@
       "level": "city",
       "adapter": "civicclerk",
       "counts": {
-        "reps": 8,
+        "reps": 7,
         "bios": 7,
         "photos": 0,
-        "events": 16,
-        "votes": 0,
+        "events": 30,
+        "votes": 65,
         "pending_minutes": 0
       },
       "checks": {
         "roster": "pass",
-        "rep_bios": "gap",
+        "rep_bios": "pass",
         "rep_contacts": "pass",
         "district_polygons": "pass",
         "events_extracted": "pass",
-        "roll_call_votes": "exempt",
+        "roll_call_votes": "pass",
         "upcoming_or_previews": "pass"
       },
-      "parity_pct": 86,
-      "status": "needs_action",
+      "parity_pct": 100,
+      "status": "at_parity",
       "is_at_large": false,
-      "voice_vote_only": true,
-      "legitimate_reasons": [
-        "Official minutes record outcomes as consent/voice votes without individual roll-call tables; individual votes appear whenever recorded."
-      ],
-      "actionable_gaps": [
-        "Run rep_bios to generate legislative profile summaries."
-      ]
+      "voice_vote_only": false,
+      "legitimate_reasons": [],
+      "actionable_gaps": []
     },
     {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
@@ -363,8 +357,8 @@
         "reps": 7,
         "bios": 7,
         "photos": 0,
-        "events": 2,
-        "votes": 11,
+        "events": 7,
+        "votes": 26,
         "pending_minutes": 0
       },
       "checks": {
@@ -461,8 +455,8 @@
         "reps": 7,
         "bios": 7,
         "photos": 0,
-        "events": 37,
-        "votes": 0,
+        "events": 44,
+        "votes": 36,
         "pending_minutes": 0
       },
       "checks": {
@@ -471,17 +465,16 @@
         "rep_contacts": "exempt",
         "district_polygons": "exempt",
         "events_extracted": "pass",
-        "roll_call_votes": "exempt",
+        "roll_call_votes": "pass",
         "upcoming_or_previews": "exempt"
       },
       "parity_pct": 100,
       "status": "at_parity",
       "is_at_large": true,
-      "voice_vote_only": true,
+      "voice_vote_only": false,
       "legitimate_reasons": [
         "Direct rep contact links fall back to official municipal portal / council office email.",
         "Districtwide Election: Poudre School District Board of Education directors are elected at-large by all voters across the entire school district.",
-        "Official minutes record outcomes as consent/voice votes without individual roll-call tables; individual votes appear whenever recorded.",
         "No meetings posted in the current upcoming window on the official portal."
       ],
       "actionable_gaps": []
@@ -495,7 +488,7 @@
         "reps": 9,
         "bios": 9,
         "photos": 0,
-        "events": 45,
+        "events": 61,
         "votes": 0,
         "pending_minutes": 0
       },
@@ -525,31 +518,29 @@
       "adapter": "gov_web",
       "counts": {
         "reps": 7,
-        "bios": 0,
+        "bios": 7,
         "photos": 0,
-        "events": 0,
-        "votes": 0,
-        "pending_minutes": 0
+        "events": 37,
+        "votes": 225,
+        "pending_minutes": 43
       },
       "checks": {
         "roster": "pass",
-        "rep_bios": "gap",
+        "rep_bios": "pass",
         "rep_contacts": "pass",
         "district_polygons": "gap",
-        "events_extracted": "exempt",
-        "roll_call_votes": "exempt",
+        "events_extracted": "pass",
+        "roll_call_votes": "pass",
         "upcoming_or_previews": "exempt"
       },
-      "parity_pct": 71,
+      "parity_pct": 86,
       "status": "needs_action",
       "is_at_large": false,
       "voice_vote_only": false,
       "legitimate_reasons": [
-        "Portal (gov_web) currently publishes agendas without archived text minutes; agenda tracking active.",
         "No meetings posted in the current upcoming window on the official portal."
       ],
       "actionable_gaps": [
-        "Run rep_bios to generate legislative profile summaries.",
         "Sync municipal ward/council district polygons into boundaries.geojson."
       ]
     },
@@ -591,7 +582,7 @@
         "reps": 7,
         "bios": 7,
         "photos": 0,
-        "events": 152,
+        "events": 159,
         "votes": 1058,
         "pending_minutes": 0
       },
@@ -646,12 +637,12 @@
       "actionable_gaps": []
     }
   ],
-  "dual_layer_generated_at": "2026-12-10T04:13:59Z",
+  "dual_layer_generated_at": "2026-12-20T18:12:06Z",
   "dual_layer_summary": {
     "total_active": 20,
-    "internal_gate_passed": 19,
-    "quarantined_count": 1,
-    "open_gap_tickets": 16
+    "internal_gate_passed": 20,
+    "quarantined_count": 0,
+    "open_gap_tickets": 12
   },
   "dual_layer": {
     "ocd-division/country:us/state:co/place:arvada": {
@@ -678,7 +669,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "8 docs in last 90d (civicclerk)."
+            "detail": "9 docs in last 90d (civicclerk)."
           },
           "votes_and_impact": {
             "status": "warn",
@@ -704,7 +695,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Exact District Lookup",
         "votes_badge": "Ingestion Pending",
-        "last_synced": "2026-11-28",
+        "last_synced": "2026-12-20",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:arvada",
@@ -763,7 +754,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Exact District Lookup",
         "votes_badge": "Ingestion Pending",
-        "last_synced": "2026-11-28",
+        "last_synced": "2026-12-20",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:aurora",
@@ -796,7 +787,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "16 docs in last 90d (primegov)."
+            "detail": "20 docs in last 90d (primegov)."
           },
           "votes_and_impact": {
             "status": "warn",
@@ -822,7 +813,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "At-Large / Countywide",
         "votes_badge": "Ingestion Pending",
-        "last_synced": "2026-11-28",
+        "last_synced": "2026-12-20",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:boulder",
@@ -861,7 +852,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "54 events, 66 individual roll-call votes."
+            "detail": "55 events, 68 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
@@ -881,7 +872,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "At-Large / Countywide",
         "votes_badge": "Auditable Roll Calls",
-        "last_synced": "2026-11-28",
+        "last_synced": "2026-12-20",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/county:boulder",
@@ -940,7 +931,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "At-Large / Countywide",
         "votes_badge": "Auditable Roll Calls",
-        "last_synced": "2026-11-28",
+        "last_synced": "2026-12-20",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/school_district:boulder_valley_re2",
@@ -973,7 +964,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "60 docs in last 90d (legistar)."
+            "detail": "62 docs in last 90d (legistar)."
           },
           "votes_and_impact": {
             "status": "pass",
@@ -999,7 +990,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Exact District Lookup",
         "votes_badge": "Auditable Roll Calls",
-        "last_synced": "2026-11-28",
+        "last_synced": "2026-12-20",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:colorado_springs",
@@ -1058,7 +1049,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Exact District Lookup",
         "votes_badge": "Ingestion Pending",
-        "last_synced": "2026-11-28",
+        "last_synced": "2026-12-20",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:commerce_city",
@@ -1091,13 +1082,13 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "73 docs in last 90d (legistar)."
+            "detail": "80 docs in last 90d (legistar)."
           },
           "votes_and_impact": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "90 events, 642 individual roll-call votes."
+            "detail": "90 events, 665 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
@@ -1117,7 +1108,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Exact District Lookup",
         "votes_badge": "Auditable Roll Calls",
-        "last_synced": "2026-11-28",
+        "last_synced": "2026-12-20",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:denver",
@@ -1176,7 +1167,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Exact District Lookup",
         "votes_badge": "Voice-Vote Council \u2014 individual roll calls not published by city",
-        "last_synced": "2026-11-28",
+        "last_synced": "2026-12-20",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:erie",
@@ -1209,13 +1200,13 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "64 docs in last 90d (civicclerk)."
+            "detail": "65 docs in last 90d (civicclerk)."
           },
           "votes_and_impact": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "22 events, 124 individual roll-call votes."
+            "detail": "29 events, 171 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
@@ -1235,7 +1226,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Exact District Lookup",
         "votes_badge": "Auditable Roll Calls",
-        "last_synced": "2026-11-28",
+        "last_synced": "2026-12-20",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:fort_collins",
@@ -1249,34 +1240,32 @@
       "name": "Grand Junction City Council",
       "shard_file": "country_us__state_co__place_grand_junction.json",
       "internal_gate": {
-        "passed": false,
-        "critical_failed": [
-          "spatial_boundaries"
-        ],
+        "passed": true,
+        "critical_failed": [],
         "components": {
           "spatial_boundaries": {
-            "status": "fail",
-            "severity": "critical",
-            "recommended_agent": "spatial",
-            "detail": "GeoJSON district key mismatch for SQLite districts: ['grand junction, co']"
+            "status": "pass",
+            "severity": "info",
+            "recommended_agent": null,
+            "detail": "7 verified district polygons."
           },
           "elected_roster": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "8 verified active officials."
+            "detail": "7 verified active officials."
           },
           "meeting_feed": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "18 docs in last 90d (civicclerk)."
+            "detail": "27 docs in last 90d (civicclerk)."
           },
           "votes_and_impact": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "16 events, 0 individual roll-call votes."
+            "detail": "30 events, 65 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
@@ -1294,9 +1283,9 @@
       },
       "public_coverage": {
         "roster_badge": "Verified Official Roster",
-        "district_badge": "Citywide Lookup Only",
-        "votes_badge": "Voice-Vote Council \u2014 individual roll calls not published by city",
-        "last_synced": "2026-11-28",
+        "district_badge": "Exact District Lookup",
+        "votes_badge": "Auditable Roll Calls",
+        "last_synced": "2026-12-20",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:grand_junction",
@@ -1329,13 +1318,13 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "53 docs in last 90d (civicclerk)."
+            "detail": "55 docs in last 90d (civicclerk)."
           },
           "votes_and_impact": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "2 events, 11 individual roll-call votes."
+            "detail": "7 events, 26 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
@@ -1355,7 +1344,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Citywide Lookup Only",
         "votes_badge": "Auditable Roll Calls",
-        "last_synced": "2026-11-28",
+        "last_synced": "2026-12-20",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:greeley",
@@ -1385,10 +1374,10 @@
             "detail": "11 verified active officials."
           },
           "meeting_feed": {
-            "status": "warn",
-            "severity": "warning",
-            "recommended_agent": "adapter",
-            "detail": "Zero documents ingested in the last 90 days."
+            "status": "pass",
+            "severity": "info",
+            "recommended_agent": null,
+            "detail": "8 docs in last 90d (civicclerk)."
           },
           "votes_and_impact": {
             "status": "warn",
@@ -1414,7 +1403,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Exact District Lookup",
         "votes_badge": "Ingestion Pending",
-        "last_synced": "2026-12-10",
+        "last_synced": "2026-12-20",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:lakewood",
@@ -1447,7 +1436,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "26 docs in last 90d (primegov)."
+            "detail": "32 docs in last 90d (primegov)."
           },
           "votes_and_impact": {
             "status": "pass",
@@ -1473,7 +1462,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Citywide Lookup Only",
         "votes_badge": "Voice-Vote Council \u2014 individual roll calls not published by city",
-        "last_synced": "2026-11-28",
+        "last_synced": "2026-12-20",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:longmont",
@@ -1506,13 +1495,13 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "1 docs in last 90d (gov_web)."
+            "detail": "5 docs in last 90d (gov_web)."
           },
           "votes_and_impact": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "37 events, 0 individual roll-call votes."
+            "detail": "44 events, 36 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
@@ -1531,8 +1520,8 @@
       "public_coverage": {
         "roster_badge": "Verified Official Roster",
         "district_badge": "At-Large / Countywide",
-        "votes_badge": "Voice-Vote Council \u2014 individual roll calls not published by city",
-        "last_synced": "2026-11-28",
+        "votes_badge": "Auditable Roll Calls",
+        "last_synced": "2026-12-20",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/school_district:poudre_r1",
@@ -1565,13 +1554,13 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "16 docs in last 90d (civicclerk)."
+            "detail": "18 docs in last 90d (civicclerk)."
           },
           "votes_and_impact": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "45 events, 0 individual roll-call votes."
+            "detail": "61 events, 0 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
@@ -1591,7 +1580,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Exact District Lookup",
         "votes_badge": "Voice-Vote Council \u2014 individual roll calls not published by city",
-        "last_synced": "2026-11-28",
+        "last_synced": "2026-12-20",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:pueblo",
@@ -1621,16 +1610,16 @@
             "detail": "7 verified active officials."
           },
           "meeting_feed": {
-            "status": "warn",
-            "severity": "warning",
-            "recommended_agent": "adapter",
-            "detail": "Zero documents ingested in the last 90 days."
+            "status": "pass",
+            "severity": "info",
+            "recommended_agent": null,
+            "detail": "22 docs in last 90d (gov_web)."
           },
           "votes_and_impact": {
-            "status": "warn",
+            "status": "pass",
             "severity": "info",
-            "recommended_agent": "votes",
-            "detail": "No extracted vote events yet (voice-vote or pending ingestion)."
+            "recommended_agent": null,
+            "detail": "37 events, 225 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
@@ -1649,8 +1638,8 @@
       "public_coverage": {
         "roster_badge": "Verified Official Roster",
         "district_badge": "Citywide Lookup Only",
-        "votes_badge": "Ingestion Pending",
-        "last_synced": "2026-12-10",
+        "votes_badge": "Auditable Roll Calls",
+        "last_synced": "2026-12-20",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:sterling",
@@ -1683,7 +1672,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "8 docs in last 90d (primegov)."
+            "detail": "12 docs in last 90d (primegov)."
           },
           "votes_and_impact": {
             "status": "pass",
@@ -1709,7 +1698,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Exact District Lookup",
         "votes_badge": "Auditable Roll Calls",
-        "last_synced": "2026-11-28",
+        "last_synced": "2026-12-20",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:thornton",
@@ -1742,13 +1731,13 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "21 docs in last 90d (primegov)."
+            "detail": "24 docs in last 90d (primegov)."
           },
           "votes_and_impact": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "152 events, 1058 individual roll-call votes."
+            "detail": "159 events, 1058 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
@@ -1768,7 +1757,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "At-Large / Countywide",
         "votes_badge": "Auditable Roll Calls",
-        "last_synced": "2026-11-28",
+        "last_synced": "2026-12-20",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:westminster",
@@ -1801,7 +1790,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "44 docs in last 90d (civicclerk)."
+            "detail": "47 docs in last 90d (civicclerk)."
           },
           "votes_and_impact": {
             "status": "pass",
@@ -1827,7 +1816,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "At-Large / Countywide",
         "votes_badge": "Auditable Roll Calls",
-        "last_synced": "2026-11-28",
+        "last_synced": "2026-12-20",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:windsor",
