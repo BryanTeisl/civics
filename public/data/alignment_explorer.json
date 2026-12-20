@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0",
-  "generated_at": "2026-12-20 18:12:11 UTC",
+  "generated_at": "2026-12-20 18:32:43 UTC",
   "jurisdiction_count": 15,
   "by_jurisdiction": {
     "ocd-division/country:us/state:co/county:boulder": {
@@ -237,14 +237,50 @@
     "ocd-division/country:us/state:co/place:denver": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:denver",
       "jurisdiction_name": "Denver City Council",
-      "total_events": 90,
-      "unanimous_events": 76,
-      "split_events": 14,
-      "split_rate_pct": 15.6,
+      "total_events": 102,
+      "unanimous_events": 85,
+      "split_events": 17,
+      "split_rate_pct": 16.7,
       "dissent_leaderboard": [],
       "most_aligned_pairs": [],
       "most_divergent_pairs": [],
       "recent_split_votes": [
+        {
+          "event_id": "ev_5716b5fa90e488",
+          "meeting_date": "2026-12-07",
+          "title": "Ordinance to amend Section 18-91 of the Denver Revised Municipal Code concerning Charter officers' salaries",
+          "topic": "Governance & Elections",
+          "outcome": "Passed",
+          "tally": "11-2",
+          "impact_score": 67,
+          "yes_voters": [],
+          "no_voters": [],
+          "source_url": "https://denver.legistar1.com/denver/meetings/2026/12/13094_M_City_Council_26-12-07_Council_Minutes.pdf"
+        },
+        {
+          "event_id": "ev_fee6d95032258c",
+          "meeting_date": "2026-11-30",
+          "title": "Ordinance Amending Denver Downtown Development Authority Boundaries",
+          "topic": "General",
+          "outcome": "Passed",
+          "tally": "9-4",
+          "impact_score": 79,
+          "yes_voters": [],
+          "no_voters": [],
+          "source_url": "https://denver.legistar1.com/denver/meetings/2026/11/13077_M_City_Council_26-11-30_Council_Minutes.pdf"
+        },
+        {
+          "event_id": "ev_a304e44fe91e38",
+          "meeting_date": "2026-11-23",
+          "title": "Adoption of Resolution 26-1793",
+          "topic": "Budget & Finance",
+          "outcome": "Passed",
+          "tally": "9-2",
+          "impact_score": 58,
+          "yes_voters": [],
+          "no_voters": [],
+          "source_url": "https://denver.legistar1.com/denver/meetings/2026/11/13060_M_City_Council_26-11-23_Council_Minutes.pdf"
+        },
         {
           "event_id": "ev_3c290ead9267eb",
           "meeting_date": "2026-11-16",
@@ -328,42 +364,6 @@
           "yes_voters": [],
           "no_voters": [],
           "source_url": "https://denver.legistar1.com/denver/meetings/2026/11/13025_M_City_Council_26-11-02_Council_Minutes.pdf"
-        },
-        {
-          "event_id": "ev_8afbd4dbfcad0f",
-          "meeting_date": "2026-11-02",
-          "title": "Mayor's Proposed 2027 Budget Amendments",
-          "topic": "Budget & Finance",
-          "outcome": "Failed",
-          "tally": "5-7",
-          "impact_score": 93,
-          "yes_voters": [],
-          "no_voters": [],
-          "source_url": "https://denver.legistar1.com/denver/meetings/2026/11/13025_M_City_Council_26-11-02_Council_Minutes.pdf"
-        },
-        {
-          "event_id": "ev_5eeaf9e19ef9e4",
-          "meeting_date": "2026-11-02",
-          "title": "Mayor's Proposed 2027 Budget Amendments",
-          "topic": "Budget & Finance",
-          "outcome": "Passed",
-          "tally": "8-5",
-          "impact_score": 90,
-          "yes_voters": [],
-          "no_voters": [],
-          "source_url": "https://denver.legistar1.com/denver/meetings/2026/11/13025_M_City_Council_26-11-02_Council_Minutes.pdf"
-        },
-        {
-          "event_id": "ev_d7b3335de71e70",
-          "meeting_date": "2026-10-26",
-          "title": "Approval of Bill for Ordinance Amending Automated Vehicle Identification Systems",
-          "topic": "Public Safety",
-          "outcome": "Tabled",
-          "tally": "8-3",
-          "impact_score": 65,
-          "yes_voters": [],
-          "no_voters": [],
-          "source_url": "https://denver.legistar1.com/denver/meetings/2026/10/13014_M_City_Council_26-10-26_Council_Minutes.pdf"
         }
       ]
     },
@@ -625,10 +625,10 @@
     "ocd-division/country:us/state:co/place:sterling": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:sterling",
       "jurisdiction_name": "Sterling City Council",
-      "total_events": 37,
-      "unanimous_events": 29,
+      "total_events": 43,
+      "unanimous_events": 35,
       "split_events": 8,
-      "split_rate_pct": 21.6,
+      "split_rate_pct": 18.6,
       "dissent_leaderboard": [],
       "most_aligned_pairs": [],
       "most_divergent_pairs": [],

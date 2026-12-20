@@ -1,37 +1,37 @@
 {
   "schema_version": "3.0",
-  "generated_at": "2026-12-20 18:12:11 UTC",
+  "generated_at": "2026-12-20 18:32:43 UTC",
   "stats": {
-    "total_events": 693,
-    "total_split_votes": 118,
+    "total_events": 711,
+    "total_split_votes": 121,
     "split_vote_pct": 17.0,
     "active_jurisdictions_with_events": 15,
-    "business_relevant_events": 323
+    "business_relevant_events": 334
   },
   "top_topics": [
     {
       "topic": "General",
-      "count": 189
+      "count": 193
     },
     {
       "topic": "Governance & Elections",
-      "count": 121
+      "count": 124
     },
     {
       "topic": "Budget & Finance",
-      "count": 79
+      "count": 80
     },
     {
       "topic": "Housing & Development",
-      "count": 77
+      "count": 78
     },
     {
       "topic": "Contracts & Procurement",
-      "count": 64
+      "count": 71
     },
     {
       "topic": "Zoning & Land Use",
-      "count": 46
+      "count": 47
     },
     {
       "topic": "Permits & Licensing",
@@ -39,7 +39,7 @@
     },
     {
       "topic": "Taxes, Fees & Utilities",
-      "count": 24
+      "count": 25
     },
     {
       "topic": "Education & Schools",
@@ -148,6 +148,22 @@
       "qa_status": "verified"
     },
     {
+      "event_id": "ev_fee6d95032258c",
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:denver",
+      "jurisdiction_name": "Denver City Council",
+      "meeting_date": "2026-11-30",
+      "title": "Ordinance Amending Denver Downtown Development Authority Boundaries",
+      "topic": "General",
+      "outcome": "Passed",
+      "yes_count": 9,
+      "no_count": 4,
+      "is_split": true,
+      "impact_score": 79,
+      "plain_summary": "The ordinance amending the boundaries of the Denver Downtown Development Authority was approved.",
+      "source_url": "https://denver.legistar1.com/denver/meetings/2026/11/13077_M_City_Council_26-11-30_Council_Minutes.pdf",
+      "qa_status": "verified"
+    },
+    {
       "event_id": "ev_a677d0f92e0c63",
       "jurisdiction_id": "ocd-division/country:us/state:co/place:westminster",
       "jurisdiction_name": "Westminster City Council",
@@ -226,22 +242,6 @@
       "plain_summary": "The motion to approve the bill for traffic regulation was passed with some conditions.",
       "source_url": "https://www.westminsterco.gov/DocumentCenter/View/7180/07132026-Vote-Tracking-PDF",
       "qa_status": "needs_review"
-    },
-    {
-      "event_id": "ev_95f56898c7a83b",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:westminster",
-      "jurisdiction_name": "Westminster City Council",
-      "meeting_date": "2026-12-07",
-      "title": "Appropriating a transfer from the Westminster Economic Development Authority South Sheridan Urban Renewal Area",
-      "topic": "Zoning & Land Use",
-      "outcome": "Passed",
-      "yes_count": 6,
-      "no_count": 1,
-      "is_split": true,
-      "impact_score": 71,
-      "plain_summary": "The City Council approved a budget appropriation to support economic development efforts in the South Sheridan Urban Renewal Area.",
-      "source_url": "https://www.westminsterco.gov/DocumentCenter/View/7957/12072026-Vote-Tracking-PDF",
-      "qa_status": "verified"
     }
   ],
   "notable_split_votes": [
@@ -278,6 +278,22 @@
       "qa_status": "verified"
     },
     {
+      "event_id": "ev_5716b5fa90e488",
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:denver",
+      "jurisdiction_name": "Denver City Council",
+      "meeting_date": "2026-12-07",
+      "title": "Ordinance to amend Section 18-91 of the Denver Revised Municipal Code concerning Charter officers' salaries",
+      "topic": "Governance & Elections",
+      "outcome": "Passed",
+      "yes_count": 11,
+      "no_count": 2,
+      "is_split": true,
+      "impact_score": 67,
+      "plain_summary": "The ordinance to amend the salaries of appointed Charter officers was amended and passed, aligning with market data.",
+      "source_url": "https://denver.legistar1.com/denver/meetings/2026/12/13094_M_City_Council_26-12-07_Council_Minutes.pdf",
+      "qa_status": "verified"
+    },
+    {
       "event_id": "ev_81a7096ed8652d",
       "jurisdiction_id": "ocd-division/country:us/state:co/place:westminster",
       "jurisdiction_name": "Westminster City Council",
@@ -307,6 +323,22 @@
       "impact_score": 66,
       "plain_summary": "The City Council approved an ordinance authorizing the City Manager to execute a subordination agreement for development purposes.",
       "source_url": "https://www.westminsterco.gov/DocumentCenter/View/7957/12072026-Vote-Tracking-PDF",
+      "qa_status": "verified"
+    },
+    {
+      "event_id": "ev_fee6d95032258c",
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:denver",
+      "jurisdiction_name": "Denver City Council",
+      "meeting_date": "2026-11-30",
+      "title": "Ordinance Amending Denver Downtown Development Authority Boundaries",
+      "topic": "General",
+      "outcome": "Passed",
+      "yes_count": 9,
+      "no_count": 4,
+      "is_split": true,
+      "impact_score": 79,
+      "plain_summary": "The ordinance amending the boundaries of the Denver Downtown Development Authority was approved.",
+      "source_url": "https://denver.legistar1.com/denver/meetings/2026/11/13077_M_City_Council_26-11-30_Council_Minutes.pdf",
       "qa_status": "verified"
     },
     {
@@ -402,38 +434,6 @@
       "is_split": true,
       "impact_score": 56,
       "plain_summary": "The DAC voted to approve the updated language in the Budget Memo, with one abstention.",
-      "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/rfbcxsv5fcotlshhdqtf/2019-02Minutes.pdf",
-      "qa_status": "verified"
-    },
-    {
-      "event_id": "ev_36c03c1a095a11",
-      "jurisdiction_id": "ocd-division/country:us/state:co/school_district:boulder_valley_re2",
-      "jurisdiction_name": "Boulder Valley School District Board of Education",
-      "meeting_date": "2026-11-26",
-      "title": "Ascent Classical Charter (20 mins)",
-      "topic": "Governance & Elections",
-      "outcome": "Failed",
-      "yes_count": 7,
-      "no_count": 1,
-      "is_split": true,
-      "impact_score": 55,
-      "plain_summary": "The DAC did not approve the application for Ascent Classical Charter.",
-      "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/j5cqnixwtwgl3olgtq02/2019-01Minutes.pdf",
-      "qa_status": "verified"
-    },
-    {
-      "event_id": "ev_9132f7de080a73",
-      "jurisdiction_id": "ocd-division/country:us/state:co/school_district:boulder_valley_re2",
-      "jurisdiction_name": "Boulder Valley School District Board of Education",
-      "meeting_date": "2026-11-26",
-      "title": "ACA Charter Application",
-      "topic": "Governance & Elections",
-      "outcome": "Passed",
-      "yes_count": 7,
-      "no_count": 1,
-      "is_split": true,
-      "impact_score": 55,
-      "plain_summary": "The board approved the ACA charter application with one abstention.",
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/rfbcxsv5fcotlshhdqtf/2019-02Minutes.pdf",
       "qa_status": "verified"
     }
@@ -552,6 +552,22 @@
       "qa_status": "verified"
     },
     {
+      "event_id": "ev_59eb32b817a1ee",
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:denver",
+      "jurisdiction_name": "Denver City Council",
+      "meeting_date": "2026-12-07",
+      "title": "Ordinance to amend Section 39-121 of the Revised Municipal Code regarding the Schedule for Use of Facilities",
+      "topic": "Housing & Development",
+      "outcome": "Failed",
+      "yes_count": 0,
+      "no_count": 13,
+      "is_split": false,
+      "impact_score": 55,
+      "plain_summary": "The ordinance to amend the fee schedule for use of facilities managed by Denver Golf failed due to a lack of support.",
+      "source_url": "https://denver.legistar1.com/denver/meetings/2026/12/13094_M_City_Council_26-12-07_Council_Minutes.pdf",
+      "qa_status": "verified"
+    },
+    {
       "event_id": "ev_878322ab5932d6",
       "jurisdiction_id": "ocd-division/country:us/state:co/place:grand_junction",
       "jurisdiction_name": "Grand Junction City Council",
@@ -648,35 +664,19 @@
       "qa_status": "needs_review"
     },
     {
-      "event_id": "ev_1590b2a4032fca",
-      "jurisdiction_id": "ocd-division/country:us/state:co/school_district:boulder_valley_re2",
-      "jurisdiction_name": "Boulder Valley School District Board of Education",
-      "meeting_date": "2026-11-26",
-      "title": "Budget Vote on Public Transportation",
-      "topic": "Budget & Finance",
-      "outcome": "Passed",
-      "yes_count": 7,
-      "no_count": 1,
-      "is_split": true,
-      "impact_score": 70,
-      "plain_summary": "The board approved a budget increase for public transportation to improve service and reliability.",
-      "source_url": "https://go.boarddocs.com/co/bvsd/Board.nsf/Public",
-      "qa_status": "verified"
-    },
-    {
-      "event_id": "ev_49a2e6a2c36bcd",
-      "jurisdiction_id": "ocd-division/country:us/state:co/school_district:boulder_valley_re2",
-      "jurisdiction_name": "Boulder Valley School District Board of Education",
-      "meeting_date": "2026-11-26",
-      "title": "Budget Vote",
-      "topic": "Budget & Finance",
-      "outcome": "Passed",
-      "yes_count": 6,
-      "no_count": 1,
-      "is_split": true,
-      "impact_score": 68,
-      "plain_summary": "The BVSD Board of Education approved the Fiscal Year 2024 budget, with six board members voting in favor and one against.",
-      "source_url": "https://bvsd.community.diligentoneplatform.com/Portal/",
+      "event_id": "ev_4ddc9322977234",
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:denver",
+      "jurisdiction_name": "Denver City Council",
+      "meeting_date": "2026-11-30",
+      "title": "Resolution Approving Third Amendatory Agreement with Summer Scholars",
+      "topic": "Contracts & Procurement",
+      "outcome": "Failed",
+      "yes_count": 0,
+      "no_count": 13,
+      "is_split": false,
+      "impact_score": 45,
+      "plain_summary": "The resolution approving a contract with Summer Scholars failed due to insufficient support.",
+      "source_url": "https://denver.legistar1.com/denver/meetings/2026/11/13077_M_City_Council_26-11-30_Council_Minutes.pdf",
       "qa_status": "verified"
     }
   ]

@@ -87,7 +87,7 @@
         "district_polygons": "exempt",
         "events_extracted": "exempt",
         "roll_call_votes": "exempt",
-        "upcoming_or_previews": "exempt"
+        "upcoming_or_previews": "pass"
       },
       "parity_pct": 100,
       "status": "at_parity",
@@ -95,8 +95,7 @@
       "voice_vote_only": false,
       "legitimate_reasons": [
         "At-Large Council: all 9 Boulder councilmembers represent every resident citywide.",
-        "Portal (primegov) currently publishes agendas without archived text minutes; agenda tracking active.",
-        "No meetings posted in the current upcoming window on the official portal."
+        "Portal (primegov) currently publishes agendas without archived text minutes; agenda tracking active."
       ],
       "actionable_gaps": []
     },
@@ -120,7 +119,7 @@
         "district_polygons": "exempt",
         "events_extracted": "pass",
         "roll_call_votes": "pass",
-        "upcoming_or_previews": "exempt"
+        "upcoming_or_previews": "pass"
       },
       "parity_pct": 100,
       "status": "at_parity",
@@ -128,8 +127,7 @@
       "voice_vote_only": false,
       "legitimate_reasons": [
         "Direct rep contact links fall back to official municipal portal / council office email.",
-        "Countywide Election: Boulder County Board of Commissioners commissioners are elected countywide by all county voters.",
-        "No meetings posted in the current upcoming window on the official portal."
+        "Countywide Election: Boulder County Board of Commissioners commissioners are elected countywide by all county voters."
       ],
       "actionable_gaps": []
     },
@@ -236,9 +234,9 @@
         "reps": 13,
         "bios": 13,
         "photos": 0,
-        "events": 90,
-        "votes": 665,
-        "pending_minutes": 3
+        "events": 102,
+        "votes": 794,
+        "pending_minutes": 0
       },
       "checks": {
         "roster": "pass",
@@ -247,15 +245,13 @@
         "district_polygons": "pass",
         "events_extracted": "pass",
         "roll_call_votes": "pass",
-        "upcoming_or_previews": "exempt"
+        "upcoming_or_previews": "pass"
       },
       "parity_pct": 100,
       "status": "at_parity",
       "is_at_large": false,
       "voice_vote_only": false,
-      "legitimate_reasons": [
-        "No meetings posted in the current upcoming window on the official portal."
-      ],
+      "legitimate_reasons": [],
       "actionable_gaps": []
     },
     {
@@ -399,15 +395,14 @@
         "district_polygons": "gap",
         "events_extracted": "exempt",
         "roll_call_votes": "exempt",
-        "upcoming_or_previews": "exempt"
+        "upcoming_or_previews": "pass"
       },
       "parity_pct": 86,
       "status": "needs_action",
       "is_at_large": false,
       "voice_vote_only": false,
       "legitimate_reasons": [
-        "Portal (civicclerk) currently publishes agendas without archived text minutes; agenda tracking active.",
-        "No meetings posted in the current upcoming window on the official portal."
+        "Portal (civicclerk) currently publishes agendas without archived text minutes; agenda tracking active."
       ],
       "actionable_gaps": [
         "Sync municipal ward/council district polygons into boundaries.geojson."
@@ -499,15 +494,14 @@
         "district_polygons": "pass",
         "events_extracted": "pass",
         "roll_call_votes": "exempt",
-        "upcoming_or_previews": "exempt"
+        "upcoming_or_previews": "pass"
       },
       "parity_pct": 100,
       "status": "at_parity",
       "is_at_large": false,
       "voice_vote_only": true,
       "legitimate_reasons": [
-        "Official minutes record outcomes as consent/voice votes without individual roll-call tables; individual votes appear whenever recorded.",
-        "No meetings posted in the current upcoming window on the official portal."
+        "Official minutes record outcomes as consent/voice votes without individual roll-call tables; individual votes appear whenever recorded."
       ],
       "actionable_gaps": []
     },
@@ -520,9 +514,9 @@
         "reps": 7,
         "bios": 7,
         "photos": 0,
-        "events": 37,
-        "votes": 225,
-        "pending_minutes": 43
+        "events": 43,
+        "votes": 261,
+        "pending_minutes": 41
       },
       "checks": {
         "roster": "pass",
@@ -531,15 +525,13 @@
         "district_polygons": "gap",
         "events_extracted": "pass",
         "roll_call_votes": "pass",
-        "upcoming_or_previews": "exempt"
+        "upcoming_or_previews": "pass"
       },
       "parity_pct": 86,
       "status": "needs_action",
       "is_at_large": false,
       "voice_vote_only": false,
-      "legitimate_reasons": [
-        "No meetings posted in the current upcoming window on the official portal."
-      ],
+      "legitimate_reasons": [],
       "actionable_gaps": [
         "Sync municipal ward/council district polygons into boundaries.geojson."
       ]
@@ -593,15 +585,14 @@
         "district_polygons": "exempt",
         "events_extracted": "pass",
         "roll_call_votes": "pass",
-        "upcoming_or_previews": "exempt"
+        "upcoming_or_previews": "pass"
       },
       "parity_pct": 100,
       "status": "at_parity",
       "is_at_large": true,
       "voice_vote_only": false,
       "legitimate_reasons": [
-        "At-Large Council: all 7 Westminster councilmembers represent every resident citywide.",
-        "No meetings posted in the current upcoming window on the official portal."
+        "At-Large Council: all 7 Westminster councilmembers represent every resident citywide."
       ],
       "actionable_gaps": []
     },
@@ -637,12 +628,12 @@
       "actionable_gaps": []
     }
   ],
-  "dual_layer_generated_at": "2026-12-20T18:12:06Z",
+  "dual_layer_generated_at": "2026-12-20T18:32:38Z",
   "dual_layer_summary": {
     "total_active": 20,
     "internal_gate_passed": 20,
     "quarantined_count": 0,
-    "open_gap_tickets": 12
+    "open_gap_tickets": 13
   },
   "dual_layer": {
     "ocd-division/country:us/state:co/place:arvada": {
@@ -681,7 +672,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "No upcoming meetings inside 60d window."
+            "detail": "1 agenda preview(s), 0 meetings in 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "pass",
@@ -799,7 +790,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "No upcoming meetings inside 60d window."
+            "detail": "2 agenda preview(s), 0 meetings in 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "pass",
@@ -858,7 +849,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "No upcoming meetings inside 60d window."
+            "detail": "2 agenda preview(s), 0 meetings in 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "pass",
@@ -976,7 +967,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "2 agenda preview(s), 0 meetings in 60d window."
+            "detail": "1 agenda preview(s), 0 meetings in 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "pass",
@@ -1088,13 +1079,13 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "90 events, 665 individual roll-call votes."
+            "detail": "102 events, 794 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "No upcoming meetings inside 60d window."
+            "detail": "2 agenda preview(s), 1 meetings in 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "pass",
@@ -1271,7 +1262,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "No upcoming meetings inside 60d window."
+            "detail": "2 agenda preview(s), 0 meetings in 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "pass",
@@ -1389,7 +1380,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "No upcoming meetings inside 60d window."
+            "detail": "1 agenda preview(s), 0 meetings in 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "pass",
@@ -1448,7 +1439,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "No upcoming meetings inside 60d window."
+            "detail": "3 agenda preview(s), 0 meetings in 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "pass",
@@ -1566,7 +1557,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "No upcoming meetings inside 60d window."
+            "detail": "1 agenda preview(s), 0 meetings in 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "pass",
@@ -1619,13 +1610,13 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "37 events, 225 individual roll-call votes."
+            "detail": "43 events, 261 individual roll-call votes."
           },
           "before_the_vote": {
-            "status": "pass",
-            "severity": "info",
-            "recommended_agent": null,
-            "detail": "No upcoming meetings inside 60d window."
+            "status": "warn",
+            "severity": "warning",
+            "recommended_agent": "briefing",
+            "detail": "2 upcoming meeting(s) in 60d window awaiting briefing."
           },
           "lifecycles_and_distribution": {
             "status": "pass",
@@ -1684,7 +1675,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "No upcoming meetings inside 60d window."
+            "detail": "2 agenda preview(s), 0 meetings in 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "pass",
@@ -1743,7 +1734,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "No upcoming meetings inside 60d window."
+            "detail": "2 agenda preview(s), 0 meetings in 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "pass",
@@ -1802,7 +1793,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "No upcoming meetings inside 60d window."
+            "detail": "2 agenda preview(s), 0 meetings in 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "pass",

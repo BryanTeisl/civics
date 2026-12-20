@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20 18:12:06 UTC",
+  "generated_at": "2026-12-20 18:32:38 UTC",
   "by_jurisdiction": {
     "ocd-division/country:us/state:co/place:westminster": [
       {
@@ -1784,7 +1784,350 @@
         ]
       }
     ],
+    "ocd-division/country:us/state:co/place:sterling": [
+      {
+        "chain_key": "topic:consent agenda",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-10-27",
+        "latest_date": "2026-12-22",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_e9601a2bdae3fc",
+            "meeting_date": "2026-10-27",
+            "title": "Consent Agenda",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-1"
+          },
+          {
+            "event_id": "ev_926dbc1dcee880",
+            "meeting_date": "2026-12-22",
+            "title": "Consent Agenda",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:ordinance_16",
+        "match_basis": "Measure ID #16",
+        "first_date": "2026-11-24",
+        "latest_date": "2026-12-22",
+        "stage_count": 3,
+        "stages": [
+          {
+            "event_id": "ev_814a50a8674b8f",
+            "meeting_date": "2026-11-24",
+            "title": "First Reading of Ordinance No. 16, Series of 2026",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_e907b3f2bdcb71",
+            "meeting_date": "2026-12-08",
+            "title": "First Reading of Ordinance No. 16, Series of 2026",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_6d37d0dcccc41d",
+            "meeting_date": "2026-12-22",
+            "title": "Public Hearing \u2013 Ordinance No. 16, Series of 2026, 2nd Reading",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:ordinance_15",
+        "match_basis": "Measure ID #15",
+        "first_date": "2026-11-24",
+        "latest_date": "2026-12-22",
+        "stage_count": 3,
+        "stages": [
+          {
+            "event_id": "ev_fba9b5183ec02b",
+            "meeting_date": "2026-11-24",
+            "title": "First Reading of Ordinance No. 15, Series of 2026",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_283e1566b76845",
+            "meeting_date": "2026-12-08",
+            "title": "First Reading of Ordinance No. 15, Series of 2026",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_c7e7c24c52585f",
+            "meeting_date": "2026-12-22",
+            "title": "Public Hearing \u2013 Ordinance No. 15, Series of 2026, 2nd Reading",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:ordinance_14",
+        "match_basis": "Measure ID #14",
+        "first_date": "2026-12-08",
+        "latest_date": "2026-12-22",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_059b637351a209",
+            "meeting_date": "2026-12-08",
+            "title": "Ordinance No. 14, Series of 2026 - Repealing Chapter 2, Article III, Division 4 and Reenacting Division 4 Regarding the Citizen\u2019s Advisory Board",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_ce31bb384c2766",
+            "meeting_date": "2026-12-22",
+            "title": "Public Hearing - Ordinance No. 14, Series of 2026, 2nd Reading \u2013 An Ordinance repealing Chapter 2, Article III, Division 4 of the City Code of the City of Sterling, Colorado, and Reenacting Division 4 regarding the Citizen\u2019s Advisory Board",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:ordinance_13",
+        "match_basis": "Measure ID #13",
+        "first_date": "2026-12-08",
+        "latest_date": "2026-12-22",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_914cdd36f7274f",
+            "meeting_date": "2026-12-08",
+            "title": "Ordinance No. 13, Series of 2026 - Repealing Chapter 2, Article III, Division 3 and Reenacting Division 3 Regarding the Sterling Planning Commission",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_1a593c05a41695",
+            "meeting_date": "2026-12-22",
+            "title": "Public Hearing - Ordinance No. 13, Series of 2026, 2nd Reading \u2013 An Ordinance repealing Chapter 2, Article III, Division 3 of the City Code of the City of Sterling, Colorado, and Reenacting Division 3 regarding the Sterling Planning Commission",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:ordinance_11",
+        "match_basis": "Measure ID #11",
+        "first_date": "2026-10-13",
+        "latest_date": "2026-11-10",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_9a229f486ab983",
+            "meeting_date": "2026-10-13",
+            "title": "First Reading of Ordinance No. 11, Series of 2026",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_7c43e98c332ea7",
+            "meeting_date": "2026-11-10",
+            "title": "Ordinance No. 11, Series of 2026, 2nd Reading",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "topic:consent agenda approval regular city",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-09-22",
+        "latest_date": "2026-10-13",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_75952125d9f89e",
+            "meeting_date": "2026-09-22",
+            "title": "Consent Agenda - Approval of Regular City Council Minutes",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_cab27b6294796f",
+            "meeting_date": "2026-10-13",
+            "title": "Consent Agenda - Approval of Regular City Council Minutes",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:resolution_9-4",
+        "match_basis": "Measure ID #9-4",
+        "first_date": "2026-09-22",
+        "latest_date": "2026-10-13",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_811d99d68e1bb1",
+            "meeting_date": "2026-09-22",
+            "title": "Resolution 9-4-26, Series of 2026, a Resolution before the City of Sterling, Logan County, Colorado approving the recommendation of the Citizen\u2019s Advisory Board to expend up to $10,000 from the Hotel Tax Fund to update and develop a new City website",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_cb1941b9607a2f",
+            "meeting_date": "2026-10-13",
+            "title": "Discussion and possible action regarding Resolution 9-4-26, Series of 2026",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "topic:application renewal retail liquor store",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-10-13",
+        "latest_date": "2026-10-13",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_ad3db188ed939f",
+            "meeting_date": "2026-10-13",
+            "title": "Application for a Renewal of a Retail Liquor Store Liquor License - Cowboy Down Liquor",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_d85bb6f3f78322",
+            "meeting_date": "2026-10-13",
+            "title": "Application for a Renewal of a Retail Liquor Store Liquor License - Elm Street Liquor",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          }
+        ]
+      }
+    ],
     "ocd-division/country:us/state:co/place:denver": [
+      {
+        "chain_key": "topic:resolution approving amendatory agreement with",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-11-30",
+        "latest_date": "2026-11-30",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_ca1ab4a3b13d48",
+            "meeting_date": "2026-11-30",
+            "title": "Resolution Approving Second Amendatory Agreement with The Community Firm for Property Tax Relief Funds",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "13-0"
+          },
+          {
+            "event_id": "ev_d66c417eb07ba6",
+            "meeting_date": "2026-11-30",
+            "title": "Resolution Approving Second Amendatory Agreement with Brothers Redevelopment, Inc. for Property Tax Relief Funds",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "13-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:resolution_26-1687",
+        "match_basis": "Measure ID #26-1687",
+        "first_date": "2026-11-10",
+        "latest_date": "2026-11-23",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_2980eaa3f03dbe",
+            "meeting_date": "2026-11-10",
+            "title": "Council Resolution 26-1687",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "9-0"
+          },
+          {
+            "event_id": "ev_1925793abce303",
+            "meeting_date": "2026-11-23",
+            "title": "Adoption of Resolution 26-1687",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "11-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:resolution_26-1686",
+        "match_basis": "Measure ID #26-1686",
+        "first_date": "2026-11-10",
+        "latest_date": "2026-11-23",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_2ff72fef5c85a5",
+            "meeting_date": "2026-11-10",
+            "title": "Council Resolution 26-1686",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "9-0"
+          },
+          {
+            "event_id": "ev_1938e1983ec13a",
+            "meeting_date": "2026-11-23",
+            "title": "Adoption of Resolution 26-1686",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "11-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:resolution_26-1685",
+        "match_basis": "Measure ID #26-1685",
+        "first_date": "2026-11-10",
+        "latest_date": "2026-11-23",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_e9dc296734fc30",
+            "meeting_date": "2026-11-10",
+            "title": "Council Resolution 26-1685",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "9-0"
+          },
+          {
+            "event_id": "ev_f6eafabdf0c6e5",
+            "meeting_date": "2026-11-23",
+            "title": "Adoption of Resolution 26-1685",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "11-0"
+          }
+        ]
+      },
       {
         "chain_key": "id:ordinance_0819",
         "match_basis": "Measure ID #0819",
@@ -2121,199 +2464,6 @@
             "event_id": "ev_efb181c31bb8af",
             "meeting_date": "2026-10-20",
             "title": "Resolution Declaring the Month of October 2026 as Domestic Violence Awareness Month",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "7-0"
-          }
-        ]
-      }
-    ],
-    "ocd-division/country:us/state:co/place:sterling": [
-      {
-        "chain_key": "topic:consent agenda",
-        "match_basis": "Related Agenda Topic Match",
-        "first_date": "2026-10-27",
-        "latest_date": "2026-12-22",
-        "stage_count": 2,
-        "stages": [
-          {
-            "event_id": "ev_e9601a2bdae3fc",
-            "meeting_date": "2026-10-27",
-            "title": "Consent Agenda",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "6-1"
-          },
-          {
-            "event_id": "ev_926dbc1dcee880",
-            "meeting_date": "2026-12-22",
-            "title": "Consent Agenda",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "6-0"
-          }
-        ]
-      },
-      {
-        "chain_key": "id:ordinance_16",
-        "match_basis": "Measure ID #16",
-        "first_date": "2026-11-24",
-        "latest_date": "2026-12-22",
-        "stage_count": 3,
-        "stages": [
-          {
-            "event_id": "ev_814a50a8674b8f",
-            "meeting_date": "2026-11-24",
-            "title": "First Reading of Ordinance No. 16, Series of 2026",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "7-0"
-          },
-          {
-            "event_id": "ev_e907b3f2bdcb71",
-            "meeting_date": "2026-12-08",
-            "title": "First Reading of Ordinance No. 16, Series of 2026",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "7-0"
-          },
-          {
-            "event_id": "ev_6d37d0dcccc41d",
-            "meeting_date": "2026-12-22",
-            "title": "Public Hearing \u2013 Ordinance No. 16, Series of 2026, 2nd Reading",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "7-0"
-          }
-        ]
-      },
-      {
-        "chain_key": "id:ordinance_15",
-        "match_basis": "Measure ID #15",
-        "first_date": "2026-11-24",
-        "latest_date": "2026-12-22",
-        "stage_count": 3,
-        "stages": [
-          {
-            "event_id": "ev_fba9b5183ec02b",
-            "meeting_date": "2026-11-24",
-            "title": "First Reading of Ordinance No. 15, Series of 2026",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "7-0"
-          },
-          {
-            "event_id": "ev_283e1566b76845",
-            "meeting_date": "2026-12-08",
-            "title": "First Reading of Ordinance No. 15, Series of 2026",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "7-0"
-          },
-          {
-            "event_id": "ev_c7e7c24c52585f",
-            "meeting_date": "2026-12-22",
-            "title": "Public Hearing \u2013 Ordinance No. 15, Series of 2026, 2nd Reading",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "7-0"
-          }
-        ]
-      },
-      {
-        "chain_key": "id:ordinance_14",
-        "match_basis": "Measure ID #14",
-        "first_date": "2026-12-08",
-        "latest_date": "2026-12-22",
-        "stage_count": 2,
-        "stages": [
-          {
-            "event_id": "ev_059b637351a209",
-            "meeting_date": "2026-12-08",
-            "title": "Ordinance No. 14, Series of 2026 - Repealing Chapter 2, Article III, Division 4 and Reenacting Division 4 Regarding the Citizen\u2019s Advisory Board",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "7-0"
-          },
-          {
-            "event_id": "ev_ce31bb384c2766",
-            "meeting_date": "2026-12-22",
-            "title": "Public Hearing - Ordinance No. 14, Series of 2026, 2nd Reading \u2013 An Ordinance repealing Chapter 2, Article III, Division 4 of the City Code of the City of Sterling, Colorado, and Reenacting Division 4 regarding the Citizen\u2019s Advisory Board",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "6-0"
-          }
-        ]
-      },
-      {
-        "chain_key": "id:ordinance_13",
-        "match_basis": "Measure ID #13",
-        "first_date": "2026-12-08",
-        "latest_date": "2026-12-22",
-        "stage_count": 2,
-        "stages": [
-          {
-            "event_id": "ev_914cdd36f7274f",
-            "meeting_date": "2026-12-08",
-            "title": "Ordinance No. 13, Series of 2026 - Repealing Chapter 2, Article III, Division 3 and Reenacting Division 3 Regarding the Sterling Planning Commission",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "7-0"
-          },
-          {
-            "event_id": "ev_1a593c05a41695",
-            "meeting_date": "2026-12-22",
-            "title": "Public Hearing - Ordinance No. 13, Series of 2026, 2nd Reading \u2013 An Ordinance repealing Chapter 2, Article III, Division 3 of the City Code of the City of Sterling, Colorado, and Reenacting Division 3 regarding the Sterling Planning Commission",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "6-0"
-          }
-        ]
-      },
-      {
-        "chain_key": "id:ordinance_11",
-        "match_basis": "Measure ID #11",
-        "first_date": "2026-10-13",
-        "latest_date": "2026-11-10",
-        "stage_count": 2,
-        "stages": [
-          {
-            "event_id": "ev_9a229f486ab983",
-            "meeting_date": "2026-10-13",
-            "title": "First Reading of Ordinance No. 11, Series of 2026",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "7-0"
-          },
-          {
-            "event_id": "ev_7c43e98c332ea7",
-            "meeting_date": "2026-11-10",
-            "title": "Ordinance No. 11, Series of 2026, 2nd Reading",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "7-0"
-          }
-        ]
-      },
-      {
-        "chain_key": "topic:application renewal retail liquor store",
-        "match_basis": "Related Agenda Topic Match",
-        "first_date": "2026-10-13",
-        "latest_date": "2026-10-13",
-        "stage_count": 2,
-        "stages": [
-          {
-            "event_id": "ev_ad3db188ed939f",
-            "meeting_date": "2026-10-13",
-            "title": "Application for a Renewal of a Retail Liquor Store Liquor License - Cowboy Down Liquor",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "7-0"
-          },
-          {
-            "event_id": "ev_d85bb6f3f78322",
-            "meeting_date": "2026-10-13",
-            "title": "Application for a Renewal of a Retail Liquor Store Liquor License - Elm Street Liquor",
             "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"

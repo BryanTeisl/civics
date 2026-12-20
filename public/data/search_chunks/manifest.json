@@ -1,19 +1,19 @@
 {
   "schema_version": "2.2",
   "formula_version": "2.0.0",
-  "total_events": 693,
+  "total_events": 711,
   "chunks": [
     {
       "quarter": "2026-Q4",
       "path": "data/search_chunks/2026-Q4.json",
-      "count": 337,
-      "bytes": 515245
+      "count": 349,
+      "bytes": 533630
     },
     {
       "quarter": "2026-Q3",
       "path": "data/search_chunks/2026-Q3.json",
-      "count": 130,
-      "bytes": 201664
+      "count": 136,
+      "bytes": 211549
     },
     {
       "quarter": "2026-Q2",
