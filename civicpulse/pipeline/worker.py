@@ -23,6 +23,7 @@ from civicpulse.pipeline.validators import match_vote_to_active_roster
 MAX_PDF_PAGES = 40
 MAX_RAW_TEXT_CHARS = 50_000
 LLM_PROMPT_CHARS = int(os.getenv("OLLAMA_PROMPT_CHARS", "8000"))
+OLLAMA_MAX_CHUNKS = int(os.getenv("OLLAMA_MAX_CHUNKS", "3"))
 OLLAMA_TIMEOUT = int(os.getenv("OLLAMA_TIMEOUT", "600"))
 OLLAMA_NUM_CTX = int(os.getenv("OLLAMA_NUM_CTX", "4096"))
 OLLAMA_NUM_PREDICT = int(os.getenv("OLLAMA_NUM_PREDICT", "2048"))
@@ -74,7 +75,19 @@ def _extract_pdf_text(content: bytes, max_pages: int = MAX_PDF_PAGES) -> str:
         txt = (page.extract_text() or "").strip()
         if txt:
             chunks.append(txt)
-    return "\n\n".join(chunks)
+    extracted = "\n\n".join(chunks)
+
+    if len(extracted) < 120 and os.getenv("CIVICPULSE_ENABLE_VISION_FALLBACK", "1") != "0":
+        try:
+            from civicpulse.pipeline.pdf_vision import transcribe_scanned_pdf
+
+            vision_text, backend = transcribe_scanned_pdf(content, max_pages=min(max_pages, 12))
+            if len(vision_text) > len(extracted):
+                print(f"[WORK][VISION] Recovered {len(vision_text):,} chars from scanned PDF via {backend}", flush=True)
+                return vision_text
+        except Exception:
+            pass
+    return extracted
 
 
 def _extract_html_text(html: str) -> str:
@@ -334,12 +347,78 @@ def _parse_ollama_events_json(raw_response: str) -> List[Dict[str, Any]]:
     return []
 
 
-def _call_ollama_extract(
+_SECTION_BREAK_RE = re.compile(
+    r"(?m)(?=^(?:ITEM\s+\d+|ORDINANCE\s+NO\.?|RESOLUTION\s+NO\.?|COUNCIL\s+BILL|PUBLIC\s+HEARING|CONSENT\s+(?:CALENDAR|AGENDA)|REGULAR\s+(?:AGENDA|BUSINESS)|NEW\s+BUSINESS|UNFINISHED\s+BUSINESS)\b)",
+    re.IGNORECASE,
+)
+
+
+def chunk_meeting_text(
     raw_text: str,
+    *,
+    max_chars: int = LLM_PROMPT_CHARS,
+    max_chunks: int = OLLAMA_MAX_CHUNKS,
+) -> List[str]:
+    """Splits long minutes into section/paragraph-aligned chunks instead of hard-truncating at 8k chars."""
+    text = (raw_text or "").strip()
+    if not text:
+        return []
+    if len(text) <= max_chars or max_chunks <= 1:
+        return [text[:max_chars]]
+
+    # First try splitting on legislative section headings, then paragraphs
+    segments = [s.strip() for s in _SECTION_BREAK_RE.split(text) if s and s.strip()]
+    if len(segments) <= 1:
+        segments = [p.strip() for p in re.split(r"\n\s*\n", text) if p and p.strip()]
+    if len(segments) <= 1:
+        segments = [ln.strip() for ln in text.splitlines() if ln.strip()]
+
+    chunks: List[str] = []
+    buf: List[str] = []
+    buf_len = 0
+
+    for seg in segments:
+        if len(seg) > max_chars:
+            # Flush current buffer before slicing an oversized block
+            if buf:
+                chunks.append("\n\n".join(buf))
+                buf, buf_len = [], 0
+                if len(chunks) >= max_chunks:
+                    break
+            pos = 0
+            while pos < len(seg) and len(chunks) < max_chunks:
+                chunks.append(seg[pos : pos + max_chars].strip())
+                pos += max_chars
+            if len(chunks) >= max_chunks:
+                break
+            continue
+
+        sep = 2 if buf else 0
+        if buf_len + sep + len(seg) > max_chars:
+            chunks.append("\n\n".join(buf))
+            if len(chunks) >= max_chunks:
+                buf, buf_len = [], 0
+                break
+            buf = [seg]
+            buf_len = len(seg)
+        else:
+            buf.append(seg)
+            buf_len += sep + len(seg)
+
+    if buf and len(chunks) < max_chunks:
+        chunks.append("\n\n".join(buf))
+
+    return chunks or [text[:max_chars]]
+
+
+def _extract_single_chunk(
+    chunk_text: str,
     title: str,
-    roster_names: List[str],
+    roster_hint: str,
+    chunk_idx: int = 1,
+    total_chunks: int = 1,
 ) -> List[Dict[str, Any]]:
-    roster_hint = ", ".join(roster_names) if roster_names else "Unknown"
+    section_note = f" (Section {chunk_idx}/{total_chunks})" if total_chunks > 1 else ""
     prompt = (
         "You are a neutral, nonpartisan civic records extractor.\n"
         "Given the meeting document text below, extract ONLY formal legislative actions, ordinances, "
@@ -364,8 +443,8 @@ def _call_ollama_extract(
         "KEEP JSON COMPACT: omit empty rationale_summary, verbatim_quote, and diff_summary "
         "fields unless explicitly stated in the text.\n"
         f"KNOWN ROSTER: {roster_hint}\n"
-        f"DOCUMENT TITLE: {title}\n"
-        f"TEXT:\n{raw_text[:LLM_PROMPT_CHARS]}"
+        f"DOCUMENT TITLE: {title}{section_note}\n"
+        f"TEXT:\n{chunk_text}"
     )
     resp = requests.post(
         SETTINGS.ollama_url,
@@ -386,6 +465,35 @@ def _call_ollama_extract(
     )
     resp.raise_for_status()
     return _parse_ollama_events_json(resp.json().get("response", "{}"))
+
+
+def _call_ollama_extract(
+    raw_text: str,
+    title: str,
+    roster_names: List[str],
+) -> List[Dict[str, Any]]:
+    roster_hint = ", ".join(roster_names) if roster_names else "Unknown"
+    chunks = chunk_meeting_text(raw_text, max_chars=LLM_PROMPT_CHARS, max_chunks=OLLAMA_MAX_CHUNKS)
+    if not chunks:
+        return []
+
+    combined: List[Dict[str, Any]] = []
+    seen_keys: set[tuple[str, str]] = set()
+    total = len(chunks)
+    for idx, chunk in enumerate(chunks, start=1):
+        events = _extract_single_chunk(chunk, title, roster_hint, chunk_idx=idx, total_chunks=total)
+        for ev in events:
+            if not isinstance(ev, dict):
+                continue
+            t_key = re.sub(r"[^a-z0-9]+", " ", str(ev.get("title") or "").lower()).strip()
+            o_key = str(ev.get("outcome") or "").strip().lower()
+            dedupe_key = (t_key, o_key)
+            if t_key and dedupe_key in seen_keys:
+                continue
+            if t_key:
+                seen_keys.add(dedupe_key)
+            combined.append(ev)
+    return combined
 
 
 

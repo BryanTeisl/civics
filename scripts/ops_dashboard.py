@@ -985,6 +985,7 @@ function ensureSwarmsShell() {
             <button id="btn-sw-parity" class="btn-primary" style="flex:1;">Run Parity Swarm</button>
             <button id="btn-sw-intake" class="btn-good" style="flex:1;">Sync D1 Intake</button>
             <button id="btn-sw-triage" class="btn-warn" style="flex:1;">Triage Failures</button>
+            <button id="btn-sw-repair" class="btn-primary" style="flex:1;">QA Vote Repair Judge</button>
           </div>
         </div>
 
@@ -1091,6 +1092,14 @@ function ensureSwarmsShell() {
     launchTask("triage_failures", {
       dry_run: document.getElementById("sw-run-dry").checked,
       max_dead_letter: 10,
+    }, true);
+  });
+  document.getElementById("btn-sw-repair").addEventListener("click", () => {
+    const prof = document.getElementById("sw-run-profile").value;
+    launchTask("vote_repair_judge", {
+      limit: Number(document.getElementById("sw-run-limit").value || 5),
+      model: prof === "desktop" ? "qwen2.5:7b" : "qwen2.5:3b",
+      dry_run: document.getElementById("sw-run-dry").checked,
     }, true);
   });
   document.getElementById("btn-sw-agent").addEventListener("click", () => {
@@ -1309,6 +1318,7 @@ function ensureIngestionShell() {
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn-primary btn-sm" onclick="launchTask('watch', {limit:25}, true)">Watch All Active</button>
           <button class="btn-good btn-sm" onclick="launchTask('work', {doc_type:'minutes', limit:10}, true)">Work 10 Minutes</button>
+          <button class="btn-warn btn-sm" onclick="launchTask('ocr_empty_pdfs', {limit:5}, true)">OCR Scanned PDFs</button>
           <button class="btn-sm" onclick="loadIngestion()">Refresh Ingestion</button>
         </div>
       </div>
@@ -1616,11 +1626,24 @@ function ensureAdminShell() {
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button class="btn-sm btn-primary" onclick="launchTask('export', {no_backup:true})">Export JSON</button>
             <button class="btn-sm" onclick="launchTask('export_enhancements', {})">Export RSS/Formula</button>
+            <button class="btn-sm btn-primary" onclick="launchTask('agenda_briefings', {fetch_missing:true, use_ollama:true})">Agenda Briefings</button>
             <button class="btn-sm btn-good" onclick="launchTask('validate_exports', {})">Validate Exports</button>
             <button class="btn-sm" onclick="launchTask('verify_ui', {})">Verify UI</button>
             <button class="btn-sm" onclick="launchTask('init', {})">DB Migrate</button>
             <button class="btn-sm" onclick="launchTask('backup', {})">Backup DB</button>
             <button class="btn-sm btn-warn" onclick="launchTask('pytest', {})">Run pytest</button>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div>
+            <h3>AI Evals &amp; Regression Gate (evals/)</h3>
+            <div class="muted" id="adm-evals-summary">Run golden-dataset contract, tally, and faithfulness benchmarks before changing prompts/models.</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn-sm btn-primary" onclick="launchTask('eval_contract', {})">Run Contract &amp; Tally Evals</button>
+            <button class="btn-sm btn-good" onclick="launchTask('eval_faithfulness', {})">Run Faithfulness Judge</button>
+            <button class="btn-sm" onclick="launchTask('eval_sample_golden', {})">Sample Candidates</button>
           </div>
         </div>
       </div>
@@ -1703,6 +1726,11 @@ function renderSystemStrip() {
   const jurSel = document.getElementById("adm-ww-jur");
   if (jurSel && jurSel.options.length <= 1) {
     jurSel.innerHTML = jurOptionsHtml(true);
+  }
+  const ev = s.evals || {};
+  const evEl = document.getElementById("adm-evals-summary");
+  if (evEl) {
+    evEl.textContent = `Golden dataset: ${ev.golden_total ?? 0} case(s) (${ev.golden_verified ?? 0} hand-verified) · ${ev.candidates_total ?? 0} candidate(s).`;
   }
   document.getElementById("admin-sys-strip").innerHTML = `
     <div class="chips" style="align-items:center;justify-content:space-between;">

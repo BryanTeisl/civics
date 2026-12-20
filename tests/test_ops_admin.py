@@ -146,6 +146,10 @@ def test_build_task_command_allowlist(tmp_path: Path) -> None:
     with pytest.raises(ValueError):
         ops_admin.build_task_command("swarm_onboard", {"name": ""}, db_path=db)
 
+    for tid in ("triage_failures", "vote_repair_judge", "ocr_empty_pdfs", "agenda_briefings", "eval_contract", "eval_faithfulness", "eval_sample_golden"):
+        cmd, lbl = ops_admin.build_task_command(tid, {"dry_run": True}, db_path=db)
+        assert cmd and lbl
+
 
 def test_ops_dashboard_http_endpoints(tmp_path: Path) -> None:
     db = _make_temp_db(tmp_path)

@@ -102,6 +102,30 @@ def get_admin_system_info(db_path: Path, repo_root: Path = REPO_ROOT) -> Dict[st
         finally:
             conn.close()
 
+    evals_summary = {"golden_total": 0, "golden_verified": 0, "candidates_total": 0}
+    gd_path = repo_root / "evals" / "golden_dataset.jsonl"
+    if gd_path.exists():
+        try:
+            gd_lines = [
+                json.loads(ln)
+                for ln in gd_path.read_text(encoding="utf-8-sig").splitlines()
+                if ln.strip()
+            ]
+            evals_summary["golden_total"] = len(gd_lines)
+            evals_summary["golden_verified"] = sum(
+                1 for c in gd_lines if (c.get("expected") or {}).get("_verified")
+            )
+        except Exception:
+            pass
+    cand_path = repo_root / "evals" / "golden_candidates.jsonl"
+    if cand_path.exists():
+        try:
+            evals_summary["candidates_total"] = sum(
+                1 for ln in cand_path.read_text(encoding="utf-8-sig").splitlines() if ln.strip()
+            )
+        except Exception:
+            pass
+
     return {
         "repo_root": str(repo_root),
         "db_path": str(db_path),
@@ -112,6 +136,7 @@ def get_admin_system_info(db_path: Path, repo_root: Path = REPO_ROOT) -> Dict[st
         "git_dirty_count": git_dirty_count,
         "git_status_lines": git_status_lines,
         "active_jurisdictions": jurisdictions,
+        "evals": evals_summary,
     }
 
 
@@ -699,6 +724,66 @@ def build_task_command(
         if p.get("dry_run"):
             cmd.append("--dry-run")
         return cmd, f"Triage Failures -> Swarm Queue ({'dry-run' if p.get('dry_run') else 'enqueue'})"
+
+    if task_id == "vote_repair_judge":
+        cmd = [
+            py, "-m", "civicpulse.agents.vote_repair_judge",
+            "--db", db,
+            "--limit", str(_clamp_int(p.get("limit"), 10, 1, 100)),
+        ]
+        jur = str(p.get("jurisdiction") or "").strip()
+        if jur and jur != "all":
+            cmd += ["--jurisdiction", jur]
+        model = str(p.get("model") or "").strip()
+        if model and all(ch.isalnum() or ch in ".:-_" for ch in model):
+            cmd += ["--model", model]
+        if p.get("dry_run"):
+            cmd.append("--dry-run")
+        return cmd, f"QA Vote Repair Judge (limit={_clamp_int(p.get('limit'), 10, 1, 100)}{' dry-run' if p.get('dry_run') else ''})"
+
+    if task_id == "ocr_empty_pdfs":
+        cmd = [
+            py, "-m", "civicpulse.pipeline.pdf_vision",
+            "--db", db,
+            "--limit", str(_clamp_int(p.get("limit"), 5, 1, 50)),
+        ]
+        if p.get("dry_run"):
+            cmd.append("--dry-run")
+        return cmd, f"OCR Scanned PDFs (limit={_clamp_int(p.get('limit'), 5, 1, 50)}{' dry-run' if p.get('dry_run') else ''})"
+
+    if task_id == "agenda_briefings":
+        cmd = [
+            py, "-m", "civicpulse.pipeline.scale_agenda_previews",
+            "--db", db,
+            "--out", str(repo_root / "public" / "data" / "agenda_previews.json"),
+            "--max-fetch", str(_clamp_int(p.get("max_fetch"), 15, 1, 50)),
+        ]
+        if p.get("fetch_missing", True):
+            cmd.append("--fetch-missing")
+        if p.get("use_ollama", True):
+            cmd.append("--use-ollama")
+        return cmd, "Generate Evaluator-Gated Agenda Briefings"
+
+    if task_id == "eval_contract":
+        return [
+            py, "-m", "pytest",
+            str(repo_root / "evals" / "test_extraction_quality.py"),
+            "-k", "test_extraction_contract or test_ground_truth_tallies",
+            "-v",
+        ], "Run Extraction Contract & Tally Evals (Local Ollama)"
+
+    if task_id == "eval_faithfulness":
+        return [
+            py, "-m", "pytest",
+            str(repo_root / "evals" / "test_extraction_quality.py"),
+            "-k", "test_extraction_faithfulness",
+            "-v",
+        ], "Run DeepEval Faithfulness Judge (Gemini)"
+
+    if task_id == "eval_sample_golden":
+        return [
+            py, str(repo_root / "evals" / "sample_golden.py"),
+        ], "Sample Golden Eval Candidates"
 
     if task_id == "run_agent":
         comp = str(p.get("component") or "all").strip().lower()
