@@ -88,3 +88,29 @@ def test_primegov_compiled_document_pdf_resolver():
     assert mock_get.call_args[0][0] == "https://longmont.primegov.com/Public/CompiledDocument/17512"
     mock_pdf.assert_called_once_with(b"%PDF-1.4 fake pdf bytes")
     assert "Longmont City Council Minutes" in text
+
+
+def test_fetch_document_text_retries_with_browser_headers_on_403():
+    from unittest.mock import MagicMock, patch
+    from civicpulse.pipeline.worker import fetch_document_text
+
+    blocked = MagicMock()
+    blocked.status_code = 403
+
+    ok_resp = MagicMock()
+    ok_resp.status_code = 200
+    ok_resp.headers = {"Content-Type": "application/pdf"}
+    ok_resp.content = b"%PDF-1.4 denver minutes"
+    ok_resp.raise_for_status = MagicMock()
+
+    url = "https://denver.legistar1.com/denver/meetings/2026/12/13094_M_City_Council_26-12-07_Council_Minutes.pdf"
+    with patch("civicpulse.pipeline.worker.requests.get", side_effect=[blocked, ok_resp]) as mock_get, patch(
+        "civicpulse.pipeline.worker._extract_pdf_text", return_value="Denver City Council Minutes"
+    ):
+        text = fetch_document_text(url, doc_type="minutes")
+
+    assert mock_get.call_count == 2
+    retry_headers = mock_get.call_args_list[1].kwargs["headers"]
+    assert "Chrome/" in retry_headers["User-Agent"]
+    assert retry_headers["Referer"] == "https://denver.legistar1.com/"
+    assert "Denver City Council Minutes" in text

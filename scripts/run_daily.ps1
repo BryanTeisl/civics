@@ -118,6 +118,11 @@ try {
         Invoke-Py scripts\validate_exports.py --data-dir public\data
     }
 
+    if (Test-Path "civicpulse\pipeline\failure_triage.py") {
+        Write-Step "[Triage] Auto-triaging failures into agent_jobs..."
+        Invoke-Py -m civicpulse.pipeline.failure_triage --db core_civic.db --parity public\data\parity_report.json --out build\last_triage_report.json
+    }
+
     $PushStatus = "skipped (-Push not set)"
     if ($Push) {
         $Branch = (git rev-parse --abbrev-ref HEAD).Trim()

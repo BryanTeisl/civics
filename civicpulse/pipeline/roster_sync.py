@@ -68,18 +68,21 @@ def fetch_legistar_roster(portal_url: str) -> List[Dict[str, str]]:
     if not client:
         return []
 
+    from civicpulse.adapters.legistar import LEGISTAR_HEADERS
+
+    headers = {**SETTINGS.headers, **LEGISTAR_HEADERS}
     url = f"https://webapi.legistar.com/v1/{client}/OfficeRecords"
     resp = requests.get(
         url,
         params={"$top": 300, "$orderby": "OfficeRecordStartDate desc"},
-        headers=SETTINGS.headers,
+        headers=headers,
         timeout=max(20, SETTINGS.request_timeout),
     )
     if resp.status_code == 500:
         resp = requests.get(
             url,
             params={"$top": 300},
-            headers=SETTINGS.headers,
+            headers=headers,
             timeout=max(20, SETTINGS.request_timeout),
         )
     resp.raise_for_status()

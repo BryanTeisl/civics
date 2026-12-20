@@ -15,13 +15,40 @@ def test_institutional_names_are_hard_rejected_while_real_officials_pass():
         "Poudre School District Board of Education",
         "City of Denver",
         "Planning Commission",
+        "Grand Junction Fire Department",
+        "Denver Police Department",
+        "Public Works Division",
+        "Metro Water District",
+        "Office of the City Manager",
     ]:
         assert is_institutional_name(bogus) is True
         assert is_hard_synthetic_name(bogus) is True
 
-    for real in ["Ashley Stoltzmann", "Claire Levy", "Marta Loachamin"]:
+    for real in ["Ashley Stoltzmann", "Claire Levy", "Marta Loachamin", "Anna Stout", "Cody Kennedy"]:
         assert is_institutional_name(real) is False
         assert is_hard_synthetic_name(real) is False
+
+
+def test_validate_roster_batch_blocks_departments_and_non_elected_roles():
+    source = (
+        "Council: Anna Stout, Cody Kennedy, Jason Nguyen. "
+        "Staff: Grand Junction Fire Department, Chris Taylor (City Manager)."
+    )
+    res = validate_roster_batch(
+        [
+            {"name": "Grand Junction Fire Department", "role": "Fire Department"},
+            {"name": "Chris Taylor", "role": "City Manager"},
+            {"name": "Anna Stout", "role": "Councilmember"},
+            {"name": "Cody Kennedy", "role": "Councilmember"},
+            {"name": "Jason Nguyen", "role": "Councilmember"},
+        ],
+        source_text=source,
+    )
+    accepted_names = [m["name"] for m in res.accepted]
+    assert accepted_names == ["Anna Stout", "Cody Kennedy", "Jason Nguyen"]
+    reasons = {r["name"]: r["reject_reason"] for r in res.rejected}
+    assert reasons["Grand Junction Fire Department"] == "hard_synthetic_or_incomplete_name"
+    assert reasons["Chris Taylor"] == "non_elected_role"
 
 
 def test_validate_roster_batch_blocks_governing_body_extraction():

@@ -124,6 +124,40 @@ def _fetch_civicclerk_event_text(slug: str, event_id: str, preferred_doc_type: s
     return fr.text.strip()
 
 
+BROWSER_FALLBACK_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "application/pdf, text/html, application/xhtml+xml, */*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
+}
+
+
+def _http_get_with_403_fallback(url: str, timeout: int) -> requests.Response:
+    """Fetches a URL with default bot headers, retrying once with browser headers on HTTP 403."""
+    resp = requests.get(
+        url,
+        headers=SETTINGS.headers,
+        timeout=timeout,
+        allow_redirects=True,
+    )
+    if getattr(resp, "status_code", None) == 403:
+        from urllib.parse import urlparse
+
+        parsed = urlparse(url)
+        retry_headers = dict(BROWSER_FALLBACK_HEADERS)
+        if parsed.scheme and parsed.netloc:
+            retry_headers["Referer"] = f"{parsed.scheme}://{parsed.netloc}/"
+        resp = requests.get(
+            url,
+            headers=retry_headers,
+            timeout=timeout,
+            allow_redirects=True,
+        )
+    return resp
+
+
 def fetch_document_text(source_url: str, doc_type: str = "agenda") -> str:
     """Downloads a PDF, HTML page, or CivicClerk event stream and returns clean plain text."""
     url = (source_url or "").strip()
@@ -136,26 +170,17 @@ def fetch_document_text(source_url: str, doc_type: str = "agenda") -> str:
         text = _fetch_civicclerk_event_text(slug, event_id, doc_type)
         return text[:MAX_RAW_TEXT_CHARS]
     pg_match = PRIMEGOV_MEETING_RE.match(url)
-    
+
+    timeout = max(30, SETTINGS.request_timeout)
     if pg_match:
         base_url, template_id = pg_match.group(1), pg_match.group(2)
         compiled_url = f"{base_url}/Public/CompiledDocument/{template_id}"
-        pg_resp = requests.get(
-            compiled_url,
-            headers=SETTINGS.headers,
-            timeout=max(30, SETTINGS.request_timeout),
-            allow_redirects=True,
-        )
+        pg_resp = _http_get_with_403_fallback(compiled_url, timeout=timeout)
         pg_ctype = (pg_resp.headers.get("Content-Type") or "").lower()
         if pg_resp.ok and ("application/pdf" in pg_ctype or pg_resp.content[:5] == b"%PDF-"):
             return _extract_pdf_text(pg_resp.content)[:MAX_RAW_TEXT_CHARS]
-        
-    resp = requests.get(
-        url,
-        headers=SETTINGS.headers,
-        timeout=max(30, SETTINGS.request_timeout),
-        allow_redirects=True,
-    )
+
+    resp = _http_get_with_403_fallback(url, timeout=timeout)
     resp.raise_for_status()
     ctype = (resp.headers.get("Content-Type") or "").lower()
 

@@ -688,6 +688,18 @@ def build_task_command(
             cmd.append("--dry-run")
         return cmd, f"Swarm Onboard: {name} ({state}, {level})"
 
+    if task_id == "triage_failures":
+        cmd = [
+            py, "-m", "civicpulse.pipeline.failure_triage",
+            "--db", db,
+            "--parity", str(repo_root / "public" / "data" / "parity_report.json"),
+            "--out", str(repo_root / "build" / "last_triage_report.json"),
+            "--max-dead-letter", str(_clamp_int(p.get("max_dead_letter"), 10, 1, 50)),
+        ]
+        if p.get("dry_run"):
+            cmd.append("--dry-run")
+        return cmd, f"Triage Failures -> Swarm Queue ({'dry-run' if p.get('dry_run') else 'enqueue'})"
+
     if task_id == "run_agent":
         comp = str(p.get("component") or "all").strip().lower()
         if comp not in ("roster", "spatial", "adapter", "votes", "briefing", "all"):

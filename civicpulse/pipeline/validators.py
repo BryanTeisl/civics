@@ -75,9 +75,22 @@ def _norm_key(name: str) -> str:
 INSTITUTIONAL_NAME_RE = re.compile(
     r"\b("
     r"board of|city council|town council|town board|county commissioners|"
-    r"board of education|school district|planning commission|governing body|"
-    r"committee|commission|department of|office of|city of|town of|county of|"
-    r"municipal|authority|administration|staff|clerk"
+    r"board of education|school district|fire district|metro district|water district|special district|"
+    r"planning commission|governing body|committee|commission|"
+    r"department|division|agency|bureau|office of|city of|town of|county of|"
+    r"public works|utilities|police|fire rescue|sheriff'?s?\s+office|"
+    r"city manager|town manager|county manager|city attorney|town attorney|county attorney|"
+    r"municipal|authority|administration|staff|clerk|"
+    r"association|chamber of commerce|foundation|corporation|llc|inc\.?"
+    r")\b",
+    re.I,
+)
+
+NON_ELECTED_ROLE_RE = re.compile(
+    r"\b("
+    r"fire department|police department|department|division|agency|"
+    r"city manager|town manager|county manager|city attorney|town attorney|county attorney|"
+    r"city clerk|town clerk|county clerk|staff|superintendent|treasurer\s+office"
     r")\b",
     re.I,
 )
@@ -262,8 +275,12 @@ def validate_roster_batch(
         cleaned = clean_person_name(raw_name)
         key = _norm_key(cleaned)
 
+        raw_role = str(member.get("role") or "")
         if is_hard_synthetic_name(raw_name) or len(key.split()) < 2:
             rejected.append({**member, "reject_reason": "hard_synthetic_or_incomplete_name"})
+            continue
+        if raw_role and NON_ELECTED_ROLE_RE.search(raw_role):
+            rejected.append({**member, "reject_reason": "non_elected_role"})
             continue
         if key in seen:
             rejected.append({**member, "reject_reason": "duplicate_name"})

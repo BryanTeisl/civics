@@ -984,6 +984,7 @@ function ensureSwarmsShell() {
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button id="btn-sw-parity" class="btn-primary" style="flex:1;">Run Parity Swarm</button>
             <button id="btn-sw-intake" class="btn-good" style="flex:1;">Sync D1 Intake</button>
+            <button id="btn-sw-triage" class="btn-warn" style="flex:1;">Triage Failures</button>
           </div>
         </div>
 
@@ -1084,6 +1085,12 @@ function ensureSwarmsShell() {
       limit: Number(document.getElementById("sw-run-limit").value || 5),
       dry_run: document.getElementById("sw-run-dry").checked,
       max_llm: 1,
+    }, true);
+  });
+  document.getElementById("btn-sw-triage").addEventListener("click", () => {
+    launchTask("triage_failures", {
+      dry_run: document.getElementById("sw-run-dry").checked,
+      max_dead_letter: 10,
     }, true);
   });
   document.getElementById("btn-sw-agent").addEventListener("click", () => {
