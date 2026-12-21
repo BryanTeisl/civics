@@ -1,0 +1,85 @@
+{
+  "routes": [
+    {
+      "routePath": "/api/clicks",
+      "mountPath": "/api",
+      "method": "GET",
+      "module": [
+        "api/clicks.js:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/health",
+      "mountPath": "/api",
+      "method": "GET",
+      "module": [
+        "api/health.js:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/intake",
+      "mountPath": "/api",
+      "method": "GET",
+      "module": [
+        "api/intake.js:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/intake",
+      "mountPath": "/api",
+      "method": "PATCH",
+      "module": [
+        "api/intake.js:onRequestPatch"
+      ]
+    },
+    {
+      "routePath": "/api/intake",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/intake.js:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/subscribe",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/subscribe.js:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/subscribers",
+      "mountPath": "/api",
+      "method": "GET",
+      "module": [
+        "api/subscribers.js:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/unsubscribe",
+      "mountPath": "/api",
+      "method": "GET",
+      "module": [
+        "api/unsubscribe.js:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/unsubscribe",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/unsubscribe.js:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/go/:slug",
+      "mountPath": "/go",
+      "method": "GET",
+      "module": [
+        "go/[slug].js:onRequestGet"
+      ]
+    }
+  ],
+  "baseURL": "/"
+}

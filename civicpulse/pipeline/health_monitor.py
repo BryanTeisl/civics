@@ -156,11 +156,19 @@ def dispatch_notifications(
             f"Active={report.get('active_jurisdictions')} | Quarantined={report.get('quarantined_count')}"
         )
         try:
-            requests.post(
-                wh,
-                json={"text": text, "content": text, "report": report},
-                timeout=timeout,
-            )
+            if "ntfy.sh/" in wh.lower():
+                requests.post(
+                    wh,
+                    data=text.encode("utf-8"),
+                    headers={"Title": "CivicPulse Alert", "Priority": "high", "Tags": "warning"},
+                    timeout=timeout,
+                )
+            else:
+                requests.post(
+                    wh,
+                    json={"text": text, "content": text, "report": report},
+                    timeout=timeout,
+                )
             out["webhook_sent"] = True
         except Exception as exc:
             out["webhook_error"] = str(exc)[:120]

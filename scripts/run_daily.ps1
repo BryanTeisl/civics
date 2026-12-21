@@ -139,7 +139,7 @@ try {
             throw "wrangler CLI not found. Install with 'npm install -g wrangler' and run 'wrangler login' to use -DeployDirect."
         }
         Write-Step "[Deploy] Deploying public/ directly to Cloudflare Pages via wrangler (no Git bloat)..."
-        & wrangler pages deploy public --project-name=civics 2>&1 | Tee-Object -FilePath $LogFile -Append
+        & wrangler pages deploy public --project-name=civics --branch=main --commit-dirty=true 2>&1 | Tee-Object -FilePath $LogFile -Append
         if ($LASTEXITCODE -ne 0) { throw "wrangler pages deploy failed (exit=$LASTEXITCODE)" }
         $PushStatus = "deployed directly via wrangler"
     }
