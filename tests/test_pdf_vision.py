@@ -51,7 +51,9 @@ def test_transcribe_scanned_pdf_falls_back_to_ollama_vision(monkeypatch) -> None
 
 def test_transcribe_scanned_pdf_graceful_when_no_backend(monkeypatch) -> None:
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
-    with patch("civicpulse.pipeline.pdf_vision._detect_ollama_vision_model", return_value=""):
+    with patch("civicpulse.pipeline.pdf_vision.get_gemini_api_key", return_value=""), patch(
+        "civicpulse.pipeline.pdf_vision._detect_ollama_vision_model", return_value=""
+    ):
         info = get_available_vision_backend()
         assert info["available"] is False
         text, backend = transcribe_scanned_pdf(b"%PDF-1.4 scanned")
@@ -87,7 +89,7 @@ def test_recover_empty_pdfs_updates_sqlite_and_requeues(tmp_path: Path, monkeypa
     fake_resp.raise_for_status = MagicMock()
     recovered_text = "Sterling City Council Minutes Nov 10 2026. Ordinance No. 14 passed 6-0. " * 3
 
-    with patch("civicpulse.pipeline.pdf_vision.get_available_vision_backend", return_value={"available": True, "backend": "gemini", "model": "gemini-2.5-flash"}), patch(
+    with patch("civicpulse.pipeline.pdf_vision.get_available_vision_backend", return_value={"available": True, "backend": "gemini_flash", "model": "gemini-3.5-flash-lite"}), patch(
         "civicpulse.pipeline.worker._http_get_with_403_fallback", return_value=fake_resp
     ), patch("civicpulse.pipeline.pdf_vision.transcribe_scanned_pdf", return_value=(recovered_text, "gemini")):
         res = recover_empty_pdfs(db, limit=5, dry_run=False)

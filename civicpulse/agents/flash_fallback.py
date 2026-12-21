@@ -11,11 +11,34 @@ from __future__ import annotations
 import os
 from typing import Optional
 
-DEFAULT_FLASH_MODEL = "gemini-2.5-flash"
+DEFAULT_FLASH_MODEL = "gemini-3.5-flash-lite"
+
+
+def get_env_with_windows_user_fallback(name: str) -> str:
+    """Reads an env var from process env, falling back to Windows HKCU\\Environment if unset."""
+    val = os.getenv(name, "").strip()
+    if val:
+        return val
+    if os.name == "nt":
+        try:
+            import winreg  # type: ignore
+
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as key:
+                reg_val, _ = winreg.QueryValueEx(key, name)
+                cleaned = str(reg_val or "").strip()
+                if cleaned:
+                    return cleaned
+        except Exception:
+            pass
+    return ""
+
+
+def get_gemini_api_key() -> str:
+    return get_env_with_windows_user_fallback("GEMINI_API_KEY")
 
 
 def is_flash_available() -> bool:
-    if not os.getenv("GEMINI_API_KEY", "").strip():
+    if not get_gemini_api_key():
         return False
     try:
         import google.genai  # noqa: F401
@@ -37,7 +60,7 @@ def call_gemini_flash(
     pdf_bytes: Optional[bytes] = None,
 ) -> Optional[str]:
     """Calls Gemini Flash (free tier) as a fallback when local Ollama fails evaluation."""
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    api_key = get_gemini_api_key()
     if not api_key:
         return None
     try:

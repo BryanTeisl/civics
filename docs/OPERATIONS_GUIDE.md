@@ -25,7 +25,7 @@ Set these **Windows User environment variables** once so both PowerShell and `sc
 # OLLAMA_MODEL=qwen2.5:3b
 # OLLAMA_MAX_CHUNKS=3                  # Up to 3 x 8,000 chars per minutes PDF
 # CIVICPULSE_MAX_BACKFILL_PER_JUR=2    # Cap historical backfill per city per run
-# CIVICPULSE_FLASH_MODEL=gemini-2.5-flash
+# CIVICPULSE_FLASH_MODEL=gemini-3.5-flash-lite
 ```
 
 ### Optional Local Tools

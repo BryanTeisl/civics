@@ -18,6 +18,8 @@ from typing import Any, Dict, List, Optional
 
 import requests
 
+from civicpulse.agents.flash_fallback import get_env_with_windows_user_fallback
+
 
 def _utc_now() -> datetime:
     return datetime.now(timezone.utc)
@@ -131,8 +133,8 @@ def dispatch_notifications(
     webhook_url: Optional[str] = None,
     timeout: float = 8.0,
 ) -> Dict[str, Any]:
-    hb = (heartbeat_url if heartbeat_url is not None else os.getenv("CIVICPULSE_HEARTBEAT_URL", "")).strip().rstrip("/")
-    wh = (webhook_url if webhook_url is not None else os.getenv("CIVICPULSE_ALERT_WEBHOOK_URL", "")).strip()
+    hb = (heartbeat_url if heartbeat_url is not None else get_env_with_windows_user_fallback("CIVICPULSE_HEARTBEAT_URL")).strip().rstrip("/")
+    wh = (webhook_url if webhook_url is not None else get_env_with_windows_user_fallback("CIVICPULSE_ALERT_WEBHOOK_URL")).strip()
     out: Dict[str, Any] = {"heartbeat_sent": False, "webhook_sent": False}
 
     if hb:

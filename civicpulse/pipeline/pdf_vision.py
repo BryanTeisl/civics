@@ -20,9 +20,10 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import requests
 
+from civicpulse.agents.flash_fallback import get_gemini_api_key
 from civicpulse.config import SETTINGS
 
-DEFAULT_GEMINI_VISION_MODEL = "gemini-2.5-flash"
+DEFAULT_GEMINI_VISION_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_OLLAMA_VISION_MODEL = os.getenv("OLLAMA_VISION_MODEL", "")
 MIN_TEXT_THRESHOLD = 120
 MAX_VISION_PAGES = int(os.getenv("CIVICPULSE_VISION_MAX_PAGES", "12"))
@@ -67,7 +68,7 @@ def _extract_embedded_images_from_pdf(pdf_bytes: bytes, max_pages: int = MAX_VIS
 
 
 def _transcribe_via_gemini(pdf_bytes: bytes, model: Optional[str] = None) -> str:
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    api_key = get_gemini_api_key()
     if not api_key:
         return ""
     try:
@@ -151,7 +152,7 @@ def get_available_vision_backend() -> Dict[str, Any]:
     ollama_v = _detect_ollama_vision_model()
     if ollama_v:
         return {"available": True, "backend": "ollama", "model": ollama_v}
-    if os.getenv("GEMINI_API_KEY", "").strip():
+    if get_gemini_api_key():
         try:
             import google.genai  # noqa: F401
 
@@ -191,7 +192,7 @@ def transcribe_scanned_pdf(
             print(f"[VISION][WARN] Local Ollama vision ({ollama_v}) failed: {exc}", flush=True)
 
     # Tier 2: Escalate to Gemini Flash free tier only if local failed or unavailable
-    if os.getenv("GEMINI_API_KEY", "").strip():
+    if get_gemini_api_key():
         try:
             txt = _transcribe_via_gemini(pdf_bytes)
             ok, _reason = evaluate_ocr_transcript(txt)
