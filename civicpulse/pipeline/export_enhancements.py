@@ -411,8 +411,23 @@ def run_export_enhancements(
             json.dumps(normalized_events, indent=2) + "\n",
         )
 
-        # 2. Generate RSS feeds
-        feed_manifest = generate_all_feeds(normalized_events, public_dir, site_base_url=site_base_url)
+        # 2. Generate RSS feeds (for all active jurisdictions, including newly onboarded ones with 0 events yet)
+        active_jurs_for_feeds = [
+            {
+                "ocd_division_id": r["ocd_division_id"],
+                "jurisdiction_slug": _slugify(r["ocd_division_id"]),
+                "name": r["name"],
+            }
+            for r in conn.execute(
+                "SELECT ocd_division_id, name FROM jurisdictions WHERE COALESCE(status, 'active') = 'active' ORDER BY name ASC"
+            ).fetchall()
+        ]
+        feed_manifest = generate_all_feeds(
+            normalized_events,
+            public_dir,
+            site_base_url=site_base_url,
+            active_jurisdictions=active_jurs_for_feeds,
+        )
 
         # 3. Sync directory.json & legacy index.json (strip archived rows, normalize levels, add freshness)
         for fname in ("directory.json", "index.json"):

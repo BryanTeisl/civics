@@ -9,12 +9,11 @@
     "parent_division_id": null,
     "status": "active",
     "docs_since": "2026-01-13",
-    "last_updated": "2026-12-22 15:56:54 UTC",
+    "last_updated": "2026-12-22 20:13:13 UTC",
     "as_of_date": "2026-12-22",
     "stale_days": 0,
     "is_stale": false,
-    "formula_version": "2.0.0",
-    "health_status": "healthy"
+    "formula_version": "2.0.0"
   },
   "entities": [
     {
@@ -3283,8 +3282,7 @@
           "rationale_summary": "Voted yes on the resolution.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Kristi Knowles serves as Council Member (Ward 1) for Sterling City Council, with 270 recorded roll-call votes (255 Yes, 6 No, including 3 deciding pivotal votes). Their recorded legislative activity has focused most frequently on Governance & Elections, Zoning & Land Use, and Permits & Licensing. Notable dissenting votes include Chapter X. \u2013 Sign Regulations."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/sterling-mark-fuller",
@@ -6612,8 +6610,7 @@
           "rationale_summary": "Voted yes on the resolution.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Mark Fuller serves as Mayor (Ward 1) for Sterling City Council, with 275 recorded roll-call votes (267 Yes, 1 No, including 13 deciding pivotal votes). Their recorded legislative activity has focused most frequently on Governance & Elections, Zoning & Land Use, and Permits & Licensing. In official meeting records, they have weighed in on measures noting: \"I, Mark Fuller, Mayor of the City of Sterling, do hereby proclaim Friday, May 15, 2026, as: NATIONAL PEACE OFFICERS MEMORIAL DAY and the wee.\""
+      ]
     },
     {
       "ocd_person_id": "ocd-person/sterling-megan-wolf",
@@ -9581,8 +9578,7 @@
           "rationale_summary": "Voted yes on the resolution.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Megan Wolf serves as Council Member (Ward 1) for Sterling City Council, with 245 recorded roll-call votes (227 Yes, 2 No, including 2 deciding pivotal votes). Their recorded legislative activity has focused most frequently on Zoning & Land Use, Governance & Elections, and Contracts & Procurement. In official meeting records, they have weighed in on measures noting: \"Recused from the vote.\""
+      ]
     },
     {
       "ocd_person_id": "ocd-person/sterling-joshua-clift",
@@ -12106,8 +12102,7 @@
           "rationale_summary": "Voted yes on the resolution.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Joshua Clift serves as Council Member (Ward 2) for Sterling City Council, with 208 recorded roll-call votes (200 Yes, 0 No, including 1 deciding pivotal vote). Their recorded legislative activity has focused most frequently on Governance & Elections, Zoning & Land Use, and Contracts & Procurement."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/sterling-marty-smock",
@@ -14619,8 +14614,7 @@
           "rationale_summary": "Voted yes on the resolution.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Marty Smock serves as Council Member (Ward 2) for Sterling City Council, with 207 recorded roll-call votes (195 Yes, 0 No, including 1 deciding pivotal vote). Their recorded legislative activity has focused most frequently on Governance & Elections, Zoning & Land Use, and Permits & Licensing."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/sterling-dean-haynes",
@@ -17804,8 +17798,7 @@
           "rationale_summary": "Voted yes on the resolution.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Dean Haynes serves as Council Member (Ward 3) for Sterling City Council, with 263 recorded roll-call votes (241 Yes, 7 No, including 4 deciding pivotal votes). Their recorded legislative activity has focused most frequently on Governance & Elections, Zoning & Land Use, and Contracts & Procurement. Notable dissenting votes include Discussion and possible action regarding Council Vacancy."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/sterling-steve-lively",
@@ -20989,8 +20982,7 @@
           "rationale_summary": "Mark Fuller, Kristi Knowles, Megan Wolf, Marty Smock, Joshua Clift, Dean Haynes, Steve Lively voted yes on the resolution.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Steve Lively serves as Council Member (Ward 3) for Sterling City Council, with 263 recorded roll-call votes (217 Yes, 8 No, including 5 deciding pivotal votes). Their recorded legislative activity has focused most frequently on Governance & Elections, Zoning & Land Use, and Contracts & Procurement. Notable dissenting votes include Discussion and possible action regarding Resolution 8-1-26, Series of 2026, a Resolution before."
+      ]
     }
   ],
   "events": [

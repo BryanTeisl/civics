@@ -338,9 +338,39 @@ function openModal(id) {
   if (el) el.classList.remove("hidden");
 }
 
+function foldText(s) {
+  return String(s || "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+function cleanContactEmail(v) {
+  const s = String(v || "").trim();
+  if (!s || /^(not provided|n\/a|none|null|unknown|-+)$/i.test(s)) return "";
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) ? s : "";
+}
+
+function cleanContactPhone(v) {
+  const s = String(v || "").trim();
+  if (!s || /^(not provided|n\/a|none|null|unknown|-+)$/i.test(s)) return "";
+  const digits = s.replace(/\D/g, "");
+  return digits.length >= 7 ? s : "";
+}
+
 function closeModal(id) {
   const el = document.getElementById(id);
   if (el) el.classList.add("hidden");
+  if (
+    (id === "repModal" && window.location.hash.startsWith("#/rep/")) ||
+    (id === "billModal" && window.location.hash.startsWith("#/bill/"))
+  ) {
+    try {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    } catch (_) {
+      window.location.hash = "";
+    }
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -985,13 +1015,15 @@ async function renderWorkspace() {
     const distHint = AppState.resolvedLocation?.districtHints?.get(jid) || "";
 
     getEntitiesFromPayload(payload).forEach((rep) => {
-      const repDist = String(rep.district || "").toLowerCase();
+      const repDist = String(rep.district || "").trim().toLowerCase();
+      const repRole = String(rep.role || "").trim().toLowerCase();
+      const hintLow = distHint.trim().toLowerCase();
+      const isCitywideMayor = /\bmayor\b/.test(repRole) && !/pro\s*tem/.test(repRole);
       const isMyRep =
-        Boolean(distHint) &&
-        (repDist.includes(distHint.toLowerCase()) ||
-          distHint.toLowerCase().includes(repDist) ||
+        Boolean(hintLow) &&
+        ((Boolean(repDist) && (repDist.includes(hintLow) || hintLow.includes(repDist))) ||
           repDist.includes("at-large") ||
-          String(rep.role || "").toLowerCase().includes("mayor"));
+          isCitywideMayor);
       scopedReps.push({ rep, jurId: jid, jurName: jMeta.name, isMyRep });
     });
 
@@ -1439,7 +1471,7 @@ function renderTabVotesRadar(container, scopedEvents) {
                 ? ` (${ev.yes_count}-${ev.no_count})`
                 : "";
             return `
-              <article class="cp-card p-4 sm:p-5 hover:border-[#c67749] transition space-y-2.5">
+              <article data-open-bill-card="${esc(ev.event_id)}" data-jur-id="${esc(ev._jurId)}" class="cp-card p-4 sm:p-5 hover:border-[#c67749] transition space-y-2.5 cursor-pointer">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div class="flex flex-wrap items-center gap-2">
                     <span class="font-bold text-[#142834]">${esc(formatDateHeading(ev._date))}</span>
@@ -1472,7 +1504,16 @@ function renderTabVotesRadar(container, scopedEvents) {
 
     listEl.innerHTML = cardsHtml;
     listEl.querySelectorAll("[data-open-bill]").forEach((btn) => {
-      btn.addEventListener("click", () => openBillModal(btn.dataset.jurId, btn.dataset.openBill));
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openBillModal(btn.dataset.jurId, btn.dataset.openBill);
+      });
+    });
+    listEl.querySelectorAll("[data-open-bill-card]").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("a, button")) return;
+        openBillModal(card.dataset.jurId, card.dataset.openBillCard);
+      });
     });
   };
 
@@ -1683,19 +1724,21 @@ async function openRepModal(jurId, personId) {
   const pivotal = stats.pivotal_votes ?? repVotes.filter((v) => v.is_pivotal).length;
 
   const oc = AppState.officialContacts?.[jurId] || {};
-  const fallbackEmail = oc.council_comment_email || oc.council_email || jur.council_email || "";
-  const directEmail = rep.email || fallbackEmail;
+  const repEmail = cleanContactEmail(rep.email);
+  const fallbackEmail = cleanContactEmail(oc.council_comment_email || oc.council_email || jur.council_email);
+  const directEmail = repEmail || fallbackEmail;
+  const repPhone = cleanContactPhone(rep.phone);
   const officialUrl = normalizeHumanPortalUrl(rep.website_url || rep.website || jur.roster_url || jur.portal_url);
 
   const contactBtns = [];
   if (directEmail) {
     contactBtns.push(
-      `<button type="button" id="repDraftCommentBtn" class="px-3.5 py-1.5 rounded-lg bg-[#1b3b4e] text-[#faf5eb] hover:bg-[#366a8a] text-xs font-semibold cursor-pointer">✉️ Draft Email to ${esc(rep.email ? rep.name : "Council Office")}</button>`
+      `<button type="button" id="repDraftCommentBtn" class="px-3.5 py-1.5 rounded-lg bg-[#1b3b4e] text-[#faf5eb] hover:bg-[#366a8a] text-xs font-semibold cursor-pointer">✉️ Draft Email to ${esc(repEmail ? rep.name : "Council Office")}</button>`
     );
   }
-  if (rep.phone) {
+  if (repPhone) {
     contactBtns.push(
-      `<a href="tel:${esc(rep.phone)}" class="px-3 py-1.5 rounded-lg border border-[#1b3b4e]/25 bg-white hover:bg-[#f4ecdc] text-[#1b3b4e] text-xs font-semibold">📞 ${esc(rep.phone)}</a>`
+      `<a href="tel:${esc(repPhone)}" class="px-3 py-1.5 rounded-lg border border-[#1b3b4e]/25 bg-white hover:bg-[#f4ecdc] text-[#1b3b4e] text-xs font-semibold">📞 ${esc(repPhone)}</a>`
     );
   }
   if (officialUrl) {
@@ -2180,7 +2223,7 @@ function wireGlobalSearch() {
   });
 
   inp.addEventListener("input", async () => {
-    const q = inp.value.trim().toLowerCase();
+    const q = foldText(inp.value.trim());
     if (!q) {
       box.classList.add("hidden");
       return;
@@ -2192,7 +2235,7 @@ function wireGlobalSearch() {
     const matchedActiveJurs = AppState.jurisdictions.filter(
       (j) =>
         j.status === "active" &&
-        `${j.name || ""} ${formatLevelLabel(j.level)}`.toLowerCase().includes(q)
+        foldText(`${j.name || ""} ${formatLevelLabel(j.level)}`).includes(q)
     );
     const jurHits = matchedActiveJurs.slice(0, 3).map((j) => ({
       group: "Jurisdictions",
@@ -2212,7 +2255,7 @@ function wireGlobalSearch() {
     const pushRepHit = (rep, jid, jName) => {
       const pid = rep.ocd_person_id || rep.id;
       if (!pid || seenRepIds.has(pid)) return;
-      const hay = `${rep.name || ""} ${rep.role || ""} ${rep.district || ""} ${jName}`.toLowerCase();
+      const hay = foldText(`${rep.name || ""} ${rep.role || ""} ${rep.district || ""} ${jName}`);
       if (hay.includes(q)) {
         seenRepIds.add(pid);
         repHits.push({
@@ -2243,7 +2286,7 @@ function wireGlobalSearch() {
       const jName = m.jurisdiction_name || getJurisdictionById(jid)?.name || "";
       const title = cleanMeetingTitle(m.title || m.meeting_title, m.doc_type);
       const dt = String(m.meeting_date || m.date || "").slice(0, 10);
-      const hay = `${title} ${jName} ${dt}`.toLowerCase();
+      const hay = foldText(`${title} ${jName} ${dt}`);
       const key = `${jid}_${dt}_${title.toLowerCase()}`;
       if (hay.includes(q) && !seenUp.has(key)) {
         seenUp.add(key);
@@ -2260,9 +2303,9 @@ function wireGlobalSearch() {
 
     // 4. Measures & Votes (deduplicated & ranked by impact so repetitive items don't crowd results)
     const rawMeasures = evs.filter((e) =>
-      `${e.title || ""} ${e.plain_summary || ""} ${e.topic || ""} ${e.jurisdiction_name || ""} ${e.quotes_text || ""} ${e.voters_text || ""}`
-        .toLowerCase()
-        .includes(q)
+      foldText(
+        `${e.title || ""} ${e.plain_summary || ""} ${e.topic || ""} ${e.jurisdiction_name || ""} ${e.quotes_text || ""} ${e.voters_text || ""}`
+      ).includes(q)
     );
     rawMeasures.sort(
       (a, b) =>
@@ -2292,9 +2335,23 @@ function wireGlobalSearch() {
       if (billHits.length >= 4) break;
     }
 
-    // 5. Unclaimed Colorado Jurisdictions (Demand Capture)
+    // 5. Unclaimed Colorado Jurisdictions (Demand Capture — deduplicated against active jurisdictions)
+    const activeJurIds = new Set(AppState.jurisdictions.filter((j) => j.status === "active").map(jurIdOf));
+    const activeJurNames = new Set(
+      AppState.jurisdictions.filter((j) => j.status === "active").map((j) => foldText(j.name))
+    );
+    const seenUnclaimedNames = new Set();
     const unclaimedHits = AppState.jurisdictions
-      .filter((j) => j.status !== "active" && String(j.name || "").toLowerCase().includes(q))
+      .filter((j) => {
+        if (j.status === "active") return false;
+        const jid = jurIdOf(j);
+        const fName = foldText(j.name);
+        if (!fName.includes(q)) return false;
+        if (activeJurIds.has(jid) || activeJurNames.has(fName)) return false;
+        if (seenUnclaimedNames.has(fName)) return false;
+        seenUnclaimedNames.add(fName);
+        return true;
+      })
       .slice(0, 2)
       .map((j) => ({
         group: "Request Coverage",
@@ -2508,7 +2565,8 @@ function populateUtilityModals() {
     `;
 
     const rssEl = aBody.querySelector("#alertsRssSection");
-    if (rssEl && AppState.feedsIndex) {
+    function renderAlertsRss() {
+      if (!rssEl || !AppState.feedsIndex) return;
       const feedJurs = AppState.feedsIndex.jurisdictions || {};
       const selFeeds = Array.from(modalSelectedIds)
         .map((id) => feedJurs[jurSlugFromId(id)])
@@ -2526,6 +2584,7 @@ function populateUtilityModals() {
         <div class="flex flex-wrap gap-1.5">${pills}</div>
       `;
     }
+    renderAlertsRss();
 
     const chipsEl = aBody.querySelector("#alertSelectedChips");
     const metaEl = aBody.querySelector("#alertSelectedMeta");
@@ -2533,6 +2592,7 @@ function populateUtilityModals() {
     const dropdownEl = aBody.querySelector("#alertJurDropdown");
 
     function renderSelectedChips() {
+      renderAlertsRss();
       const selectedList = Array.from(modalSelectedIds)
         .map((id) => activeById.get(id))
         .filter(Boolean);
@@ -2577,18 +2637,18 @@ function populateUtilityModals() {
     }
 
     function renderSearchDropdown() {
-      const q = (searchInp?.value || "").trim().toLowerCase();
+      const q = foldText((searchInp?.value || "").trim());
       const matches = activeJurs
         .filter((j) => {
           if (!q) return !modalSelectedIds.has(jurIdOf(j));
-          return `${j.name || ""} ${formatLevelLabel(j.level)}`.toLowerCase().includes(q);
+          return foldText(`${j.name || ""} ${formatLevelLabel(j.level)}`).includes(q);
         })
         .slice(0, 8);
 
       const unclaimedMatch =
         q.length >= 2 && matches.length === 0
           ? AppState.jurisdictions.find(
-              (j) => j.status !== "active" && String(j.name || "").toLowerCase().includes(q)
+              (j) => j.status !== "active" && foldText(j.name).includes(q)
             )
           : null;
 

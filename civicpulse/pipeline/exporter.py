@@ -151,6 +151,11 @@ def export_all(
                 except Exception:
                     bio_extra = {}
 
+                raw_phone = (ent["phone"] or "").strip()
+                clean_phone = "" if raw_phone.lower() in ("not provided", "n/a", "none", "null", "unknown", "-") else raw_phone
+                raw_email = (ent["email"] or "").strip()
+                clean_email = "" if raw_email.lower() in ("not provided", "n/a", "none", "null", "unknown", "-") else raw_email
+
                 entities_out.append(
                     {
                         "ocd_person_id": pid,
@@ -163,8 +168,8 @@ def export_all(
                         "website_url": ent["website_url"] or "",
                         "portal_url": normalize_human_portal_url(ent["portal_url"] or human_portal),
                         "party": ent["party"] or "Nonpartisan",
-                        "phone": ent["phone"] or "",
-                        "email": ent["email"] or "",
+                        "phone": clean_phone,
+                        "email": clean_email,
                         "social_links": social_links,
                         "bio_extra": bio_extra,
                         "metrics": {

@@ -9,12 +9,11 @@
     "parent_division_id": "ocd-division/country:us/state:co/county:larimer",
     "status": "active",
     "docs_since": "2026-08-18",
-    "last_updated": "2026-12-22 15:56:54 UTC",
+    "last_updated": "2026-12-22 20:13:13 UTC",
     "as_of_date": "2026-12-15",
     "stale_days": 7,
     "is_stale": false,
-    "formula_version": "2.0.0",
-    "health_status": "healthy"
+    "formula_version": "2.0.0"
   },
   "entities": [
     {
@@ -341,8 +340,7 @@
           "rationale_summary": "Mayor vote in favor of the budget.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Emily Francis serves as Mayor (At-Large) for Fort Collins City Council, with 24 recorded roll-call votes (24 Yes, 0 No). Their recorded legislative activity has focused most frequently on Budget & Finance, Governance & Elections, and Housing & Development."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/foco-chris-conway",
@@ -667,8 +665,7 @@
           "rationale_summary": "District 1 member's vote in favor of the budget.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Chris Conway serves as Council Member (District 1) for Fort Collins City Council, with 24 recorded roll-call votes (24 Yes, 0 No). Their recorded legislative activity has focused most frequently on Budget & Finance, Governance & Elections, and Housing & Development."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/foco-julie-pignataro",
@@ -957,8 +954,7 @@
           "rationale_summary": "Acknowledged challenges for developers producing units affordable to households at 50% AMI and below.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Julie Pignataro serves as Mayor Pro Tem (District 2) for Fort Collins City Council, with 21 recorded roll-call votes (21 Yes, 0 No). Their recorded legislative activity has focused most frequently on Budget & Finance, Governance & Elections, and Infrastructure & Transit."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/foco-josh-fudge",
@@ -1283,8 +1279,7 @@
           "rationale_summary": "District 3 member's vote in favor of the budget.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Josh Fudge serves as Council Member (District 3) for Fort Collins City Council, with 24 recorded roll-call votes (24 Yes, 0 No). Their recorded legislative activity has focused most frequently on Budget & Finance, Governance & Elections, and Housing & Development."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/foco-melanie-potyondy",
@@ -1609,8 +1604,7 @@
           "rationale_summary": "District 4 member's vote in favor of the budget.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Melanie Potyondy serves as Council Member (District 4) for Fort Collins City Council, with 24 recorded roll-call votes (24 Yes, 0 No). Their recorded legislative activity has focused most frequently on Budget & Finance, Governance & Elections, and Housing & Development."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/foco-amy-hoeven",
@@ -1935,8 +1929,7 @@
           "rationale_summary": "District 5 member's vote in favor of the budget.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Amy Hoeven serves as Council Member (District 5) for Fort Collins City Council, with 24 recorded roll-call votes (23 Yes, 0 No). Their recorded legislative activity has focused most frequently on Budget & Finance, Governance & Elections, and Housing & Development."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/foco-anne-nelsen",
@@ -2249,8 +2242,7 @@
           "rationale_summary": "District 6 member's vote in favor of the budget.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Anne Nelsen serves as Council Member (District 6) for Fort Collins City Council, with 23 recorded roll-call votes (23 Yes, 0 No). Their recorded legislative activity has focused most frequently on Budget & Finance, Governance & Elections, and Infrastructure & Transit."
+      ]
     }
   ],
   "events": [

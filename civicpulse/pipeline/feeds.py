@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 
 def _slug(text: str) -> str:
@@ -100,6 +100,7 @@ def generate_all_feeds(
     events: List[Dict[str, Any]],
     public_dir: Path,
     site_base_url: str = "https://civics-d03.pages.dev",
+    active_jurisdictions: Optional[List[Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
     """Writes all.xml, per-jurisdiction feeds, per-topic feeds, and feeds_index.json."""
     feeds_dir = public_dir / "feeds"
@@ -123,19 +124,38 @@ def generate_all_feeds(
         encoding="utf-8",
     )
 
-    # 2. Per-jurisdiction feeds
+    # 2. Per-jurisdiction feeds (include all active jurisdictions even if 0 events yet)
     by_jur: Dict[str, List[Dict[str, Any]]] = {}
+    jur_meta: Dict[str, Dict[str, str]] = {}
+    for j in active_jurisdictions or []:
+        jid = j.get("ocd_division_id") or j.get("jurisdiction_id") or ""
+        jslug = j.get("jurisdiction_slug") or _slug(jid)
+        if not jslug:
+            continue
+        by_jur.setdefault(jslug, [])
+        jur_meta[jslug] = {
+            "name": j.get("name") or jslug,
+            "jurisdiction_id": jid,
+        }
+
     for ev in events:
         jkey = ev.get("jurisdiction_slug") or _slug(ev.get("jurisdiction_name") or ev.get("jurisdiction_id") or "")
         by_jur.setdefault(jkey, []).append(ev)
+        if jkey not in jur_meta:
+            jur_meta[jkey] = {
+                "name": ev.get("jurisdiction_name") or jkey,
+                "jurisdiction_id": ev.get("jurisdiction_id") or "",
+            }
 
     for jslug, jevents in sorted(by_jur.items()):
-        jname = jevents[0].get("jurisdiction_name") or jslug
+        meta = jur_meta.get(jslug, {})
+        jname = (jevents[0].get("jurisdiction_name") if jevents else None) or meta.get("name") or jslug
+        jid = (jevents[0].get("jurisdiction_id") if jevents else None) or meta.get("jurisdiction_id") or ""
         fname = f"jur_{jslug}.xml"
         (feeds_dir / fname).write_text(
             build_rss_xml(
                 title=f"CivicPulse — {jname}",
-                link=f"{site_base_url}/#/jur/{jevents[0].get('jurisdiction_id', '')}",
+                link=f"{site_base_url}/#/jur/{jid}",
                 description=f"Latest votes, ordinances, and agendas for {jname}.",
                 items=jevents,
                 site_base_url=site_base_url,

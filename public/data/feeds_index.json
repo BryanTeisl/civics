@@ -6,10 +6,35 @@
       "url": "feeds/jur_country_us__state_co__county_boulder.xml",
       "item_count": 106
     },
+    "country_us__state_co__place_arvada": {
+      "name": "Arvada City Council",
+      "url": "feeds/jur_country_us__state_co__place_arvada.xml",
+      "item_count": 0
+    },
+    "country_us__state_co__place_aurora": {
+      "name": "Aurora City Council",
+      "url": "feeds/jur_country_us__state_co__place_aurora.xml",
+      "item_count": 0
+    },
+    "country_us__state_co__place_boulder": {
+      "name": "Boulder City Council",
+      "url": "feeds/jur_country_us__state_co__place_boulder.xml",
+      "item_count": 0
+    },
+    "country_us__state_co__place_canon_city": {
+      "name": "Ca\u00f1on City City Council",
+      "url": "feeds/jur_country_us__state_co__place_canon_city.xml",
+      "item_count": 0
+    },
     "country_us__state_co__place_colorado_springs": {
       "name": "Colorado Springs City Council",
       "url": "feeds/jur_country_us__state_co__place_colorado_springs.xml",
       "item_count": 53
+    },
+    "country_us__state_co__place_commerce_city": {
+      "name": "Commerce City Council",
+      "url": "feeds/jur_country_us__state_co__place_commerce_city.xml",
+      "item_count": 0
     },
     "country_us__state_co__place_craig": {
       "name": "Craig City Council",
@@ -40,6 +65,11 @@
       "name": "Greeley City Council",
       "url": "feeds/jur_country_us__state_co__place_greeley.xml",
       "item_count": 7
+    },
+    "country_us__state_co__place_lakewood": {
+      "name": "Lakewood City Council",
+      "url": "feeds/jur_country_us__state_co__place_lakewood.xml",
+      "item_count": 0
     },
     "country_us__state_co__place_longmont": {
       "name": "Longmont City Council",

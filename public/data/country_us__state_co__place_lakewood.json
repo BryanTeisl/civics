@@ -9,12 +9,11 @@
     "parent_division_id": null,
     "status": "active",
     "docs_since": "2026-08-24",
-    "last_updated": "2026-12-22 15:56:54 UTC",
+    "last_updated": "2026-12-22 20:13:13 UTC",
     "as_of_date": "2026-12-22",
     "stale_days": 0,
     "is_stale": false,
-    "formula_version": "2.0.0",
-    "health_status": "healthy"
+    "formula_version": "2.0.0"
   },
   "entities": [
     {
@@ -42,8 +41,7 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Wendi Strom serves as Mayor (At-Large) for Lakewood City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     },
     {
       "ocd_person_id": "ocd-person/lakewood-glenda-sinks",
@@ -70,8 +68,7 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Glenda Sinks serves as City Council Member (Ward 1) for Lakewood City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     },
     {
       "ocd_person_id": "ocd-person/lakewood-jeslin-shahrezaei",
@@ -98,8 +95,7 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Jeslin Shahrezaei serves as City Council Member (Ward 1) for Lakewood City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     },
     {
       "ocd_person_id": "ocd-person/lakewood-isabel-cruz",
@@ -126,8 +122,7 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Isabel Cruz serves as City Council Member (Ward 2) for Lakewood City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     },
     {
       "ocd_person_id": "ocd-person/lakewood-liz-black",
@@ -154,8 +149,7 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Liz Black serves as City Council Member (Ward 2) for Lakewood City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     },
     {
       "ocd_person_id": "ocd-person/lakewood-ken-cruz",
@@ -182,8 +176,7 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Ken Cruz serves as City Council Member (Ward 3) for Lakewood City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     },
     {
       "ocd_person_id": "ocd-person/lakewood-roger-low",
@@ -210,8 +203,7 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Roger Low serves as City Council Member (Ward 3) for Lakewood City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     },
     {
       "ocd_person_id": "ocd-person/lakewood-bill-furman",
@@ -238,8 +230,7 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Bill Furman serves as City Council Member (Ward 4) for Lakewood City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     },
     {
       "ocd_person_id": "ocd-person/lakewood-david-rein",
@@ -266,8 +257,7 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "David Rein serves as City Council Member (Ward 4) for Lakewood City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     },
     {
       "ocd_person_id": "ocd-person/lakewood-jacob-labure",
@@ -294,8 +284,7 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Jacob Labure serves as City Council Member (Ward 5) for Lakewood City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     },
     {
       "ocd_person_id": "ocd-person/lakewood-paula-nystrom",
@@ -322,8 +311,7 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Paula Nystrom serves as City Council Member (Ward 5) for Lakewood City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     }
   ],
   "events": []

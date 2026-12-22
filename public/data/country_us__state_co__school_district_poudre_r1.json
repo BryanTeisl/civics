@@ -9,12 +9,11 @@
     "parent_division_id": "ocd-division/country:us/state:co/county:larimer",
     "status": "active",
     "docs_since": "2026-01-13",
-    "last_updated": "2026-12-22 15:56:54 UTC",
+    "last_updated": "2026-12-22 20:13:13 UTC",
     "as_of_date": "2026-10-27",
     "stale_days": 56,
     "is_stale": true,
-    "formula_version": "2.0.0",
-    "health_status": "healthy"
+    "formula_version": "2.0.0"
   },
   "entities": [
     {
@@ -127,8 +126,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Dr. Andrew Spain serves as Board Director (District) for Poudre School District Board of Education, with 7 recorded roll-call votes (7 Yes, 0 No). Their recorded legislative activity has focused most frequently on Housing & Development and Education & Schools."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-poudre-r1-coronda-ziegler",
@@ -240,8 +238,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Dr. Coronda Ziegler serves as Board Director (District) for Poudre School District Board of Education, with 7 recorded roll-call votes (7 Yes, 0 No). Their recorded legislative activity has focused most frequently on Housing & Development and Education & Schools."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-poudre-r1-ozlem-gurkan",
@@ -317,8 +314,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Dr. Ozlem Gurkan serves as Board Director (District) for Poudre School District Board of Education, with 4 recorded roll-call votes (4 Yes, 0 No). Their recorded legislative activity has focused most frequently on Education & Schools."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-poudre-r1-jessica-zamora",
@@ -406,8 +402,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Jessica Zamora serves as Board Director (District) for Poudre School District Board of Education, with 5 recorded roll-call votes (5 Yes, 0 No). Their recorded legislative activity has focused most frequently on Education & Schools and Housing & Development."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-poudre-r1-karla-baise",
@@ -447,8 +442,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Karla Baise serves as Board Director (District) for Poudre School District Board of Education, with 1 recorded roll-call vote (1 Yes, 0 No)."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-poudre-r1-kevin-havelda",
@@ -560,8 +554,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Kevin Havelda serves as Board Director (District) for Poudre School District Board of Education, with 7 recorded roll-call votes (7 Yes, 0 No). Their recorded legislative activity has focused most frequently on Housing & Development and Education & Schools."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-poudre-r1-scott-schoenbauer",
@@ -649,8 +642,7 @@
           "rationale_summary": "Voted in favor of the resolution.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Scott Schoenbauer serves as Board Director (District) for Poudre School District Board of Education, with 5 recorded roll-call votes (5 Yes, 0 No). Their recorded legislative activity has focused most frequently on Housing & Development and Education & Schools."
+      ]
     }
   ],
   "events": [

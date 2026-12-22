@@ -9,12 +9,11 @@
     "parent_division_id": null,
     "status": "active",
     "docs_since": "2026-08-14",
-    "last_updated": "2026-12-22 15:56:54 UTC",
+    "last_updated": "2026-12-22 20:13:13 UTC",
     "as_of_date": "2026-11-24",
     "stale_days": 28,
     "is_stale": true,
-    "formula_version": "2.0.0",
-    "health_status": "healthy"
+    "formula_version": "2.0.0"
   },
   "entities": [
     {
@@ -199,8 +198,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Chris Nichols serves as Mayor (At-Large) for Craig City Council, with 13 recorded roll-call votes (13 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Permits & Licensing, and Housing & Development."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-craig-derek-duran",
@@ -468,8 +466,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Derek Duran serves as Councilmember (At-Large) for Craig City Council, with 20 recorded roll-call votes (18 Yes, 2 No). Their recorded legislative activity has focused most frequently on Housing & Development, Permits & Licensing, and Governance & Elections. Notable dissenting votes include Approval of the Economic Development Advisory Committee (EDAC) recommendation for the Powder Mo."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-craig-jnl-linsacum",
@@ -761,8 +758,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Jnl Linsacum serves as Councilmember (At-Large) for Craig City Council, with 22 recorded roll-call votes (22 Yes, 0 No). Their recorded legislative activity has focused most frequently on Housing & Development, Governance & Elections, and Permits & Licensing."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-craig-joe-herod",
@@ -958,8 +954,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Joe Herod serves as Councilmember (At-Large) for Craig City Council, with 14 recorded roll-call votes (13 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Permits & Licensing, and Housing & Development."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-craig-luke-tucker",
@@ -1203,8 +1198,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Luke Tucker serves as Councilmember (At-Large) for Craig City Council, with 18 recorded roll-call votes (17 Yes, 1 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Permits & Licensing, and Housing & Development. Notable dissenting votes include Approval of the Economic Development Advisory Committee (EDAC) recommendation for the Powder Mo."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-craig-michelle-gottschall",
@@ -1448,8 +1442,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Michelle Gottschall serves as Councilmember (At-Large) for Craig City Council, with 18 recorded roll-call votes (16 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Permits & Licensing, and Housing & Development."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-craig-randy-looper",
@@ -1645,8 +1638,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Randy Looper serves as Councilmember (At-Large) for Craig City Council, with 14 recorded roll-call votes (9 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Permits & Licensing, and Housing & Development."
+      ]
     }
   ],
   "events": [

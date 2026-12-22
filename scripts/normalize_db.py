@@ -45,6 +45,9 @@ def normalize_database(db_path: str, apply: bool = False, colorado_only: bool = 
         "poudre_deduped": 0,
         "bvsd_deduped": 0,
         "shifted_docs_repaired": 0,
+        "placeholder_contacts_cleaned": 0,
+        "phantom_absent_votes_purged": 0,
+        "roster_hygiene_fixed": 0,
         "outcomes_normalized": 0,
         "topics_improved": 0,
         "scores_recalculated": 0,
@@ -146,6 +149,69 @@ def normalize_database(db_path: str, apply: bool = False, colorado_only: bool = 
                         "UPDATE documents SET doc_type = ?, meeting_date = ?, title = ?, source_url = ? WHERE doc_id = ?",
                         (real_type, real_date, real_title, real_url, r["doc_id"]),
                     )
+
+        # 3d. Clean placeholder contact strings ("Not provided", "N/A", "none", etc.) in entities
+        placeholders = ("not provided", "n/a", "none", "null", "unknown", "-")
+        ph_q = ",".join("?" for _ in placeholders)
+        bad_contacts = conn.execute(
+            f"SELECT ocd_person_id, email, phone FROM entities "
+            f"WHERE LOWER(TRIM(COALESCE(email, ''))) IN ({ph_q}) "
+            f"OR LOWER(TRIM(COALESCE(phone, ''))) IN ({ph_q})",
+            (*placeholders, *placeholders),
+        ).fetchall()
+        for r in bad_contacts:
+            stats["placeholder_contacts_cleaned"] += 1
+            if apply:
+                new_email = "" if str(r["email"] or "").strip().lower() in placeholders else (r["email"] or "")
+                new_phone = "" if str(r["phone"] or "").strip().lower() in placeholders else (r["phone"] or "")
+                conn.execute(
+                    "UPDATE entities SET email = ?, phone = ? WHERE ocd_person_id = ?",
+                    (new_email, new_phone, r["ocd_person_id"]),
+                )
+
+        # 3e. Purge phantom all-Absent vote rows on voice/unattributed votes where yes/no/abstain > 0
+        phantom_events = conn.execute(
+            """
+            SELECT e.event_id,
+                   SUM(CASE WHEN LOWER(TRIM(COALESCE(ea.value, ''))) = 'absent' THEN 1 ELSE 0 END) AS ea_absent,
+                   SUM(CASE WHEN LOWER(TRIM(COALESCE(ea.value, ''))) NOT IN ('absent', '') THEN 1 ELSE 0 END) AS ea_present
+            FROM events e
+            JOIN entity_actions ea ON ea.event_id = e.event_id AND LOWER(COALESCE(ea.action_type, '')) = 'vote'
+            WHERE (COALESCE(e.yes_count, 0) + COALESCE(e.no_count, 0) + COALESCE(e.abstain_count, 0)) > 0
+            GROUP BY e.event_id
+            HAVING ea_present = 0 AND ea_absent >= 2
+            """
+        ).fetchall()
+        for r in phantom_events:
+            stats["phantom_absent_votes_purged"] += int(r["ea_absent"])
+            if apply:
+                conn.execute(
+                    "DELETE FROM entity_actions WHERE event_id = ? AND LOWER(COALESCE(action_type, '')) = 'vote' "
+                    "AND LOWER(TRIM(COALESCE(value, ''))) = 'absent'",
+                    (r["event_id"],),
+                )
+
+        # 3f. Idempotent Cañon City roster hygiene (verified against canoncity.org)
+        canon_fixes = [
+            ("ocd-person/canon_city-sarah-mcculllar", "Sarah McCullar", None),
+            ("ocd-person/canon_city-fred-toney", None, "Council Member, At-Large"),
+            ("ocd-person/canon_city-gerald-meloni", None, "Council Member, At-Large"),
+        ]
+        for pid, fix_name, fix_role in canon_fixes:
+            row = conn.execute(
+                "SELECT name, role FROM entities WHERE ocd_person_id = ?", (pid,)
+            ).fetchone()
+            if not row:
+                continue
+            needs_name = fix_name is not None and row["name"] != fix_name
+            needs_role = fix_role is not None and row["role"] != fix_role
+            if needs_name or needs_role:
+                stats["roster_hygiene_fixed"] += 1
+                if apply:
+                    if needs_name:
+                        conn.execute("UPDATE entities SET name = ? WHERE ocd_person_id = ?", (fix_name, pid))
+                    if needs_role:
+                        conn.execute("UPDATE entities SET role = ? WHERE ocd_person_id = ?", (fix_role, pid))
 
         # Preload active rosters & actions
         roster_sizes = {

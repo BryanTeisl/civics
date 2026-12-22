@@ -160,3 +160,48 @@ def test_p2_subscribe_endpoint_has_honeypot_and_rate_limiting():
     assert "TURNSTILE_SECRET_KEY" in sub_js
     assert "429" in sub_js
 
+
+def test_journey_fixes_unicode_search_contact_guards_and_your_rep():
+    assert 'normalize("NFKD")' in APP_JS
+    assert "function cleanContactPhone(" in APP_JS
+    assert "function cleanContactEmail(" in APP_JS
+    assert "isCitywideMayor" in APP_JS
+    assert "pro\\s*tem" in APP_JS
+    assert "activeJurNames" in APP_JS
+    assert "data-open-bill-card" in APP_JS
+    assert "renderAlertsRss();" in APP_JS
+
+
+def test_journey_fixes_exported_data_contracts():
+    pub_dir = REPO_ROOT / "public"
+    directory = json.loads((pub_dir / "data" / "directory.json").read_text(encoding="utf-8"))
+    jurs = directory.get("jurisdictions", [])
+    ids = {j.get("ocd_division_id") for j in jurs}
+    assert "ocd-division/country:us/state:co/place:canon_city" in ids
+    assert "ocd-division/country:us/state:co/place:ca_on" not in ids
+    assert "ocd-division/country:us/state:co/place:ca_on_city" not in ids
+
+    feeds_idx = json.loads((pub_dir / "data" / "feeds_index.json").read_text(encoding="utf-8"))
+    assert "country_us__state_co__place_canon_city" in feeds_idx.get("jurisdictions", {})
+
+    canon_shard = json.loads(
+        (pub_dir / "data" / "country_us__state_co__place_canon_city.json").read_text(encoding="utf-8")
+    )
+    for ent in canon_shard.get("entities", []):
+        assert str(ent.get("phone") or "").lower() != "not provided"
+        assert str(ent.get("email") or "").lower() != "not provided"
+        assert ent.get("name") != "Sarah McCulllar"
+    mayors = [e for e in canon_shard.get("entities", []) if str(e.get("role") or "").strip().lower() == "mayor"]
+    assert len(mayors) == 1
+
+    west_shard = json.loads(
+        (pub_dir / "data" / "country_us__state_co__place_westminster.json").read_text(encoding="utf-8")
+    )
+    rated = [
+        e["metrics"]["attendance_rate"]
+        for e in west_shard.get("entities", [])
+        if (e.get("metrics") or {}).get("total_votes", 0) > 0
+    ]
+    assert rated and min(rated) >= 50
+
+

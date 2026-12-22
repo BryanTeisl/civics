@@ -9,12 +9,11 @@
     "parent_division_id": null,
     "status": "active",
     "docs_since": "2026-08-05",
-    "last_updated": "2026-12-22 15:56:54 UTC",
+    "last_updated": "2026-12-22 20:13:13 UTC",
     "as_of_date": "2026-12-22",
     "stale_days": 0,
     "is_stale": false,
-    "formula_version": "2.0.0",
-    "health_status": "healthy"
+    "formula_version": "2.0.0"
   },
   "entities": [
     {
@@ -28,8 +27,8 @@
       "website_url": "",
       "portal_url": "https://www.canoncity.org/AgendaCenter/City-Council-2/",
       "party": "Nonpartisan",
-      "phone": "Not provided",
-      "email": "Not provided",
+      "phone": "",
+      "email": "",
       "social_links": {},
       "bio_extra": {},
       "metrics": {
@@ -42,22 +41,21 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Amy Schmisseur serves as Mayor Pro Tem (At-Large) for Ca\u00f1on City City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     },
     {
       "ocd_person_id": "ocd-person/canon_city-fred-toney",
       "jurisdiction_id": "ocd-division/country:us/state:co/place:canon_city",
       "name": "Fred Toney",
       "entity_type": "legislator",
-      "role": "Mayor",
+      "role": "Council Member, At-Large",
       "district": "At-Large",
       "elected_date": "Active Term",
       "website_url": "",
       "portal_url": "https://www.canoncity.org/AgendaCenter/City-Council-2/",
       "party": "Nonpartisan",
-      "phone": "Not provided",
-      "email": "Not provided",
+      "phone": "",
+      "email": "",
       "social_links": {},
       "bio_extra": {},
       "metrics": {
@@ -70,22 +68,21 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Fred Toney serves as Mayor (At-Large) for Ca\u00f1on City City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     },
     {
       "ocd_person_id": "ocd-person/canon_city-gerald-meloni",
       "jurisdiction_id": "ocd-division/country:us/state:co/place:canon_city",
       "name": "Gerald Meloni",
       "entity_type": "legislator",
-      "role": "Mayor Pro Tem",
+      "role": "Council Member, At-Large",
       "district": "At-Large",
       "elected_date": "Active Term",
       "website_url": "",
       "portal_url": "https://www.canoncity.org/AgendaCenter/City-Council-2/",
       "party": "Nonpartisan",
-      "phone": "Not provided",
-      "email": "Not provided",
+      "phone": "",
+      "email": "",
       "social_links": {},
       "bio_extra": {},
       "metrics": {
@@ -98,8 +95,7 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Gerald Meloni serves as Mayor Pro Tem (At-Large) for Ca\u00f1on City City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     },
     {
       "ocd_person_id": "ocd-person/canon_city-phil-lund",
@@ -112,8 +108,8 @@
       "website_url": "",
       "portal_url": "https://www.canoncity.org/AgendaCenter/City-Council-2/",
       "party": "Nonpartisan",
-      "phone": "Not provided",
-      "email": "Not provided",
+      "phone": "",
+      "email": "",
       "social_links": {},
       "bio_extra": {},
       "metrics": {
@@ -126,8 +122,7 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Phil Lund serves as Mayor (At-Large) for Ca\u00f1on City City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     },
     {
       "ocd_person_id": "ocd-person/canon_city-tim-dennehy",
@@ -140,8 +135,8 @@
       "website_url": "",
       "portal_url": "https://www.canoncity.org/AgendaCenter/City-Council-2/",
       "party": "Nonpartisan",
-      "phone": "Not provided",
-      "email": "Not provided",
+      "phone": "",
+      "email": "",
       "social_links": {},
       "bio_extra": {},
       "metrics": {
@@ -154,8 +149,7 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Tim Dennehy serves as Council Member, District Four (District Four) for Ca\u00f1on City City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     },
     {
       "ocd_person_id": "ocd-person/canon_city-jeremy-reeves",
@@ -168,8 +162,8 @@
       "website_url": "",
       "portal_url": "https://www.canoncity.org/AgendaCenter/City-Council-2/",
       "party": "Nonpartisan",
-      "phone": "Not provided",
-      "email": "Not provided",
+      "phone": "",
+      "email": "",
       "social_links": {},
       "bio_extra": {},
       "metrics": {
@@ -182,13 +176,12 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Jeremy Reeves serves as Council Member, District One (District One) for Ca\u00f1on City City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     },
     {
       "ocd_person_id": "ocd-person/canon_city-sarah-mcculllar",
       "jurisdiction_id": "ocd-division/country:us/state:co/place:canon_city",
-      "name": "Sarah McCulllar",
+      "name": "Sarah McCullar",
       "entity_type": "legislator",
       "role": "Council Member, District Three",
       "district": "District Three",
@@ -196,8 +189,8 @@
       "website_url": "",
       "portal_url": "https://www.canoncity.org/AgendaCenter/City-Council-2/",
       "party": "Nonpartisan",
-      "phone": "Not provided",
-      "email": "Not provided",
+      "phone": "",
+      "email": "",
       "social_links": {},
       "bio_extra": {},
       "metrics": {
@@ -210,8 +203,7 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Sarah McCulllar serves as Council Member, District Three (District Three) for Ca\u00f1on City City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     },
     {
       "ocd_person_id": "ocd-person/canon_city-kathy-worthington",
@@ -224,8 +216,8 @@
       "website_url": "",
       "portal_url": "https://www.canoncity.org/AgendaCenter/City-Council-2/",
       "party": "Nonpartisan",
-      "phone": "Not provided",
-      "email": "Not provided",
+      "phone": "",
+      "email": "",
       "social_links": {},
       "bio_extra": {},
       "metrics": {
@@ -238,8 +230,7 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Kathy Worthington serves as Council Member, District Two (District Two) for Ca\u00f1on City City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     }
   ],
   "events": []

@@ -7,25 +7,25 @@
       "quarter": "2026-Q4",
       "path": "data/search_chunks/2026-Q4.json",
       "count": 412,
-      "bytes": 621152
+      "bytes": 621075
     },
     {
       "quarter": "2026-Q3",
       "path": "data/search_chunks/2026-Q3.json",
       "count": 220,
-      "bytes": 338483
+      "bytes": 338310
     },
     {
       "quarter": "2026-Q2",
       "path": "data/search_chunks/2026-Q2.json",
       "count": 204,
-      "bytes": 313310
+      "bytes": 313176
     },
     {
       "quarter": "2026-Q1",
       "path": "data/search_chunks/2026-Q1.json",
       "count": 280,
-      "bytes": 422607
+      "bytes": 422480
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22 15:56:55 UTC",
+  "generated_at": "2026-12-22 20:13:13 UTC",
   "guides": {
     "ocd-division/country:us/state:co/place:arvada": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -587,64 +587,64 @@
           "name": "Amy Schmisseur",
           "role": "Mayor Pro Tem",
           "district": "At-Large",
-          "email": "Not provided",
-          "phone": "Not provided",
+          "email": "",
+          "phone": "",
           "website_url": ""
         },
         {
           "name": "Fred Toney",
-          "role": "Mayor",
+          "role": "Council Member, At-Large",
           "district": "At-Large",
-          "email": "Not provided",
-          "phone": "Not provided",
+          "email": "",
+          "phone": "",
           "website_url": ""
         },
         {
           "name": "Gerald Meloni",
-          "role": "Mayor Pro Tem",
+          "role": "Council Member, At-Large",
           "district": "At-Large",
-          "email": "Not provided",
-          "phone": "Not provided",
+          "email": "",
+          "phone": "",
           "website_url": ""
         },
         {
           "name": "Phil Lund",
           "role": "Mayor",
           "district": "At-Large",
-          "email": "Not provided",
-          "phone": "Not provided",
+          "email": "",
+          "phone": "",
           "website_url": ""
         },
         {
           "name": "Tim Dennehy",
           "role": "Council Member, District Four",
           "district": "District Four",
-          "email": "Not provided",
-          "phone": "Not provided",
+          "email": "",
+          "phone": "",
           "website_url": ""
         },
         {
           "name": "Jeremy Reeves",
           "role": "Council Member, District One",
           "district": "District One",
-          "email": "Not provided",
-          "phone": "Not provided",
+          "email": "",
+          "phone": "",
           "website_url": ""
         },
         {
-          "name": "Sarah McCulllar",
+          "name": "Sarah McCullar",
           "role": "Council Member, District Three",
           "district": "District Three",
-          "email": "Not provided",
-          "phone": "Not provided",
+          "email": "",
+          "phone": "",
           "website_url": ""
         },
         {
           "name": "Kathy Worthington",
           "role": "Council Member, District Two",
           "district": "District Two",
-          "email": "Not provided",
-          "phone": "Not provided",
+          "email": "",
+          "phone": "",
           "website_url": ""
         }
       ]
