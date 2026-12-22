@@ -28,9 +28,11 @@ Set these **Windows User environment variables** once so both PowerShell and `sc
 # CIVICPULSE_FLASH_MODEL=gemini-3.5-flash-lite
 ```
 
-### Optional Local Tools
+### Optional Local Tools & Network Prerequisites
 - **Local Vision OCR ($0):** `ollama pull qwen2.5vl:3b` (runs before Gemini Flash fallback on scanned PDFs).
 - **Direct Cloudflare Pages Deploy (no Git data bloat):** `npm install -g wrangler` followed by `wrangler login`.
+- **ISP Router / TLS Blocking (`api.cloudflare.com`):** If `wrangler pages deploy` fails with `fetch failed` (e.g., Calix GigaSpire / ProtectIQ returning TLS alert 49 on `api.cloudflare.com`), install and connect **Cloudflare WARP** (`winget install --id Cloudflare.Warp -e`, choose **Private browsing** mode — no login required). Keep WARP connected whenever running `-DeployDirect`.
+- **Gemini Key & Model Note:** `civicpulse/agents/flash_fallback.py` automatically falls back to reading `GEMINI_API_KEY` from Windows `HKCU\Environment` (including for DeepEval faithfulness tests), so you do not need to re-export it per shell. Keep `CIVICPULSE_FLASH_MODEL=gemini-3.5-flash-lite` (`gemini-2.5-flash` returns `404 NOT_FOUND` for new accounts).
 - **Static Tailwind CSS (no Node.js required):** click **Build Static CSS** in the Admin Console (or run `python scripts/build_frontend_css.py --build --swap`).
 
 ---
@@ -43,15 +45,15 @@ Once scheduled, you should **only** need to open the Admin Console when an alert
 What happens in one command:
 1. **Online SQLite backup** of `core_civic.db` to OneDrive.
 2. **Schema migrations** (`civicpulse init`).
-3. **Portal polling** (`civicpulse watch`) with **exponential-backoff circuit breaker** (portals failing 3+ times in a row automatically back off `2d → 4d → 7d`).
-4. **Priority-scored extraction** (`civicpulse work`): meetings from the **last 30 days always run first**; older backfill is interleaved round-robin across cities (capped at `2` docs/city/run). Long minutes split cleanly across up to `3` legislative sections; HTTP `403` PDFs auto-retry with browser headers; scanned PDFs auto-trigger Vision OCR.
+3. **Portal polling** (`civicpulse watch`) with **exponential-backoff circuit breaker** (portals failing 3+ times in a row automatically back off `2d → 4d → 7d`) and automatic browser-header / 403 `Referer` retries across `legistar` and `gov_web`.
+4. **Priority-scored extraction** (`civicpulse work`): meetings from the **last 30 days always run first**; older backfill is interleaved round-robin across cities (capped at `2` docs/city/run). For any newly onboarded jurisdiction with `0` active `entities`, `worker.py` **automatically syncs the council roster before extraction** so roll-call votes match on the first run. Long minutes split cleanly across up to `3` legislative sections; HTTP `403` PDFs auto-retry with browser headers; scanned PDFs auto-trigger Vision OCR.
 5. **Normalization & QA calibration** (`normalize_db.py`, `calibrate_qa_trust.py`) using deterministic Formula v2.0.0 math and institutional/staff roster guardrails.
 6. **Quarantine-gated export & validation** (`dual_checklist.py`, `validate_exports.py`).
 7. **Closed-loop failure triage** (`failure_triage.py`): auto-resolves healed `triage:*` jobs and enqueues deduplicated repair tickets for any remaining gaps.
 8. **Health check & Dead-Man’s Switch** (`health_monitor.py`): writes `public/data/health_status.json` and pings `CIVICPULSE_HEARTBEAT_URL`.
 9. **Publish:**
    - `-Push`: commits & pushes `public/` **only when on `main`** (throws on any git failure).
-   - `-DeployDirect`: deploys `public/` directly to Cloudflare Pages via `wrangler pages deploy public --project-name=civics` with zero Git history bloat.
+   - `-DeployDirect`: deploys `public/` directly to Cloudflare Pages via `wrangler pages deploy public --project-name=civics --branch=main --commit-dirty=true` with zero Git history bloat (automatically resolves `wrangler.cmd` from `C:\Program Files\nodejs` and `%APPDATA%\npm`).
 
 ### Recommended Commands
 ```powershell
@@ -104,12 +106,45 @@ Local Ollama ($0)  ──▶  Deterministic Evaluator  ──▶  Pass: Commit /
 | Workflow | Trigger | Deterministic Evaluator Gate |
 | :--- | :--- | :--- |
 | **Scanned PDF OCR** (`pdf_vision.py`) | `pypdf` extracts `< 120` chars | Length `>= 120`, `>= 20` real words, `>= 55%` alphanumeric ratio |
+| **Auto-Roster Sync** (`roster_sync.py`) | Newly onboarded city has `0` active `entities` (or quarterly `sync-rosters`) | Verbatim surname grounding in source text + `validate_roster_batch()` (rejects institutional/department names and non-elected staff roles) |
 | **QA Vote Repair Judge** (`vote_repair_judge.py`) | `events.qa_status == 'needs_review'` | Active-roster FK match, verbatim surname grounding in excerpt, exact bucket math (`named <= stated`) |
 | **Agenda Briefings** (`scale_agenda_previews.py`) | Upcoming agendas (`--fetch-missing --use-ollama`) | Neutral length `20–260` chars, no meta-AI filler, every `$` amount and Ordinance/Resolution `#` grounded verbatim |
 
 ---
 
-## 5. Unattended Monitoring (24/7 Edge Health Check)
+## 5. Onboarding New Jurisdictions & Corner Cases
+
+### Standard 1-Command Onboarding (Repeatable)
+For any new Colorado city, county, or school district on a supported portal (`CivicClerk`, `PrimeGov`, `Legistar`, `eSCRIBE`, or direct-PDF `gov_web`):
+
+```powershell
+# 1. Onboard, poll, fetch sample docs, sync roster, and export in one command
+.\.venv\Scripts\python.exe -m civicpulse.cli onboard `
+  --name "Craig City Council" --state CO --level city `
+  --portal-url "https://craigco.portal.civicclerk.com/" --run-pipeline
+
+# 2. Extract initial minutes (auto-syncs roster if still empty)
+.\.venv\Scripts\python.exe -m civicpulse.cli work `
+  --jurisdiction "ocd-division/country:us/state:co/place:craig" --doc-type minutes --limit 5
+```
+
+You can also queue onboarding via the **Swarms & Agents** tab in the Admin Console (or let residents submit requests via the live site's `/api/intake` form when `ops_poller.py` is ON).
+
+### Known Corner Cases & How to Handle Them
+
+| Corner Case | What Happens | Built-In Safeguard / Operator Action |
+| :--- | :--- | :--- |
+| **1. First-run city with `0` active `entities`** | Previously, vote matching dropped all individual roll-call votes (`0` votes saved) until `sync-rosters` was run manually. | **Automated:** `worker.py` detects `0` active officials, runs `sync_rosters(force=True)` (with `Local Ollama → Validator → Gemini Flash` escalation), and reloads `entities` before extraction. No manual step needed. |
+| **2. CivicClerk portals with Agendas/Packets only (no Minutes)** | Some cities (e.g., **Arvada**, **Lakewood**) only upload `Agenda` and `Agenda Packet` files on CivicClerk (`0` `Minutes` files). | **Expected behavior:** `watch` succeeds cleanly, but `work --doc-type minutes` has `0` items. To unlock vote records, locate the city's separate minutes archive URL and update `portal_url` (or `roster_url`). |
+| **3. Static `.gov` landing pages hiding an external portal** | Cities configured as `gov_web` pointing to a general council landing page (e.g., **Aurora**, **Commerce City**) may only expose static links or ward maps instead of meeting minutes. | **Operator action:** Find the direct external portal URL (e.g., Granicus, eSCRIBE, CivicClerk, or direct minutes archive), update `jurisdictions.portal_url` + `adapter_type`, and click **Watch** in **Ingestion Admin**. |
+| **4. `.gov` / Legistar HTTP `403 Forbidden` bot blocks** | WAFs (Cloudflare/Akamai/Imperva) reject `CivicPulseBot/2.0` on APIs, HTML pages, or PDF downloads. | **Automated:** `legistar.py`, `gov_web.py`, `roster_sync.py`, and `worker.py` all send Chrome browser headers and retry `403` responses with a same-origin `Referer`. |
+| **5. Post-election council turnover** | New councilmembers appear in minutes while departed members remain `active=1`. | **Quarterly auto-sync** runs every 90 days; right after an election, run `civicpulse sync-rosters --jurisdiction "<id>" --force --deactivate-missing` (only deactivates missing members when `>= 3` active officials are found). |
+| **6. Minutes header doesn't list full member names** | Rare PDFs list only last names (e.g., `Nichols, Duran`) without a roll-call roster header, so doc-header sync finds `0` members. | **Operator action:** Pass the city's official council webpage once: `civicpulse sync-rosters --jurisdiction "<id>" --roster-url "https://..." --force` (saved permanently to `jurisdictions.roster_url`). |
+| **7. Stale background pollers after code updates** | Old `ops_poller.py` or `ops_dashboard.py` processes keep running stale code or duplicate poll loops. | **Automated:** Always launch via `.\scripts\start_ops_console.bat`, which stops any existing `ops_poller.py` / `ops_dashboard.py` instances before starting fresh ones. |
+
+---
+
+## 6. Unattended Monitoring (24/7 Edge Health Check)
 
 Once deployed to Cloudflare Pages, your site exposes:
 ```text
@@ -121,7 +156,7 @@ GET https://civics-d03.pages.dev/api/health
 
 ---
 
-## 6. Weekly / Monthly Maintenance Playbook
+## 7. Weekly / Monthly Maintenance Playbook
 
 - **Weekly (5 min):**
   1. Check **Ingestion Admin** for any `dead_letter` minutes or `circuit_open` portals.
@@ -134,11 +169,14 @@ GET https://civics-d03.pages.dev/api/health
 
 ---
 
-## 7. Quick Troubleshooting
+## 8. Quick Troubleshooting
 
 | Symptom | Likely Cause | Fix |
 | :--- | :--- | :--- |
-| `Flash ready: False` after setting `GEMINI_API_KEY` | Terminal/console opened before env var was set | Restart `start_ops_console.bat`, or run `$env:GEMINI_API_KEY = [Environment]::GetEnvironmentVariable("GEMINI_API_KEY","User")` |
+| `wrangler pages deploy` fails with `fetch failed` (TLS alert 49) | ISP router security filter (e.g., Calix ProtectIQ) blocking `api.cloudflare.com` | Connect **Cloudflare WARP** (Private browsing mode) and re-run `-DeployDirect` |
+| `404 NOT_FOUND` on Gemini Flash (`models/gemini-2.5-flash`) | Legacy model deprecated for new users | Ensure `CIVICPULSE_FLASH_MODEL` is unset or set to `gemini-3.5-flash-lite` |
+| `Flash ready: False` after setting `GEMINI_API_KEY` | Key not saved at Windows User scope | Run `[Environment]::SetEnvironmentVariable("GEMINI_API_KEY","YOUR_KEY","User")` and restart console |
+| New city extracted events with `0` individual votes | Roster header lacked full names or roster sync was skipped | Run `civicpulse sync-rosters --jurisdiction "<id>" --roster-url "https://..." --force`, then requeue doc |
 | `run_daily.ps1 -Push` skips pushing | Checked out on a feature branch instead of `main` | `git checkout main` before running `-Push`, or use `-DeployDirect` |
 | Portal skipped with `[CIRCUIT-OPEN]` | Portal failed 3+ consecutive times (backed off `2d–7d`) | Inspect error in **Ingestion Admin**, fix adapter, or click row **Watch** (uses `--force`) |
 | City quarantined by `spatial_boundaries` | Bad non-council entity or district key mismatch | Check **Parity Matrix** detail; deactivate bogus entity or update GeoJSON/overrides |
