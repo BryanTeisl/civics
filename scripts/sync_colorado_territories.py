@@ -31,6 +31,7 @@ import argparse
 import json
 import re
 import sqlite3
+import unicodedata
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -65,7 +66,8 @@ TIGERWEB_LAYERS: Dict[str, Dict[str, Any]] = {
 
 
 def slugify_name(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "_", (text or "").strip().lower()).strip("_")
+    ascii_text = unicodedata.normalize("NFKD", text or "").encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^a-z0-9]+", "_", ascii_text.strip().lower()).strip("_")
 
 
 def load_curated_aliases(config_path: Optional[Path] = None) -> Dict[str, Dict[str, str]]:

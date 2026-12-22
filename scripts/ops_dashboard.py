@@ -992,6 +992,7 @@ function ensureSwarmsShell() {
               </select>
             </div>
             <input type="text" id="sw-onboard-portal" placeholder="Optional portal URL" style="margin-top:6px;" />
+            <input type="text" id="sw-onboard-roster" placeholder="Optional roster URL (Mayor / Council page)" style="margin-top:6px;" />
             <label class="check-row" style="margin-top:6px;"><input type="checkbox" id="sw-onboard-dry" checked /> Dry-run</label>
           </div>
           <button id="btn-sw-onboard" class="btn-primary">Launch Onboarding Swarm</button>
@@ -1097,6 +1098,7 @@ function ensureSwarmsShell() {
       level: document.getElementById("sw-onboard-level").value,
       profile: document.getElementById("sw-onboard-profile").value,
       portal_url: document.getElementById("sw-onboard-portal").value.trim(),
+      roster_url: document.getElementById("sw-onboard-roster").value.trim(),
       dry_run: document.getElementById("sw-onboard-dry").checked,
       max_llm: 1,
     }, true);

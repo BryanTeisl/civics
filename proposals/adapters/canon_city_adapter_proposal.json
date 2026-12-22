@@ -1,0 +1,10 @@
+{
+  "jurisdiction_id": "ocd-division/country:us/state:co/place:canon_city",
+  "jurisdiction_name": "Ca\u00f1on City City Council",
+  "landing_url": "https://www.canoncity.org/AgendaCenter/City-Council-2/",
+  "proposed_adapter_type": "civicplus",
+  "proposed_portal_url": "https://www.canoncity.org/AgendaCenter/ViewFile/Agenda/_12212026-1282",
+  "evidence": "City Council Special Meeting Agenda (PDF)",
+  "detection_method": "deterministic",
+  "requires_human_approval": true
+}

@@ -7,22 +7,13 @@ import tempfile
 from pathlib import Path
 from typing import Any, Callable, Dict, Optional, Tuple
 
-from civicpulse.agents.scout import build_onboarding_first_look, onboard_jurisdiction
+from civicpulse.agents.scout import build_ocd_id, build_onboarding_first_look, onboard_jurisdiction
 from civicpulse.pipeline.dual_checklist import build_dual_layer_report
 
 
 def build_ocd_division_id(name: str, state: str = "CO", level: str = "city") -> str:
     """Builds a canonical CivicPulse OCD division ID from a jurisdiction name."""
-    cleaned = re.sub(
-        r"\b(city|town|village|county|board|council|of|education|commissioners|trustees|school|district)\b",
-        "",
-        name,
-        flags=re.I,
-    )
-    slug = re.sub(r"[^a-z0-9]+", "_", cleaned.strip().lower()).strip("_") or "unknown"
-    st = (state or "CO").strip().lower()
-    seg = {"city": "place", "county": "county", "school_district": "school_district"}.get(level, "place")
-    return f"ocd-division/country:us/state:{st}/{seg}:{slug}"
+    return build_ocd_id(name, state_abbr=state or "CO", level=level or "city")
 
 
 def make_scout_job_handler(

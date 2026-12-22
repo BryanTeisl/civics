@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -14,14 +15,32 @@ from civicpulse.config import SETTINGS
 from civicpulse.db import get_connection, init_db
 
 
-def slugify_place(name: str) -> str:
-    cleaned = re.sub(
-        r"\b(city|town|village|borough|county|board|council|trustees|of|the|municipality|school|district)\b",
+def _to_ascii(text: str) -> str:
+    return unicodedata.normalize("NFKD", text or "").encode("ascii", "ignore").decode("ascii")
+
+
+def _strip_governing_body(name: str) -> str:
+    """Strips trailing governing-body suffixes while preserving place names like 'Cañon City' or 'Commerce City'."""
+    s = _to_ascii(name).strip()
+    s = re.sub(
+        r"\s+(?:city\s+council|town\s+council|town\s+board|village\s+board|"
+        r"board\s+of\s+(?:county\s+commissioners|commissioners|education|trustees)|"
+        r"county\s+commissioners|council|trustees|municipality)\s*$",
         "",
-        name.lower(),
+        s,
+        flags=re.IGNORECASE,
     )
-    cleaned = re.sub(r"[^a-z0-9]+", "_", cleaned).strip("_")
-    return cleaned or re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
+    s = re.sub(r"\s+(?:county|school\s+district)\s*$", "", s, flags=re.IGNORECASE)
+    s = re.sub(r"^(?:city|town|village)\s+of\s+", "", s, flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def slugify_place(name: str) -> str:
+    place = _strip_governing_body(name).lower()
+    cleaned = re.sub(r"[^a-z0-9]+", "_", place).strip("_")
+    if cleaned:
+        return cleaned
+    return re.sub(r"[^a-z0-9]+", "_", _to_ascii(name).lower()).strip("_")
 
 
 def build_ocd_id(place_name: str, state_abbr: str, level: str = "city") -> str:
@@ -51,13 +70,17 @@ def geocode_jurisdiction(query: str) -> Tuple[Optional[float], Optional[float]]:
 
 
 def candidate_slugs(place_name: str, state_abbr: str) -> List[str]:
-    base = re.sub(r"\b(city|town|county|board|council|trustees|of|the)\b", "", place_name.lower())
-    compact = re.sub(r"[^a-z0-9]", "", base)
+    place = _strip_governing_body(place_name).lower()
+    compact_full = re.sub(r"[^a-z0-9]", "", place)
+    base_short = re.sub(r"\b(city|town|county|board|council|trustees|of|the)\b", "", place)
+    compact_short = re.sub(r"[^a-z0-9]", "", base_short)
     st = state_abbr.strip().lower()
-    if not compact:
+    roots = [r for r in dict.fromkeys([compact_full, compact_short]) if r]
+    if not roots:
         return []
-    return list(
-        dict.fromkeys(
+    out: List[str] = []
+    for compact in roots:
+        out.extend(
             [
                 compact,
                 f"{compact}{st}",
@@ -66,7 +89,7 @@ def candidate_slugs(place_name: str, state_abbr: str) -> List[str]:
                 f"{compact}colorado" if st == "co" else f"{compact}{st}",
             ]
         )
-    )
+    return list(dict.fromkeys(out))
 
 
 def detect_adapter_for_url(portal_url: str) -> str:
@@ -190,13 +213,7 @@ _STATE_NAMES = {
 
 def discover_official_website(place_name: str, state_abbr: str = "CO") -> Optional[str]:
     """Looks up a municipality's official website via Wikidata P856, with municipal domain fallback."""
-    clean = re.sub(
-        r"\b(city|town|village|borough|county|board|council|trustees|of|the|municipality|school|district)\b",
-        "",
-        place_name,
-        flags=re.I,
-    )
-    clean = re.sub(r"\s+", " ", clean).strip() or place_name.strip()
+    clean = _strip_governing_body(place_name) or _to_ascii(place_name).strip()
     st = state_abbr.strip().lower()
     st_full = _STATE_NAMES.get(st, state_abbr.upper())
 

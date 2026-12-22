@@ -113,6 +113,20 @@ def normalize_database(db_path: str, apply: bool = False, colorado_only: bool = 
                 conn.execute("UPDATE entities SET jurisdiction_id = ? WHERE jurisdiction_id = ?", (bvsd_canon, bvsd_legacy))
                 conn.execute("DELETE FROM jurisdictions WHERE ocd_division_id = ?", (bvsd_legacy,))
 
+        # 3b-ii. Deduplicate legacy Unicode-mangled Cañon City rows if canonical place:canon_city exists
+        canon_city_id = "ocd-division/country:us/state:co/place:canon_city"
+        if conn.execute("SELECT 1 FROM jurisdictions WHERE ocd_division_id = ?", (canon_city_id,)).fetchone():
+            for stale_id in (
+                "ocd-division/country:us/state:co/place:ca_on",
+                "ocd-division/country:us/state:co/place:ca_on_city",
+            ):
+                if conn.execute(
+                    "SELECT 1 FROM jurisdictions WHERE ocd_division_id = ? AND COALESCE(status, 'unclaimed') != 'active'",
+                    (stale_id,),
+                ).fetchone():
+                    if apply:
+                        conn.execute("DELETE FROM jurisdictions WHERE ocd_division_id = ?", (stale_id,))
+
         # 3c. Self-heal any legacy column-shifted documents rows (URL stored in meeting_date, ISO date in title)
         has_docs = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='documents'").fetchone()
         if has_docs:

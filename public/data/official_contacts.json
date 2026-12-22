@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0",
-  "generated_at": "2026-12-22 14:53:16 UTC",
+  "generated_at": "2026-12-22 15:59:56 UTC",
   "by_jurisdiction": {
     "ocd-division/country:us/state:co/place:arvada": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -326,6 +326,80 @@
           "district": "District A",
           "email": "",
           "phone": ""
+        }
+      ]
+    },
+    "ocd-division/country:us/state:co/place:canon_city": {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:canon_city",
+      "jurisdiction_name": "Ca\u00f1on City City Council",
+      "council_comment_email": "Not provided",
+      "clerk_url": "https://www.canoncity.org/AgendaCenter/City-Council-2/",
+      "representative_emails": [
+        "Not provided",
+        "Not provided",
+        "Not provided",
+        "Not provided",
+        "Not provided",
+        "Not provided",
+        "Not provided",
+        "Not provided"
+      ],
+      "representatives": [
+        {
+          "name": "Amy Schmisseur",
+          "role": "Mayor Pro Tem",
+          "district": "At-Large",
+          "email": "Not provided",
+          "phone": "Not provided"
+        },
+        {
+          "name": "Fred Toney",
+          "role": "Mayor",
+          "district": "At-Large",
+          "email": "Not provided",
+          "phone": "Not provided"
+        },
+        {
+          "name": "Gerald Meloni",
+          "role": "Mayor Pro Tem",
+          "district": "At-Large",
+          "email": "Not provided",
+          "phone": "Not provided"
+        },
+        {
+          "name": "Jeremy Reeves",
+          "role": "Council Member, District One",
+          "district": "District One",
+          "email": "Not provided",
+          "phone": "Not provided"
+        },
+        {
+          "name": "Kathy Worthington",
+          "role": "Council Member, District Two",
+          "district": "District Two",
+          "email": "Not provided",
+          "phone": "Not provided"
+        },
+        {
+          "name": "Phil Lund",
+          "role": "Mayor",
+          "district": "At-Large",
+          "email": "Not provided",
+          "phone": "Not provided"
+        },
+        {
+          "name": "Sarah McCulllar",
+          "role": "Council Member, District Three",
+          "district": "District Three",
+          "email": "Not provided",
+          "phone": "Not provided"
+        },
+        {
+          "name": "Tim Dennehy",
+          "role": "Council Member, District Four",
+          "district": "District Four",
+          "email": "Not provided",
+          "phone": "Not provided"
         }
       ]
     },

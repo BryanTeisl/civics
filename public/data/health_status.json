@@ -1,25 +1,26 @@
 {
   "healthy": true,
   "status": "ok",
-  "checked_at": "2026-12-22T14:53:36Z",
+  "checked_at": "2026-12-22T16:00:21Z",
   "max_stale_hours": 36.0,
-  "export_age_hours": 0.03,
-  "active_jurisdictions": 21,
+  "export_age_hours": 0.06,
+  "active_jurisdictions": 22,
   "quarantined_count": 0,
-  "open_gap_tickets": 14,
-  "zero_event_active_count": 5,
+  "open_gap_tickets": 16,
+  "zero_event_active_count": 6,
   "zero_event_active": [
     "Arvada City Council",
     "Aurora City Council",
     "Boulder City Council",
+    "Ca\u00f1on City City Council",
     "Commerce City Council",
     "Lakewood City Council"
   ],
   "circuit_open_portals": [],
-  "last_triage_enqueued": 0,
-  "last_triage_auto_healed": 1,
+  "last_triage_enqueued": 1,
+  "last_triage_auto_healed": 0,
   "issues": [],
   "warnings": [
-    "zero_event_active_cities:5"
+    "zero_event_active_cities:6"
   ]
 }

@@ -1,0 +1,32 @@
+{
+  "kind": "onboarding_first_look",
+  "generated_at": "2026-12-22T15:52:19.917114+00:00",
+  "jurisdiction_id": "ocd-division/country:us/state:co/place:canon_city",
+  "name": "Cañon City City Council",
+  "state": "CO",
+  "level": "city",
+  "readiness": "needs_operator_action",
+  "blockers": [
+    "agendas_only_no_minutes",
+    "missing_roster_source"
+  ],
+  "findings": {
+    "portal_url": "https://www.canoncity.org/AgendaCenter/City-Council-2/",
+    "detected_adapter": "civicplus",
+    "is_structured": false,
+    "minutes_count": 0,
+    "agenda_count": 15,
+    "sample_doc_title": "City Council Special Meeting Agenda (PDF)",
+    "roster_url": "",
+    "active_entities": 0,
+    "fetch_error": ""
+  },
+  "operator_actions": [
+    "Portal (civicplus) lists 15 agenda/packet doc(s) but 0 separate Minutes files. Locate the separate Minutes archive URL for Cañon City City Council so roll-call votes can be extracted.",
+    "No active officials or council roster webpage detected yet for Cañon City City Council. Supply the official Mayor/Council webpage URL so roll-call votes can match."
+  ],
+  "suggested_commands": [
+    ".\\.venv\\Scripts\\python.exe -m civicpulse.cli onboard --name \"Cañon City City Council\" --state CO --level city --portal-url \"<MINUTES_ARCHIVE_URL>\" --run-pipeline",
+    ".\\.venv\\Scripts\\python.exe -m civicpulse.cli sync-rosters --jurisdiction \"ocd-division/country:us/state:co/place:canon_city\" --roster-url \"<ROSTER_URL>\" --force"
+  ]
+}
