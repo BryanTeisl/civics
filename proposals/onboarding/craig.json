@@ -1,0 +1,27 @@
+{
+  "kind": "onboarding_first_look",
+  "generated_at": "2026-12-22T01:40:44.890316+00:00",
+  "jurisdiction_id": "ocd-division/country:us/state:co/place:craig",
+  "name": "Craig City Council",
+  "state": "CO",
+  "level": "city",
+  "readiness": "ready_to_activate",
+  "blockers": [],
+  "findings": {
+    "portal_url": "https://craigco.portal.civicclerk.com/",
+    "detected_adapter": "civicclerk",
+    "is_structured": true,
+    "minutes_count": 8,
+    "agenda_count": 10,
+    "sample_doc_title": "City Council Meeting (Agenda)",
+    "roster_url": "",
+    "active_entities": 7,
+    "fetch_error": ""
+  },
+  "operator_actions": [
+    "Ready for automated ingestion (civicclerk, 8 minutes / 10 agendas found). Run initial watch + work or let the daily runner pick it up."
+  ],
+  "suggested_commands": [
+    ".\\.venv\\Scripts\\python.exe -m civicpulse.cli watch --jurisdiction \"ocd-division/country:us/state:co/place:craig\" --force ; .\\.venv\\Scripts\\python.exe -m civicpulse.cli work --jurisdiction \"ocd-division/country:us/state:co/place:craig\" --doc-type minutes --limit 5"
+  ]
+}

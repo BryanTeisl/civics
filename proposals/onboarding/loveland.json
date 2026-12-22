@@ -1,0 +1,32 @@
+{
+  "kind": "onboarding_first_look",
+  "generated_at": "2026-12-22T01:40:30.626456+00:00",
+  "jurisdiction_id": "ocd-division/country:us/state:co/place:loveland",
+  "name": "Loveland",
+  "state": "CO",
+  "level": "city",
+  "readiness": "needs_operator_action",
+  "blockers": [
+    "portal_fetch_error",
+    "missing_roster_source"
+  ],
+  "findings": {
+    "portal_url": "https://www.lovgov.org/AgendaCenter",
+    "detected_adapter": "civicplus",
+    "is_structured": false,
+    "minutes_count": 0,
+    "agenda_count": 0,
+    "sample_doc_title": "",
+    "roster_url": "",
+    "active_entities": 0,
+    "fetch_error": "403 Client Error: Forbidden for url: https://www.lovgov.org/AgendaCenter"
+  },
+  "operator_actions": [
+    "Portal https://www.lovgov.org/AgendaCenter (civicplus) returned an error during first-look probe: 403 Client Error: Forbidden for url: https://www.lovgov.org/AgendaCenter. Verify URL or check if a different vendor portal is linked.",
+    "No active officials or council roster webpage detected yet for Loveland. Supply the official Mayor/Council webpage URL so roll-call votes can match."
+  ],
+  "suggested_commands": [
+    ".\\.venv\\Scripts\\python.exe -m civicpulse.cli onboard --name \"Loveland\" --state CO --level city --portal-url \"<VERIFIED_PORTAL_URL>\" --run-pipeline",
+    ".\\.venv\\Scripts\\python.exe -m civicpulse.cli sync-rosters --jurisdiction \"ocd-division/country:us/state:co/place:loveland\" --roster-url \"<ROSTER_URL>\" --force"
+  ]
+}

@@ -275,14 +275,29 @@ def _scan_proposals(proposals_dir: Path) -> List[Dict[str, Any]]:
     if not proposals_dir.exists():
         return []
     items = []
-    for p in sorted(proposals_dir.rglob("*.json")):
+    for p in sorted(proposals_dir.rglob("*.json"), key=lambda x: x.stat().st_mtime, reverse=True):
         try:
             stat = p.stat()
-            items.append({
-                "path": str(p.relative_to(REPO_ROOT)),
+            entry: Dict[str, Any] = {
+                "path": str(p.relative_to(REPO_ROOT)) if p.is_relative_to(REPO_ROOT) else str(p),
                 "size_bytes": stat.st_size,
                 "modified_at": datetime.fromtimestamp(stat.st_mtime, tz=timezone.utc).isoformat(),
-            })
+            }
+            if stat.st_size <= 65536:
+                try:
+                    data = json.loads(p.read_text(encoding="utf-8"))
+                    if isinstance(data, dict) and data.get("kind") == "onboarding_first_look":
+                        entry["kind"] = "onboarding_first_look"
+                        entry["jurisdiction_id"] = data.get("jurisdiction_id", "")
+                        entry["name"] = data.get("name", p.stem)
+                        entry["readiness"] = data.get("readiness", "needs_operator_action")
+                        entry["blockers"] = data.get("blockers") or []
+                        entry["findings"] = data.get("findings") or {}
+                        entry["operator_actions"] = data.get("operator_actions") or []
+                        entry["suggested_commands"] = data.get("suggested_commands") or []
+                except Exception:
+                    pass
+            items.append(entry)
         except Exception:
             pass
     return items[:50]
@@ -2035,11 +2050,54 @@ function renderHeartbeats(d) {
     </tr>
   `).join("") || `<tr><td colspan="7" class="muted">No worker_heartbeats entries recorded yet.</td></tr>`;
 
+  const onboardingBriefs = (d.proposals || []).filter(p => p.kind === "onboarding_first_look");
+  const briefRows = onboardingBriefs.map((b, idx) => {
+    const f = b.findings || {};
+    const ready = b.readiness === "ready_to_activate";
+    const badgeCls = ready ? "st-pass" : "st-warn";
+    const badgeTxt = ready ? "READY" : "OPERATOR ACTION";
+    const actionsHtml = (b.operator_actions || []).map(a => `<div style="margin-bottom:4px;">• ${esc(a)}</div>`).join("");
+    const cmds = b.suggested_commands || [];
+    const cmdHtml = cmds.length
+      ? `<div style="margin-top:6px;"><code style="font-size:11px;display:block;padding:6px;background:rgba(15,23,42,.8);border-radius:6px;overflow-wrap:anywhere;">${esc(cmds[0])}</code>
+         <button class="btn" style="margin-top:4px;font-size:11px;padding:3px 8px;" onclick="copyFirstLookCmd(${idx})">Copy Command</button></div>`
+      : "";
+    return `
+      <tr>
+        <td><strong>${esc(b.name)}</strong><div class="muted" style="font-size:11px;">${esc(b.jurisdiction_id)}</div></td>
+        <td><span class="badge ${badgeCls}">${badgeTxt}</span></td>
+        <td style="font-size:12px;">
+          <div><strong>${esc(f.detected_adapter || "unclaimed")}</strong></div>
+          <div class="muted" style="overflow-wrap:anywhere;">${esc(f.portal_url || "No portal URL")}</div>
+          <div class="muted">${f.minutes_count || 0} min · ${f.agenda_count || 0} agd · ${f.active_entities || 0} officials</div>
+        </td>
+        <td style="font-size:12px;">${actionsHtml}${cmdHtml}</td>
+        <td class="muted" style="font-size:11px;">${esc(fmtLocalTime(b.modified_at))}</td>
+      </tr>
+    `;
+  }).join("") || `<tr><td colspan="5" class="muted">No onboarding first-look briefs yet. Run an Onboarding DAG to generate one.</td></tr>`;
+
+  window._firstLookCmds = onboardingBriefs.map(b => (b.suggested_commands || [])[0] || "");
+  window.copyFirstLookCmd = function(idx) {
+    const cmd = (window._firstLookCmds || [])[idx] || "";
+    if (!cmd) return;
+    navigator.clipboard.writeText(cmd).then(() => toast("Copied suggested CLI command")).catch(() => toast("Copy failed"));
+  };
+
   const propRows = (d.proposals || []).map(p => `
-    <tr><td>${esc(p.path)}</td><td>${p.size_bytes} B</td><td class="muted">${esc(p.modified_at)}</td></tr>
+    <tr><td>${esc(p.path)}</td><td>${p.size_bytes} B</td><td class="muted">${esc(fmtLocalTime(p.modified_at))}</td></tr>
   `).join("") || `<tr><td colspan="3" class="muted">No pending JSON proposals in proposals/.</td></tr>`;
 
   document.getElementById("view-heartbeats").innerHTML = `
+    <div class="swarm-card">
+      <h2 class="swarm-title">Onboarding First-Look Briefs (Operator Action Queue)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Jurisdiction</th><th>Readiness</th><th>First-Look Findings</th><th>Operator Actions &amp; Command</th><th>Updated</th></tr></thead>
+          <tbody>${briefRows}</tbody>
+        </table>
+      </div>
+    </div>
     <div class="swarm-card">
       <h2 class="swarm-title">Raw Worker Heartbeats (progress_monitor.py)</h2>
       <div class="table-wrap">

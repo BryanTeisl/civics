@@ -83,7 +83,7 @@ Launch both the background poller and Admin Console with:
 | **Daily Admin & Runner** | Run any daily command with live streaming logs and a **Stop** button. | **Run Daily Pipeline** (`SkipWatch`, `SkipWork`, `Git Push`, `Deploy Direct`), targeted **Watch/Work**, **Sync Rosters**, **Normalize/Calibrate/Reconcile QA**, **Agenda Briefings**, **Health & Heartbeat**, **Build Static CSS**, **Run pytest**, and **AI Evals & Regression Gate**. |
 | **Parity Matrix** | View the 6-layer quarantine gate status for every active city. | Spot exact component gaps (`spatial_boundaries`, `elected_roster`, `meeting_feed`, `votes_and_impact`, `before_the_vote`, `lifecycles_and_distribution`). |
 | **Auto-Polling & Intake** | Toggle `ops_poller.py` ON/OFF and test resident intake requests. | Configure D1 `/api/intake` polling interval, hardware profile (`desktop`/`laptop`), and simulate a resident city request. |
-| **Heartbeats & Proposals** | Inspect live worker heartbeats and pending adapter proposals in `proposals/`. | Detect stalled workers (`>45s` heartbeat age) and review proposed portal configs. |
+| **Heartbeats & Proposals** | Inspect live worker heartbeats, **Onboarding First-Look Briefs**, and pending adapter proposals in `proposals/`. | Review operator handoff briefs (`READY` vs `OPERATOR ACTION`), copy suggested CLI commands with one click, and detect stalled workers (`>45s`). |
 
 ---
 

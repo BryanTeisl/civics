@@ -300,6 +300,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                 )
                 print(f"[ONBOARD] {res['name']} -> {res['adapter_type']} ({res['status']})")
         elif args.name:
+            from civicpulse.agents.scout import build_onboarding_first_look
+
             res = onboard_jurisdiction(
                 name=args.name,
                 state=args.state,
@@ -309,7 +311,14 @@ def main(argv: Optional[List[str]] = None) -> int:
                 activate=not args.unclaimed_only,
                 db_path=db_path,
             )
-            print(f"[ONBOARD] {res['name']} -> {res['adapter_type']} ({res['status']})")
+            brief = build_onboarding_first_look(res, state=args.state, level=args.level, db_path=db_path)
+            print(
+                f"[ONBOARD] {res['name']} -> {res['adapter_type']} ({res['status']}) | "
+                f"first-look={brief['readiness']} | brief={brief.get('brief_path') or 'none'}"
+            )
+            if brief["readiness"] != "ready_to_activate":
+                for act in brief.get("operator_actions") or []:
+                    print(f"[ONBOARD][ACTION] {act}")
         else:
             parser.error("Provide --name or --batch-file")
 

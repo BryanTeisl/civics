@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urljoin
 
@@ -501,3 +502,159 @@ def onboard_jurisdiction(
         }
     finally:
         conn.close()
+
+
+def build_onboarding_first_look(
+    onboard_result: Dict[str, Any],
+    *,
+    state: str = "CO",
+    level: str = "city",
+    db_path: Optional[str] = None,
+    proposals_dir: Optional[Path] = None,
+    probe_documents: bool = True,
+) -> Dict[str, Any]:
+    """Runs a deterministic first-look diagnostic for a newly scouted jurisdiction
+    and writes an actionable operator handoff brief to proposals/onboarding/<slug>.json.
+    """
+    div_id = onboard_result.get("ocd_division_id") or build_ocd_id(
+        onboard_result.get("name") or "unknown", state, level
+    )
+    name = onboard_result.get("name") or div_id.split(":")[-1].replace("_", " ").title()
+    adapter_type = (onboard_result.get("adapter_type") or "unclaimed").strip().lower()
+    portal_url = (onboard_result.get("portal_url") or "").strip()
+    roster_url = (onboard_result.get("roster_url") or "").strip()
+    year = datetime.now(timezone.utc).year
+
+    active_entities = 0
+    if db_path:
+        try:
+            conn = get_connection(db_path)
+            try:
+                row = conn.execute(
+                    "SELECT COUNT(*) FROM entities WHERE jurisdiction_id = ? AND active = 1",
+                    (div_id,),
+                ).fetchone()
+                active_entities = int(row[0] or 0) if row else 0
+            finally:
+                conn.close()
+        except Exception:
+            active_entities = 0
+
+    minutes_count = 0
+    agenda_count = 0
+    sample_doc_title = ""
+    fetch_error = ""
+    adapter_obj = get_adapter(adapter_type) if adapter_type and adapter_type != "unclaimed" else None
+    is_structured = bool(adapter_obj and getattr(adapter_obj, "is_structured", False))
+
+    if probe_documents and adapter_obj and portal_url:
+        try:
+            docs = adapter_obj.fetch_documents(div_id, portal_url, year=year, limit=15)
+            for d in docs:
+                dt = (getattr(d, "doc_type", "") or "").lower()
+                if dt == "minutes":
+                    minutes_count += 1
+                else:
+                    agenda_count += 1
+            if docs:
+                sample_doc_title = (getattr(docs[0], "title", "") or "")[:120]
+        except Exception as exc:
+            fetch_error = str(exc)[:220]
+
+    blockers: List[str] = []
+    operator_actions: List[str] = []
+    suggested_commands: List[str] = []
+
+    if not portal_url or adapter_type in ("", "unclaimed"):
+        blockers.append("no_portal_found")
+        operator_actions.append(
+            f"Find the official meeting minutes/agendas portal URL for {name} (CivicClerk, PrimeGov, Legistar, eSCRIBE, or municipal meetings page)."
+        )
+        suggested_commands.append(
+            f'.\\.venv\\Scripts\\python.exe -m civicpulse.cli onboard --name "{name}" --state {state.upper()} --level {level} --portal-url "<PORTAL_URL>" --run-pipeline'
+        )
+    elif fetch_error:
+        blockers.append("portal_fetch_error")
+        operator_actions.append(
+            f"Portal {portal_url} ({adapter_type}) returned an error during first-look probe: {fetch_error}. Verify URL or check if a different vendor portal is linked."
+        )
+        suggested_commands.append(
+            f'.\\.venv\\Scripts\\python.exe -m civicpulse.cli onboard --name "{name}" --state {state.upper()} --level {level} --portal-url "<VERIFIED_PORTAL_URL>" --run-pipeline'
+        )
+    elif agenda_count > 0 and minutes_count == 0:
+        blockers.append("agendas_only_no_minutes")
+        operator_actions.append(
+            f"Portal ({adapter_type}) lists {agenda_count} agenda/packet doc(s) but 0 separate Minutes files. "
+            f"Locate the separate Minutes archive URL for {name} so roll-call votes can be extracted."
+        )
+        suggested_commands.append(
+            f'.\\.venv\\Scripts\\python.exe -m civicpulse.cli onboard --name "{name}" --state {state.upper()} --level {level} --portal-url "<MINUTES_ARCHIVE_URL>" --run-pipeline'
+        )
+    elif not is_structured and minutes_count == 0:
+        blockers.append("static_landing_page_no_minutes")
+        operator_actions.append(
+            f"Discovered {portal_url} via {adapter_type}, but 0 minutes PDFs were found on the page. "
+            f"Check if {name} hosts meetings on an external vendor portal (Granicus, CivicClerk, PrimeGov, eSCRIBE, or Legistar)."
+        )
+        suggested_commands.append(
+            f'.\\.venv\\Scripts\\python.exe -m civicpulse.cli onboard --name "{name}" --state {state.upper()} --level {level} --portal-url "<EXTERNAL_PORTAL_URL>" --run-pipeline'
+        )
+
+    if active_entities == 0 and not roster_url and minutes_count == 0:
+        blockers.append("missing_roster_source")
+        operator_actions.append(
+            f"No active officials or council roster webpage detected yet for {name}. "
+            f"Supply the official Mayor/Council webpage URL so roll-call votes can match."
+        )
+        suggested_commands.append(
+            f'.\\.venv\\Scripts\\python.exe -m civicpulse.cli sync-rosters --jurisdiction "{div_id}" --roster-url "<ROSTER_URL>" --force'
+        )
+
+    if not blockers:
+        readiness = "ready_to_activate"
+        operator_actions.append(
+            f"Ready for automated ingestion ({adapter_type}, {minutes_count} minutes / {agenda_count} agendas found). "
+            f"Run initial watch + work or let the daily runner pick it up."
+        )
+        suggested_commands.append(
+            f'.\\.venv\\Scripts\\python.exe -m civicpulse.cli watch --jurisdiction "{div_id}" --force ; '
+            f'.\\.venv\\Scripts\\python.exe -m civicpulse.cli work --jurisdiction "{div_id}" --doc-type minutes --limit 5'
+        )
+    else:
+        readiness = "needs_operator_action"
+
+    brief: Dict[str, Any] = {
+        "kind": "onboarding_first_look",
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "jurisdiction_id": div_id,
+        "name": name,
+        "state": state.upper(),
+        "level": level,
+        "readiness": readiness,
+        "blockers": blockers,
+        "findings": {
+            "portal_url": portal_url,
+            "detected_adapter": adapter_type,
+            "is_structured": is_structured,
+            "minutes_count": minutes_count,
+            "agenda_count": agenda_count,
+            "sample_doc_title": sample_doc_title,
+            "roster_url": roster_url,
+            "active_entities": active_entities,
+            "fetch_error": fetch_error,
+        },
+        "operator_actions": operator_actions,
+        "suggested_commands": list(dict.fromkeys(suggested_commands)),
+    }
+
+    target_dir = Path(proposals_dir) if proposals_dir is not None else Path("proposals") / "onboarding"
+    try:
+        target_dir.mkdir(parents=True, exist_ok=True)
+        slug = re.sub(r"[^a-z0-9]+", "_", div_id.split(":")[-1].lower()).strip("_") or "jurisdiction"
+        out_path = target_dir / f"{slug}.json"
+        out_path.write_text(json.dumps(brief, indent=2, ensure_ascii=False), encoding="utf-8")
+        brief["brief_path"] = str(out_path)
+    except Exception:
+        brief["brief_path"] = ""
+
+    return brief

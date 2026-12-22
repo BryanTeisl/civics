@@ -1,0 +1,29 @@
+{
+  "kind": "onboarding_first_look",
+  "generated_at": "2026-12-22T01:40:46.935991+00:00",
+  "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
+  "name": "Arvada City Council",
+  "state": "CO",
+  "level": "city",
+  "readiness": "needs_operator_action",
+  "blockers": [
+    "agendas_only_no_minutes"
+  ],
+  "findings": {
+    "portal_url": "https://arvadaco.portal.civicclerk.com/",
+    "detected_adapter": "civicclerk",
+    "is_structured": true,
+    "minutes_count": 0,
+    "agenda_count": 13,
+    "sample_doc_title": "City Council Business Meeting (Agenda)",
+    "roster_url": "",
+    "active_entities": 9,
+    "fetch_error": ""
+  },
+  "operator_actions": [
+    "Portal (civicclerk) lists 13 agenda/packet doc(s) but 0 separate Minutes files. Locate the separate Minutes archive URL for Arvada City Council so roll-call votes can be extracted."
+  ],
+  "suggested_commands": [
+    ".\\.venv\\Scripts\\python.exe -m civicpulse.cli onboard --name \"Arvada City Council\" --state CO --level city --portal-url \"<MINUTES_ARCHIVE_URL>\" --run-pipeline"
+  ]
+}

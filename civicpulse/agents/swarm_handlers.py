@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 from typing import Any, Callable, Dict, Optional, Tuple
 
-from civicpulse.agents.scout import onboard_jurisdiction
+from civicpulse.agents.scout import build_onboarding_first_look, onboard_jurisdiction
 from civicpulse.pipeline.dual_checklist import build_dual_layer_report
 
 
@@ -30,8 +30,10 @@ def make_scout_job_handler(
     db_path: Path | str,
     dry_run: bool = False,
     onboard_fn: Callable[..., Dict[str, Any]] = onboard_jurisdiction,
+    proposals_dir: Optional[Path] = None,
+    probe_documents: bool = True,
 ):
-    """Wraps scout.onboard_jurisdiction as a swarm DAG stage (leaves status unclaimed until parity gate)."""
+    """Wraps scout.onboard_jurisdiction as a swarm DAG stage with a first-look operator handoff brief."""
     def _handler(job: Dict[str, Any]) -> Tuple[bool, Dict[str, Any], str]:
         payload = json.loads(job.get("payload_json") or "{}")
         name = payload.get("jurisdiction_name") or job["jurisdiction_id"]
@@ -57,9 +59,20 @@ def make_scout_job_handler(
             activate=False,
             db_path=str(db_path),
         )
+        brief = build_onboarding_first_look(
+            res,
+            state=state,
+            level=level,
+            db_path=str(db_path),
+            proposals_dir=proposals_dir,
+            probe_documents=probe_documents,
+        )
         found_url = res.get("portal_url") or portal_url or ""
         adapter = res.get("adapter_type") or "unclaimed"
         ok = bool(found_url) or adapter not in ("", "unclaimed")
+        err = ""
+        if not ok:
+            err = brief["operator_actions"][0] if brief.get("operator_actions") else f"Scout could not locate a reachable portal for {name}"
         out = {
             "status": "ok" if ok else "needs_review",
             "jurisdiction_id": res.get("ocd_division_id") or job["jurisdiction_id"],
@@ -67,7 +80,13 @@ def make_scout_job_handler(
             "portal_url": found_url,
             "roster_url": res.get("roster_url") or roster_url or "",
             "detected_adapter": adapter,
-            "error": "" if ok else f"Scout could not locate a reachable portal for {name}",
+            "readiness": brief.get("readiness", "needs_operator_action"),
+            "blockers": brief.get("blockers") or [],
+            "findings": brief.get("findings") or {},
+            "operator_actions": brief.get("operator_actions") or [],
+            "suggested_commands": brief.get("suggested_commands") or [],
+            "brief_path": brief.get("brief_path") or "",
+            "error": err,
         }
         return ok, out, "deterministic"
 
