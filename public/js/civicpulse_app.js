@@ -582,7 +582,29 @@ function renderResolvedPanel() {
           `;
         })
         .join("")
-    : `<div class="col-span-full text-xs text-slate-600">No tracked Colorado boundaries matched this exact point. Select an active jurisdiction below or request coverage.</div>`;
+    : (() => {
+        const rawLabel = String(loc.label || "").trim();
+        const inferredPlace =
+          rawLabel && !/^map location$|^your location$/i.test(rawLabel)
+            ? rawLabel.replace(/^[^,]+,\s*/, "").replace(/\s*,?\s*\d{5}(?:-\d{4})?$/, "").trim() || rawLabel
+            : `Location (${Number(loc.lat).toFixed(3)}, ${Number(loc.lng).toFixed(3)})`;
+        return `
+          <div class="col-span-full rounded-xl border border-[#c67749]/30 bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="text-xs font-bold text-[#142834]">Not tracked here yet &mdash; help us expand to ${esc(inferredPlace)}!</div>
+              <p class="text-xs text-slate-600">CivicPulse started in Colorado and is expanding nationwide based on resident requests. Request this community and our onboarding pipeline will queue it.</p>
+            </div>
+            <button
+              type="button"
+              id="requestUnmatchedLocBtn"
+              data-req-place="${esc(inferredPlace)}"
+              class="shrink-0 px-3.5 py-2 rounded-xl bg-[#c67749] hover:bg-[#b56638] text-[#faf5eb] text-xs font-semibold transition cursor-pointer"
+            >
+              + Request Coverage
+            </button>
+          </div>
+        `;
+      })();
 
   // Group "Your Local Reps" cleanly by overlapping jurisdiction (cpV52GroupedReps)
   const repGroups = [];
@@ -703,6 +725,30 @@ function renderResolvedPanel() {
   panel.querySelector("#dismissResolvedBtn")?.addEventListener("click", () => {
     AppState.resolvedLocation = null;
     panel.classList.add("hidden");
+    if (AppState.locationMarker && AppState.map) {
+      AppState.map.removeLayer(AppState.locationMarker);
+      AppState.locationMarker = null;
+    }
+    if (AppState.map) {
+      const c = AppState.map.getCenter();
+      if (c.lat < 36.8 || c.lat > 41.2 || c.lng < -109.2 || c.lng > -101.9) {
+        AppState.map.setView([39.85, -105.1], 8);
+      }
+    }
+  });
+
+  panel.querySelector("#requestUnmatchedLocBtn")?.addEventListener("click", (ev) => {
+    const place = ev.currentTarget?.dataset?.reqPlace || loc.label || "Requested Community";
+    if (window.CivicPulseIntake) {
+      window.CivicPulseIntake.open({
+        kind: "coverage",
+        jurisdictionId: "",
+        jurisdictionName: place,
+        details: `Address / Map lookup: ${loc.label || place} (${Number(loc.lat).toFixed(4)}, ${Number(loc.lng).toFixed(4)})`,
+      });
+    } else {
+      window.open(buildGithubRequestUrl({ name: place, ocdId: "", level: "city", portalUrl: "" }), "_blank", "noopener,noreferrer");
+    }
   });
 
   panel.querySelector("#addAllResolvedBtn")?.addEventListener("click", () => {
@@ -759,7 +805,11 @@ async function handleAddressSubmit(e) {
   };
 
   try {
-    const queryAddr = /\bco\b|colorado/i.test(q) ? q : `${q}, CO`;
+    const hasExplicitStateOrZip =
+      /\b(AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)\b|\bcolorado\b|\b\d{5}\b/i.test(
+        q
+      );
+    const queryAddr = hasExplicitStateOrZip ? q : `${q}, CO`;
 
     // 1. Server-side Cloudflare Pages Function proxy to U.S. Census Geocoder (no CORS block)
     try {
@@ -1441,6 +1491,9 @@ function renderTabVotesRadar(container, scopedEvents) {
       filtered.sort((a, b) => b._impact - a._impact || b._date.localeCompare(a._date));
     } else if (AppState.votesSort === "closest") {
       filtered.sort((a, b) => {
+        const ta = Number(a.yes_count ?? 0) + Number(a.no_count ?? 0);
+        const tb = Number(b.yes_count ?? 0) + Number(b.no_count ?? 0);
+        if ((ta > 0) !== (tb > 0)) return ta > 0 ? -1 : 1;
         const ma = Math.abs(Number(a.yes_count ?? 0) - Number(a.no_count ?? 0));
         const mb = Math.abs(Number(b.yes_count ?? 0) - Number(b.no_count ?? 0));
         return ma - mb || b._impact - a._impact;
@@ -2826,7 +2879,7 @@ function populateUtilityModals() {
             <div class="flex flex-wrap items-center gap-2">
               ${commentEmail ? `<a href="mailto:${encodeURIComponent(commentEmail)}" class="px-2.5 py-1 rounded-lg bg-[#1b3b4e] text-[#faf5eb] font-semibold hover:bg-[#366a8a]">✉️ ${esc(commentEmail)}</a>` : ""}
               ${portal ? `<a href="${esc(portal)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white border border-[#1b3b4e]/20 text-[#1b3b4e] font-semibold hover:border-[#c67749]">Official Portal ↗</a>` : ""}
-              ${recentDoc?.source_url ? `<a href="${esc(recentDoc.source_url)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white border border-[#1b3b4e]/20 text-[#366a8a] font-semibold hover:border-[#c67749]">Latest Agenda (${esc(recentDoc.meeting_date || "")}) ↗</a>` : ""}
+              ${recentDoc?.source_url ? `<a href="${esc(recentDoc.source_url)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white border border-[#1b3b4e]/20 text-[#366a8a] font-semibold hover:border-[#c67749]">Latest Agenda${recentDoc.meeting_date ? ` (${esc(recentDoc.meeting_date)})` : ""} ↗</a>` : ""}
             </div>
           </div>
         `;
@@ -2985,6 +3038,16 @@ async function boot() {
 
   document.getElementById("clearAllFiltersBtn")?.addEventListener("click", () => {
     AppState.selectedJurIds.clear();
+    AppState.votesSearch = "";
+    AppState.votesTopic = "all";
+    AppState.votesCommercialOnly = false;
+    AppState.votesSort = "date_desc";
+    AppState.resolvedLocation = null;
+    document.getElementById("resolvedPanel")?.classList.add("hidden");
+    if (AppState.locationMarker && AppState.map) {
+      AppState.map.removeLayer(AppState.locationMarker);
+      AppState.locationMarker = null;
+    }
     persistState();
     onSelectionChanged(false);
   });

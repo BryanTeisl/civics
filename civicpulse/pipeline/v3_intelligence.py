@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
+import re
 import sqlite3
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -116,6 +117,17 @@ def _norm_vote(v: str) -> str:
     return ""
 
 
+_PROCEDURAL_TITLE_RE = re.compile(
+    r"^(?:call\s+to\s+order|invocation|pledge\s+of\s+allegiance|roll\s+call|adjourn(?:ment)?|"
+    r"approv(?:e|al\s+of)\s+(?:the\s+)?(?:agenda|minutes)|general\s+public\s+comment(?:\s+session)?)\b",
+    re.IGNORECASE,
+)
+
+
+def _is_procedural_title(title: str) -> bool:
+    return bool(_PROCEDURAL_TITLE_RE.match((title or "").strip()))
+
+
 def build_executive_digest(conn: sqlite3.Connection) -> Dict[str, Any]:
     rows = conn.execute(
         """
@@ -169,9 +181,22 @@ def build_executive_digest(conn: sqlite3.Connection) -> Dict[str, Any]:
         if topic in BUSINESS_TOPICS:
             business_alerts.append(card)
 
-    top_impact = sorted(items, key=lambda x: (-x["impact_score"], x["meeting_date"]), reverse=False)
-    top_impact = sorted(items, key=lambda x: (x["impact_score"], x["meeting_date"]), reverse=True)[:12]
-    recent_splits = sorted(split_votes, key=lambda x: (x["meeting_date"], x["impact_score"]), reverse=True)[:12]
+    substantive_items = [x for x in items if not _is_procedural_title(x["title"])]
+    ranked_impact = sorted(substantive_items, key=lambda x: (x["impact_score"], x["meeting_date"]), reverse=True)
+    top_impact: List[Dict[str, Any]] = []
+    seen_digest_keys = set()
+    for card in ranked_impact:
+        norm_title = re.sub(r"[^a-z0-9]+", " ", (card["title"] or "").lower()).strip()[:64]
+        dkey = (card["jurisdiction_id"], norm_title)
+        if dkey in seen_digest_keys:
+            continue
+        seen_digest_keys.add(dkey)
+        top_impact.append(card)
+        if len(top_impact) >= 12:
+            break
+
+    substantive_splits = [x for x in split_votes if not _is_procedural_title(x["title"])]
+    recent_splits = sorted(substantive_splits, key=lambda x: (x["meeting_date"], x["impact_score"]), reverse=True)[:12]
     recent_biz = sorted(business_alerts, key=lambda x: (x["meeting_date"], x["impact_score"]), reverse=True)[:15]
 
     return {
@@ -258,18 +283,19 @@ def build_alignment_explorer(conn: sqlite3.Connection) -> Dict[str, Any]:
             is_split = (ev["yes_count"] > 0 and ev["no_count"] > 0) or (len(yes_reps) > 0 and len(no_reps) > 0)
             if is_split:
                 split_cnt += 1
-                split_cards.append({
-                    "event_id": eid,
-                    "meeting_date": ev["meeting_date"],
-                    "title": ev["title"],
-                    "topic": ev["topic"] or "General",
-                    "outcome": ev["outcome"] or "Recorded",
-                    "tally": f"{ev['yes_count']}-{ev['no_count']}",
-                    "impact_score": int(ev["impact_score"]),
-                    "yes_voters": yes_reps,
-                    "no_voters": no_reps,
-                    "source_url": ev["source_url"],
-                })
+                if not _is_procedural_title(ev["title"]):
+                    split_cards.append({
+                        "event_id": eid,
+                        "meeting_date": ev["meeting_date"],
+                        "title": ev["title"],
+                        "topic": ev["topic"] or "General",
+                        "outcome": ev["outcome"] or "Recorded",
+                        "tally": f"{ev['yes_count']}-{ev['no_count']}",
+                        "impact_score": int(ev["impact_score"]),
+                        "yes_voters": yes_reps,
+                        "no_voters": no_reps,
+                        "source_url": ev["source_url"],
+                    })
             else:
                 unanimous_cnt += 1
 

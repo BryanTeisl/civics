@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0",
-  "generated_at": "2026-12-22 15:59:56 UTC",
+  "generated_at": "2026-12-22 20:48:39 UTC",
   "jurisdiction_count": 16,
   "by_jurisdiction": {
     "ocd-division/country:us/state:co/county:boulder": {
@@ -70,7 +70,7 @@
           "topic": "Budget & Finance",
           "outcome": "Passed",
           "tally": "6-1",
-          "impact_score": 68,
+          "impact_score": 71,
           "yes_voters": [],
           "no_voters": [],
           "source_url": "https://bvsd.community.diligentoneplatform.com/Portal/"
@@ -118,7 +118,7 @@
           "topic": "Education & Schools",
           "outcome": "Passed",
           "tally": "5-2",
-          "impact_score": 65,
+          "impact_score": 67,
           "yes_voters": [],
           "no_voters": [],
           "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/cpr0mz4rvekqqjwty641/2018-09-04Minutes.pdf"
@@ -142,7 +142,7 @@
           "topic": "Budget & Finance",
           "outcome": "Passed",
           "tally": "4-1",
-          "impact_score": 56,
+          "impact_score": 58,
           "yes_voters": [],
           "no_voters": [],
           "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/rfbcxsv5fcotlshhdqtf/2019-02Minutes.pdf"
@@ -538,40 +538,16 @@
       "most_divergent_pairs": [],
       "recent_split_votes": [
         {
-          "event_id": "ev_b4585323f99401",
-          "meeting_date": "2026-11-23",
-          "title": "Approval of Agenda",
-          "topic": "General",
-          "outcome": "Passed",
-          "tally": "5-2",
-          "impact_score": 58,
-          "yes_voters": [],
-          "no_voters": [],
-          "source_url": "https://puebloco.portal.civicclerk.com/event/1691/files#minutes"
-        },
-        {
           "event_id": "ev_bfa8246b0de713",
           "meeting_date": "2026-11-09",
           "title": "Amendment of Agenda",
           "topic": "General",
           "outcome": "Passed",
           "tally": "5-2",
-          "impact_score": 63,
+          "impact_score": 65,
           "yes_voters": [],
           "no_voters": [],
           "source_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
-        },
-        {
-          "event_id": "ev_998f56fa219eee",
-          "meeting_date": "2026-08-24",
-          "title": "Approval of Agenda",
-          "topic": "General",
-          "outcome": "Passed",
-          "tally": "6-1",
-          "impact_score": 47,
-          "yes_voters": [],
-          "no_voters": [],
-          "source_url": "https://puebloco.portal.civicclerk.com/event/1688/files#minutes"
         },
         {
           "event_id": "ev_b3f2ab38a20696",
@@ -580,7 +556,7 @@
           "topic": "Contracts & Procurement",
           "outcome": "Passed",
           "tally": "6-1",
-          "impact_score": 52,
+          "impact_score": 53,
           "yes_voters": [],
           "no_voters": [],
           "source_url": "https://puebloco.portal.civicclerk.com/event/1688/files#minutes"
@@ -592,7 +568,7 @@
           "topic": "Parks, Water & Environment",
           "outcome": "Passed",
           "tally": "6-1",
-          "impact_score": 52,
+          "impact_score": 53,
           "yes_voters": [],
           "no_voters": [],
           "source_url": "https://puebloco.portal.civicclerk.com/event/1688/files#minutes"
@@ -604,7 +580,7 @@
           "topic": "General",
           "outcome": "Passed",
           "tally": "6-1",
-          "impact_score": 52,
+          "impact_score": 53,
           "yes_voters": [],
           "no_voters": [],
           "source_url": "https://puebloco.portal.civicclerk.com/event/1688/files#minutes"
@@ -616,7 +592,7 @@
           "topic": "Permits & Licensing",
           "outcome": "Passed",
           "tally": "6-1",
-          "impact_score": 52,
+          "impact_score": 53,
           "yes_voters": [],
           "no_voters": [],
           "source_url": "https://puebloco.portal.civicclerk.com/event/1688/files#minutes"
@@ -628,7 +604,7 @@
           "topic": "Contracts & Procurement",
           "outcome": "Passed",
           "tally": "6-1",
-          "impact_score": 52,
+          "impact_score": 53,
           "yes_voters": [],
           "no_voters": [],
           "source_url": "https://puebloco.portal.civicclerk.com/event/1688/files#minutes"
@@ -640,7 +616,7 @@
           "topic": "Infrastructure & Transit",
           "outcome": "Passed",
           "tally": "6-1",
-          "impact_score": 52,
+          "impact_score": 53,
           "yes_voters": [],
           "no_voters": [],
           "source_url": "https://puebloco.portal.civicclerk.com/event/1688/files#minutes"
@@ -652,7 +628,7 @@
           "topic": "General",
           "outcome": "Passed",
           "tally": "6-1",
-          "impact_score": 52,
+          "impact_score": 53,
           "yes_voters": [],
           "no_voters": [],
           "source_url": "https://puebloco.portal.civicclerk.com/event/1688/files#minutes"
@@ -670,54 +646,6 @@
       "most_aligned_pairs": [],
       "most_divergent_pairs": [],
       "recent_split_votes": [
-        {
-          "event_id": "ev_312d87ccc4dcdb",
-          "meeting_date": "2026-10-27",
-          "title": "Call to Order",
-          "topic": "General",
-          "outcome": "Passed",
-          "tally": "6-1",
-          "impact_score": 51,
-          "yes_voters": [],
-          "no_voters": [],
-          "source_url": "http://www.sterlingcolo.com/City Council/Agenda, Packet, Minutes/2026/10-27-2026 Packet.pdf?t=202610261608160"
-        },
-        {
-          "event_id": "ev_017e14e0a878f8",
-          "meeting_date": "2026-10-27",
-          "title": "Invocation",
-          "topic": "General",
-          "outcome": "Passed",
-          "tally": "6-1",
-          "impact_score": 51,
-          "yes_voters": [],
-          "no_voters": [],
-          "source_url": "http://www.sterlingcolo.com/City Council/Agenda, Packet, Minutes/2026/10-27-2026 Packet.pdf?t=202610261608160"
-        },
-        {
-          "event_id": "ev_9e040f42ff7080",
-          "meeting_date": "2026-10-27",
-          "title": "Pledge of Allegiance",
-          "topic": "General",
-          "outcome": "Passed",
-          "tally": "6-1",
-          "impact_score": 51,
-          "yes_voters": [],
-          "no_voters": [],
-          "source_url": "http://www.sterlingcolo.com/City Council/Agenda, Packet, Minutes/2026/10-27-2026 Packet.pdf?t=202610261608160"
-        },
-        {
-          "event_id": "ev_d3afb67ce2a056",
-          "meeting_date": "2026-10-27",
-          "title": "Roll Call",
-          "topic": "General",
-          "outcome": "Passed",
-          "tally": "6-1",
-          "impact_score": 51,
-          "yes_voters": [],
-          "no_voters": [],
-          "source_url": "http://www.sterlingcolo.com/City Council/Agenda, Packet, Minutes/2026/10-27-2026 Packet.pdf?t=202610261608160"
-        },
         {
           "event_id": "ev_6a457f7f1c826a",
           "meeting_date": "2026-10-27",
@@ -789,6 +717,54 @@
           "yes_voters": [],
           "no_voters": [],
           "source_url": "http://www.sterlingcolo.com/City Council/Agenda, Packet, Minutes/2026/08-25-2026 Agenda.pdf?t=202608211146250"
+        },
+        {
+          "event_id": "ev_a493e8b5157162",
+          "meeting_date": "2026-08-11",
+          "title": "Discussion and possible action regarding Resolution 8-1-26, Series of 2026, a Resolution before the City of Sterling, Logan County, Colorado accepting a bid from Hard Rock Civil, LLC for the 2026 Waterline Replacement Project #26-001",
+          "topic": "Contracts & Procurement",
+          "outcome": "Tabled",
+          "tally": "5-1",
+          "impact_score": 55,
+          "yes_voters": [],
+          "no_voters": [],
+          "source_url": "http://www.sterlingcolo.com/City Council/Agenda, Packet, Minutes/2026/08-11-2026 Packet.pdf?t=202608101327590"
+        },
+        {
+          "event_id": "ev_47318fd3752032",
+          "meeting_date": "2026-07-14",
+          "title": "Consideration of Regular City Council Minutes of June 9, 2026",
+          "topic": "Governance & Elections",
+          "outcome": "Passed",
+          "tally": "5-1",
+          "impact_score": 42,
+          "yes_voters": [],
+          "no_voters": [],
+          "source_url": "http://www.sterlingcolo.com/City Council/Agenda, Packet, Minutes/2026/07-14-26 Packet.pdf?t=202607141628320"
+        },
+        {
+          "event_id": "ev_11d8f6d02283be",
+          "meeting_date": "2026-04-14",
+          "title": "Discussion and possible action regarding Council Vacancy",
+          "topic": "General",
+          "outcome": "Failed",
+          "tally": "3-2",
+          "impact_score": 71,
+          "yes_voters": [],
+          "no_voters": [],
+          "source_url": "http://www.sterlingcolo.com/City Council/Agenda, Packet, Minutes/2026/04-14-2026 Packet.pdf?t=202607141613140"
+        },
+        {
+          "event_id": "ev_1b7820f034960c",
+          "meeting_date": "2026-03-24",
+          "title": "Interview and possible appointment for Council Vacancy",
+          "topic": "Governance & Elections",
+          "outcome": "Failed",
+          "tally": "3-3",
+          "impact_score": 82,
+          "yes_voters": [],
+          "no_voters": [],
+          "source_url": "http://www.sterlingcolo.com/City Council/Agenda, Packet, Minutes/2026/03-24-2026 Packet.pdf?t=202607141608510"
         }
       ]
     },
@@ -1033,22 +1009,22 @@
           "source_url": "https://www.westminsterco.gov/DocumentCenter/View/7899/11092026-Vote-Tracking-PDF"
         },
         {
-          "event_id": "ev_cf92388a96c4e9",
+          "event_id": "ev_a93254bb0430c9",
           "meeting_date": "2026-11-09",
-          "title": "Approve the Minutes of October 26, 2026",
-          "topic": "Governance & Elections",
+          "title": "Pass Councillor\u2019s Bill No. 52 on first reading to approve the Petitions for Inclusion in the Foster Farm Business Improvement District",
+          "topic": "Education & Schools",
           "outcome": "Passed",
-          "tally": "5-1",
-          "impact_score": 50,
+          "tally": "4-3",
+          "impact_score": 74,
           "yes_voters": [],
           "no_voters": [],
           "source_url": "https://www.westminsterco.gov/DocumentCenter/View/7899/11092026-Vote-Tracking-PDF"
         },
         {
-          "event_id": "ev_a93254bb0430c9",
+          "event_id": "ev_c55ab770f023a7",
           "meeting_date": "2026-11-09",
-          "title": "Pass Councillor\u2019s Bill No. 52 on first reading to approve the Petitions for Inclusion in the Foster Farm Business Improvement District",
-          "topic": "Education & Schools",
+          "title": "Pass Councillor\u2019s Bill No. 53 on first reading to execute three separate one-year leases, renewable automatically on an annual basis for four additional one-year terms, for one single-family home, one trailer pad/mobile home site, and one agricultural lease at the City's Strasburg Natural Resources Farm",
+          "topic": "Contracts & Procurement",
           "outcome": "Passed",
           "tally": "4-3",
           "impact_score": 74,

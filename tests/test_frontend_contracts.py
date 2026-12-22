@@ -205,3 +205,44 @@ def test_journey_fixes_exported_data_contracts():
     assert rated and min(rated) >= 50
 
 
+def test_polish_ux_and_nationwide_expansion_contracts():
+    assert "requestUnmatchedLocBtn" in APP_JS
+    assert "hasExplicitStateOrZip" in APP_JS
+    assert "AppState.votesCommercialOnly = false;" in APP_JS
+    assert "if ((ta > 0) !== (tb > 0)) return ta > 0 ? -1 : 1;" in APP_JS
+    assert 'recentDoc.meeting_date ? ` (${esc(recentDoc.meeting_date)})` : ""' in APP_JS
+
+    pub_dir = REPO_ROOT / "public"
+    pueblo = json.loads(
+        (pub_dir / "data" / "country_us__state_co__place_pueblo.json").read_text(encoding="utf-8")
+    )
+    pueblo_mayors = [e for e in pueblo.get("entities", []) if str(e.get("role") or "").strip().lower() == "mayor"]
+    assert len(pueblo_mayors) == 1
+    assert pueblo_mayors[0]["name"] == "Heather Graham"
+
+    gj = json.loads(
+        (pub_dir / "data" / "country_us__state_co__place_grand_junction.json").read_text(encoding="utf-8")
+    )
+    for ent in gj.get("entities", []):
+        assert "(virtual)" not in str(ent.get("district") or "").lower()
+
+    bvsd = json.loads(
+        (pub_dir / "data" / "country_us__state_co__school_district_boulder_valley_re2.json").read_text(encoding="utf-8")
+    )
+    assert all("Laura Takmajian Shafer" != e.get("name") for e in bvsd.get("entities", []))
+
+    digest = json.loads((pub_dir / "data" / "executive_digest.json").read_text(encoding="utf-8"))
+    top_titles = [d.get("title") for d in digest.get("top_impact_decisions", [])[:5]]
+    assert len(set(top_titles)) == len(top_titles)
+
+    align = json.loads((pub_dir / "data" / "alignment_explorer.json").read_text(encoding="utf-8"))
+    sterling_splits = (
+        align.get("by_jurisdiction", {})
+        .get("ocd-division/country:us/state:co/place:sterling", {})
+        .get("recent_split_votes", [])
+    )
+    for sp in sterling_splits:
+        assert not str(sp.get("title") or "").lower().startswith(("call to order", "invocation", "pledge of allegiance"))
+
+
+

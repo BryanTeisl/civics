@@ -13,6 +13,7 @@ Fixes:
 from __future__ import annotations
 
 import argparse
+import re
 import sqlite3
 import sys
 from pathlib import Path
@@ -36,7 +37,7 @@ def _add_col(conn: sqlite3.Connection, table: str, col: str, col_def: str) -> No
         conn.execute(f"ALTER TABLE {table} ADD COLUMN {col} {col_def}")
 
 
-def normalize_database(db_path: str, apply: bool = False, colorado_only: bool = True) -> dict:
+def normalize_database(db_path: str, apply: bool = False, colorado_only: bool = False) -> dict:
     conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
     stats = {
@@ -212,6 +213,65 @@ def normalize_database(db_path: str, apply: bool = False, colorado_only: bool = 
                         conn.execute("UPDATE entities SET name = ? WHERE ocd_person_id = ?", (fix_name, pid))
                     if needs_role:
                         conn.execute("UPDATE entities SET role = ? WHERE ocd_person_id = ?", (fix_role, pid))
+
+        # 3g. Strip "(virtual)" attendance suffixes leaked into entities.district (e.g., Grand Junction)
+        virt_rows = conn.execute(
+            "SELECT ocd_person_id, district FROM entities WHERE LOWER(COALESCE(district, '')) LIKE '%(virtual)%'"
+        ).fetchall()
+        for r in virt_rows:
+            cleaned_dist = re.sub(r"\s*\(virtual\)\s*", " ", str(r["district"] or ""), flags=re.IGNORECASE).strip()
+            if cleaned_dist != (r["district"] or ""):
+                stats["roster_hygiene_fixed"] += 1
+                if apply:
+                    conn.execute(
+                        "UPDATE entities SET district = ? WHERE ocd_person_id = ?",
+                        (cleaned_dist or "At-Large", r["ocd_person_id"]),
+                    )
+
+        # 3h. Deactivate non-board staff entry leaked into BVSD roster
+        bvsd_staff = conn.execute(
+            "SELECT ocd_person_id, active FROM entities WHERE ocd_person_id = ?",
+            ("ocd-person/boulder_valley_re2-laura-takmajian-shafer",),
+        ).fetchone()
+        if bvsd_staff and int(bvsd_staff["active"] or 0) != 0:
+            stats["roster_hygiene_fixed"] += 1
+            if apply:
+                conn.execute(
+                    "UPDATE entities SET active = 0 WHERE ocd_person_id = ?",
+                    ("ocd-person/boulder_valley_re2-laura-takmajian-shafer",),
+                )
+
+        # 3i. Pueblo City Council roster hygiene (verified against pueblo.us)
+        pueblo_legacy_mayor = conn.execute(
+            "SELECT ocd_person_id, active FROM entities WHERE ocd_person_id = ?",
+            ("ocd-person/co-pueblo-benjamin-valdez",),
+        ).fetchone()
+        if pueblo_legacy_mayor and int(pueblo_legacy_mayor["active"] or 0) != 0:
+            stats["roster_hygiene_fixed"] += 1
+            if apply:
+                conn.execute(
+                    "UPDATE entities SET active = 0 WHERE ocd_person_id = ?",
+                    ("ocd-person/co-pueblo-benjamin-valdez",),
+                )
+
+        pueblo_updates = [
+            ("ocd-person/co-pueblo-dianne-danti", "Council Member", "District 1"),
+            ("ocd-person/co-pueblo-joe-latino", "Council Member", "District 2"),
+            ("ocd-person/co-pueblo-ted-hernandez", "Council Member", "District 3"),
+            ("ocd-person/co-pueblo-roger-gomez", "Council Vice President", "District 4"),
+            ("ocd-person/co-pueblo-mark-aliff", "Council President", "At-Large"),
+            ("ocd-person/co-pueblo-brett-boston", "Council Member", "At-Large"),
+            ("ocd-person/co-pueblo-selena-ruiz-gomez", "Council Member", "At-Large"),
+        ]
+        for pid, new_role, new_dist in pueblo_updates:
+            row = conn.execute("SELECT role, district FROM entities WHERE ocd_person_id = ?", (pid,)).fetchone()
+            if row and (row["role"] != new_role or row["district"] != new_dist):
+                stats["roster_hygiene_fixed"] += 1
+                if apply:
+                    conn.execute(
+                        "UPDATE entities SET role = ?, district = ? WHERE ocd_person_id = ?",
+                        (new_role, new_dist, pid),
+                    )
 
         # Preload active rosters & actions
         roster_sizes = {

@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0",
-  "generated_at": "2026-12-22 15:59:56 UTC",
+  "generated_at": "2026-12-22 20:48:39 UTC",
   "by_jurisdiction": {
     "ocd-division/country:us/state:co/place:arvada": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -267,9 +267,7 @@
       "jurisdiction_name": "Boulder Valley School District Board of Education",
       "council_comment_email": "bvsd.board@bvsd.org",
       "clerk_url": "https://www.bvsd.org/about/board-of-education",
-      "representative_emails": [
-        "laura.shafer@bvsd.org"
-      ],
+      "representative_emails": [],
       "representatives": [
         {
           "name": "Alex Medler",
@@ -307,13 +305,6 @@
           "phone": ""
         },
         {
-          "name": "Laura Takmajian Shafer",
-          "role": "Specialist/Mgr., Building Monitor",
-          "district": "720-561-5114",
-          "email": "laura.shafer@bvsd.org",
-          "phone": ""
-        },
-        {
           "name": "Lisa Sweeney-Miran",
           "role": "Board President",
           "district": "District E",
@@ -332,74 +323,65 @@
     "ocd-division/country:us/state:co/place:canon_city": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:canon_city",
       "jurisdiction_name": "Ca\u00f1on City City Council",
-      "council_comment_email": "Not provided",
+      "council_comment_email": "",
       "clerk_url": "https://www.canoncity.org/AgendaCenter/City-Council-2/",
-      "representative_emails": [
-        "Not provided",
-        "Not provided",
-        "Not provided",
-        "Not provided",
-        "Not provided",
-        "Not provided",
-        "Not provided",
-        "Not provided"
-      ],
+      "representative_emails": [],
       "representatives": [
         {
           "name": "Amy Schmisseur",
           "role": "Mayor Pro Tem",
           "district": "At-Large",
-          "email": "Not provided",
-          "phone": "Not provided"
+          "email": "",
+          "phone": ""
         },
         {
           "name": "Fred Toney",
-          "role": "Mayor",
+          "role": "Council Member, At-Large",
           "district": "At-Large",
-          "email": "Not provided",
-          "phone": "Not provided"
+          "email": "",
+          "phone": ""
         },
         {
           "name": "Gerald Meloni",
-          "role": "Mayor Pro Tem",
+          "role": "Council Member, At-Large",
           "district": "At-Large",
-          "email": "Not provided",
-          "phone": "Not provided"
+          "email": "",
+          "phone": ""
         },
         {
           "name": "Jeremy Reeves",
           "role": "Council Member, District One",
           "district": "District One",
-          "email": "Not provided",
-          "phone": "Not provided"
+          "email": "",
+          "phone": ""
         },
         {
           "name": "Kathy Worthington",
           "role": "Council Member, District Two",
           "district": "District Two",
-          "email": "Not provided",
-          "phone": "Not provided"
+          "email": "",
+          "phone": ""
         },
         {
           "name": "Phil Lund",
           "role": "Mayor",
           "district": "At-Large",
-          "email": "Not provided",
-          "phone": "Not provided"
+          "email": "",
+          "phone": ""
         },
         {
-          "name": "Sarah McCulllar",
+          "name": "Sarah McCullar",
           "role": "Council Member, District Three",
           "district": "District Three",
-          "email": "Not provided",
-          "phone": "Not provided"
+          "email": "",
+          "phone": ""
         },
         {
           "name": "Tim Dennehy",
           "role": "Council Member, District Four",
           "district": "District Four",
-          "email": "Not provided",
-          "phone": "Not provided"
+          "email": "",
+          "phone": ""
         }
       ]
     },
@@ -867,14 +849,14 @@
         {
           "name": "Laurel Lutz",
           "role": "Council President Pro Tem (virtual)",
-          "district": "At-Large (virtual)",
+          "district": "At-Large",
           "email": "",
           "phone": ""
         },
         {
           "name": "Robert Ballard",
           "role": "Councilmember (virtual)",
-          "district": "At-Large (virtual)",
+          "district": "At-Large",
           "email": "",
           "phone": ""
         },
@@ -1183,23 +1165,16 @@
       "representative_emails": [],
       "representatives": [
         {
-          "name": "Benjamin Valdez",
-          "role": "Mayor",
-          "district": "At-Large",
-          "email": "",
-          "phone": ""
-        },
-        {
           "name": "Brett Boston",
           "role": "Council Member",
-          "district": "Ward 1",
+          "district": "At-Large",
           "email": "",
           "phone": ""
         },
         {
           "name": "Dianne Danti",
           "role": "Council Member",
-          "district": "Ward 1",
+          "district": "District 1",
           "email": "",
           "phone": ""
         },
@@ -1213,35 +1188,35 @@
         {
           "name": "Joe Latino",
           "role": "Council Member",
-          "district": "Ward 1",
+          "district": "District 2",
           "email": "",
           "phone": ""
         },
         {
           "name": "Mark Aliff",
-          "role": "Council Member",
-          "district": "Ward 1",
+          "role": "Council President",
+          "district": "At-Large",
           "email": "",
           "phone": ""
         },
         {
           "name": "Roger Gomez",
-          "role": "Council Member",
-          "district": "Ward 1",
+          "role": "Council Vice President",
+          "district": "District 4",
           "email": "",
           "phone": ""
         },
         {
           "name": "Selena Ruiz-Gomez",
           "role": "Council Member",
-          "district": "Ward 1",
+          "district": "At-Large",
           "email": "",
           "phone": ""
         },
         {
           "name": "Ted Hernandez",
           "role": "Council Member",
-          "district": "Ward 1",
+          "district": "District 3",
           "email": "",
           "phone": ""
         }

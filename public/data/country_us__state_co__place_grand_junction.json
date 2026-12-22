@@ -9,7 +9,7 @@
     "parent_division_id": null,
     "status": "active",
     "docs_since": "2026-09-16",
-    "last_updated": "2026-12-22 20:13:13 UTC",
+    "last_updated": "2026-12-22 20:48:38 UTC",
     "as_of_date": "2026-12-02",
     "stale_days": 20,
     "is_stale": true,
@@ -609,6 +609,182 @@
       ]
     },
     {
+      "ocd_person_id": "ocd-person/co-grand-junction-laurel-lutz",
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:grand_junction",
+      "name": "Laurel Lutz",
+      "entity_type": "legislator",
+      "role": "Council President Pro Tem (virtual)",
+      "district": "At-Large",
+      "elected_date": "Active Term",
+      "website_url": "https://grandjunctionco.portal.civicclerk.com/event/3826/files#minutes",
+      "portal_url": "https://grandjunctionco.portal.civicclerk.com/",
+      "party": "Nonpartisan",
+      "phone": "",
+      "email": "",
+      "social_links": {},
+      "bio_extra": {},
+      "metrics": {
+        "attendance_rate": 100,
+        "present_votes": 3,
+        "total_votes": 3,
+        "avg_impact_score": 45.0,
+        "pivotal_votes": 0,
+        "pivotal_rate": 0,
+        "sponsored_count": 0
+      },
+      "sponsored_items": [],
+      "votes": [
+        {
+          "event_id": "ev_a6c283f1d7d203",
+          "meeting_date": "2026-11-30",
+          "title": "Workshop Guidelines",
+          "plain_summary": "The council approved guidelines for city workshops, balancing efficiency with transparency.",
+          "event_type": "resolution",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 45.0,
+          "rationale_summary": "",
+          "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_180ab71f5c59da",
+          "meeting_date": "2026-11-30",
+          "title": "Next Workshop Topics",
+          "plain_summary": "The council decided on the topics for future workshops.",
+          "event_type": "resolution",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 45.0,
+          "rationale_summary": "",
+          "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_dc5e2c715de3db",
+          "meeting_date": "2026-11-30",
+          "title": "Resolution Naming a Finalist for the Position of City Attorney and Authorizing Employment",
+          "plain_summary": "The council approved a resolution naming Jeremiah Boies as the finalist for the City Attorney position and authorizing his hiring.",
+          "event_type": "resolution",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 45.0,
+          "rationale_summary": "Voted in favor of approving the resolution to name Jeremiah Boies as the finalist for the City Attorney position.",
+          "verbatim_quote": ""
+        }
+      ]
+    },
+    {
+      "ocd_person_id": "ocd-person/co-grand-junction-robert-ballard",
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:grand_junction",
+      "name": "Robert Ballard",
+      "entity_type": "legislator",
+      "role": "Councilmember (virtual)",
+      "district": "At-Large",
+      "elected_date": "Active Term",
+      "website_url": "https://grandjunctionco.portal.civicclerk.com/event/3826/files#minutes",
+      "portal_url": "https://grandjunctionco.portal.civicclerk.com/",
+      "party": "Nonpartisan",
+      "phone": "",
+      "email": "",
+      "social_links": {},
+      "bio_extra": {},
+      "metrics": {
+        "attendance_rate": 100,
+        "present_votes": 7,
+        "total_votes": 7,
+        "avg_impact_score": 50.7,
+        "pivotal_votes": 0,
+        "pivotal_rate": 0,
+        "sponsored_count": 0
+      },
+      "sponsored_items": [],
+      "votes": [
+        {
+          "event_id": "ev_878322ab5932d6",
+          "meeting_date": "2026-12-02",
+          "title": "Introduction of an Ordinance Amending the Comprehensive Plan Land Use Map",
+          "plain_summary": "The council approved an ordinance to change the land use map for a residential medium area to mixed-use.",
+          "event_type": "ordinance",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 55.0,
+          "rationale_summary": "",
+          "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_b6a3de6a6e1f27",
+          "meeting_date": "2026-12-02",
+          "title": "Introduction of an Ordinance Zoning the 2911 D 1/2 Road Annexation to MU-2",
+          "plain_summary": "The council approved an ordinance to change the zoning for a residential medium area to mixed-use.",
+          "event_type": "ordinance",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 55.0,
+          "rationale_summary": "",
+          "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_b442a72e635568",
+          "meeting_date": "2026-12-02",
+          "title": "Introduction of an Ordinance for a Circulation Plan Amendment",
+          "plain_summary": "The council approved an ordinance to change the circulation plan for a residential medium area.",
+          "event_type": "ordinance",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 55.0,
+          "rationale_summary": "",
+          "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_3a8025d5663a99",
+          "meeting_date": "2026-12-02",
+          "title": "An Ordinance for Supplemental Appropriation",
+          "plain_summary": "The council approved an ordinance to provide spending authority for various expenses.",
+          "event_type": "ordinance",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 55.0,
+          "rationale_summary": "",
+          "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_a6c283f1d7d203",
+          "meeting_date": "2026-11-30",
+          "title": "Workshop Guidelines",
+          "plain_summary": "The council approved guidelines for city workshops, balancing efficiency with transparency.",
+          "event_type": "resolution",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 45.0,
+          "rationale_summary": "",
+          "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_180ab71f5c59da",
+          "meeting_date": "2026-11-30",
+          "title": "Next Workshop Topics",
+          "plain_summary": "The council decided on the topics for future workshops.",
+          "event_type": "resolution",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 45.0,
+          "rationale_summary": "",
+          "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_dc5e2c715de3db",
+          "meeting_date": "2026-11-30",
+          "title": "Resolution Naming a Finalist for the Position of City Attorney and Authorizing Employment",
+          "plain_summary": "The council approved a resolution naming Jeremiah Boies as the finalist for the City Attorney position and authorizing his hiring.",
+          "event_type": "resolution",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 45.0,
+          "rationale_summary": "Voted in favor of approving the resolution to name Jeremiah Boies as the finalist for the City Attorney position.",
+          "verbatim_quote": ""
+        }
+      ]
+    },
+    {
       "ocd_person_id": "ocd-person/co-grand-junction-scott-beilfuss",
       "jurisdiction_id": "ocd-division/country:us/state:co/place:grand_junction",
       "name": "Scott Beilfuss",
@@ -743,182 +919,6 @@
           "verbatim_quote": ""
         }
       ]
-    },
-    {
-      "ocd_person_id": "ocd-person/co-grand-junction-laurel-lutz",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:grand_junction",
-      "name": "Laurel Lutz",
-      "entity_type": "legislator",
-      "role": "Council President Pro Tem (virtual)",
-      "district": "At-Large (virtual)",
-      "elected_date": "Active Term",
-      "website_url": "https://grandjunctionco.portal.civicclerk.com/event/3826/files#minutes",
-      "portal_url": "https://grandjunctionco.portal.civicclerk.com/",
-      "party": "Nonpartisan",
-      "phone": "",
-      "email": "",
-      "social_links": {},
-      "bio_extra": {},
-      "metrics": {
-        "attendance_rate": 100,
-        "present_votes": 3,
-        "total_votes": 3,
-        "avg_impact_score": 45.0,
-        "pivotal_votes": 0,
-        "pivotal_rate": 0,
-        "sponsored_count": 0
-      },
-      "sponsored_items": [],
-      "votes": [
-        {
-          "event_id": "ev_a6c283f1d7d203",
-          "meeting_date": "2026-11-30",
-          "title": "Workshop Guidelines",
-          "plain_summary": "The council approved guidelines for city workshops, balancing efficiency with transparency.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_180ab71f5c59da",
-          "meeting_date": "2026-11-30",
-          "title": "Next Workshop Topics",
-          "plain_summary": "The council decided on the topics for future workshops.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_dc5e2c715de3db",
-          "meeting_date": "2026-11-30",
-          "title": "Resolution Naming a Finalist for the Position of City Attorney and Authorizing Employment",
-          "plain_summary": "The council approved a resolution naming Jeremiah Boies as the finalist for the City Attorney position and authorizing his hiring.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "Voted in favor of approving the resolution to name Jeremiah Boies as the finalist for the City Attorney position.",
-          "verbatim_quote": ""
-        }
-      ]
-    },
-    {
-      "ocd_person_id": "ocd-person/co-grand-junction-robert-ballard",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:grand_junction",
-      "name": "Robert Ballard",
-      "entity_type": "legislator",
-      "role": "Councilmember (virtual)",
-      "district": "At-Large (virtual)",
-      "elected_date": "Active Term",
-      "website_url": "https://grandjunctionco.portal.civicclerk.com/event/3826/files#minutes",
-      "portal_url": "https://grandjunctionco.portal.civicclerk.com/",
-      "party": "Nonpartisan",
-      "phone": "",
-      "email": "",
-      "social_links": {},
-      "bio_extra": {},
-      "metrics": {
-        "attendance_rate": 100,
-        "present_votes": 7,
-        "total_votes": 7,
-        "avg_impact_score": 50.7,
-        "pivotal_votes": 0,
-        "pivotal_rate": 0,
-        "sponsored_count": 0
-      },
-      "sponsored_items": [],
-      "votes": [
-        {
-          "event_id": "ev_878322ab5932d6",
-          "meeting_date": "2026-12-02",
-          "title": "Introduction of an Ordinance Amending the Comprehensive Plan Land Use Map",
-          "plain_summary": "The council approved an ordinance to change the land use map for a residential medium area to mixed-use.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_b6a3de6a6e1f27",
-          "meeting_date": "2026-12-02",
-          "title": "Introduction of an Ordinance Zoning the 2911 D 1/2 Road Annexation to MU-2",
-          "plain_summary": "The council approved an ordinance to change the zoning for a residential medium area to mixed-use.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_b442a72e635568",
-          "meeting_date": "2026-12-02",
-          "title": "Introduction of an Ordinance for a Circulation Plan Amendment",
-          "plain_summary": "The council approved an ordinance to change the circulation plan for a residential medium area.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_3a8025d5663a99",
-          "meeting_date": "2026-12-02",
-          "title": "An Ordinance for Supplemental Appropriation",
-          "plain_summary": "The council approved an ordinance to provide spending authority for various expenses.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_a6c283f1d7d203",
-          "meeting_date": "2026-11-30",
-          "title": "Workshop Guidelines",
-          "plain_summary": "The council approved guidelines for city workshops, balancing efficiency with transparency.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_180ab71f5c59da",
-          "meeting_date": "2026-11-30",
-          "title": "Next Workshop Topics",
-          "plain_summary": "The council decided on the topics for future workshops.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_dc5e2c715de3db",
-          "meeting_date": "2026-11-30",
-          "title": "Resolution Naming a Finalist for the Position of City Attorney and Authorizing Employment",
-          "plain_summary": "The council approved a resolution naming Jeremiah Boies as the finalist for the City Attorney position and authorizing his hiring.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "Voted in favor of approving the resolution to name Jeremiah Boies as the finalist for the City Attorney position.",
-          "verbatim_quote": ""
-        }
-      ]
     }
   ],
   "events": [
@@ -959,7 +959,7 @@
         {
           "entity_id": "ocd-person/co-grand-junction-robert-ballard",
           "name": "Robert Ballard",
-          "district": "At-Large (virtual)",
+          "district": "At-Large",
           "elected_date": "Active Term",
           "vote": "Yes",
           "is_pivotal": false,
@@ -1064,7 +1064,7 @@
         {
           "entity_id": "ocd-person/co-grand-junction-robert-ballard",
           "name": "Robert Ballard",
-          "district": "At-Large (virtual)",
+          "district": "At-Large",
           "elected_date": "Active Term",
           "vote": "Yes",
           "is_pivotal": false,
@@ -1169,7 +1169,7 @@
         {
           "entity_id": "ocd-person/co-grand-junction-robert-ballard",
           "name": "Robert Ballard",
-          "district": "At-Large (virtual)",
+          "district": "At-Large",
           "elected_date": "Active Term",
           "vote": "Yes",
           "is_pivotal": false,
@@ -1274,7 +1274,7 @@
         {
           "entity_id": "ocd-person/co-grand-junction-robert-ballard",
           "name": "Robert Ballard",
-          "district": "At-Large (virtual)",
+          "district": "At-Large",
           "elected_date": "Active Term",
           "vote": "Yes",
           "is_pivotal": false,
@@ -1399,7 +1399,7 @@
         {
           "entity_id": "ocd-person/co-grand-junction-laurel-lutz",
           "name": "Laurel Lutz",
-          "district": "At-Large (virtual)",
+          "district": "At-Large",
           "elected_date": "Active Term",
           "vote": "Yes",
           "is_pivotal": false,
@@ -1409,7 +1409,7 @@
         {
           "entity_id": "ocd-person/co-grand-junction-robert-ballard",
           "name": "Robert Ballard",
-          "district": "At-Large (virtual)",
+          "district": "At-Large",
           "elected_date": "Active Term",
           "vote": "Yes",
           "is_pivotal": false,
@@ -1534,7 +1534,7 @@
         {
           "entity_id": "ocd-person/co-grand-junction-robert-ballard",
           "name": "Robert Ballard",
-          "district": "At-Large (virtual)",
+          "district": "At-Large",
           "elected_date": "Active Term",
           "vote": "Yes",
           "is_pivotal": false,
@@ -1544,7 +1544,7 @@
         {
           "entity_id": "ocd-person/co-grand-junction-laurel-lutz",
           "name": "Laurel Lutz",
-          "district": "At-Large (virtual)",
+          "district": "At-Large",
           "elected_date": "Active Term",
           "vote": "Yes",
           "is_pivotal": false,
@@ -1649,7 +1649,7 @@
         {
           "entity_id": "ocd-person/co-grand-junction-robert-ballard",
           "name": "Robert Ballard",
-          "district": "At-Large (virtual)",
+          "district": "At-Large",
           "elected_date": "Active Term",
           "vote": "Yes",
           "is_pivotal": false,
@@ -1659,7 +1659,7 @@
         {
           "entity_id": "ocd-person/co-grand-junction-laurel-lutz",
           "name": "Laurel Lutz",
-          "district": "At-Large (virtual)",
+          "district": "At-Large",
           "elected_date": "Active Term",
           "vote": "Yes",
           "is_pivotal": false,

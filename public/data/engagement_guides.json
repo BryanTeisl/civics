@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22 20:13:13 UTC",
+  "generated_at": "2026-12-22 20:48:38 UTC",
   "guides": {
     "ocd-division/country:us/state:co/place:arvada": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -473,14 +473,6 @@
         }
       ],
       "representatives": [
-        {
-          "name": "Laura Takmajian Shafer",
-          "role": "Specialist/Mgr., Building Monitor",
-          "district": "720-561-5114",
-          "email": "laura.shafer@bvsd.org",
-          "phone": "",
-          "website_url": ""
-        },
         {
           "name": "Nicole Rajpal",
           "role": "Board Director",
@@ -1413,17 +1405,9 @@
           "website_url": "https://grandjunctionco.portal.civicclerk.com/event/3826/files#minutes"
         },
         {
-          "name": "Scott Beilfuss",
-          "role": "Councilmember",
-          "district": "At-Large",
-          "email": null,
-          "phone": null,
-          "website_url": "https://grandjunctionco.portal.civicclerk.com/event/3826/files#minutes"
-        },
-        {
           "name": "Laurel Lutz",
           "role": "Council President Pro Tem (virtual)",
-          "district": "At-Large (virtual)",
+          "district": "At-Large",
           "email": null,
           "phone": null,
           "website_url": "https://grandjunctionco.portal.civicclerk.com/event/3826/files#minutes"
@@ -1431,7 +1415,15 @@
         {
           "name": "Robert Ballard",
           "role": "Councilmember (virtual)",
-          "district": "At-Large (virtual)",
+          "district": "At-Large",
+          "email": null,
+          "phone": null,
+          "website_url": "https://grandjunctionco.portal.civicclerk.com/event/3826/files#minutes"
+        },
+        {
+          "name": "Scott Beilfuss",
+          "role": "Councilmember",
+          "district": "At-Large",
           "email": null,
           "phone": null,
           "website_url": "https://grandjunctionco.portal.civicclerk.com/event/3826/files#minutes"
@@ -1918,12 +1910,12 @@
       ],
       "representatives": [
         {
-          "name": "Benjamin Valdez",
-          "role": "Mayor",
+          "name": "Brett Boston",
+          "role": "Council Member",
           "district": "At-Large",
           "email": null,
           "phone": null,
-          "website_url": "https://www.pueblo.us/104/City-Council"
+          "website_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
         },
         {
           "name": "Heather Graham",
@@ -1934,41 +1926,9 @@
           "website_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
         },
         {
-          "name": "Brett Boston",
-          "role": "Council Member",
-          "district": "Ward 1",
-          "email": null,
-          "phone": null,
-          "website_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
-        },
-        {
-          "name": "Dianne Danti",
-          "role": "Council Member",
-          "district": "Ward 1",
-          "email": null,
-          "phone": null,
-          "website_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
-        },
-        {
-          "name": "Joe Latino",
-          "role": "Council Member",
-          "district": "Ward 1",
-          "email": null,
-          "phone": null,
-          "website_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
-        },
-        {
           "name": "Mark Aliff",
-          "role": "Council Member",
-          "district": "Ward 1",
-          "email": null,
-          "phone": null,
-          "website_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
-        },
-        {
-          "name": "Roger Gomez",
-          "role": "Council Member",
-          "district": "Ward 1",
+          "role": "Council President",
+          "district": "At-Large",
           "email": null,
           "phone": null,
           "website_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
@@ -1976,7 +1936,23 @@
         {
           "name": "Selena Ruiz-Gomez",
           "role": "Council Member",
-          "district": "Ward 1",
+          "district": "At-Large",
+          "email": null,
+          "phone": null,
+          "website_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
+        },
+        {
+          "name": "Dianne Danti",
+          "role": "Council Member",
+          "district": "District 1",
+          "email": null,
+          "phone": null,
+          "website_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
+        },
+        {
+          "name": "Joe Latino",
+          "role": "Council Member",
+          "district": "District 2",
           "email": null,
           "phone": null,
           "website_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
@@ -1984,7 +1960,15 @@
         {
           "name": "Ted Hernandez",
           "role": "Council Member",
-          "district": "Ward 1",
+          "district": "District 3",
+          "email": null,
+          "phone": null,
+          "website_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
+        },
+        {
+          "name": "Roger Gomez",
+          "role": "Council Vice President",
+          "district": "District 4",
           "email": null,
           "phone": null,
           "website_url": "https://puebloco.portal.civicclerk.com/event/1679/files#minutes"
