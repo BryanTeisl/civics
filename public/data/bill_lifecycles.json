@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22 02:20:56 UTC",
+  "generated_at": "2026-12-22 03:12:14 UTC",
   "by_jurisdiction": {
     "ocd-division/country:us/state:co/place:westminster": [
       {
@@ -22,7 +22,7 @@
             "meeting_date": "2026-11-23",
             "title": "Consent Item Pulled: Pass Councillor's Bill No. 56 on second reading authorizing the City Manager to execute an EDA with the Butter\ufb02y Pavilion to provide up to $250,000 in reimbursement support for approved pre-development activities associated with the proposed expansion and renovation of the Butterfly Pavilion campus",
             "stage_label": "",
-            "outcome": "Tabled",
+            "outcome": "Passed",
             "tally": "6-1"
           }
         ]
@@ -47,7 +47,7 @@
             "meeting_date": "2026-11-23",
             "title": "Consent Item Pulled: Pass Councillor's Bill No. 54 on second reading to amend Title 5, Chapter 7; Title 8, Chapter 1; and to add Title 8, Chapter 14 of the Westminster Municipal Code concerning recycling, compost, and plastic regulations",
             "stage_label": "",
-            "outcome": "Tabled",
+            "outcome": "Passed",
             "tally": "6-1"
           }
         ]
@@ -1174,7 +1174,7 @@
         "match_basis": "Related Agenda Topic Match",
         "first_date": "2026-02-24",
         "latest_date": "2026-12-22",
-        "stage_count": 11,
+        "stage_count": 13,
         "stages": [
           {
             "event_id": "ev_ae55466a929b74",
@@ -1203,6 +1203,22 @@
           {
             "event_id": "ev_c9357e8d9d0eaf",
             "meeting_date": "2026-03-24",
+            "title": "Consent Agenda",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_fa94839c7e43dd",
+            "meeting_date": "2026-04-14",
+            "title": "Consent Agenda",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "5-0"
+          },
+          {
+            "event_id": "ev_8815a90389c919",
+            "meeting_date": "2026-04-28",
             "title": "Consent Agenda",
             "stage_label": "",
             "outcome": "Passed",
@@ -2670,7 +2686,7 @@
         "match_basis": "Measure ID #4",
         "first_date": "2026-04-28",
         "latest_date": "2026-06-09",
-        "stage_count": 5,
+        "stage_count": 6,
         "stages": [
           {
             "event_id": "ev_2bb654464149f5",
@@ -2684,6 +2700,14 @@
             "event_id": "ev_bacb964fe2c406",
             "meeting_date": "2026-04-28",
             "title": "First Reading of Ordinance No 4, Series of 2026, an Ordinance amending the Sterling City Code, Chapter 3.5, Marijuana, Section 3.5-14, License and application fees, to align with the State of Colorado Fee Schedule",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_ce463908d3c05a",
+            "meeting_date": "2026-04-28",
+            "title": "First Reading of Ordinance No. 4, Series of 2026, amending the Sterling City Code regarding marijuana license and application fees",
             "stage_label": "",
             "outcome": "Passed",
             "tally": "6-0"
@@ -2917,7 +2941,7 @@
         "match_basis": "Measure ID #3",
         "first_date": "2026-03-10",
         "latest_date": "2026-04-28",
-        "stage_count": 7,
+        "stage_count": 8,
         "stages": [
           {
             "event_id": "ev_3e4e7354a57d60",
@@ -2960,6 +2984,14 @@
             "tally": "6-0"
           },
           {
+            "event_id": "ev_54b2c3aff7e97d",
+            "meeting_date": "2026-04-14",
+            "title": "Ordinance No. 3, Series of 2026, amending the Sterling Municipal Code by the addition of a new Article III to Chapter 7, adopting the 2025 Colorado Wildfire Resiliency Code",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "5-0"
+          },
+          {
             "event_id": "ev_7acfedea2cd032",
             "meeting_date": "2026-04-14",
             "title": "Ordinance No. 3, Series of 2026, An Ordinance amending the Sterling Municipal Code by the addition of a new Article III to Chapter 7, adopting the 2025 Colorado Wildfire Resiliency Code",
@@ -2978,11 +3010,61 @@
         ]
       },
       {
+        "chain_key": "id:resolution_4-1",
+        "match_basis": "Measure ID #4-1",
+        "first_date": "2026-04-14",
+        "latest_date": "2026-04-28",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_4344277f1d91e4",
+            "meeting_date": "2026-04-14",
+            "title": "Resolution 4-1-26, Series of 2026, a Resolution establishing charges and fees for bulk water usage as required in the City Code, Chapter 21, Utilities, Article III, Water Service",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "5-0"
+          },
+          {
+            "event_id": "ev_427e5799ed2688",
+            "meeting_date": "2026-04-28",
+            "title": "Motion to Approve Resolution 4-1-26, Series of 2026",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "5-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:resolution_4-2",
+        "match_basis": "Measure ID #4-2",
+        "first_date": "2026-04-14",
+        "latest_date": "2026-04-28",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_7b44d32f40b529",
+            "meeting_date": "2026-04-14",
+            "title": "Resolution 4-2-26, Series of 2026, a Resolution establishing rates for Project Based pickup as required in the City Code Chapter 16, Sanitation",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "5-0"
+          },
+          {
+            "event_id": "ev_5c2b5b68252a30",
+            "meeting_date": "2026-04-28",
+            "title": "Motion to Approve Resolution 4-2-26, Series of 2026",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "5-0"
+          }
+        ]
+      },
+      {
         "chain_key": "id:resolution_4-3",
         "match_basis": "Measure ID #4-3",
         "first_date": "2026-04-28",
         "latest_date": "2026-04-28",
-        "stage_count": 2,
+        "stage_count": 3,
         "stages": [
           {
             "event_id": "ev_2eb3e15630944c",
@@ -2999,6 +3081,14 @@
             "stage_label": "",
             "outcome": "Passed",
             "tally": "7-0"
+          },
+          {
+            "event_id": "ev_542715351b165a",
+            "meeting_date": "2026-04-28",
+            "title": "Public Hearing - Resolution 4-3-26, Series of 2026, approving the West Main Street Plan Area Conditions Survey and related documents",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
           }
         ]
       },
@@ -3032,8 +3122,16 @@
         "match_basis": "Measure ID #3-2",
         "first_date": "2026-03-24",
         "latest_date": "2026-04-14",
-        "stage_count": 2,
+        "stage_count": 3,
         "stages": [
+          {
+            "event_id": "ev_37ffdb23f12097",
+            "meeting_date": "2026-03-24",
+            "title": "Resolution 3-2-26, Series of 2026, approving a Cooperation Agreement between the City of Sterling and the Sterling Urban Renewal Authority",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "5-0"
+          },
           {
             "event_id": "ev_4201999c945083",
             "meeting_date": "2026-03-24",
@@ -3057,8 +3155,16 @@
         "match_basis": "Measure ID #3-1",
         "first_date": "2026-03-24",
         "latest_date": "2026-04-14",
-        "stage_count": 3,
+        "stage_count": 4,
         "stages": [
+          {
+            "event_id": "ev_46d9f13691ae3d",
+            "meeting_date": "2026-03-24",
+            "title": "Resolution 3-1-26, Series of 2026, approving an Agreement with the RE-1 Valley School District and the Sterling Baseball Organization",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "5-0"
+          },
           {
             "event_id": "ev_4781af511d7e09",
             "meeting_date": "2026-03-24",
@@ -3090,8 +3196,16 @@
         "match_basis": "Measure ID #3-3",
         "first_date": "2026-03-24",
         "latest_date": "2026-04-14",
-        "stage_count": 2,
+        "stage_count": 3,
         "stages": [
+          {
+            "event_id": "ev_5031d4061becdd",
+            "meeting_date": "2026-03-24",
+            "title": "Resolution 3-3-26, Series of 2026, approving a Professional Services Agreement with LJA Aviation and authorizing the Mayor to execute the same",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "5-0"
+          },
           {
             "event_id": "ev_b036770cbabc9f",
             "meeting_date": "2026-03-24",

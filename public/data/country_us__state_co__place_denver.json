@@ -9,12 +9,11 @@
     "parent_division_id": null,
     "status": "active",
     "docs_since": "2026-09-28",
-    "last_updated": "2026-12-22 02:20:55 UTC",
+    "last_updated": "2026-12-22 03:12:13 UTC",
     "as_of_date": "2026-12-07",
     "stale_days": 15,
     "is_stale": true,
-    "formula_version": "2.0.0",
-    "health_status": "healthy"
+    "formula_version": "2.0.0"
   },
   "entities": [
     {
@@ -42,8 +41,7 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": [],
-      "bio_summary": "Sarah Parady serves as Council member (At-Large) for Denver City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
+      "votes": []
     },
     {
       "ocd_person_id": "ocd-person/denver-serena-gonzales-gutierrez",
@@ -779,8 +777,7 @@
           "rationale_summary": "Seconded the motion and voted in favor.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Serena Gonzales-Gutierrez serves as Council member (At-Large) for Denver City Council, with 59 recorded roll-call votes (45 Yes, 14 No, including 2 deciding pivotal votes). Their recorded legislative activity has focused most frequently on Contracts & Procurement, Housing & Development, and Budget & Finance. In official meeting records, they have weighed in on measures noting: \"Voted in favor of the contract.\""
+      ]
     },
     {
       "ocd_person_id": "ocd-person/denver-amanda-sandoval",
@@ -1588,8 +1585,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Amanda Sandoval serves as Council member (District 1) for Denver City Council, with 65 recorded roll-call votes (53 Yes, 4 No). Their recorded legislative activity has focused most frequently on Contracts & Procurement, Housing & Development, and Budget & Finance. In official meeting records, they have weighed in on measures noting: \"Voted absent due to absence.\""
+      ]
     },
     {
       "ocd_person_id": "ocd-person/denver-chris-hinds",
@@ -2529,8 +2525,7 @@
           "rationale_summary": "Voted in favor of the resolution.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Chris Hinds serves as Council member (District 10) for Denver City Council, with 76 recorded roll-call votes (70 Yes, 6 No, including 2 deciding pivotal votes). Their recorded legislative activity has focused most frequently on Contracts & Procurement, Housing & Development, and Budget & Finance. In official meeting records, they have weighed in on measures noting: \"Voted in favor of the amendment and rejection of Ordinance No. 0819, Series of 2017.\""
+      ]
     },
     {
       "ocd_person_id": "ocd-person/denver-stacie-gilmore",
@@ -3242,8 +3237,7 @@
           "rationale_summary": "Voted in favor of the resolution.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Stacie Gilmore serves as Council member (District 11) for Denver City Council, with 57 recorded roll-call votes (39 Yes, 11 No, including 2 deciding pivotal votes). Their recorded legislative activity has focused most frequently on Contracts & Procurement, Governance & Elections, and Housing & Development. In official meeting records, they have weighed in on measures noting: \"Voted absent due to absence.\""
+      ]
     },
     {
       "ocd_person_id": "ocd-person/denver-kevin-flynn",
@@ -4231,8 +4225,7 @@
           "rationale_summary": "Seconded the motion and called out the item for postponement.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Kevin Flynn serves as Council member (District 2) for Denver City Council, with 80 recorded roll-call votes (66 Yes, 14 No, including 2 deciding pivotal votes). Their recorded legislative activity has focused most frequently on Contracts & Procurement, Housing & Development, and Governance & Elections. In official meeting records, they have weighed in on measures noting: \"Voted in favor of the contract.\""
+      ]
     },
     {
       "ocd_person_id": "ocd-person/denver-jamie-torres",
@@ -5004,8 +4997,7 @@
           "rationale_summary": "Voted in favor of the resolution.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Jamie Torres serves as Council member (District 3) for Denver City Council, with 62 recorded roll-call votes (58 Yes, 4 No, including 1 deciding pivotal vote). Their recorded legislative activity has focused most frequently on Housing & Development, Contracts & Procurement, and Governance & Elections. In official meeting records, they have weighed in on measures noting: \"Voted in favor of the contract.\""
+      ]
     },
     {
       "ocd_person_id": "ocd-person/denver-diana-romero-campbell",
@@ -5957,8 +5949,7 @@
           "rationale_summary": "Voted in favor of the resolution.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Diana Romero Campbell serves as Chair (District 4) for Denver City Council, with 77 recorded roll-call votes (68 Yes, 5 No). Their recorded legislative activity has focused most frequently on Contracts & Procurement, Housing & Development, and Governance & Elections. In official meeting records, they have weighed in on measures noting: \"Voted in favor of the contract.\""
+      ]
     },
     {
       "ocd_person_id": "ocd-person/denver-amanda-sawyer",
@@ -6730,8 +6721,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Amanda Sawyer serves as Council member (District 5) for Denver City Council, with 62 recorded roll-call votes (51 Yes, 8 No, including 1 deciding pivotal vote). Their recorded legislative activity has focused most frequently on Contracts & Procurement, Housing & Development, and Budget & Finance. In official meeting records, they have weighed in on measures noting: \"Voted absent due to absence.\""
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-denver-paul-kashmann",
@@ -7251,8 +7241,7 @@
           "rationale_summary": "Voted in favor of the resolution.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Paul Kashmann serves as Council member (District 6) for Denver City Council, with 41 recorded roll-call votes (39 Yes, 2 No, including 1 deciding pivotal vote). Their recorded legislative activity has focused most frequently on Contracts & Procurement, Governance & Elections, and Budget & Finance. Notable dissenting votes include Ordinance to amend Section 39-121 of the Revised Municipal Code regarding the Schedule for Use ."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/denver-flor-alvidrez",
@@ -8276,8 +8265,7 @@
           "rationale_summary": "Voted in favor of the resolution.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Flor Alvidrez serves as Council member (District 7) for Denver City Council, with 83 recorded roll-call votes (77 Yes, 5 No, including 2 deciding pivotal votes). Their recorded legislative activity has focused most frequently on Contracts & Procurement, Housing & Development, and Governance & Elections. In official meeting records, they have weighed in on measures noting: \"Voted in favor of the amendment and rejection of Ordinance No. 0819, Series of 2017.\""
+      ]
     },
     {
       "ocd_person_id": "ocd-person/denver-shontel-lewis",
@@ -9169,8 +9157,7 @@
           "rationale_summary": "Called out the item for postponement.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Shontel Lewis serves as Council member (District 8) for Denver City Council, with 72 recorded roll-call votes (50 Yes, 18 No, including 2 deciding pivotal votes). Their recorded legislative activity has focused most frequently on Contracts & Procurement, Housing & Development, and Governance & Elections. In official meeting records, they have weighed in on measures noting: \"Voted absent due to absence.\""
+      ]
     },
     {
       "ocd_person_id": "ocd-person/denver-darrell-watson",
@@ -9918,8 +9905,7 @@
           "rationale_summary": "Voted in favor of the resolution.",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Darrell Watson serves as Council member (District 9) for Denver City Council, with 60 recorded roll-call votes (58 Yes, 2 No). Their recorded legislative activity has focused most frequently on Contracts & Procurement, Housing & Development, and Budget & Finance. In official meeting records, they have weighed in on measures noting: \"Voted in favor of the contract.\""
+      ]
     }
   ],
   "events": [

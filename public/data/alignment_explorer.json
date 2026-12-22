@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0",
-  "generated_at": "2026-12-22 02:21:10 UTC",
+  "generated_at": "2026-12-22 03:05:26 UTC",
   "jurisdiction_count": 16,
   "by_jurisdiction": {
     "ocd-division/country:us/state:co/county:boulder": {
@@ -662,10 +662,10 @@
     "ocd-division/country:us/state:co/place:sterling": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:sterling",
       "jurisdiction_name": "Sterling City Council",
-      "total_events": 318,
-      "unanimous_events": 297,
+      "total_events": 336,
+      "unanimous_events": 315,
       "split_events": 21,
-      "split_rate_pct": 6.6,
+      "split_rate_pct": 6.2,
       "dissent_leaderboard": [],
       "most_aligned_pairs": [],
       "most_divergent_pairs": [],
@@ -989,7 +989,7 @@
           "meeting_date": "2026-11-23",
           "title": "Consent Item Pulled: Pass Councillor's Bill No. 54 on second reading to amend Title 5, Chapter 7; Title 8, Chapter 1; and to add Title 8, Chapter 14 of the Westminster Municipal Code concerning recycling, compost, and plastic regulations",
           "topic": "Parks, Water & Environment",
-          "outcome": "Tabled",
+          "outcome": "Passed",
           "tally": "6-1",
           "impact_score": 56,
           "yes_voters": [],
@@ -1001,7 +1001,7 @@
           "meeting_date": "2026-11-23",
           "title": "Consent Item Pulled: Pass Councillor's Bill No. 56 on second reading authorizing the City Manager to execute an EDA with the Butter\ufb02y Pavilion to provide up to $250,000 in reimbursement support for approved pre-development activities associated with the proposed expansion and renovation of the Butterfly Pavilion campus",
           "topic": "Education & Schools",
-          "outcome": "Tabled",
+          "outcome": "Passed",
           "tally": "6-1",
           "impact_score": 56,
           "yes_voters": [],

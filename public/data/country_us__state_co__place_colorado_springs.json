@@ -9,12 +9,11 @@
     "parent_division_id": "ocd-division/country:us/state:co/county:el_paso",
     "status": "active",
     "docs_since": "2026-08-11",
-    "last_updated": "2026-12-22 02:20:55 UTC",
+    "last_updated": "2026-12-22 03:12:13 UTC",
     "as_of_date": "2026-11-20",
     "stale_days": 32,
     "is_stale": true,
-    "formula_version": "2.0.0",
-    "health_status": "healthy"
+    "formula_version": "2.0.0"
   },
   "entities": [
     {
@@ -559,8 +558,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Brandy Williams serves as Councilmember (At-Large) for Colorado Springs City Council, with 43 recorded roll-call votes (38 Yes, 0 No). Their recorded legislative activity has focused most frequently on Permits & Licensing, Zoning & Land Use, and Budget & Finance."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/cos-brian-risley",
@@ -1116,8 +1114,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Brian Risley serves as President Pro Tem (At-Large) for Colorado Springs City Council, with 44 recorded roll-call votes (44 Yes, 0 No). Their recorded legislative activity has focused most frequently on Permits & Licensing, Zoning & Land Use, and Budget & Finance."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/cos-dave-donelson",
@@ -1685,8 +1682,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Dave Donelson serves as Councilmember (At-Large) for Colorado Springs City Council, with 45 recorded roll-call votes (40 Yes, 1 No). Their recorded legislative activity has focused most frequently on Permits & Licensing, Zoning & Land Use, and Budget & Finance. In official meeting records, they have weighed in on measures noting: \"Councilmember Donelson stated he supports this item due to longer revenue certainty, greater cumulative cash flow, and higher net present va.\""
+      ]
     },
     {
       "ocd_person_id": "ocd-person/cos-david-leinweber",
@@ -1954,8 +1950,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "David Leinweber serves as Councilmember (At-Large) for Colorado Springs City Council, with 20 recorded roll-call votes (17 Yes, 0 No). Their recorded legislative activity has focused most frequently on Permits & Licensing, Zoning & Land Use, and Housing & Development."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/cos-ken-casey",
@@ -2223,8 +2218,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Ken Casey serves as Councilmember (At-Large) for Colorado Springs City Council, with 20 recorded roll-call votes (20 Yes, 0 No). Their recorded legislative activity has focused most frequently on Permits & Licensing, Zoning & Land Use, and Housing & Development."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/cos-kimberly-gold",
@@ -2780,8 +2774,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Kimberly Gold serves as Councilmember (At-Large) for Colorado Springs City Council, with 44 recorded roll-call votes (42 Yes, 0 No). Their recorded legislative activity has focused most frequently on Permits & Licensing, Zoning & Land Use, and Budget & Finance. In official meeting records, they have weighed in on measures noting: \"Seconded by Councilmember Gold.\""
+      ]
     },
     {
       "ocd_person_id": "ocd-person/cos-lynette-crow-iverson",
@@ -3301,8 +3294,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Lynette Crow-Iverson serves as President (At-Large) for Colorado Springs City Council, with 41 recorded roll-call votes (41 Yes, 0 No). Their recorded legislative activity has focused most frequently on Permits & Licensing, Zoning & Land Use, and Budget & Finance."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/cos-nancy-henjum",
@@ -3846,8 +3838,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Nancy Henjum serves as Councilmember (At-Large) for Colorado Springs City Council, with 43 recorded roll-call votes (42 Yes, 0 No). Their recorded legislative activity has focused most frequently on Permits & Licensing, Zoning & Land Use, and Budget & Finance."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/cos-roland-rainey",
@@ -4379,8 +4370,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Roland Rainey Jr. serves as Councilmember (At-Large) for Colorado Springs City Council, with 42 recorded roll-call votes (42 Yes, 0 No). Their recorded legislative activity has focused most frequently on Permits & Licensing, Zoning & Land Use, and Budget & Finance."
+      ]
     }
   ],
   "events": [

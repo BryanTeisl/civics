@@ -70,6 +70,16 @@ def validate_data_dir(data_dir: Path, allow_missing_optional: bool = False) -> L
     elif not allow_missing_optional:
         errors.append("Missing required file: scoring_methodology.json")
 
+    # 4. Validate upcoming_meetings.json dates are ISO YYYY-MM-DD
+    up_file = data_dir / "upcoming_meetings.json"
+    if up_file.exists():
+        up_data = json.loads(up_file.read_text(encoding="utf-8"))
+        meetings = up_data.get("meetings", []) if isinstance(up_data, dict) else up_data
+        for idx, m in enumerate(meetings):
+            md = str(m.get("meeting_date") or "")[:10]
+            if not re.match(r"^\d{4}-\d{2}-\d{2}$", md):
+                errors.append(f"upcoming_meetings.json item #{idx} has non-ISO meeting_date: {m.get('meeting_date')!r}")
+
     return errors
 
 

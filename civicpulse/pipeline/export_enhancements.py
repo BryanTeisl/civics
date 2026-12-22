@@ -81,6 +81,7 @@ def build_upcoming_meetings(conn: sqlite3.Connection, today_iso: str) -> List[Di
         FROM documents d
         JOIN jurisdictions j ON j.ocd_division_id = d.jurisdiction_id
         WHERE d.meeting_date >= ?
+          AND d.meeting_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*'
           AND COALESCE(j.status, 'active') = 'active'
         ORDER BY d.meeting_date ASC, j.name ASC
         LIMIT 100
@@ -276,6 +277,39 @@ def run_export_enhancements(
                 "SELECT event_id, COUNT(*) AS cnt FROM entity_actions GROUP BY event_id"
             ).fetchall()
         }
+        ea_cols = _table_columns(conn, "entity_actions")
+        quotes_by_event: Dict[str, str] = {}
+        if "quote" in ea_cols:
+            for r in conn.execute(
+                "SELECT event_id, quote FROM entity_actions WHERE quote IS NOT NULL AND TRIM(quote) != ''"
+            ).fetchall():
+                eid = r["event_id"]
+                quotes_by_event[eid] = (quotes_by_event.get(eid, "") + " " + str(r["quote"]).strip()).strip()
+
+        reps_index: List[Dict[str, Any]] = []
+        ent_cols = _table_columns(conn, "entities")
+        if "ocd_person_id" in ent_cols:
+            ent_active_filter = "AND COALESCE(e.active, 1) = 1" if "active" in ent_cols else ""
+            role_expr = "COALESCE(e.role, '')" if "role" in ent_cols else "''"
+            dist_expr = "COALESCE(e.district, '')" if "district" in ent_cols else "''"
+            for r in conn.execute(
+                f"""
+                SELECT e.ocd_person_id, e.jurisdiction_id, j.name AS jurisdiction_name,
+                       e.name, {role_expr} AS role, {dist_expr} AS district
+                FROM entities e
+                JOIN jurisdictions j ON j.ocd_division_id = e.jurisdiction_id
+                WHERE COALESCE(j.status, 'active') = 'active' {ent_active_filter}
+                ORDER BY j.name ASC, e.name ASC
+                """
+            ).fetchall():
+                reps_index.append({
+                    "ocd_person_id": r["ocd_person_id"],
+                    "jurisdiction_id": r["jurisdiction_id"],
+                    "jurisdiction_name": r["jurisdiction_name"],
+                    "name": r["name"],
+                    "role": r["role"],
+                    "district": r["district"],
+                })
 
         capture_select = "e.capture_method" if "capture_method" in ev_cols else "'' AS capture_method"
         qa_select = "e.qa_status" if "qa_status" in ev_cols else "'verified' AS qa_status"
@@ -365,6 +399,7 @@ def run_export_enhancements(
                 "qa_status": r["qa_status"] or "verified",
                 "plain_summary": r["plain_summary"],
                 "source_url": r["source_url"],
+                "quotes_text": quotes_by_event.get(r["event_id"], ""),
             }
             normalized_events.append(ev_obj)
             events_by_id[r["event_id"]] = ev_obj
@@ -407,6 +442,7 @@ def run_export_enhancements(
                 obj = cleaned
             else:
                 obj["jurisdictions"] = cleaned
+                obj["reps_index"] = reps_index
                 obj["formula_version"] = FORMULA_VERSION
                 obj["formula_hash"] = scoring_out["formula_hash"]
                 obj["as_of_date"] = today_iso

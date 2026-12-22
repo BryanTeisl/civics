@@ -51,6 +51,13 @@
       "roster_url": "https://www.bvsd.org/about/board-of-education",
       "adapter_type": "gov_web"
     },
+    "boulder valley school district re-2": {
+      "ocd_division_id": "ocd-division/country:us/state:co/school_district:boulder_valley_re2",
+      "name": "Boulder Valley School District Board of Education",
+      "portal_url": "https://www.bvsd.org/about/board-of-education",
+      "roster_url": "https://www.bvsd.org/about/board-of-education",
+      "adapter_type": "gov_web"
+    },
     "colorado springs school district no. 11": {
       "ocd_division_id": "ocd-division/country:us/state:co/school_district:colorado_springs_11",
       "name": "Colorado Springs School District 11 Board of Education",

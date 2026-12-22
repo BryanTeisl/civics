@@ -43,6 +43,8 @@ def normalize_database(db_path: str, apply: bool = False, colorado_only: bool = 
         "levels_fixed": 0,
         "out_of_scope_archived": 0,
         "poudre_deduped": 0,
+        "bvsd_deduped": 0,
+        "shifted_docs_repaired": 0,
         "outcomes_normalized": 0,
         "topics_improved": 0,
         "scores_recalculated": 0,
@@ -96,6 +98,40 @@ def normalize_database(db_path: str, apply: bool = False, colorado_only: bool = 
                 conn.execute("UPDATE events SET jurisdiction_id = ? WHERE jurisdiction_id = ?", (poudre_canon, poudre_legacy))
                 conn.execute("UPDATE entities SET jurisdiction_id = ? WHERE jurisdiction_id = ?", (poudre_canon, poudre_legacy))
                 conn.execute("DELETE FROM jurisdictions WHERE ocd_division_id = ?", (poudre_legacy,))
+
+        # 3b. Deduplicate unclaimed Boulder Valley School District alias if canonical active row exists
+        bvsd_legacy = "ocd-division/country:us/state:co/school_district:boulder_valley_school_district_re_2"
+        bvsd_canon = "ocd-division/country:us/state:co/school_district:boulder_valley_re2"
+        if (
+            conn.execute("SELECT 1 FROM jurisdictions WHERE ocd_division_id = ?", (bvsd_legacy,)).fetchone()
+            and conn.execute("SELECT 1 FROM jurisdictions WHERE ocd_division_id = ?", (bvsd_canon,)).fetchone()
+        ):
+            stats["bvsd_deduped"] += 1
+            if apply:
+                conn.execute("UPDATE documents SET jurisdiction_id = ? WHERE jurisdiction_id = ?", (bvsd_canon, bvsd_legacy))
+                conn.execute("UPDATE events SET jurisdiction_id = ? WHERE jurisdiction_id = ?", (bvsd_canon, bvsd_legacy))
+                conn.execute("UPDATE entities SET jurisdiction_id = ? WHERE jurisdiction_id = ?", (bvsd_canon, bvsd_legacy))
+                conn.execute("DELETE FROM jurisdictions WHERE ocd_division_id = ?", (bvsd_legacy,))
+
+        # 3c. Self-heal any legacy column-shifted documents rows (URL stored in meeting_date, ISO date in title)
+        has_docs = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='documents'").fetchone()
+        if has_docs:
+            bad_docs = conn.execute(
+                "SELECT doc_id, meeting_date, title, source_url FROM documents "
+                "WHERE meeting_date LIKE 'http%' AND title GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'"
+            ).fetchall()
+            for r in bad_docs:
+                stats["shifted_docs_repaired"] += 1
+                if apply:
+                    real_date = str(r["title"]).strip()
+                    real_url = str(r["meeting_date"]).strip()
+                    raw_src = str(r["source_url"] or "").strip().lower()
+                    real_type = raw_src if raw_src in ("agenda", "minutes", "packet") else "minutes"
+                    real_title = f"Meeting ({real_type.title()}) {real_date}"
+                    conn.execute(
+                        "UPDATE documents SET doc_type = ?, meeting_date = ?, title = ?, source_url = ? WHERE doc_id = ?",
+                        (real_type, real_date, real_title, real_url, r["doc_id"]),
+                    )
 
         # Preload active rosters & actions
         roster_sizes = {

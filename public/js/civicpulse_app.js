@@ -38,6 +38,7 @@ const AppState = {
   officialContacts: {},
   siteConfig: null,
   searchRecords: null,
+  repsIndex: [],
 
   // Cached per-jurisdiction JSON payloads keyed by ocd_division_id
   jurPayloads: new Map(),
@@ -321,6 +322,9 @@ function synthesizeClientFallbackBio(rep, jurName, repVotes) {
 function openModal(id) {
   if (id === "alertsModal" && typeof window.renderEmailAlertsModal === "function") {
     window.renderEmailAlertsModal();
+  }
+  if (id === "embedModal" && typeof window.renderEmbedModal === "function") {
+    window.renderEmbedModal();
   }
   const el = document.getElementById(id);
   if (el) el.classList.remove("hidden");
@@ -689,37 +693,70 @@ async function handleAddressSubmit(e) {
   btn.disabled = true;
   btn.textContent = "Locating...";
 
-  try {
-    const queryAddr = /\bco\b|colorado/i.test(q) ? q : `${q}, CO`;
-    const url = `https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=${encodeURIComponent(
-      queryAddr
-    )}&benchmark=Public_AR_Current&format=json`;
-    const res = await fetch(url);
-    const json = await res.json();
-    const match = json?.result?.addressMatches?.[0];
-    if (match?.coordinates) {
-      const lat = Number(match.coordinates.y);
-      const lng = Number(match.coordinates.x);
-      AppState.map?.setView([lat, lng], 12);
-      resolvePoint(lat, lng, match.matchedAddress || q);
-      return;
-    }
-
-    // Fallback: match city/county name directly from directory
+  const tryDirectoryFallback = () => {
+    const ql = q.toLowerCase();
     const hit = AppState.jurisdictions.find((j) =>
-      String(j.name || "").toLowerCase().includes(q.toLowerCase())
+      String(j.name || "").toLowerCase().includes(ql)
     );
     if (hit && (hit.lat || hit.latitude)) {
       const lat = Number(hit.lat ?? hit.latitude);
       const lng = Number(hit.lng ?? hit.longitude);
       AppState.map?.setView([lat, lng], 11);
       resolvePoint(lat, lng, hit.name);
-      return;
+      return true;
     }
+    return false;
+  };
+
+  try {
+    const queryAddr = /\bco\b|colorado/i.test(q) ? q : `${q}, CO`;
+
+    // 1. Server-side Cloudflare Pages Function proxy to U.S. Census Geocoder (no CORS block)
+    try {
+      const res = await fetch(`/api/geocode?address=${encodeURIComponent(queryAddr)}`);
+      if (res.ok) {
+        const json = await res.json();
+        if (json?.ok && json.found && Number.isFinite(Number(json.lat)) && Number.isFinite(Number(json.lng))) {
+          const lat = Number(json.lat);
+          const lng = Number(json.lng);
+          AppState.map?.setView([lat, lng], 12);
+          resolvePoint(lat, lng, json.matchedAddress || q);
+          return;
+        }
+      }
+    } catch {
+      // Fall through to CORS-enabled Nominatim geocoder
+    }
+
+    // 2. Fallback: CORS-enabled OpenStreetMap Nominatim (works in local preview & offline from Pages Functions)
+    try {
+      const nomUrl = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=${encodeURIComponent(
+        queryAddr
+      )}`;
+      const nRes = await fetch(nomUrl, { headers: { Accept: "application/json" } });
+      if (nRes.ok) {
+        const nJson = await nRes.json();
+        const first = Array.isArray(nJson) ? nJson[0] : null;
+        if (first && first.lat && first.lon) {
+          const lat = Number(first.lat);
+          const lng = Number(first.lon);
+          AppState.map?.setView([lat, lng], 12);
+          resolvePoint(lat, lng, first.display_name || q);
+          return;
+        }
+      }
+    } catch {
+      // Fall through to local directory lookup
+    }
+
+    // 3. Always try matching a city/county/school district name from the loaded directory
+    if (tryDirectoryFallback()) return;
 
     alert("Address not found. Try a full Colorado street address or click directly on the map.");
   } catch {
-    alert("Could not reach the U.S. Census Geocoder right now. Please click anywhere on the map instead.");
+    if (!tryDirectoryFallback()) {
+      alert("Could not reach the address geocoder right now. Please click anywhere on the map instead.");
+    }
   } finally {
     btn.disabled = false;
     btn.textContent = orig;
@@ -1116,6 +1153,9 @@ function renderTabReps(container, scopedReps) {
   container.querySelectorAll("[data-open-rep]").forEach((btn) => {
     btn.addEventListener("click", () => openRepModal(btn.dataset.jurId, btn.dataset.openRep));
   });
+  container.querySelectorAll("[data-open-bill]").forEach((btn) => {
+    btn.addEventListener("click", () => openBillModal(btn.dataset.jurId, btn.dataset.openBill));
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -1287,7 +1327,8 @@ function renderTabBeforeTheVote(container, upcomingByDate) {
       const p = await loadJurPayload(m.jurId);
       const reps = getEntitiesFromPayload(p);
       const repEmails = reps.map((r) => r.email).filter(Boolean);
-      const fallback = AppState.officialContacts?.[m.jurId]?.council_email || getJurisdictionById(m.jurId)?.council_email || "";
+      const oc = AppState.officialContacts?.[m.jurId] || {};
+      const fallback = oc.council_comment_email || oc.council_email || getJurisdictionById(m.jurId)?.council_email || "";
       const toEmail = repEmails.length ? repEmails.join(",") : fallback;
       openCommentComposer({
         toEmail: toEmail || "",
@@ -1332,72 +1373,88 @@ function exportEventsCsv(events) {
 function renderTabVotesRadar(container, scopedEvents) {
   const topics = Array.from(new Set(scopedEvents.map((e) => e._topic))).sort();
 
-  let filtered = scopedEvents.filter((ev) => {
-    if (AppState.votesTopic !== "all" && ev._topic !== AppState.votesTopic) return false;
-    if (AppState.votesCommercialOnly && !COMMERCIAL_TOPICS.has(ev._topic)) return false;
-    if (AppState.votesSearch.trim()) {
-      const q = AppState.votesSearch.trim().toLowerCase();
-      const hay = `${ev.title || ""} ${ev.plain_summary || ""} ${ev._topic} ${ev._jurName}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
-
-  if (AppState.votesSort === "impact_desc") {
-    filtered.sort((a, b) => b._impact - a._impact || b._date.localeCompare(a._date));
-  } else if (AppState.votesSort === "closest") {
-    filtered.sort((a, b) => {
-      const ma = Math.abs(Number(a.yes_count ?? 0) - Number(a.no_count ?? 0));
-      const mb = Math.abs(Number(b.yes_count ?? 0) - Number(b.no_count ?? 0));
-      return ma - mb || b._impact - a._impact;
+  const computeFiltered = () => {
+    const filtered = scopedEvents.filter((ev) => {
+      if (AppState.votesTopic !== "all" && ev._topic !== AppState.votesTopic) return false;
+      if (AppState.votesCommercialOnly && !COMMERCIAL_TOPICS.has(ev._topic)) return false;
+      if (AppState.votesSearch.trim()) {
+        const q = AppState.votesSearch.trim().toLowerCase();
+        const hay = `${ev.title || ""} ${ev.plain_summary || ""} ${ev._topic} ${ev._jurName}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
     });
-  } else {
-    filtered.sort((a, b) => b._date.localeCompare(a._date) || b._impact - a._impact);
-  }
 
-  const cardsHtml = filtered.length
-    ? filtered
-        .slice(0, 60)
-        .map((ev) => {
-          const isPassed = /pass|adopt|approv/i.test(String(ev.outcome || ""));
-          const outcomeCls = isPassed
-            ? "bg-emerald-50 text-emerald-800 border-emerald-200"
-            : "bg-slate-100 text-slate-700 border-slate-200";
-          const tally =
-            ev.yes_count !== undefined && ev.no_count !== undefined && (ev.yes_count > 0 || ev.no_count > 0)
-              ? ` (${ev.yes_count}-${ev.no_count})`
-              : "";
-          return `
-            <article class="cp-card p-4 sm:p-5 hover:border-[#c67749] transition space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-bold text-[#142834]">${esc(formatDateHeading(ev._date))}</span>
-                  <span class="px-2 py-0.5 rounded bg-[#f4ecdc] text-[#1b3b4e] font-semibold">${esc(ev._jurName)}</span>
-                  <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 font-medium">${esc(ev._topic)}</span>
+    if (AppState.votesSort === "impact_desc") {
+      filtered.sort((a, b) => b._impact - a._impact || b._date.localeCompare(a._date));
+    } else if (AppState.votesSort === "closest") {
+      filtered.sort((a, b) => {
+        const ma = Math.abs(Number(a.yes_count ?? 0) - Number(a.no_count ?? 0));
+        const mb = Math.abs(Number(b.yes_count ?? 0) - Number(b.no_count ?? 0));
+        return ma - mb || b._impact - a._impact;
+      });
+    } else {
+      filtered.sort((a, b) => b._date.localeCompare(a._date) || b._impact - a._impact);
+    }
+    return filtered;
+  };
+
+  let currentFiltered = computeFiltered();
+
+  const renderCardsInto = (listEl, exportBtn) => {
+    currentFiltered = computeFiltered();
+    if (exportBtn) {
+      exportBtn.textContent = `⬇ Export CSV (${currentFiltered.length})`;
+    }
+    const cardsHtml = currentFiltered.length
+      ? currentFiltered
+          .slice(0, 60)
+          .map((ev) => {
+            const isPassed = /pass|adopt|approv/i.test(String(ev.outcome || ""));
+            const outcomeCls = isPassed
+              ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+              : "bg-slate-100 text-slate-700 border-slate-200";
+            const tally =
+              ev.yes_count !== undefined && ev.no_count !== undefined && (ev.yes_count > 0 || ev.no_count > 0)
+                ? ` (${ev.yes_count}-${ev.no_count})`
+                : "";
+            return `
+              <article class="cp-card p-4 sm:p-5 hover:border-[#c67749] transition space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-[#142834]">${esc(formatDateHeading(ev._date))}</span>
+                    <span class="px-2 py-0.5 rounded bg-[#f4ecdc] text-[#1b3b4e] font-semibold">${esc(ev._jurName)}</span>
+                    <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 font-medium">${esc(ev._topic)}</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full font-semibold border ${outcomeCls}">${esc(ev.outcome || "Recorded")}${tally}</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#1b3b4e] text-[#faf5eb] font-bold">Impact ${ev._impact}/100</span>
+                  </div>
                 </div>
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="px-2.5 py-0.5 rounded-full font-semibold border ${outcomeCls}">${esc(ev.outcome || "Recorded")}${tally}</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-[#1b3b4e] text-[#faf5eb] font-bold">Impact ${ev._impact}/100</span>
-                </div>
-              </div>
-              <button type="button" data-open-bill="${esc(ev.event_id)}" data-jur-id="${esc(ev._jurId)}" class="text-left block w-full group cursor-pointer">
-                <h4 class="text-base font-bold text-[#142834] group-hover:text-[#366a8a] break-words">${esc(ev.title)}</h4>
-              </button>
-              ${ev.plain_summary ? `<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${esc(ev.plain_summary)}</p>` : ""}
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
-                <div class="flex flex-wrap items-center gap-3 text-slate-500">
-                  <span>QA: <strong class="text-emerald-700">${esc(ev.qa_status || "verified")}</strong></span>${ev._votes.length === 0 ? '<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">Voice / Consent Vote</span>' : ""}
-                  ${ev.source_url ? `<a href="${esc(ev.source_url)}" target="_blank" rel="noopener noreferrer" class="text-[#366a8a] font-semibold hover:underline">Official Record ↗</a>` : ""}
-                </div>
-                <button type="button" data-open-bill="${esc(ev.event_id)}" data-jur-id="${esc(ev._jurId)}" class="text-[#c67749] font-semibold hover:underline cursor-pointer">
-                  Inspect Roll Call &amp; Quotes →
+                <button type="button" data-open-bill="${esc(ev.event_id)}" data-jur-id="${esc(ev._jurId)}" class="text-left block w-full group cursor-pointer">
+                  <h4 class="text-base font-bold text-[#142834] group-hover:text-[#366a8a] break-words">${esc(ev.title)}</h4>
                 </button>
-              </div>
-            </article>
-          `;
-        })
-        .join("")
-    : `<div class="cp-card p-6 text-sm text-slate-600">No recorded measures match your current filter. Try clearing the topic filter or selecting another jurisdiction.</div>`;
+                ${ev.plain_summary ? `<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${esc(ev.plain_summary)}</p>` : ""}
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+                  <div class="flex flex-wrap items-center gap-3 text-slate-500">
+                    <span>QA: <strong class="text-emerald-700">${esc(ev.qa_status || "verified")}</strong></span>${ev._votes.length === 0 ? '<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">Voice / Consent Vote</span>' : ""}
+                    ${ev.source_url ? `<a href="${esc(ev.source_url)}" target="_blank" rel="noopener noreferrer" class="text-[#366a8a] font-semibold hover:underline">Official Record ↗</a>` : ""}
+                  </div>
+                  <button type="button" data-open-bill="${esc(ev.event_id)}" data-jur-id="${esc(ev._jurId)}" class="text-[#c67749] font-semibold hover:underline cursor-pointer">
+                    Inspect Roll Call &amp; Quotes →
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join("")
+      : `<div class="cp-card p-6 text-sm text-slate-600">No recorded measures match your current filter. Try clearing the topic filter or selecting another jurisdiction.</div>`;
+
+    listEl.innerHTML = cardsHtml;
+    listEl.querySelectorAll("[data-open-bill]").forEach((btn) => {
+      btn.addEventListener("click", () => openBillModal(btn.dataset.jurId, btn.dataset.openBill));
+    });
+  };
 
   container.innerHTML = `
     <div class="cp-card p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -1425,33 +1482,34 @@ function renderTabVotesRadar(container, scopedEvents) {
           <option value="closest" ${AppState.votesSort === "closest" ? "selected" : ""}>Closest Margin</option>
         </select>
         <button type="button" id="wsExportCsvBtn" class="px-3 py-1.5 rounded-xl bg-[#1b3b4e] text-[#faf5eb] hover:bg-[#366a8a] text-xs font-semibold cursor-pointer">
-          ⬇ Export CSV (${filtered.length})
+          ⬇ Export CSV (${currentFiltered.length})
         </button>
       </div>
     </div>
-    <div class="space-y-3">${cardsHtml}</div>
+    <div id="wsVotesList" class="space-y-3"></div>
   `;
+
+  const listEl = container.querySelector("#wsVotesList");
+  const exportBtn = container.querySelector("#wsExportCsvBtn");
+  renderCardsInto(listEl, exportBtn);
 
   container.querySelector("#wsVotesSearchInput")?.addEventListener("input", (e) => {
     AppState.votesSearch = e.target.value;
-    renderTabVotesRadar(container, scopedEvents);
+    renderCardsInto(listEl, exportBtn);
   });
   container.querySelector("#wsVotesTopicSelect")?.addEventListener("change", (e) => {
     AppState.votesTopic = e.target.value;
-    renderTabVotesRadar(container, scopedEvents);
+    renderCardsInto(listEl, exportBtn);
   });
   container.querySelector("#wsCommercialOnlyToggle")?.addEventListener("change", (e) => {
     AppState.votesCommercialOnly = e.target.checked;
-    renderTabVotesRadar(container, scopedEvents);
+    renderCardsInto(listEl, exportBtn);
   });
   container.querySelector("#wsVotesSortSelect")?.addEventListener("change", (e) => {
     AppState.votesSort = e.target.value;
-    renderTabVotesRadar(container, scopedEvents);
+    renderCardsInto(listEl, exportBtn);
   });
-  container.querySelector("#wsExportCsvBtn")?.addEventListener("click", () => exportEventsCsv(filtered));
-  container.querySelectorAll("[data-open-bill]").forEach((btn) => {
-    btn.addEventListener("click", () => openBillModal(btn.dataset.jurId, btn.dataset.openBill));
-  });
+  exportBtn?.addEventListener("click", () => exportEventsCsv(currentFiltered));
 }
 
 // ---------------------------------------------------------------------------
@@ -1465,14 +1523,20 @@ function renderTabAlignment(container, selectedJurs, scopedReps) {
       const a = alignMap[jid];
       if (!a) return "";
       const pairs = (a.most_divergent_pairs || a.divergent_pairs || []).slice(0, 4);
-      const splitCount = a.split_vote_count ?? a.split_votes ?? 0;
-      const unanRate = a.unanimity_rate !== undefined ? `${Math.round(a.unanimity_rate)}%` : "—";
+      const recentSplits = (a.recent_split_votes || []).slice(0, 3);
+      const splitCount = a.split_events ?? a.split_vote_count ?? a.split_votes ?? 0;
+      const unanRate =
+        a.unanimity_rate !== undefined
+          ? `${Math.round(a.unanimity_rate)}%`
+          : a.split_rate_pct !== undefined
+          ? `${Math.round(100 - Number(a.split_rate_pct))}%`
+          : "—";
       return `
         <div class="cp-card p-4 sm:p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-base font-bold text-[#142834]">${esc(j.name)} — Council Split Votes</h3>
             <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#f4ecdc] text-[#1b3b4e]">
-              ${splitCount} Split Votes • Unanimity ${unanRate}
+              ${splitCount} Split Vote${splitCount === 1 ? "" : "s"} • Unanimity ${unanRate}
             </span>
           </div>
           ${
@@ -1482,9 +1546,23 @@ function renderTabAlignment(container, selectedJurs, scopedReps) {
                     .map(
                       (p) => `
                       <div class="p-3 rounded-xl bg-[#faf5eb] border border-[#1b3b4e]/12 flex items-center justify-between gap-2">
-                        <span class="font-semibold text-[#142834]">${esc(p.member_a || p.a)} &amp; ${esc(p.member_b || p.b)}</span>
-                        <span class="font-bold text-[#c67749]">${Math.round(p.agreement_rate ?? p.agreement_pct ?? 0)}% agree</span>
+                        <span class="font-semibold text-[#142834]">${esc(p.rep_a || p.member_a || p.a)} &amp; ${esc(p.rep_b || p.member_b || p.b)}</span>
+                        <span class="font-bold text-[#c67749]">${Math.round(p.agreement_pct ?? p.agreement_rate ?? 0)}% agree</span>
                       </div>
+                    `
+                    )
+                    .join("")}
+                </div>`
+              : recentSplits.length
+              ? `<div class="space-y-2 text-xs">
+                  <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Notable Recent Split Votes</div>
+                  ${recentSplits
+                    .map(
+                      (sv) => `
+                      <button type="button" data-open-bill="${esc(sv.event_id)}" data-jur-id="${esc(jid)}" class="w-full text-left p-2.5 rounded-xl bg-[#faf5eb] border border-[#1b3b4e]/12 hover:border-[#c67749] flex items-center justify-between gap-2 cursor-pointer">
+                        <span class="font-semibold text-[#142834] truncate">${esc(sv.meeting_date || "")} — ${esc(sv.title || "")}</span>
+                        <span class="shrink-0 font-bold text-[#c67749]">${esc(sv.tally || sv.outcome || "")}</span>
+                      </button>
                     `
                     )
                     .join("")}
@@ -1542,6 +1620,9 @@ function renderTabAlignment(container, selectedJurs, scopedReps) {
   container.querySelectorAll("[data-open-rep]").forEach((btn) => {
     btn.addEventListener("click", () => openRepModal(btn.dataset.jurId, btn.dataset.openRep));
   });
+  container.querySelectorAll("[data-open-bill]").forEach((btn) => {
+    btn.addEventListener("click", () => openBillModal(btn.dataset.jurId, btn.dataset.openBill));
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -1581,7 +1662,8 @@ async function openRepModal(jurId, personId) {
   const avgImpact = totalVotes > 0 ? `${Math.round(stats.avg_impact_score ?? 0)}/100` : "—";
   const pivotal = stats.pivotal_votes ?? repVotes.filter((v) => v.is_pivotal).length;
 
-  const fallbackEmail = AppState.officialContacts?.[jurId]?.council_email || jur.council_email || "";
+  const oc = AppState.officialContacts?.[jurId] || {};
+  const fallbackEmail = oc.council_comment_email || oc.council_email || jur.council_email || "";
   const directEmail = rep.email || fallbackEmail;
   const officialUrl = normalizeHumanPortalUrl(rep.website_url || rep.website || jur.roster_url || jur.portal_url);
 
@@ -1813,7 +1895,7 @@ async function openBillModal(jurId, eventId) {
                       </ul>
                     </div>`
                  : isBudgetItem
-                 ? `<p class="text-[11px] text-slate-600 pt-1 border-t border-[#1b3b4e]/10">Line-item budget topics and fiscal impacts have not been extracted from the amendment packet yet ? see Official Minutes / PDF below.</p>`
+                 ? `<p class="text-[11px] text-slate-600 pt-1 border-t border-[#1b3b4e]/10">Line-item budget topics and fiscal impacts have not been extracted from the amendment packet yet — see Official Minutes / PDF below.</p>`
                  : ""
              }
            </div>`
@@ -2003,8 +2085,12 @@ function openCommentComposer({ toEmail, recipientName, jurName, measureTitle }) 
 function renderActiveDirectory() {}
 
 function renderUnclaimedDirectory() {
+  const badgeEl = document.getElementById("unclaimedTotalBadge");
+  const grid = document.getElementById("unclaimedCardsGrid");
+  if (!badgeEl || !grid) return;
+
   const unclaimed = AppState.jurisdictions.filter((j) => j.status !== "active");
-  document.getElementById("unclaimedTotalBadge").textContent = `${unclaimed.length} available to request`;
+  badgeEl.textContent = `${unclaimed.length} available to request`;
 
   const q = AppState.unclaimedSearch.trim().toLowerCase();
   const matching = unclaimed.filter((j) => {
@@ -2015,7 +2101,6 @@ function renderUnclaimedDirectory() {
   });
 
   const shown = matching.slice(0, AppState.unclaimedCap);
-  const grid = document.getElementById("unclaimedCardsGrid");
 
   grid.innerHTML = shown.length
     ? shown
@@ -2086,36 +2171,42 @@ function wireGlobalSearch() {
     const jurHits = matchedActiveJurs.slice(0, 3).map((j) => ({
       group: "Jurisdictions",
       title: j.name,
-      sub: `${formatLevelLabel(j.level)} ? ${j.entity_count ?? 0} Reps ? Click to add to workspace`,
+      sub: `${formatLevelLabel(j.level)} • ${j.entity_count ?? 0} Reps • Click to add to workspace`,
       badge: "+ Filter",
       jurId: jurIdOf(j),
     }));
 
-    // 2. Representatives (from matched active jurisdictions + cached payloads)
+    // 2. Representatives (global lightweight reps_index + cached payloads)
     const jursToInspect = new Set(matchedActiveJurs.slice(0, 3).map(jurIdOf));
     AppState.selectedJurIds.forEach((id) => jursToInspect.add(id));
     await Promise.all(Array.from(jursToInspect).map((id) => loadJurPayload(id)));
 
     const repHits = [];
     const seenRepIds = new Set();
+    const pushRepHit = (rep, jid, jName) => {
+      const pid = rep.ocd_person_id || rep.id;
+      if (!pid || seenRepIds.has(pid)) return;
+      const hay = `${rep.name || ""} ${rep.role || ""} ${rep.district || ""} ${jName}`.toLowerCase();
+      if (hay.includes(q)) {
+        seenRepIds.add(pid);
+        repHits.push({
+          group: "Representatives",
+          title: rep.name,
+          sub: `${rep.role || "Member"}${rep.district ? ` (${rep.district})` : ""} • ${jName}`,
+          badge: "Profile →",
+          jurId: jid,
+          personId: pid,
+        });
+      }
+    };
+    (AppState.repsIndex || []).forEach((rep) => {
+      const jid = rep.jurisdiction_id || "";
+      const jName = rep.jurisdiction_name || getJurisdictionById(jid)?.name || "";
+      pushRepHit(rep, jid, jName);
+    });
     AppState.jurPayloads.forEach((payload, jid) => {
       const jName = payload?.jurisdiction?.name || getJurisdictionById(jid)?.name || "";
-      getEntitiesFromPayload(payload).forEach((rep) => {
-        const pid = rep.ocd_person_id || rep.id;
-        if (!pid || seenRepIds.has(pid)) return;
-        const hay = `${rep.name || ""} ${rep.role || ""} ${rep.district || ""} ${jName}`.toLowerCase();
-        if (hay.includes(q)) {
-          seenRepIds.add(pid);
-          repHits.push({
-            group: "Representatives",
-            title: rep.name,
-            sub: `${rep.role || "Member"}${rep.district ? ` (${rep.district})` : ""} ? ${jName}`,
-            badge: "Profile ?",
-            jurId: jid,
-            personId: pid,
-          });
-        }
-      });
+      getEntitiesFromPayload(payload).forEach((rep) => pushRepHit(rep, jid, jName));
     });
 
     // 3. Upcoming Meetings & Agenda Previews
@@ -2133,7 +2224,7 @@ function wireGlobalSearch() {
         upHits.push({
           group: "Upcoming Meetings",
           title,
-          sub: `${jName} ? ${formatDateHeading(dt)}`,
+          sub: `${jName} • ${formatDateHeading(dt)}`,
           badge: "Agenda",
           jurId: jid,
           openBeforeTab: true,
@@ -2143,7 +2234,7 @@ function wireGlobalSearch() {
 
     // 4. Measures & Votes (deduplicated & ranked by impact so repetitive items don't crowd results)
     const rawMeasures = evs.filter((e) =>
-      `${e.title || ""} ${e.plain_summary || ""} ${e.topic || ""} ${e.jurisdiction_name || ""}`
+      `${e.title || ""} ${e.plain_summary || ""} ${e.topic || ""} ${e.jurisdiction_name || ""} ${e.quotes_text || ""} ${e.voters_text || ""}`
         .toLowerCase()
         .includes(q)
     );
@@ -2167,7 +2258,7 @@ function wireGlobalSearch() {
       billHits.push({
         group: "Measures & Votes",
         title: e.title,
-        sub: `${e.jurisdiction_name || ""} ? ${e.meeting_date || ""} ? ${e.topic || "General"}`,
+        sub: `${e.jurisdiction_name || ""} • ${e.meeting_date || ""} • ${e.topic || "General"}`,
         badge: `Impact ${Math.round(Number(e.impact_score ?? 0))}`,
         jurId: e.jurisdiction_id,
         eventId: e.event_id,
@@ -2182,8 +2273,10 @@ function wireGlobalSearch() {
       .map((j) => ({
         group: "Request Coverage",
         title: j.name,
-        sub: `${formatLevelLabel(j.level)} ? Not yet tracked ? Click to request`,
-        badge: "+ Request ?",
+        sub: `${formatLevelLabel(j.level)} • Not yet tracked • Click to request`,
+        badge: "+ Request",
+        unclaimedJurId: jurIdOf(j),
+        unclaimedJurName: j.name,
         requestUrl: buildGithubRequestUrl({
           name: j.name,
           ocdId: jurIdOf(j),
@@ -2201,7 +2294,7 @@ function wireGlobalSearch() {
     ].filter((sec) => sec.items.length > 0);
 
     if (!sections.length) {
-      box.innerHTML = `<div class="p-4 text-xs text-slate-500">No matching jurisdictions, representatives, meetings, or measures found for ?${esc(inp.value.trim())}?.</div>`;
+      box.innerHTML = `<div class="p-4 text-xs text-slate-500">No matching jurisdictions, representatives, meetings, or measures found for &ldquo;${esc(inp.value.trim())}&rdquo;.</div>`;
       box.classList.remove("hidden");
       return;
     }
@@ -2243,7 +2336,16 @@ function wireGlobalSearch() {
         box.classList.add("hidden");
         inp.value = "";
         if (hit.requestUrl) {
-          window.open(hit.requestUrl, "_blank", "noopener,noreferrer");
+          if (window.CivicPulseIntake && hit.unclaimedJurId) {
+            window.CivicPulseIntake.open({
+              requestType: "jurisdiction_request",
+              jurisdictionId: hit.unclaimedJurId,
+              jurisdictionName: hit.unclaimedJurName || hit.title,
+              component: "general",
+            });
+          } else {
+            window.open(hit.requestUrl, "_blank", "noopener,noreferrer");
+          }
           return;
         }
         if (hit.jurId) {
@@ -2566,21 +2668,29 @@ function populateUtilityModals() {
   };
   window.renderEmailAlertsModal();
 
-  // 3. Embed Modal
-  const eBody = document.getElementById("embedModalBody");
-  if (eBody) {
-    const embedUrl = `${window.location.origin}${window.location.pathname.replace(/\/[^/]*$/, "/")}embed.html?type=digest`;
+  // 3. Embed Modal (updates dynamically to match selected jurisdiction or statewide digest)
+  window.renderEmbedModal = function renderEmbedModal() {
+    const eBody = document.getElementById("embedModalBody");
+    if (!eBody) return;
+    const base = `${window.location.origin}${window.location.pathname.replace(/\/[^/]*$/, "/")}`;
+    const firstSelectedId = Array.from(AppState.selectedJurIds)[0] || "";
+    const firstSelected = firstSelectedId ? getJurisdictionById(firstSelectedId) : null;
+    const embedUrl = firstSelected
+      ? `${base}embed.html?jur=${encodeURIComponent(jurSlugFromId(firstSelectedId))}`
+      : `${base}embed.html?type=digest`;
+    const label = firstSelected ? firstSelected.name : "Colorado Statewide Digest";
     const snippet = `<iframe src="${embedUrl}" width="100%" height="460" style="border:1px solid #d6c7ac;border-radius:12px;" loading="lazy"></iframe>`;
     eBody.innerHTML = `
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-bold text-[#142834]">Embed CivicPulse Widget</h3>
         <button type="button" data-close-modal="embedModal" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 cursor-pointer">✕ Close</button>
       </div>
-      <p class="text-xs text-slate-600">Free for Colorado newsrooms, Substacks, and neighborhood blogs:</p>
+      <p class="text-xs text-slate-600">Free for Colorado newsrooms, Substacks, and neighborhood blogs — currently configured for <strong>${esc(label)}</strong>:</p>
       <textarea readonly rows="3" class="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 font-mono text-xs">${esc(snippet)}</textarea>
     `;
     eBody.querySelector("[data-close-modal]")?.addEventListener("click", () => closeModal("embedModal"));
-  }
+  };
+  window.renderEmbedModal();
 
   // 4. Patron / Voluntary Support Modal
   const pBody = document.getElementById("patronModalBody");
@@ -2669,7 +2779,7 @@ async function boot() {
       fetchJsonSafe("data/upcoming_meetings.json", []),
       fetchJsonSafe("data/agenda_previews.json", []),
       fetchJsonSafe("data/planning_early_warning.json", []),
-      fetchJsonSafe("data/alignment_matrix.json", null),
+      fetchJsonSafe("data/alignment_explorer.json", null),
       fetchJsonSafe("data/bill_lifecycles.json", {}),
       fetchJsonSafe("data/scoring_methodology.json", null),
       fetchJsonSafe("data/feeds_index.json", null),
@@ -2679,6 +2789,7 @@ async function boot() {
 
   const dir = dirRaw || (await fetchJsonSafe("data/index.json", { jurisdictions: [] }));
   AppState.jurisdictions = dir?.jurisdictions || [];
+  AppState.repsIndex = dir?.reps_index || [];
   AppState.lastUpdated = dir?.last_updated || dir?.generated_at || "";
   AppState.boundariesGeo = geo;
   AppState.upcomingMeetings = Array.isArray(upRaw) ? upRaw : upRaw?.meetings || upRaw?.upcoming || [];
@@ -2688,7 +2799,7 @@ async function boot() {
   AppState.billLifecycles = lifeRaw?.by_jurisdiction || lifeRaw || {};
   AppState.scoringMethodology = scoreRaw;
   AppState.feedsIndex = feedRaw;
-  AppState.officialContacts = contactsRaw?.jurisdictions || contactsRaw || {};
+  AppState.officialContacts = contactsRaw?.by_jurisdiction || contactsRaw?.jurisdictions || contactsRaw || {};
   AppState.siteConfig = siteCfg || {};
   if (AppState.siteConfig?.cloudflare_analytics_token && !document.getElementById("cpCfBeacon")) {
     const s = document.createElement("script");

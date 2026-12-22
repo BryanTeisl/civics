@@ -35,15 +35,43 @@
   <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
-      var slug = (params.get("jur") || "").trim().replace(/[^a-z0-9_:-]/gi, "");
+      var rawJur = (params.get("jur") || "").trim();
+      var slug = rawJur.replace(/[^a-z0-9_:/-]/gi, "");
+      var embedType = (params.get("type") || "").trim().toLowerCase();
       var titleEl = document.getElementById("cp-jur-name");
       var metaEl = document.getElementById("cp-jur-meta");
       var listEl = document.getElementById("cp-events");
       var linkEl = document.getElementById("cp-full-link");
 
+      if (!slug && embedType === "digest") {
+        titleEl.textContent = "Colorado Local Government Digest";
+        linkEl.href = "./index.html";
+        fetch("./data/executive_digest.json")
+          .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+          .then(function (doc) {
+            var events = Array.isArray(doc.top_impact_decisions) ? doc.top_impact_decisions.slice(0, 5) : [];
+            metaEl.textContent = events.length + " top-impact Colorado decisions";
+            if (!events.length) {
+              listEl.innerHTML = '<li class="cp-item">No recent decisions available yet.</li>';
+              return;
+            }
+            listEl.innerHTML = events.map(function (ev) {
+              var jur = ev.jurisdiction_name ? ev.jurisdiction_name + " · " : "";
+              var outcome = ev.outcome ? " · " + ev.outcome : "";
+              var dt = ev.meeting_date ? ev.meeting_date : "";
+              var title = String(ev.title || "Measure").replace(/</g, "&lt;");
+              return '<li class="cp-item"><strong>' + title + '</strong><span class="cp-meta">' + jur.replace(/</g, "&lt;") + dt + outcome + '</span></li>';
+            }).join("");
+          })
+          .catch(function () {
+            metaEl.textContent = "Digest feed unavailable";
+          });
+        return;
+      }
+
       if (!slug) {
         titleEl.textContent = "CivicPulse Embed Widget";
-        metaEl.textContent = "Pass ?jur=country_us__state_co__place_denver";
+        metaEl.textContent = "Pass ?jur=country_us__state_co__place_denver or ?type=digest";
         return;
       }
       var fileSlug = slug.indexOf("ocd-division/") === 0

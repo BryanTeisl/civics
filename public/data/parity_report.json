@@ -245,15 +245,13 @@
         "district_polygons": "gap",
         "events_extracted": "pass",
         "roll_call_votes": "pass",
-        "upcoming_or_previews": "exempt"
+        "upcoming_or_previews": "pass"
       },
       "parity_pct": 86,
       "status": "needs_action",
       "is_at_large": false,
       "voice_vote_only": false,
-      "legitimate_reasons": [
-        "No meetings posted in the current upcoming window on the official portal."
-      ],
+      "legitimate_reasons": [],
       "actionable_gaps": [
         "Sync municipal ward/council district polygons into boundaries.geojson."
       ]
@@ -547,8 +545,8 @@
         "reps": 7,
         "bios": 7,
         "photos": 0,
-        "events": 318,
-        "votes": 1651,
+        "events": 336,
+        "votes": 1731,
         "pending_minutes": 0
       },
       "checks": {
@@ -661,7 +659,7 @@
       "actionable_gaps": []
     }
   ],
-  "dual_layer_generated_at": "2026-12-22T02:20:58Z",
+  "dual_layer_generated_at": "2026-12-22T03:03:08Z",
   "dual_layer_summary": {
     "total_active": 21,
     "internal_gate_passed": 21,
@@ -1702,7 +1700,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "318 events, 1651 individual roll-call votes."
+            "detail": "336 events, 1731 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "warn",

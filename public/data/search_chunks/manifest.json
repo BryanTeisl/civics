@@ -1,31 +1,31 @@
 {
   "schema_version": "2.2",
   "formula_version": "2.0.0",
-  "total_events": 1097,
+  "total_events": 1115,
   "chunks": [
     {
       "quarter": "2026-Q4",
       "path": "data/search_chunks/2026-Q4.json",
-      "count": 410,
-      "bytes": 608727
+      "count": 412,
+      "bytes": 621249
     },
     {
       "quarter": "2026-Q3",
       "path": "data/search_chunks/2026-Q3.json",
       "count": 219,
-      "bytes": 331996
+      "bytes": 337033
     },
     {
       "quarter": "2026-Q2",
       "path": "data/search_chunks/2026-Q2.json",
-      "count": 191,
-      "bytes": 289250
+      "count": 204,
+      "bytes": 313310
     },
     {
       "quarter": "2026-Q1",
       "path": "data/search_chunks/2026-Q1.json",
-      "count": 277,
-      "bytes": 411485
+      "count": 280,
+      "bytes": 422607
     }
   ]
 }

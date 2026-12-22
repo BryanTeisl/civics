@@ -9,12 +9,11 @@
     "parent_division_id": null,
     "status": "active",
     "docs_since": "2026-01-05",
-    "last_updated": "2026-12-22 02:20:55 UTC",
+    "last_updated": "2026-12-22 03:12:13 UTC",
     "as_of_date": "2026-12-14",
     "stale_days": 8,
     "is_stale": false,
-    "formula_version": "2.0.0",
-    "health_status": "healthy"
+    "formula_version": "2.0.0"
   },
   "entities": [
     {
@@ -33,8 +32,8 @@
       "social_links": {},
       "bio_extra": {},
       "metrics": {
-        "attendance_rate": 3,
-        "present_votes": 4,
+        "attendance_rate": 5,
+        "present_votes": 8,
         "total_votes": 152,
         "avg_impact_score": 46.9,
         "pivotal_votes": 0,
@@ -61,7 +60,7 @@
           "title": "Consent Item Pulled: Pass Councillor's Bill No. 54 on second reading to amend Title 5, Chapter 7; Title 8, Chapter 1; and to add Title 8, Chapter 14 of the Westminster Municipal Code concerning recycling, compost, and plastic regulations",
           "plain_summary": "The council voted to table the bill, which would have amended and added new sections of the municipal code related to recycling, composting, and plastic regulations.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 56.4,
           "rationale_summary": "",
@@ -73,7 +72,7 @@
           "title": "Consent Item Pulled: Pass Councillor's Bill No. 56 on second reading authorizing the City Manager to execute an EDA with the Butter\ufb02y Pavilion to provide up to $250,000 in reimbursement support for approved pre-development activities associated with the proposed expansion and renovation of the Butterfly Pavilion campus",
           "plain_summary": "The council voted to table the bill, which would have authorized the city manager to execute an Economic Development Authority (EDA) with the Butterfly Pavilion for funding.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 56.4,
           "rationale_summary": "",
@@ -85,7 +84,7 @@
           "title": "Pass CB No. 58 on first reading adding public utility regulations to WMC relating to increasing community engagement requirements for private utility companies regularly using public infrastructure to construct and operate their systems",
           "plain_summary": "The council approved the bill, which would add new regulations for private utility companies using public infrastructure.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 45.0,
           "rationale_summary": "",
@@ -97,7 +96,7 @@
           "title": "Pass CB No. 59 on first reading to amend Title 14 of the WMC related to the Employee 401(a) Defined Contribution Plan",
           "plain_summary": "The council approved the bill, which would amend provisions related to employee retirement plans.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 45.0,
           "rationale_summary": "",
@@ -1867,8 +1866,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Adam Barajas serves as City Councillor (At-Large) for Westminster City Council, with 152 recorded roll-call votes (4 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Housing & Development, and Zoning & Land Use."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-westminster-amber-hott",
@@ -1886,8 +1884,8 @@
       "social_links": {},
       "bio_extra": {},
       "metrics": {
-        "attendance_rate": 3,
-        "present_votes": 4,
+        "attendance_rate": 5,
+        "present_votes": 8,
         "total_votes": 152,
         "avg_impact_score": 46.9,
         "pivotal_votes": 0,
@@ -1914,7 +1912,7 @@
           "title": "Consent Item Pulled: Pass Councillor's Bill No. 54 on second reading to amend Title 5, Chapter 7; Title 8, Chapter 1; and to add Title 8, Chapter 14 of the Westminster Municipal Code concerning recycling, compost, and plastic regulations",
           "plain_summary": "The council voted to table the bill, which would have amended and added new sections of the municipal code related to recycling, composting, and plastic regulations.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 56.4,
           "rationale_summary": "",
@@ -1926,7 +1924,7 @@
           "title": "Consent Item Pulled: Pass Councillor's Bill No. 56 on second reading authorizing the City Manager to execute an EDA with the Butter\ufb02y Pavilion to provide up to $250,000 in reimbursement support for approved pre-development activities associated with the proposed expansion and renovation of the Butterfly Pavilion campus",
           "plain_summary": "The council voted to table the bill, which would have authorized the city manager to execute an Economic Development Authority (EDA) with the Butterfly Pavilion for funding.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 56.4,
           "rationale_summary": "",
@@ -1938,7 +1936,7 @@
           "title": "Pass CB No. 58 on first reading adding public utility regulations to WMC relating to increasing community engagement requirements for private utility companies regularly using public infrastructure to construct and operate their systems",
           "plain_summary": "The council approved the bill, which would add new regulations for private utility companies using public infrastructure.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 45.0,
           "rationale_summary": "",
@@ -1950,7 +1948,7 @@
           "title": "Pass CB No. 59 on first reading to amend Title 14 of the WMC related to the Employee 401(a) Defined Contribution Plan",
           "plain_summary": "The council approved the bill, which would amend provisions related to employee retirement plans.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 45.0,
           "rationale_summary": "",
@@ -3720,8 +3718,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Amber Hott serves as City Councillor (At-Large) for Westminster City Council, with 152 recorded roll-call votes (0 Yes, 4 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Housing & Development, and Zoning & Land Use. Notable dissenting votes include Approval of the Minutes of January 26, 2026."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-westminster-claire-carmelia",
@@ -3739,8 +3736,8 @@
       "social_links": {},
       "bio_extra": {},
       "metrics": {
-        "attendance_rate": 3,
-        "present_votes": 4,
+        "attendance_rate": 5,
+        "present_votes": 8,
         "total_votes": 152,
         "avg_impact_score": 46.9,
         "pivotal_votes": 0,
@@ -3767,7 +3764,7 @@
           "title": "Consent Item Pulled: Pass Councillor's Bill No. 54 on second reading to amend Title 5, Chapter 7; Title 8, Chapter 1; and to add Title 8, Chapter 14 of the Westminster Municipal Code concerning recycling, compost, and plastic regulations",
           "plain_summary": "The council voted to table the bill, which would have amended and added new sections of the municipal code related to recycling, composting, and plastic regulations.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 56.4,
           "rationale_summary": "",
@@ -3779,7 +3776,7 @@
           "title": "Consent Item Pulled: Pass Councillor's Bill No. 56 on second reading authorizing the City Manager to execute an EDA with the Butter\ufb02y Pavilion to provide up to $250,000 in reimbursement support for approved pre-development activities associated with the proposed expansion and renovation of the Butterfly Pavilion campus",
           "plain_summary": "The council voted to table the bill, which would have authorized the city manager to execute an Economic Development Authority (EDA) with the Butterfly Pavilion for funding.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 56.4,
           "rationale_summary": "",
@@ -3791,7 +3788,7 @@
           "title": "Pass CB No. 58 on first reading adding public utility regulations to WMC relating to increasing community engagement requirements for private utility companies regularly using public infrastructure to construct and operate their systems",
           "plain_summary": "The council approved the bill, which would add new regulations for private utility companies using public infrastructure.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 45.0,
           "rationale_summary": "",
@@ -3803,7 +3800,7 @@
           "title": "Pass CB No. 59 on first reading to amend Title 14 of the WMC related to the Employee 401(a) Defined Contribution Plan",
           "plain_summary": "The council approved the bill, which would amend provisions related to employee retirement plans.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 45.0,
           "rationale_summary": "",
@@ -5573,8 +5570,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Claire Carmelia serves as Mayor (At-Large) for Westminster City Council, with 152 recorded roll-call votes (3 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Housing & Development, and Zoning & Land Use."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-westminster-jack-johnson",
@@ -5592,8 +5588,8 @@
       "social_links": {},
       "bio_extra": {},
       "metrics": {
-        "attendance_rate": 3,
-        "present_votes": 4,
+        "attendance_rate": 5,
+        "present_votes": 8,
         "total_votes": 150,
         "avg_impact_score": 46.9,
         "pivotal_votes": 0,
@@ -5620,7 +5616,7 @@
           "title": "Consent Item Pulled: Pass Councillor's Bill No. 54 on second reading to amend Title 5, Chapter 7; Title 8, Chapter 1; and to add Title 8, Chapter 14 of the Westminster Municipal Code concerning recycling, compost, and plastic regulations",
           "plain_summary": "The council voted to table the bill, which would have amended and added new sections of the municipal code related to recycling, composting, and plastic regulations.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 56.4,
           "rationale_summary": "",
@@ -5632,7 +5628,7 @@
           "title": "Consent Item Pulled: Pass Councillor's Bill No. 56 on second reading authorizing the City Manager to execute an EDA with the Butter\ufb02y Pavilion to provide up to $250,000 in reimbursement support for approved pre-development activities associated with the proposed expansion and renovation of the Butterfly Pavilion campus",
           "plain_summary": "The council voted to table the bill, which would have authorized the city manager to execute an Economic Development Authority (EDA) with the Butterfly Pavilion for funding.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 56.4,
           "rationale_summary": "",
@@ -5644,7 +5640,7 @@
           "title": "Pass CB No. 58 on first reading adding public utility regulations to WMC relating to increasing community engagement requirements for private utility companies regularly using public infrastructure to construct and operate their systems",
           "plain_summary": "The council approved the bill, which would add new regulations for private utility companies using public infrastructure.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 45.0,
           "rationale_summary": "",
@@ -5656,7 +5652,7 @@
           "title": "Pass CB No. 59 on first reading to amend Title 14 of the WMC related to the Employee 401(a) Defined Contribution Plan",
           "plain_summary": "The council approved the bill, which would amend provisions related to employee retirement plans.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 45.0,
           "rationale_summary": "",
@@ -7402,8 +7398,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Jack Johnson serves as City Councillor (At-Large) for Westminster City Council, with 150 recorded roll-call votes (3 Yes, 1 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Housing & Development, and Zoning & Land Use. Notable dissenting votes include First Reading of Councillor\u2019s Bill No. 4 Re: Proposed Economic Development Agreement with RED L."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-westminster-kristine-ireland",
@@ -7421,8 +7416,8 @@
       "social_links": {},
       "bio_extra": {},
       "metrics": {
-        "attendance_rate": 3,
-        "present_votes": 4,
+        "attendance_rate": 5,
+        "present_votes": 8,
         "total_votes": 151,
         "avg_impact_score": 46.9,
         "pivotal_votes": 0,
@@ -7449,7 +7444,7 @@
           "title": "Consent Item Pulled: Pass Councillor's Bill No. 54 on second reading to amend Title 5, Chapter 7; Title 8, Chapter 1; and to add Title 8, Chapter 14 of the Westminster Municipal Code concerning recycling, compost, and plastic regulations",
           "plain_summary": "The council voted to table the bill, which would have amended and added new sections of the municipal code related to recycling, composting, and plastic regulations.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "No",
           "is_pivotal": false,
           "impact_score": 56.4,
           "rationale_summary": "",
@@ -7461,7 +7456,7 @@
           "title": "Consent Item Pulled: Pass Councillor's Bill No. 56 on second reading authorizing the City Manager to execute an EDA with the Butter\ufb02y Pavilion to provide up to $250,000 in reimbursement support for approved pre-development activities associated with the proposed expansion and renovation of the Butterfly Pavilion campus",
           "plain_summary": "The council voted to table the bill, which would have authorized the city manager to execute an Economic Development Authority (EDA) with the Butterfly Pavilion for funding.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "No",
           "is_pivotal": false,
           "impact_score": 56.4,
           "rationale_summary": "",
@@ -7473,7 +7468,7 @@
           "title": "Pass CB No. 58 on first reading adding public utility regulations to WMC relating to increasing community engagement requirements for private utility companies regularly using public infrastructure to construct and operate their systems",
           "plain_summary": "The council approved the bill, which would add new regulations for private utility companies using public infrastructure.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 45.0,
           "rationale_summary": "",
@@ -7485,7 +7480,7 @@
           "title": "Pass CB No. 59 on first reading to amend Title 14 of the WMC related to the Employee 401(a) Defined Contribution Plan",
           "plain_summary": "The council approved the bill, which would amend provisions related to employee retirement plans.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 45.0,
           "rationale_summary": "",
@@ -9243,8 +9238,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Kristine Ireland serves as City Councillor (At-Large) for Westminster City Council, with 151 recorded roll-call votes (3 Yes, 1 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Housing & Development, and Zoning & Land Use. Notable dissenting votes include Second Reading of Councillor\u2019s Bill No. 2 Re: Comprehensive Plan Amendment for the Former Zerge."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-westminster-obi-ezeadi",
@@ -9262,8 +9256,8 @@
       "social_links": {},
       "bio_extra": {},
       "metrics": {
-        "attendance_rate": 4,
-        "present_votes": 6,
+        "attendance_rate": 7,
+        "present_votes": 10,
         "total_votes": 152,
         "avg_impact_score": 46.9,
         "pivotal_votes": 0,
@@ -9290,7 +9284,7 @@
           "title": "Consent Item Pulled: Pass Councillor's Bill No. 54 on second reading to amend Title 5, Chapter 7; Title 8, Chapter 1; and to add Title 8, Chapter 14 of the Westminster Municipal Code concerning recycling, compost, and plastic regulations",
           "plain_summary": "The council voted to table the bill, which would have amended and added new sections of the municipal code related to recycling, composting, and plastic regulations.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 56.4,
           "rationale_summary": "",
@@ -9302,7 +9296,7 @@
           "title": "Consent Item Pulled: Pass Councillor's Bill No. 56 on second reading authorizing the City Manager to execute an EDA with the Butter\ufb02y Pavilion to provide up to $250,000 in reimbursement support for approved pre-development activities associated with the proposed expansion and renovation of the Butterfly Pavilion campus",
           "plain_summary": "The council voted to table the bill, which would have authorized the city manager to execute an Economic Development Authority (EDA) with the Butterfly Pavilion for funding.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 56.4,
           "rationale_summary": "",
@@ -9314,7 +9308,7 @@
           "title": "Pass CB No. 58 on first reading adding public utility regulations to WMC relating to increasing community engagement requirements for private utility companies regularly using public infrastructure to construct and operate their systems",
           "plain_summary": "The council approved the bill, which would add new regulations for private utility companies using public infrastructure.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 45.0,
           "rationale_summary": "",
@@ -9326,7 +9320,7 @@
           "title": "Pass CB No. 59 on first reading to amend Title 14 of the WMC related to the Employee 401(a) Defined Contribution Plan",
           "plain_summary": "The council approved the bill, which would amend provisions related to employee retirement plans.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 45.0,
           "rationale_summary": "",
@@ -11096,8 +11090,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Obi Ezeadi serves as City Councillor (At-Large) for Westminster City Council, with 152 recorded roll-call votes (4 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Housing & Development, and Zoning & Land Use."
+      ]
     },
     {
       "ocd_person_id": "ocd-person/co-westminster-sarah-nurmela",
@@ -11115,8 +11108,8 @@
       "social_links": {},
       "bio_extra": {},
       "metrics": {
-        "attendance_rate": 3,
-        "present_votes": 4,
+        "attendance_rate": 5,
+        "present_votes": 8,
         "total_votes": 149,
         "avg_impact_score": 46.9,
         "pivotal_votes": 0,
@@ -11143,7 +11136,7 @@
           "title": "Consent Item Pulled: Pass Councillor's Bill No. 54 on second reading to amend Title 5, Chapter 7; Title 8, Chapter 1; and to add Title 8, Chapter 14 of the Westminster Municipal Code concerning recycling, compost, and plastic regulations",
           "plain_summary": "The council voted to table the bill, which would have amended and added new sections of the municipal code related to recycling, composting, and plastic regulations.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 56.4,
           "rationale_summary": "",
@@ -11155,7 +11148,7 @@
           "title": "Consent Item Pulled: Pass Councillor's Bill No. 56 on second reading authorizing the City Manager to execute an EDA with the Butter\ufb02y Pavilion to provide up to $250,000 in reimbursement support for approved pre-development activities associated with the proposed expansion and renovation of the Butterfly Pavilion campus",
           "plain_summary": "The council voted to table the bill, which would have authorized the city manager to execute an Economic Development Authority (EDA) with the Butterfly Pavilion for funding.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 56.4,
           "rationale_summary": "",
@@ -11167,7 +11160,7 @@
           "title": "Pass CB No. 58 on first reading adding public utility regulations to WMC relating to increasing community engagement requirements for private utility companies regularly using public infrastructure to construct and operate their systems",
           "plain_summary": "The council approved the bill, which would add new regulations for private utility companies using public infrastructure.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 45.0,
           "rationale_summary": "",
@@ -11179,7 +11172,7 @@
           "title": "Pass CB No. 59 on first reading to amend Title 14 of the WMC related to the Employee 401(a) Defined Contribution Plan",
           "plain_summary": "The council approved the bill, which would amend provisions related to employee retirement plans.",
           "event_type": "resolution",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 45.0,
           "rationale_summary": "",
@@ -12913,8 +12906,7 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ],
-      "bio_summary": "Sarah Nurmela serves as Mayor Pro Tem (At-Large) for Westminster City Council, with 149 recorded roll-call votes (4 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Housing & Development, and Zoning & Land Use."
+      ]
     }
   ],
   "events": [
@@ -13234,10 +13226,10 @@
       "plain_summary": "The council voted to table the bill, which would have authorized the city manager to execute an Economic Development Authority (EDA) with the Butterfly Pavilion for funding.",
       "diff_summary": "This item was proposed but not passed. The previous version may have included different or fewer conditions or amounts of support.",
       "summary_details": {},
-      "qa_status": "needs_review",
+      "qa_status": "verified",
       "event_type": "resolution",
       "topic": "Education & Schools",
-      "outcome": "Tabled",
+      "outcome": "Passed",
       "yes_count": 6,
       "no_count": 1,
       "abstain_count": 0,
@@ -13255,7 +13247,7 @@
           "name": "Adam Barajas",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13265,7 +13257,7 @@
           "name": "Claire Carmelia",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13275,7 +13267,7 @@
           "name": "Obi Ezeadi",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13285,7 +13277,7 @@
           "name": "Amber Hott",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13295,7 +13287,7 @@
           "name": "Kristine Ireland",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "No",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13305,7 +13297,7 @@
           "name": "Jack Johnson",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13315,14 +13307,14 @@
           "name": "Sarah Nurmela",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
         }
       ],
       "business_relevant": false,
-      "outcome_status": "Tabled",
+      "outcome_status": "Passed",
       "passage_method": "Roll Call",
       "tally": "6-1",
       "body_type": "full_body",
@@ -13464,10 +13456,10 @@
       "plain_summary": "The council voted to table the bill, which would have amended and added new sections of the municipal code related to recycling, composting, and plastic regulations.",
       "diff_summary": "This item was proposed but not passed. The previous version may have included different or fewer amendments.",
       "summary_details": {},
-      "qa_status": "needs_review",
+      "qa_status": "verified",
       "event_type": "resolution",
       "topic": "Parks, Water & Environment",
-      "outcome": "Tabled",
+      "outcome": "Passed",
       "yes_count": 6,
       "no_count": 1,
       "abstain_count": 0,
@@ -13485,7 +13477,7 @@
           "name": "Adam Barajas",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13495,7 +13487,7 @@
           "name": "Claire Carmelia",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13505,7 +13497,7 @@
           "name": "Obi Ezeadi",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13515,7 +13507,7 @@
           "name": "Amber Hott",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13525,7 +13517,7 @@
           "name": "Kristine Ireland",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "No",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13535,7 +13527,7 @@
           "name": "Jack Johnson",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13545,14 +13537,14 @@
           "name": "Sarah Nurmela",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
         }
       ],
       "business_relevant": false,
-      "outcome_status": "Tabled",
+      "outcome_status": "Passed",
       "passage_method": "Roll Call",
       "tally": "6-1",
       "body_type": "full_body",
@@ -13579,7 +13571,7 @@
       "plain_summary": "The council approved the bill, which would add new regulations for private utility companies using public infrastructure.",
       "diff_summary": "",
       "summary_details": {},
-      "qa_status": "needs_review",
+      "qa_status": "verified",
       "event_type": "resolution",
       "topic": "Housing & Development",
       "outcome": "Passed",
@@ -13600,7 +13592,7 @@
           "name": "Adam Barajas",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13610,7 +13602,7 @@
           "name": "Claire Carmelia",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13620,7 +13612,7 @@
           "name": "Obi Ezeadi",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13630,7 +13622,7 @@
           "name": "Amber Hott",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13640,7 +13632,7 @@
           "name": "Kristine Ireland",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13650,7 +13642,7 @@
           "name": "Jack Johnson",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13660,7 +13652,7 @@
           "name": "Sarah Nurmela",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13694,7 +13686,7 @@
       "plain_summary": "The council approved the bill, which would amend provisions related to employee retirement plans.",
       "diff_summary": "",
       "summary_details": {},
-      "qa_status": "needs_review",
+      "qa_status": "verified",
       "event_type": "resolution",
       "topic": "General",
       "outcome": "Passed",
@@ -13715,7 +13707,7 @@
           "name": "Adam Barajas",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13725,7 +13717,7 @@
           "name": "Claire Carmelia",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13735,7 +13727,7 @@
           "name": "Obi Ezeadi",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13745,7 +13737,7 @@
           "name": "Amber Hott",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13755,7 +13747,7 @@
           "name": "Kristine Ireland",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13765,7 +13757,7 @@
           "name": "Jack Johnson",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""
@@ -13775,7 +13767,7 @@
           "name": "Sarah Nurmela",
           "district": "At-Large",
           "elected_date": "Active Term",
-          "vote": "Absent",
+          "vote": "Yes",
           "is_pivotal": false,
           "rationale_summary": "",
           "verbatim_quote": ""

@@ -1,9 +1,9 @@
 {
   "healthy": true,
   "status": "ok",
-  "checked_at": "2026-12-22T02:21:36Z",
+  "checked_at": "2026-12-22T03:05:45Z",
   "max_stale_hours": 36.0,
-  "export_age_hours": 0.01,
+  "export_age_hours": 0.04,
   "active_jurisdictions": 21,
   "quarantined_count": 0,
   "open_gap_tickets": 14,
@@ -16,8 +16,8 @@
     "Lakewood City Council"
   ],
   "circuit_open_portals": [],
-  "last_triage_enqueued": 4,
-  "last_triage_auto_healed": 8,
+  "last_triage_enqueued": 0,
+  "last_triage_auto_healed": 4,
   "issues": [],
   "warnings": [
     "zero_event_active_cities:5"
