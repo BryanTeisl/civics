@@ -670,6 +670,7 @@ def run_worker(
             print("[WORK] No pending documents matched.", flush=True)
 
         roster_cache: Dict[str, List[Dict[str, str]]] = {}
+        roster_autosynced: set[str] = set()
 
         for doc_idx, doc in enumerate(docs, start=1):
             doc_id = doc["doc_id"]
@@ -733,6 +734,30 @@ def run_worker(
                     (div_id,),
                 ).fetchall()
                 roster_cache[div_id] = [dict(r) for r in rows]
+            if not roster_cache[div_id] and div_id not in roster_autosynced:
+                roster_autosynced.add(div_id)
+                print(
+                    f"[WORK][ROSTER] No active roster for {jur_short}; auto-syncing before extraction...",
+                    flush=True,
+                )
+                try:
+                    from civicpulse.pipeline.roster_sync import sync_rosters
+
+                    sync_rosters(db_path=db_path, jurisdiction_id=div_id, force=True)
+                    rows = conn.execute(
+                        "SELECT ocd_person_id, name FROM entities WHERE jurisdiction_id = ? AND active = 1",
+                        (div_id,),
+                    ).fetchall()
+                    roster_cache[div_id] = [dict(r) for r in rows]
+                    print(
+                        f"[WORK][ROSTER] Loaded {len(roster_cache[div_id])} active official(s) for {jur_short}.",
+                        flush=True,
+                    )
+                except Exception as exc:
+                    print(
+                        f"[WORK][ROSTER][WARN] Auto-sync failed for {jur_short}: {exc}",
+                        flush=True,
+                    )
             roster = roster_cache[div_id]
 
             # Step 3: Extract events & roll-call votes via local Ollama

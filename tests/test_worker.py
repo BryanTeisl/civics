@@ -114,3 +114,70 @@ def test_fetch_document_text_retries_with_browser_headers_on_403():
     assert "Chrome/" in retry_headers["User-Agent"]
     assert retry_headers["Referer"] == "https://denver.legistar1.com/"
     assert "Denver City Council Minutes" in text
+
+
+def test_worker_auto_syncs_empty_roster_before_extraction(sample_db):
+    """Newly onboarded jurisdictions with 0 active entities should auto-sync their roster before vote matching."""
+    jid = "ocd-division/country:us/state:co/place:craig"
+    conn = get_connection(sample_db)
+    conn.execute(
+        """
+        INSERT OR IGNORE INTO jurisdictions (ocd_division_id, name, level, adapter_type, portal_url, status)
+        VALUES (?, 'Craig City Council', 'city', 'civicclerk', 'https://craigco.portal.civicclerk.com/', 'active')
+        """,
+        (jid,),
+    )
+    conn.execute(
+        """
+        INSERT INTO documents (jurisdiction_id, external_id, meeting_date, doc_type, title, source_url, content_hash, status)
+        VALUES (?, 'craig_min_1', '2026-11-24', 'minutes',
+                'City Council Minutes', 'https://example.org/craig.pdf', 'hash_craig_1', 'pending')
+        """,
+        (jid,),
+    )
+    conn.commit()
+    conn.close()
+
+    def _fake_sync_rosters(db_path=None, jurisdiction_id=None, force=False, **kwargs):
+        c = get_connection(db_path)
+        c.execute(
+            """
+            INSERT OR IGNORE INTO entities (ocd_person_id, jurisdiction_id, name, entity_type, role, active)
+            VALUES ('ocd-person/co-craig-chris-nichols', ?, 'Chris Nichols', 'legislator', 'Mayor', 1)
+            """,
+            (jurisdiction_id,),
+        )
+        c.commit()
+        c.close()
+        return {"synced": 1, "added": 1}
+
+    fake_text = "Craig City Council Regular Meeting Minutes. Mayor Chris Nichols present. Ordinance 1142 passed 7-0." * 3
+    fake_events = [
+        {
+            "title": "Ordinance 1142: Water Rates",
+            "event_type": "ordinance",
+            "topic": "Utilities & Water",
+            "outcome": "Passed",
+            "yes_count": 1,
+            "no_count": 0,
+            "abstain_count": 0,
+            "absent_count": 0,
+            "plain_summary": "Updates municipal water rates.",
+            "diff_summary": "Adjusts water rate schedule.",
+            "votes": [
+                {"name": "Chris Nichols", "vote": "Yes", "rationale_summary": "Supports rate update", "verbatim_quote": ""}
+            ],
+        }
+    ]
+
+    with patch("civicpulse.pipeline.worker.fetch_document_text", return_value=fake_text), patch(
+        "civicpulse.pipeline.roster_sync.sync_rosters", side_effect=_fake_sync_rosters
+    ) as mock_sync, patch(
+        "civicpulse.pipeline.worker._call_ollama_extract", return_value=fake_events
+    ) as mock_extract:
+        stats = run_worker(db_path=sample_db, jurisdiction_id=jid, limit=2)
+
+    mock_sync.assert_called_once_with(db_path=sample_db, jurisdiction_id=jid, force=True)
+    assert mock_extract.call_args.kwargs["roster_names"] == ["Chris Nichols"]
+    assert stats["events_created"] == 1
+    assert stats["votes_created"] == 1

@@ -87,3 +87,39 @@ def test_evaluate_roster_extraction_quarantines_under_minimum_or_org_names():
         {"status": "ok", "extracted_count": 3, "added": ["Ashley Stoltzmann", "Claire Levy", "Marta Loachamin"]},
     )
     assert ok_good is True
+
+
+def test_roster_sync_escalates_to_flash_when_local_ollama_returns_empty():
+    import json
+    from unittest.mock import MagicMock, patch
+    from civicpulse.pipeline.roster_sync import _extract_roster_via_ollama
+
+    text = (
+        "Regular City Council Meeting Minutes. Roll Call: Those present were Mayor Chris Nichols "
+        "and Councilmembers Michelle Gottschall, Derek Duran, Randy Looper, Joe Herod, and Luke Tucker. "
+        "City Staff present were City Manager KC Hume and City Clerk Katie Carmody."
+    )
+    ollama_empty = MagicMock()
+    ollama_empty.raise_for_status = MagicMock()
+    ollama_empty.json.return_value = {"response": json.dumps({"members": []})}
+
+    flash_payload = json.dumps(
+        {
+            "members": [
+                {"name": "Chris Nichols", "role": "Mayor", "district": "At-Large"},
+                {"name": "Michelle Gottschall", "role": "Council Member", "district": "At-Large"},
+                {"name": "Derek Duran", "role": "Council Member", "district": "At-Large"},
+                {"name": "KC Hume", "role": "City Manager", "district": "At-Large"},
+            ]
+        }
+    )
+
+    with patch("civicpulse.pipeline.roster_sync.requests.post", return_value=ollama_empty), patch(
+        "civicpulse.agents.flash_fallback.is_flash_available", return_value=True
+    ), patch("civicpulse.agents.flash_fallback.call_gemini_flash", return_value=flash_payload) as mock_flash:
+        members = _extract_roster_via_ollama(text, "Craig City Council", "https://example.org/craig.pdf")
+
+    assert mock_flash.call_args.kwargs.get("json_mode") is True
+    names = [m["name"] for m in members]
+    assert names == ["Chris Nichols", "Michelle Gottschall", "Derek Duran"]
+    assert "KC Hume" not in names

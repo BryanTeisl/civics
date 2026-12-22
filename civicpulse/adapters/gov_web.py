@@ -227,13 +227,25 @@ class GovWebAdapter(BaseAdapter):
 
     def _browser_headers(self) -> Dict[str, str]:
         merged = dict(getattr(self, "headers", {}) or {})
-        merged.setdefault(
-            "User-Agent",
+        # Always override bot User-Agent so .gov WAFs (Cloudflare/Akamai/Imperva) don't 403 HTML pages
+        merged["User-Agent"] = (
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-            "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+            "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
         )
-        merged.setdefault("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
+        merged["Accept"] = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+        merged.setdefault("Accept-Language", "en-US,en;q=0.9")
+        merged.setdefault("Upgrade-Insecure-Requests", "1")
         return merged
+
+    def _get_page(self, url: str) -> requests.Response:
+        headers = self._browser_headers()
+        resp = requests.get(url, headers=headers, timeout=self.timeout)
+        if resp.status_code == 403:
+            parsed = urlparse(url)
+            retry_headers = dict(headers)
+            retry_headers["Referer"] = f"{parsed.scheme}://{parsed.netloc}/"
+            resp = requests.get(url, headers=retry_headers, timeout=self.timeout)
+        return resp
 
     def normalize_portal_url(self, portal_url: str) -> str:
         return (portal_url or "").strip()
@@ -241,7 +253,7 @@ class GovWebAdapter(BaseAdapter):
     def health_check(self, portal_url: str, year: int) -> ProbeResult:
         url = self.normalize_portal_url(portal_url)
         try:
-            r = requests.get(url, headers=self._browser_headers(), timeout=self.timeout)
+            r = self._get_page(url)
             if r.status_code == 200:
                 parsed = parse_gov_page_links(r.text, url, "probe", year=year, limit=5)
                 sample = parsed[0].title if parsed else "HTML portal reachable"
@@ -256,9 +268,8 @@ class GovWebAdapter(BaseAdapter):
         url = self.normalize_portal_url(portal_url)
         if not url:
             return []
-        headers = self._browser_headers()
         try:
-            r = requests.get(url, headers=headers, timeout=self.timeout)
+            r = self._get_page(url)
             if r.status_code in (403, 404, 429):
                 print(f"[WATCH][INFO] {jurisdiction_id} returned HTTP {r.status_code} on {url}; skipping cleanly.")
                 return []
@@ -271,7 +282,7 @@ class GovWebAdapter(BaseAdapter):
                 seen_urls = {d.source_url for d in docs}
                 for sub_url in discover_meeting_subpages(r.text, url, max_subpages=3):
                     try:
-                        sr = requests.get(sub_url, headers=headers, timeout=self.timeout)
+                        sr = self._get_page(sub_url)
                         if not sr.ok:
                             continue
                         sub_docs = parse_gov_page_links(

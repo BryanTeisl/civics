@@ -115,33 +115,10 @@ def fetch_legistar_roster(portal_url: str) -> List[Dict[str, str]]:
     return list(by_name.values())
 
 
-def _extract_roster_via_ollama(text_chunk: str, jurisdiction_name: str, source_url: str) -> List[Dict[str, str]]:
-    """Uses local Ollama to extract sitting elected officials from a council webpage or minutes header."""
-    prompt = (
-        f"You are extracting the current elected roster for {jurisdiction_name}.\n"
-        "From the text below, extract ONLY the sitting elected Mayor, Council Members, "
-        "Trustees, or Commissioners. Exclude city managers, clerks, attorneys, staff, and advisory board members.\n"
-        'If no real elected officials are explicitly named in TEXT, return {"members": []}. NEVER invent generic or example names.\n'
-        "Return ONLY valid JSON with key 'members' containing a list of objects with keys:\n"
-        "- name (EXACT full name copied verbatim from TEXT)\n"
-        "- role (e.g. 'Mayor', 'Mayor Pro Tem', 'Council Member')\n"
-        "- district (e.g. 'Ward 1', 'District 2', 'At-Large')\n\n"
-        f"TEXT:\n{text_chunk[:6000]}"
-    )
-    resp = requests.post(
-        SETTINGS.ollama_url,
-        json={
-            "model": SETTINGS.ollama_model,
-            "prompt": prompt,
-            "stream": False,
-            "format": "json",
-            "keep_alive": "10m",
-            "options": {"temperature": 0.1, "num_ctx": 4096, "num_predict": 4096},
-        },
-        timeout=OLLAMA_TIMEOUT,
-    )
-    resp.raise_for_status()
-    payload = json.loads(resp.json().get("response", "{}"))
+def _parse_and_ground_roster_payload(
+    payload: Any, text_chunk: str, source_url: str
+) -> List[Dict[str, str]]:
+    """Deterministically grounds LLM-extracted roster members against source text and validates names."""
     raw_members = payload.get("members", []) if isinstance(payload, dict) else []
     if not isinstance(raw_members, list):
         return []
@@ -156,8 +133,10 @@ def _extract_roster_via_ollama(text_chunk: str, jurisdiction_name: str, source_u
     members: List[Dict[str, str]] = []
     seen = set()
     for item in raw_members:
+        if not isinstance(item, dict):
+            continue
         name = re.sub(
-            r"^(?:Mayor|Council\s*Member|Councilmember|Trustee|Commissioner|Director)\s+",
+            r"^(?:Mayor|Council\s*Member|Councilmember|Councilman|Councilwoman|Trustee|Commissioner|Director)\s+",
             "",
             (item.get("name") or "").strip(),
             flags=re.I,
@@ -178,6 +157,58 @@ def _extract_roster_via_ollama(text_chunk: str, jurisdiction_name: str, source_u
                 "website_url": source_url,
             }
         )
+    res = validate_roster_batch(members, source_text=text_chunk)
+    return res.accepted
+
+
+def _extract_roster_via_ollama(text_chunk: str, jurisdiction_name: str, source_url: str) -> List[Dict[str, str]]:
+    """Uses Local Ollama -> Deterministic Grounding Gate -> Gemini Flash fallback to extract sitting elected officials."""
+    prompt = (
+        f"You are extracting the current elected roster for {jurisdiction_name}.\n"
+        "From the text below, extract ONLY the sitting elected Mayor, Council Members, "
+        "Trustees, School Board Directors, or County Commissioners. Exclude city managers, clerks, attorneys, staff, and advisory board members.\n"
+        'If no real elected officials are explicitly named in TEXT, return {"members": []}. NEVER invent generic or example names.\n'
+        "Return ONLY valid JSON with key 'members' containing a list of objects with keys:\n"
+        "- name (EXACT full name copied verbatim from TEXT)\n"
+        "- role (e.g. 'Mayor', 'Mayor Pro Tem', 'Council Member')\n"
+        "- district (e.g. 'Ward 1', 'District 2', 'At-Large')\n\n"
+        f"TEXT:\n{text_chunk[:6000]}"
+    )
+    members: List[Dict[str, str]] = []
+    try:
+        resp = requests.post(
+            SETTINGS.ollama_url,
+            json={
+                "model": SETTINGS.ollama_model,
+                "prompt": prompt,
+                "stream": False,
+                "format": "json",
+                "keep_alive": "10m",
+                "options": {"temperature": 0.1, "num_ctx": 4096, "num_predict": 4096},
+            },
+            timeout=OLLAMA_TIMEOUT,
+        )
+        resp.raise_for_status()
+        payload = json.loads(resp.json().get("response", "{}"))
+        members = _parse_and_ground_roster_payload(payload, text_chunk, source_url)
+    except Exception:
+        members = []
+
+    # Escalation ladder: if Local Ollama returned < 3 grounded officials, escalate to Gemini Flash (free tier)
+    if len(members) < 3 and len((text_chunk or "").strip()) >= 150:
+        try:
+            from civicpulse.agents.flash_fallback import call_gemini_flash, is_flash_available
+
+            if is_flash_available():
+                flash_text = call_gemini_flash(prompt, json_mode=True)
+                if flash_text:
+                    flash_payload = json.loads(flash_text)
+                    flash_members = _parse_and_ground_roster_payload(flash_payload, text_chunk, source_url)
+                    if len(flash_members) > len(members):
+                        members = flash_members
+        except Exception:
+            pass
+
     return members
 
 
@@ -195,15 +226,22 @@ def fetch_web_roster(roster_url: str, jurisdiction_name: str) -> List[Dict[str, 
 
 
 def fetch_doc_header_roster(conn: Any, jurisdiction_id: str, jurisdiction_name: str) -> List[Dict[str, str]]:
-    """Fallback: extracts sitting councilmembers from the latest City/Town Council document header in SQLite."""
+    """Fallback: extracts sitting elected officials from the latest governing body minutes/document header in SQLite."""
     row = conn.execute(
         """
         SELECT raw_text, source_url FROM documents
         WHERE jurisdiction_id = ?
           AND raw_text IS NOT NULL
           AND LENGTH(raw_text) > 200
-          AND (LOWER(title) LIKE '%council%' OR LOWER(title) LIKE '%town board%')
-        ORDER BY meeting_date DESC, doc_id DESC
+          AND (
+            LOWER(doc_type) = 'minutes'
+            OR LOWER(title) LIKE '%council%'
+            OR LOWER(title) LIKE '%board%'
+            OR LOWER(title) LIKE '%commission%'
+            OR LOWER(title) LIKE '%trustee%'
+          )
+        ORDER BY CASE WHEN LOWER(doc_type) = 'minutes' THEN 0 ELSE 1 END,
+                 meeting_date DESC, doc_id DESC
         LIMIT 1
         """,
         (jurisdiction_id,),

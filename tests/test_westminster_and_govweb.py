@@ -47,3 +47,33 @@ def test_parse_larimer_county_bocc_agendas_and_minutes_from_fixture():
     assert len(by_type["minutes"]) == 1
     assert by_type["minutes"][0].meeting_date == "2026-11-17"
     assert len(by_type["agenda"]) == 2
+
+
+def test_gov_web_browser_headers_override_bot_ua_and_retry_403():
+    from unittest.mock import MagicMock, patch
+    from civicpulse.adapters.gov_web import GovWebAdapter
+
+    adapter = GovWebAdapter()
+    headers = adapter._browser_headers()
+    assert "Chrome/" in headers["User-Agent"]
+    assert "CivicPulseBot" not in headers["User-Agent"]
+
+    blocked = MagicMock()
+    blocked.status_code = 403
+    ok = MagicMock()
+    ok.status_code = 200
+    ok.text = "<html><body><a href='/2026-11-20-minutes.pdf'>2026-11-20 Minutes</a></body></html>"
+    ok.raise_for_status = MagicMock()
+
+    with patch("civicpulse.adapters.gov_web.requests.get", side_effect=[blocked, ok]) as mock_get:
+        docs = adapter.fetch_documents(
+            "ocd-division/country:us/state:co/place:test",
+            "https://www.example.gov/council",
+            year=2026,
+            limit=5,
+        )
+
+    assert mock_get.call_count == 2
+    assert mock_get.call_args_list[1].kwargs["headers"]["Referer"] == "https://www.example.gov/"
+    assert len(docs) == 1
+    assert docs[0].doc_type == "minutes"

@@ -315,6 +315,8 @@ def main(argv: Optional[List[str]] = None) -> int:
 
         if args.run_pipeline:
             run_watcher(db_path=db_path)
+            run_worker(db_path=db_path, fetch_only=True, limit=5)
+            sync_rosters(db_path=db_path)
             export_all(db_path=db_path)
         return 0
 
