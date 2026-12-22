@@ -12,7 +12,7 @@ from bs4 import BeautifulSoup
 from pydantic import BaseModel, Field
 
 from civicpulse.agents.local_runner import LLMCallable, RunnerConfig, run_structured_agent
-from civicpulse.pipeline.validators import validate_roster_batch
+from civicpulse.pipeline.validators import clean_district, sanitize_contact_field, validate_roster_batch
 
 HEADERS = {"User-Agent": "CivicPulse/2.0 (https://civics-d03.pages.dev)"}
 
@@ -105,7 +105,13 @@ def compute_roster_diff(
             merged = dict(cur)
             merged["active"] = 1
             for fld in ("role", "district", "email", "phone", "website_url"):
-                val = (m.get(fld) or "").strip()
+                raw_val = (m.get(fld) or "").strip()
+                if fld == "district" and raw_val:
+                    val = clean_district(raw_val)
+                elif fld in ("email", "phone"):
+                    val = sanitize_contact_field(raw_val, kind=fld)
+                else:
+                    val = raw_val
                 if val:
                     merged[fld] = val
             to_update.append(merged)
@@ -113,9 +119,9 @@ def compute_roster_diff(
             to_add.append({
                 "name": str(m.get("name") or "").strip(),
                 "role": (m.get("role") or "Councilmember").strip(),
-                "district": (m.get("district") or "At-Large").strip(),
-                "email": (m.get("email") or "").strip(),
-                "phone": (m.get("phone") or "").strip(),
+                "district": clean_district(m.get("district")),
+                "email": sanitize_contact_field(m.get("email"), kind="email"),
+                "phone": sanitize_contact_field(m.get("phone"), kind="phone"),
                 "website_url": (m.get("website_url") or "").strip(),
                 "active": 1,
             })
@@ -226,7 +232,12 @@ def run_roster_agent(
 
     prompt = (
         "You are a civic records extractor extracting currently seated elected officials.\n"
-        "Extract ONLY real elected officials explicitly named in TEXT. Never invent placeholder or synthetic names.\n"
+        "Rules:\n"
+        "1. Extract ONLY currently seated elected officials explicitly named in TEXT. Never invent placeholder or synthetic names.\n"
+        "2. EXCLUDE non-elected staff, clerks, city/town/county managers, attorneys, superintendents, specialists, monitors, or municipal departments.\n"
+        "3. Leave email or phone as \"\" (empty string) if not explicitly shown — NEVER write 'Not provided', 'N/A', or 'None'.\n"
+        "4. Put only geographic wards/districts or 'At-Large' in district — NEVER put phone numbers or '(virtual)' in district.\n"
+        "5. At most ONE official may hold role 'Mayor' (use 'Mayor Pro Tem' or 'Councilmember' for others).\n"
         "Return ONLY valid JSON matching key 'members' (list of objects with keys: "
         "name, role, district, email, phone). Keep JSON compact and omit empty optional fields.\n\n"
         f"JURISDICTION: {jurisdiction_name} ({jurisdiction_id})\n"
@@ -258,7 +269,7 @@ def run_roster_agent(
             extracted_count=len(raw_members),
             rejected=vrep.rejected,
             model_used=res.model,
-            error="; ".join(vrep.reasons),
+            error="; ".join(vrep.review_reasons),
         )
 
     diff = compute_roster_diff(

@@ -11,6 +11,121 @@ from civicpulse.agents.scout import build_ocd_id, build_onboarding_first_look, o
 from civicpulse.pipeline.dual_checklist import build_dual_layer_report
 
 
+US_STATE_CODES = frozenset({
+    "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI", "ID",
+    "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO",
+    "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA",
+    "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY",
+})
+
+_OCD_STATE_RE = re.compile(r"/state:([a-z]{2})(?:/|$)", re.I)
+_TRAILING_STATE_RE = re.compile(r"(?:,\s*|\s+)([A-Z]{2})\s*$")
+_DETAIL_STATE_RE = re.compile(r",\s*([A-Z]{2})(?:\s+\d{5}|\s*\(|$)")
+
+
+def parse_intake_jurisdiction(
+    raw_name: str,
+    raw_jid: str = "",
+    details: str = "",
+    default_state: str = "CO",
+) -> Tuple[str, str, str, str]:
+    """
+    Normalizes a resident intake request (Colorado or any other U.S. state) into
+    (clean_name, state_abbr, level, ocd_division_id).
+    """
+    jid = (raw_jid or "").strip()
+    name = (raw_name or jid or "Unknown").strip()
+    state = (default_state or "CO").upper()
+
+    m_ocd = _OCD_STATE_RE.search(jid)
+    if m_ocd and m_ocd.group(1).upper() in US_STATE_CODES:
+        state = m_ocd.group(1).upper()
+    else:
+        m_name = _TRAILING_STATE_RE.search(name)
+        if m_name and m_name.group(1).upper() in US_STATE_CODES:
+            state = m_name.group(1).upper()
+            name = name[: m_name.start()].strip(" ,")
+        else:
+            m_det = _DETAIL_STATE_RE.search(details or "")
+            if m_det and m_det.group(1).upper() in US_STATE_CODES:
+                state = m_det.group(1).upper()
+
+    low = f"{name} {jid}".lower()
+    if "school_district:" in low or "school district" in low or "board of education" in low or "isd" in low.split():
+        level = "school_district"
+    elif "county:" in low or "county" in low:
+        level = "county"
+    else:
+        level = "city"
+
+    if not jid.startswith("ocd-division/"):
+        jid = build_ocd_division_id(name, state=state, level=level)
+    return name, state, level, jid
+
+
+def _run_pre_gate_hygiene(db_path: Path | str, jurisdiction_id: str) -> Dict[str, int]:
+    """Fast, deterministic self-healing pass for a jurisdiction right before parity_gate runs."""
+    fixed = {"placeholder_contacts": 0, "virtual_districts": 0, "phantom_absent_votes": 0}
+    placeholders = ("not provided", "n/a", "na", "none", "null", "unknown", "-")
+    ph_q = ",".join("?" for _ in placeholders)
+    conn = sqlite3.connect(str(db_path))
+    conn.row_factory = sqlite3.Row
+    try:
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(entities)").fetchall()}
+        if {"ocd_person_id", "jurisdiction_id", "email", "phone"}.issubset(cols):
+            bad = conn.execute(
+                f"SELECT ocd_person_id, email, phone FROM entities WHERE jurisdiction_id = ? "
+                f"AND (LOWER(TRIM(COALESCE(email, ''))) IN ({ph_q}) OR LOWER(TRIM(COALESCE(phone, ''))) IN ({ph_q}))",
+                (jurisdiction_id, *placeholders, *placeholders),
+            ).fetchall()
+            for r in bad:
+                new_e = "" if str(r["email"] or "").strip().lower() in placeholders else (r["email"] or "")
+                new_p = "" if str(r["phone"] or "").strip().lower() in placeholders else (r["phone"] or "")
+                conn.execute("UPDATE entities SET email = ?, phone = ? WHERE ocd_person_id = ?", (new_e, new_p, r["ocd_person_id"]))
+                fixed["placeholder_contacts"] += 1
+
+        if {"ocd_person_id", "jurisdiction_id", "district"}.issubset(cols):
+            vrows = conn.execute(
+                "SELECT ocd_person_id, district FROM entities WHERE jurisdiction_id = ? AND LOWER(COALESCE(district, '')) LIKE '%(virtual)%'",
+                (jurisdiction_id,),
+            ).fetchall()
+            for r in vrows:
+                nd = re.sub(r"\s*\(virtual\)\s*", " ", str(r["district"] or ""), flags=re.I).strip() or "At-Large"
+                conn.execute("UPDATE entities SET district = ? WHERE ocd_person_id = ?", (nd, r["ocd_person_id"]))
+                fixed["virtual_districts"] += 1
+
+        has_ea = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='entity_actions'").fetchone()
+        has_ev = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='events'").fetchone()
+        if has_ea and has_ev:
+            phantoms = conn.execute(
+                """
+                SELECT e.event_id,
+                       SUM(CASE WHEN LOWER(TRIM(COALESCE(ea.value, ''))) = 'absent' THEN 1 ELSE 0 END) AS ea_absent,
+                       SUM(CASE WHEN LOWER(TRIM(COALESCE(ea.value, ''))) NOT IN ('absent', '') THEN 1 ELSE 0 END) AS ea_present
+                FROM events e
+                JOIN entity_actions ea ON ea.event_id = e.event_id AND LOWER(COALESCE(ea.action_type, '')) = 'vote'
+                WHERE e.jurisdiction_id = ?
+                  AND (COALESCE(e.yes_count, 0) + COALESCE(e.no_count, 0) + COALESCE(e.abstain_count, 0)) > 0
+                GROUP BY e.event_id
+                HAVING ea_present = 0 AND ea_absent >= 2
+                """,
+                (jurisdiction_id,),
+            ).fetchall()
+            for r in phantoms:
+                conn.execute(
+                    "DELETE FROM entity_actions WHERE event_id = ? AND LOWER(COALESCE(action_type, '')) = 'vote' "
+                    "AND LOWER(TRIM(COALESCE(value, ''))) = 'absent'",
+                    (r["event_id"],),
+                )
+                fixed["phantom_absent_votes"] += int(r["ea_absent"])
+        conn.commit()
+    except Exception:
+        pass
+    finally:
+        conn.close()
+    return fixed
+
+
 def build_ocd_division_id(name: str, state: str = "CO", level: str = "city") -> str:
     """Builds a canonical CivicPulse OCD division ID from a jurisdiction name."""
     return build_ocd_id(name, state_abbr=state or "CO", level=level or "city")
@@ -98,6 +213,7 @@ def make_parity_gate_handler(
         if dry_run:
             return True, {"status": "dry_run", "jurisdiction_id": jid, "activated": False}, "deterministic"
 
+        hygiene_fixed = _run_pre_gate_hygiene(db_path, jid)
         report = checklist_fn(db_path=Path(db_path), public_dir=Path(public_dir), enqueue_agent_jobs=False)
         entry = (report.get("dual_layer") or {}).get(jid) or {}
 
@@ -174,11 +290,17 @@ def make_parity_gate_handler(
         if not passed:
             err = f"Critical gate failures: {crit_fails}" if crit_fails else f"Jurisdiction {jid} not found in dual_layer report"
 
+        remediation_jobs = sorted(
+            {INTAKE_COMPONENT_TO_JOB.get(k, "agent_adapter") for k in crit_fails.keys()}
+        )
+
         return passed, {
             "status": "ok" if passed else "quarantined",
             "jurisdiction_id": jid,
             "activated": activated,
             "critical_failures": crit_fails,
+            "remediation_jobs": remediation_jobs,
+            "hygiene_fixed": hygiene_fixed,
             "error": err,
         }, "deterministic"
 
@@ -259,9 +381,18 @@ def sync_intake_to_swarm(
             data_fixes.append(req)
         else:
             raw_jid = (req.get("jurisdiction_id") or "").strip()
-            name = (req.get("jurisdiction_name") or raw_jid or "Unknown").strip()
-            jid = raw_jid if raw_jid.startswith("ocd-division/") else build_ocd_division_id(name)
-            grouped_onboard.setdefault(jid, []).append({**req, "_norm_jid": jid, "_norm_name": name})
+            raw_name = (req.get("jurisdiction_name") or raw_jid or "Unknown").strip()
+            details = str(req.get("details") or "")
+            name, parsed_state, parsed_level, jid = parse_intake_jurisdiction(
+                raw_name, raw_jid=raw_jid, details=details
+            )
+            grouped_onboard.setdefault(jid, []).append({
+                **req,
+                "_norm_jid": jid,
+                "_norm_name": name,
+                "_norm_state": parsed_state,
+                "_norm_level": parsed_level,
+            })
 
     conn = sqlite3.connect(str(db_path))
     try:
@@ -294,12 +425,14 @@ def sync_intake_to_swarm(
         pop_boost = 10.0 if pop >= 100_000 else (5.0 if pop >= 25_000 else 0.0)
         priority = min(98.0, 70.0 + demand_boost + pop_boost)
         name = group[0]["_norm_name"]
+        parsed_state = group[0].get("_norm_state") or "CO"
 
         if not dry_run:
             wf = enqueue_onboarding_workflow(
                 db_path,
                 jurisdiction_id=jid,
                 jurisdiction_name=name,
+                state=parsed_state,
                 priority_score=priority,
             )
             summary["workflow_ids"].append(wf["workflow_id"])

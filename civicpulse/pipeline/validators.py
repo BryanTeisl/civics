@@ -90,10 +90,48 @@ NON_ELECTED_ROLE_RE = re.compile(
     r"\b("
     r"fire department|police department|department|division|agency|"
     r"city manager|town manager|county manager|city attorney|town attorney|county attorney|"
-    r"city clerk|town clerk|county clerk|staff|superintendent|treasurer\s+office"
+    r"city clerk|town clerk|county clerk|staff|superintendent|treasurer\s+office|"
+    r"specialist|building\s+monitor|coordinator|administrative\s+assistant|executive\s+assistant|"
+    r"secretary|analyst|administrator|principal|finance\s+director|communications\s+director|"
+    r"human\s+resources|public\s+works\s+director|chief\s+of\s+police|fire\s+chief"
     r")\b",
     re.I,
 )
+
+_PLACEHOLDER_CONTACT_VALUES = frozenset({
+    "not provided",
+    "n/a",
+    "na",
+    "none",
+    "null",
+    "unknown",
+    "tbd",
+    "-",
+    "--",
+})
+_PHONE_ONLY_RE = re.compile(r"^\+?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$")
+
+
+def sanitize_contact_field(value: Optional[str], kind: str = "text") -> str:
+    """Strips placeholder strings ('Not provided', 'N/A', etc.) from email/phone fields."""
+    raw = (value or "").strip()
+    if not raw or raw.lower() in _PLACEHOLDER_CONTACT_VALUES:
+        return ""
+    if kind == "email":
+        return raw if ("@" in raw and "." in raw.split("@")[-1]) else ""
+    if kind == "phone":
+        digits = re.sub(r"\D", "", raw)
+        return raw if len(digits) >= 7 else ""
+    return raw
+
+
+def clean_district(raw_district: Optional[str]) -> str:
+    """Strips attendance suffixes like '(virtual)' and rejects raw phone numbers in district."""
+    dist = _ATTENDANCE_SUFFIX_RE.sub(" ", (raw_district or "").strip())
+    dist = re.sub(r"\s+", " ", dist).strip()
+    if not dist or dist.lower() in _PLACEHOLDER_CONTACT_VALUES or _PHONE_ONLY_RE.match(dist):
+        return "At-Large"
+    return dist
 
 
 def is_institutional_name(name: str) -> bool:
@@ -294,7 +332,17 @@ def validate_roster_batch(
             continue
 
         seen.add(key)
-        entry = {**member, "name": cleaned}
+        raw_dist = str(member.get("district") or "").strip()
+        clean_phone = sanitize_contact_field(member.get("phone"), kind="phone")
+        if not clean_phone and _PHONE_ONLY_RE.match(raw_dist):
+            clean_phone = sanitize_contact_field(raw_dist, kind="phone")
+        entry = {
+            **member,
+            "name": cleaned,
+            "district": clean_district(raw_dist),
+            "email": sanitize_contact_field(member.get("email"), kind="email"),
+            "phone": clean_phone,
+        }
 
         if not is_verified and is_high_risk_name(cleaned):
             unverified_watchlist_hits += 1
@@ -314,6 +362,18 @@ def validate_roster_batch(
         needs_review = True
         review_reasons.append(
             f"High-risk name cluster detected ({unverified_watchlist_hits} unverified watchlist hits)"
+        )
+
+    mayor_count = sum(
+        1
+        for m in accepted
+        if re.search(r"\bmayor\b", str(m.get("role") or ""), re.I)
+        and not re.search(r"pro\s*tem|vice|deputy|assistant", str(m.get("role") or ""), re.I)
+    )
+    if mayor_count > 1:
+        needs_review = True
+        review_reasons.append(
+            f"Multiple active Mayors extracted ({mayor_count}); expected at most 1 per council"
         )
 
     seat_check = validate_seat_count(
