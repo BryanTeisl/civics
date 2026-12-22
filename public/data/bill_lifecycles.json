@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21 23:45:00 UTC",
+  "generated_at": "2026-12-22 01:02:50 UTC",
   "by_jurisdiction": {
     "ocd-division/country:us/state:co/place:westminster": [
       {
@@ -1168,151 +1168,30 @@
         ]
       }
     ],
-    "ocd-division/country:us/state:co/school_district:poudre_r1": [
-      {
-        "chain_key": "topic:consent agenda",
-        "match_basis": "Related Agenda Topic Match",
-        "first_date": "2026-04-28",
-        "latest_date": "2026-08-11",
-        "stage_count": 2,
-        "stages": [
-          {
-            "event_id": "ev_0aef48b084a145",
-            "meeting_date": "2026-04-28",
-            "title": "Consent Agenda Motion",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "6-0"
-          },
-          {
-            "event_id": "ev_9a40bd977f41fe",
-            "meeting_date": "2026-08-11",
-            "title": "Consent Agenda",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "4-0"
-          }
-        ]
-      },
-      {
-        "chain_key": "topic:executive session",
-        "match_basis": "Related Agenda Topic Match",
-        "first_date": "2026-06-08",
-        "latest_date": "2026-06-11",
-        "stage_count": 2,
-        "stages": [
-          {
-            "event_id": "ev_3e0695ec0ba1a2",
-            "meeting_date": "2026-06-08",
-            "title": "Executive Session Motion",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "4-0"
-          },
-          {
-            "event_id": "ev_5b9b5916fbe25e",
-            "meeting_date": "2026-06-11",
-            "title": "Executive Session Motion",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "7-0"
-          }
-        ]
-      }
-    ],
-    "ocd-division/country:us/state:co/place:longmont": [
-      {
-        "chain_key": "topic:approval agenda",
-        "match_basis": "Related Agenda Topic Match",
-        "first_date": "2026-01-14",
-        "latest_date": "2026-01-27",
-        "stage_count": 3,
-        "stages": [
-          {
-            "event_id": "ev_d238b69fe986f8",
-            "meeting_date": "2026-01-14",
-            "title": "Approval of Agenda",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "5-0"
-          },
-          {
-            "event_id": "ev_ba91f8809ac982",
-            "meeting_date": "2026-01-27",
-            "title": "Approval of Agenda",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "7-0"
-          },
-          {
-            "event_id": "ev_f1a4672fea3d94",
-            "meeting_date": "2026-01-27",
-            "title": "Approval of Agenda",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "5-0"
-          }
-        ]
-      },
-      {
-        "chain_key": "topic:cancellation march 2026 museum advisory",
-        "match_basis": "Related Agenda Topic Match",
-        "first_date": "2026-01-21",
-        "latest_date": "2026-01-21",
-        "stage_count": 2,
-        "stages": [
-          {
-            "event_id": "ev_3f43f4df1b4b7c",
-            "meeting_date": "2026-01-21",
-            "title": "Cancellation of March 18, 2026 Museum Advisory Board Meeting",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "3-0"
-          },
-          {
-            "event_id": "ev_6deda9a5f41285",
-            "meeting_date": "2026-01-21",
-            "title": "Cancellation of March 18, 2026 Museum Advisory Board Meeting",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "3-0"
-          }
-        ]
-      },
-      {
-        "chain_key": "topic:allocate longmont museum public project",
-        "match_basis": "Related Agenda Topic Match",
-        "first_date": "2026-01-15",
-        "latest_date": "2026-01-15",
-        "stage_count": 2,
-        "stages": [
-          {
-            "event_id": "ev_36aedfb498aa6a",
-            "meeting_date": "2026-01-15",
-            "title": "Motion to allocate up to $150,000 for the Longmont Museum public art project",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "11-0"
-          },
-          {
-            "event_id": "ev_4963f39a87e535",
-            "meeting_date": "2026-01-15",
-            "title": "Motion to allocate up to $150,000 for the Longmont Museum public art project",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "11-0"
-          }
-        ]
-      }
-    ],
     "ocd-division/country:us/state:co/county:boulder": [
       {
         "chain_key": "topic:commissioners consent items",
         "match_basis": "Related Agenda Topic Match",
-        "first_date": "2026-03-03",
+        "first_date": "2026-01-20",
         "latest_date": "2026-10-27",
-        "stage_count": 4,
+        "stage_count": 6,
         "stages": [
+          {
+            "event_id": "ev_2779daf101cb80",
+            "meeting_date": "2026-01-20",
+            "title": "Commissioners' Consent Items",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "3-0"
+          },
+          {
+            "event_id": "ev_bb8ecbada2b0dd",
+            "meeting_date": "2026-02-03",
+            "title": "Commissioners' Consent Items",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "2-0"
+          },
           {
             "event_id": "ev_3fcc7be17571fe",
             "meeting_date": "2026-03-03",
@@ -1617,6 +1496,250 @@
             "stage_label": "",
             "outcome": "Passed",
             "tally": "3-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:resolution_2026-001",
+        "match_basis": "Measure ID #2026-001",
+        "first_date": "2026-01-13",
+        "latest_date": "2026-03-03",
+        "stage_count": 3,
+        "stages": [
+          {
+            "event_id": "ev_5f18683c4173bf",
+            "meeting_date": "2026-01-13",
+            "title": "Resolution 2026-001: Delegating Authority to the Executive Director and Her Designees on Behalf of the Boulder County Housing Authority",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "3-0"
+          },
+          {
+            "event_id": "ev_d4f8ecaff0dfc0",
+            "meeting_date": "2026-01-13",
+            "title": "Resolution 2026-001: Electing Chair and Vice-Chair of the Board of County Commissioners",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "3-0"
+          },
+          {
+            "event_id": "ev_cc9cf669630a0f",
+            "meeting_date": "2026-03-03",
+            "title": "Eldorado Springs Local Improvement District (LID) Resolution 2026-001",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "2-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "topic:authorization executive session",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-01-13",
+        "latest_date": "2026-02-11",
+        "stage_count": 5,
+        "stages": [
+          {
+            "event_id": "ev_8dc30e57fadd82",
+            "meeting_date": "2026-01-13",
+            "title": "Authorization for Executive Session at 1:10 p.m.",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "2-0"
+          },
+          {
+            "event_id": "ev_de1dfd248847f9",
+            "meeting_date": "2026-01-13",
+            "title": "Authorization for Executive Session at 1:20 p.m.",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "2-0"
+          },
+          {
+            "event_id": "ev_ed62ebe21333d0",
+            "meeting_date": "2026-01-13",
+            "title": "Authorization for Executive Session",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "2-0"
+          },
+          {
+            "event_id": "ev_53b0fc2748f176",
+            "meeting_date": "2026-02-03",
+            "title": "Authorization for Executive Session",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "2-0"
+          },
+          {
+            "event_id": "ev_5efc8d1807fdf4",
+            "meeting_date": "2026-02-11",
+            "title": "Authorization for Executive Session",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "2-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "topic:county attorney office requesting approval",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-01-13",
+        "latest_date": "2026-01-13",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_219a8d6277440b",
+            "meeting_date": "2026-01-13",
+            "title": "County Attorney's Office - Requesting Approval to Participate in the Amicus Briefs in Gavin Newsom et al. v. Donald J. Trump et al, No. 25-5553 (9th Cir.)",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "2-0"
+          },
+          {
+            "event_id": "ev_5cb7a674be64d7",
+            "meeting_date": "2026-01-13",
+            "title": "County Attorney's Office - Requesting Approval to Participate in the Amicus Briefs in Gavin Newsom et al. v. Donald J. Trump et al, No. 25-7781 (9th Cir.)",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "2-0"
+          }
+        ]
+      }
+    ],
+    "ocd-division/country:us/state:co/school_district:poudre_r1": [
+      {
+        "chain_key": "topic:consent agenda",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-04-28",
+        "latest_date": "2026-08-11",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_0aef48b084a145",
+            "meeting_date": "2026-04-28",
+            "title": "Consent Agenda Motion",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_9a40bd977f41fe",
+            "meeting_date": "2026-08-11",
+            "title": "Consent Agenda",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "4-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "topic:executive session",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-06-08",
+        "latest_date": "2026-06-11",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_3e0695ec0ba1a2",
+            "meeting_date": "2026-06-08",
+            "title": "Executive Session Motion",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "4-0"
+          },
+          {
+            "event_id": "ev_5b9b5916fbe25e",
+            "meeting_date": "2026-06-11",
+            "title": "Executive Session Motion",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          }
+        ]
+      }
+    ],
+    "ocd-division/country:us/state:co/place:longmont": [
+      {
+        "chain_key": "topic:approval agenda",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-01-14",
+        "latest_date": "2026-01-27",
+        "stage_count": 3,
+        "stages": [
+          {
+            "event_id": "ev_d238b69fe986f8",
+            "meeting_date": "2026-01-14",
+            "title": "Approval of Agenda",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "5-0"
+          },
+          {
+            "event_id": "ev_ba91f8809ac982",
+            "meeting_date": "2026-01-27",
+            "title": "Approval of Agenda",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_f1a4672fea3d94",
+            "meeting_date": "2026-01-27",
+            "title": "Approval of Agenda",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "5-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "topic:cancellation march 2026 museum advisory",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-01-21",
+        "latest_date": "2026-01-21",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_3f43f4df1b4b7c",
+            "meeting_date": "2026-01-21",
+            "title": "Cancellation of March 18, 2026 Museum Advisory Board Meeting",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "3-0"
+          },
+          {
+            "event_id": "ev_6deda9a5f41285",
+            "meeting_date": "2026-01-21",
+            "title": "Cancellation of March 18, 2026 Museum Advisory Board Meeting",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "3-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "topic:allocate longmont museum public project",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-01-15",
+        "latest_date": "2026-01-15",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_36aedfb498aa6a",
+            "meeting_date": "2026-01-15",
+            "title": "Motion to allocate up to $150,000 for the Longmont Museum public art project",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "11-0"
+          },
+          {
+            "event_id": "ev_4963f39a87e535",
+            "meeting_date": "2026-01-15",
+            "title": "Motion to allocate up to $150,000 for the Longmont Museum public art project",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "11-0"
           }
         ]
       }
@@ -2152,6 +2275,39 @@
         ]
       },
       {
+        "chain_key": "id:ordinance_10",
+        "match_basis": "Measure ID #10",
+        "first_date": "2026-01-27",
+        "latest_date": "2026-09-22",
+        "stage_count": 3,
+        "stages": [
+          {
+            "event_id": "ev_18078acdc08a43",
+            "meeting_date": "2026-01-27",
+            "title": "Ordinance No. 10, Series of 2025 - Amendment to the Sterling City Code",
+            "stage_label": "",
+            "outcome": "Failed",
+            "tally": "3-2"
+          },
+          {
+            "event_id": "ev_38e5d03da9b459",
+            "meeting_date": "2026-09-22",
+            "title": "Ordinance No. 10, Series of 2026, An Ordinance amending the official zoning map of the City of Sterling, Colorado, by rezoning real property located at 917 Hamilton Street from High Density Residential (R-3) to Community Business (CB)",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_7a71eb34ad9965",
+            "meeting_date": "2026-09-22",
+            "title": "Ordinance No. 10, Series of 2026 - Rezoning Property at 917 Hamilton Street from High Density Residential (R-3) to Community Business (CB)",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          }
+        ]
+      },
+      {
         "chain_key": "topic:approval consent agenda",
         "match_basis": "Related Agenda Topic Match",
         "first_date": "2026-04-14",
@@ -2260,31 +2416,6 @@
             "event_id": "ev_ec9a4754304ff3",
             "meeting_date": "2026-09-22",
             "title": "Resolution 9-2-26, Series of 2026 - Adopting New Rules of Procedure for the City Council and Repealing Previous Ones",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "6-0"
-          }
-        ]
-      },
-      {
-        "chain_key": "id:ordinance_10",
-        "match_basis": "Measure ID #10",
-        "first_date": "2026-09-22",
-        "latest_date": "2026-09-22",
-        "stage_count": 2,
-        "stages": [
-          {
-            "event_id": "ev_38e5d03da9b459",
-            "meeting_date": "2026-09-22",
-            "title": "Ordinance No. 10, Series of 2026, An Ordinance amending the official zoning map of the City of Sterling, Colorado, by rezoning real property located at 917 Hamilton Street from High Density Residential (R-3) to Community Business (CB)",
-            "stage_label": "",
-            "outcome": "Passed",
-            "tally": "6-0"
-          },
-          {
-            "event_id": "ev_7a71eb34ad9965",
-            "meeting_date": "2026-09-22",
-            "title": "Ordinance No. 10, Series of 2026 - Rezoning Property at 917 Hamilton Street from High Density Residential (R-3) to Community Business (CB)",
             "stage_label": "",
             "outcome": "Passed",
             "tally": "6-0"
@@ -2844,6 +2975,31 @@
         ]
       },
       {
+        "chain_key": "topic:application special event permit sterling",
+        "match_basis": "Related Agenda Topic Match",
+        "first_date": "2026-01-27",
+        "latest_date": "2026-05-26",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_c61f7522dab5c3",
+            "meeting_date": "2026-01-27",
+            "title": "Application for Special Event Permit \u2013 Sterling Elks Lodge #1336",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
+          {
+            "event_id": "ev_b5085cfdd05092",
+            "meeting_date": "2026-05-26",
+            "title": "Application for a Special Event Permit for the Sterling Elks Lodge #1336",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          }
+        ]
+      },
+      {
         "chain_key": "topic:consent agenda application renewal fermented",
         "match_basis": "Related Agenda Topic Match",
         "first_date": "2026-03-10",
@@ -3160,10 +3316,26 @@
       {
         "chain_key": "id:ordinance_2",
         "match_basis": "Measure ID #2",
-        "first_date": "2026-02-24",
+        "first_date": "2026-02-10",
         "latest_date": "2026-03-24",
-        "stage_count": 3,
+        "stage_count": 5,
         "stages": [
+          {
+            "event_id": "ev_9b3638c72470c6",
+            "meeting_date": "2026-02-10",
+            "title": "Ordinance No. 2, Series of 2026",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "5-0"
+          },
+          {
+            "event_id": "ev_aa584a9c6f0a58",
+            "meeting_date": "2026-02-10",
+            "title": "First Reading of Ordinance No. 2, Series of 2026, an Ordinance amending the Sterling City Charter, Article 3 Section 3-16 \u2013 Procedure for passage; and Sterling City Code Article II Sec. 2-33 \u2013 Ordinance publication",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
           {
             "event_id": "ev_feec9bea673e02",
             "meeting_date": "2026-02-24",
@@ -3218,10 +3390,26 @@
       {
         "chain_key": "id:ordinance_1",
         "match_basis": "Measure ID #1",
-        "first_date": "2026-02-24",
+        "first_date": "2026-01-27",
         "latest_date": "2026-03-10",
-        "stage_count": 4,
+        "stage_count": 6,
         "stages": [
+          {
+            "event_id": "ev_1bac00af3f3282",
+            "meeting_date": "2026-01-27",
+            "title": "First Reading of Ordinance No. 1, Series of 2026, an Ordinance Approving the Subdivision of Lot 3 of the Central Development Properties Subdivision, Second Replat to subdivide Lot",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_69ad67e762b4f2",
+            "meeting_date": "2026-02-10",
+            "title": "First Reading of Ordinance No. 1, Series of 2026 - Introduce Ordinance No. 1 for a First Reading and set the Ordinance for Public Hearing",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
+          },
           {
             "event_id": "ev_4ff5710bb42402",
             "meeting_date": "2026-02-24",
@@ -3253,6 +3441,64 @@
             "stage_label": "",
             "outcome": "Passed",
             "tally": "4-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:resolution_2-1",
+        "match_basis": "Measure ID #2-1",
+        "first_date": "2026-02-10",
+        "latest_date": "2026-02-24",
+        "stage_count": 3,
+        "stages": [
+          {
+            "event_id": "ev_84ea5d21cd210c",
+            "meeting_date": "2026-02-10",
+            "title": "Resolution 2-1-26, a Resolution designating the City\u2019s official representative to all County Health Pool members\u2019 meetings and designating the required correspondents",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_c210792a3dc8b5",
+            "meeting_date": "2026-02-10",
+            "title": "Resolution 2-1-26",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "5-0"
+          },
+          {
+            "event_id": "ev_298ae5b7b63a20",
+            "meeting_date": "2026-02-24",
+            "title": "Resolution 2-1-26, A Resolution designating the City\u2019s official representative to all County Health Pool members\u2019 meetings and designating the required correspondents",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "4-0"
+          }
+        ]
+      },
+      {
+        "chain_key": "id:resolution_1-3",
+        "match_basis": "Measure ID #1-3",
+        "first_date": "2026-01-27",
+        "latest_date": "2026-02-10",
+        "stage_count": 2,
+        "stages": [
+          {
+            "event_id": "ev_234d3212dc4282",
+            "meeting_date": "2026-01-27",
+            "title": "Resolution 1-3-26, a Resolution establishing a designated place for the posting of meeting notices pursuant to C.R.S. \u00a7 24-6-402(2)(c)",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "7-0"
+          },
+          {
+            "event_id": "ev_2da80ab2260f03",
+            "meeting_date": "2026-02-10",
+            "title": "Motion passed (6-0) - Motion by Council Member Raffaeli, seconded by Council Member Haynes, to approve Resolution 1-3-26",
+            "stage_label": "",
+            "outcome": "Passed",
+            "tally": "6-0"
           }
         ]
       }

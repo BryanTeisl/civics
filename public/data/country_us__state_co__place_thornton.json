@@ -9,9 +9,9 @@
     "parent_division_id": null,
     "status": "active",
     "docs_since": "2026-01-06",
-    "last_updated": "2026-12-21 23:45:00 UTC",
+    "last_updated": "2026-12-22 01:02:50 UTC",
     "as_of_date": "2026-02-18",
-    "stale_days": 306,
+    "stale_days": 307,
     "is_stale": true,
     "formula_version": "2.0.0",
     "health_status": "healthy"
@@ -42,7 +42,8 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": []
+      "votes": [],
+      "bio_summary": "Jan Kulmann serves as Mayor (At-Large) for Thornton City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/co-thornton-cherish-salazar",
@@ -69,7 +70,8 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": []
+      "votes": [],
+      "bio_summary": "Cherish Salazar serves as Council Member (Ward 1) for Thornton City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/co-thornton-justin-martinez",
@@ -96,7 +98,8 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": []
+      "votes": [],
+      "bio_summary": "Justin Martinez serves as Council Member (Ward 1) for Thornton City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/co-thornton-john-alge",
@@ -123,7 +126,8 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": []
+      "votes": [],
+      "bio_summary": "John Alge serves as Council Member (Ward 2) for Thornton City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/co-thornton-roberta-ayala",
@@ -150,7 +154,8 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": []
+      "votes": [],
+      "bio_summary": "Roberta Ayala serves as Mayor Pro Tem (Ward 2) for Thornton City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/co-thornton-david-acu-a",
@@ -177,7 +182,8 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": []
+      "votes": [],
+      "bio_summary": "David Acu\u00f1a serves as Council Member (Ward 3) for Thornton City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/co-thornton-devin-byrd",
@@ -204,7 +210,8 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": []
+      "votes": [],
+      "bio_summary": "Devin Byrd serves as Council Member (Ward 3) for Thornton City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/co-thornton-chris-russell",
@@ -256,7 +263,8 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Chris Russell serves as Council Member (Ward 4) for Thornton City Council, with 2 recorded roll-call votes (2 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections."
     },
     {
       "ocd_person_id": "ocd-person/co-thornton-drew-morris",
@@ -283,7 +291,8 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": []
+      "votes": [],
+      "bio_summary": "Drew Morris serves as Council Member (Ward 4) for Thornton City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     }
   ],
   "events": [

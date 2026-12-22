@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21 23:45:00 UTC",
+  "generated_at": "2026-12-22 01:02:50 UTC",
   "guides": {
     "ocd-division/country:us/state:co/place:arvada": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -785,14 +785,14 @@
         "Share concise, factual points with your district and at-large representatives.",
         "Follow up after the vote to check the final roll call and implementation timeline."
       ],
-      "upcoming_meetings": [
-        {
-          "date": "2026-12-21",
-          "title": "City Council Agenda",
-          "portal_url": "https://denver.legistar1.com/denver/meetings/2026/12/13112_A_City_Council_26-12-21_Council_Agenda.pdf"
-        }
-      ],
+      "upcoming_meetings": [],
       "recent_agendas_and_docs": [
+        {
+          "meeting_date": "2026-12-21",
+          "doc_type": "agenda",
+          "title": "City Council Agenda",
+          "source_url": "https://denver.legistar1.com/denver/meetings/2026/12/13112_A_City_Council_26-12-21_Council_Agenda.pdf"
+        },
         {
           "meeting_date": "2026-12-14",
           "doc_type": "agenda",
@@ -816,12 +816,6 @@
           "doc_type": "minutes",
           "title": "City Council Minutes",
           "source_url": "https://denver.legistar1.com/denver/meetings/2026/12/13094_M_City_Council_26-12-07_Council_Minutes.pdf"
-        },
-        {
-          "meeting_date": "2026-11-30",
-          "doc_type": "minutes",
-          "title": "City Council Minutes",
-          "source_url": "https://denver.legistar1.com/denver/meetings/2026/11/13077_M_City_Council_26-11-30_Council_Minutes.pdf"
         }
       ],
       "representatives": [
@@ -1677,14 +1671,14 @@
         "Share concise, factual points with your district and at-large representatives.",
         "Follow up after the vote to check the final roll call and implementation timeline."
       ],
-      "upcoming_meetings": [
-        {
-          "date": "2026-12-21",
-          "title": "City Council Work Session (Agenda)",
-          "portal_url": "https://puebloco.portal.civicclerk.com/event/1664/files"
-        }
-      ],
+      "upcoming_meetings": [],
       "recent_agendas_and_docs": [
+        {
+          "meeting_date": "2026-12-21",
+          "doc_type": "agenda",
+          "title": "City Council Work Session (Agenda)",
+          "source_url": "https://puebloco.portal.civicclerk.com/event/1664/files"
+        },
         {
           "meeting_date": "2026-12-14",
           "doc_type": "agenda",
@@ -1708,12 +1702,6 @@
           "doc_type": "minutes",
           "title": "City Council Meeting (Minutes)",
           "source_url": "https://puebloco.portal.civicclerk.com/event/1691/files#minutes"
-        },
-        {
-          "meeting_date": "2026-11-23",
-          "doc_type": "agenda",
-          "title": "City Council Meeting (Agenda)",
-          "source_url": "https://puebloco.portal.civicclerk.com/event/1691/files"
         }
       ],
       "representatives": [

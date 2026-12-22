@@ -1,20 +1,10 @@
 {
   "schema_version": "3.1",
-  "as_of_date": "2026-12-21",
+  "as_of_date": "2026-12-22",
   "lookback_days": 30,
-  "upcoming_count": 31,
+  "upcoming_count": 30,
   "total_count": 35,
   "hearings": [
-    {
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
-      "jurisdiction_name": "Greeley City Council",
-      "body_name": "Historic Preservation Commission Meeting",
-      "meeting_date": "2026-12-21",
-      "title": "Historic Preservation Commission Meeting",
-      "agenda_url": "https://greeleyco.portal.civicclerk.com/event/3480/files",
-      "platform": "civicclerk",
-      "is_upcoming": true
-    },
     {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
       "jurisdiction_name": "Greeley City Council",
@@ -314,6 +304,16 @@
       "agenda_url": "https://fortcollinsco.portal.civicclerk.com/event/2604/files",
       "platform": "civicclerk",
       "is_upcoming": true
+    },
+    {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
+      "jurisdiction_name": "Greeley City Council",
+      "body_name": "Historic Preservation Commission Meeting",
+      "meeting_date": "2026-12-21",
+      "title": "Historic Preservation Commission Meeting",
+      "agenda_url": "https://greeleyco.portal.civicclerk.com/event/3480/files",
+      "platform": "civicclerk",
+      "is_upcoming": false
     },
     {
       "jurisdiction_id": "ocd-division/country:us/state:co/county:boulder",

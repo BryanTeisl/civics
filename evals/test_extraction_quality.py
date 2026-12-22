@@ -4,8 +4,10 @@ from pathlib import Path
 import pytest
 from deepeval import assert_test
 from deepeval.metrics import FaithfulnessMetric
+from deepeval.models import GeminiModel
 from deepeval.test_case import LLMTestCase
 
+from civicpulse.agents.flash_fallback import get_flash_model_name, get_gemini_api_key
 from civicpulse.pipeline.worker import _call_ollama_extract
 
 GOLDEN_PATH = Path("evals/golden_dataset.jsonl")
@@ -108,7 +110,11 @@ def test_extraction_faithfulness(case):
         retrieval_context=[v["source_text"]],
     )
 
-    metric = FaithfulnessMetric(threshold=0.80, include_reason=True)
+    api_key = get_gemini_api_key()
+    if not api_key:
+        pytest.skip("Set GEMINI_API_KEY to run DeepEval FaithfulnessMetric")
+    judge = GeminiModel(model=get_flash_model_name(), api_key=api_key)
+    metric = FaithfulnessMetric(threshold=0.80, model=judge, include_reason=True)
     assert_test(test_case, [metric])
 
     time.sleep(50)

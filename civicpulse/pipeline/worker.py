@@ -467,6 +467,44 @@ def _extract_single_chunk(
     return _parse_ollama_events_json(resp.json().get("response", "{}"))
 
 
+_CANONICAL_EVENT_TYPES = frozenset({"ordinance", "resolution", "budget", "motion", "consent"})
+_CANONICAL_OUTCOMES = {
+    "passed": "Passed",
+    "adopted": "Passed",
+    "approved": "Passed",
+    "carried": "Passed",
+    "failed": "Failed",
+    "denied": "Failed",
+    "rejected": "Failed",
+    "tabled": "Tabled",
+    "continued": "Tabled",
+    "postponed": "Tabled",
+    "recorded": "Recorded",
+}
+
+
+def _normalize_extracted_event(ev: Dict[str, Any]) -> Dict[str, Any]:
+    """Coerces freeform 3B LLM event_type / outcome strings into strict contract enums."""
+    out = dict(ev)
+    raw_type = str(out.get("event_type") or "").strip().lower()
+    if raw_type not in _CANONICAL_EVENT_TYPES:
+        blob = f"{raw_type} {out.get('title') or ''}".lower()
+        if "ordinance" in blob:
+            out["event_type"] = "ordinance"
+        elif "resolution" in blob:
+            out["event_type"] = "resolution"
+        elif any(k in blob for k in ("budget", "appropriation", "mill levy")):
+            out["event_type"] = "budget"
+        elif "consent" in blob:
+            out["event_type"] = "consent"
+        else:
+            out["event_type"] = "motion"
+
+    raw_outcome = str(out.get("outcome") or "").strip().lower()
+    out["outcome"] = _CANONICAL_OUTCOMES.get(raw_outcome, "Recorded")
+    return out
+
+
 def _call_ollama_extract(
     raw_text: str,
     title: str,
@@ -485,6 +523,7 @@ def _call_ollama_extract(
         for ev in events:
             if not isinstance(ev, dict):
                 continue
+            ev = _normalize_extracted_event(ev)
             t_key = re.sub(r"[^a-z0-9]+", " ", str(ev.get("title") or "").lower()).strip()
             o_key = str(ev.get("outcome") or "").strip().lower()
             dedupe_key = (t_key, o_key)
