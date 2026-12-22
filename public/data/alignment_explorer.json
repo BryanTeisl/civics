@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
-  "generated_at": "2026-12-22 01:03:02 UTC",
-  "jurisdiction_count": 15,
+  "generated_at": "2026-12-22 02:21:10 UTC",
+  "jurisdiction_count": 16,
   "by_jurisdiction": {
     "ocd-division/country:us/state:co/county:boulder": {
       "jurisdiction_id": "ocd-division/country:us/state:co/county:boulder",
@@ -231,6 +231,43 @@
           "yes_voters": [],
           "no_voters": [],
           "source_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/8/2850_M_City_Council_26-08-24_Meeting_Minutes.pdf"
+        }
+      ]
+    },
+    "ocd-division/country:us/state:co/place:craig": {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:craig",
+      "jurisdiction_name": "Craig City Council",
+      "total_events": 60,
+      "unanimous_events": 58,
+      "split_events": 2,
+      "split_rate_pct": 3.3,
+      "dissent_leaderboard": [],
+      "most_aligned_pairs": [],
+      "most_divergent_pairs": [],
+      "recent_split_votes": [
+        {
+          "event_id": "ev_d9feb9c629455d",
+          "meeting_date": "2026-11-10",
+          "title": "Ordinance No. 1188 (2026) - An Ordinance amending section 8.04.250 of the Craig Municipal Code to increase Refuse Collection Fee Rates",
+          "topic": "General",
+          "outcome": "Passed",
+          "tally": "5-1",
+          "impact_score": 65,
+          "yes_voters": [],
+          "no_voters": [],
+          "source_url": "https://craigco.portal.civicclerk.com/event/20/files#minutes"
+        },
+        {
+          "event_id": "ev_9184aa7b04cc34",
+          "meeting_date": "2026-10-27",
+          "title": "Ordinance No. 1188 (2026) - Increase Refuse Collection Fee Rates",
+          "topic": "General",
+          "outcome": "Passed",
+          "tally": "4-1",
+          "impact_score": 65,
+          "yes_voters": [],
+          "no_voters": [],
+          "source_url": "https://craigco.portal.civicclerk.com/event/31/files#minutes"
         }
       ]
     },
@@ -625,10 +662,10 @@
     "ocd-division/country:us/state:co/place:sterling": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:sterling",
       "jurisdiction_name": "Sterling City Council",
-      "total_events": 257,
-      "unanimous_events": 238,
-      "split_events": 19,
-      "split_rate_pct": 7.4,
+      "total_events": 318,
+      "unanimous_events": 297,
+      "split_events": 21,
+      "split_rate_pct": 6.6,
       "dissent_leaderboard": [],
       "most_aligned_pairs": [],
       "most_divergent_pairs": [],

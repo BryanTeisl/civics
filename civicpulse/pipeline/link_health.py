@@ -497,7 +497,9 @@ def sanitize_public_exports(
             _walk_items(payload.get("events") or [], jid)
             _walk_items(payload.get("upcoming_meetings") or [], jid)
             if rewritten_total > before or jid in jmap:
-                jf.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+                from civicpulse.io_utils import safe_write_text
+
+                safe_write_text(jf, json.dumps(payload, indent=2) + "\n")
                 files_touched += 1
         except Exception:
             continue
@@ -522,7 +524,9 @@ def sanitize_public_exports(
                     if isinstance(doc.get(lk), list):
                         _walk_items(doc[lk])
             if rewritten_total > before:
-                fp.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
+                from civicpulse.io_utils import safe_write_text
+
+                safe_write_text(fp, json.dumps(doc, indent=2) + "\n")
                 files_touched += 1
         except Exception:
             continue
@@ -535,7 +539,9 @@ def sanitize_public_exports(
         "live_probe": probe_report,
     }
     data_dir.mkdir(parents=True, exist_ok=True)
-    (data_dir / "link_health_report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    from civicpulse.io_utils import safe_write_text
+
+    safe_write_text(data_dir / "link_health_report.json", json.dumps(report, indent=2) + "\n")
     return report
 
 

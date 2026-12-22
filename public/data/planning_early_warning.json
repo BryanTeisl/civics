@@ -2,8 +2,8 @@
   "schema_version": "3.1",
   "as_of_date": "2026-12-22",
   "lookback_days": 30,
-  "upcoming_count": 30,
-  "total_count": 35,
+  "upcoming_count": 35,
+  "total_count": 40,
   "hearings": [
     {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
@@ -26,12 +26,42 @@
       "is_upcoming": true
     },
     {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:craig",
+      "jurisdiction_name": "Craig City Council",
+      "body_name": "Planning and Zoning Commission Meeting",
+      "meeting_date": "2027-03-15",
+      "title": "Planning and Zoning Commission Meeting",
+      "agenda_url": "https://craigco.portal.civicclerk.com/event/11/files",
+      "platform": "civicclerk",
+      "is_upcoming": true
+    },
+    {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:craig",
+      "jurisdiction_name": "Craig City Council",
+      "body_name": "Planning and Zoning Commission Meeting",
+      "meeting_date": "2027-04-19",
+      "title": "Planning and Zoning Commission Meeting",
+      "agenda_url": "https://craigco.portal.civicclerk.com/event/12/files",
+      "platform": "civicclerk",
+      "is_upcoming": true
+    },
+    {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:fort_collins",
       "jurisdiction_name": "Fort Collins City Council",
       "body_name": "Urban Renewal Authority",
       "meeting_date": "2027-04-22",
       "title": "Urban Renewal Authority",
       "agenda_url": "https://fortcollinsco.portal.civicclerk.com/event/2595/files",
+      "platform": "civicclerk",
+      "is_upcoming": true
+    },
+    {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:craig",
+      "jurisdiction_name": "Craig City Council",
+      "body_name": "Planning and Zoning Commission Meeting",
+      "meeting_date": "2027-05-17",
+      "title": "Planning and Zoning Commission Meeting",
+      "agenda_url": "https://craigco.portal.civicclerk.com/event/13/files",
       "platform": "civicclerk",
       "is_upcoming": true
     },
@@ -46,12 +76,32 @@
       "is_upcoming": true
     },
     {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:craig",
+      "jurisdiction_name": "Craig City Council",
+      "body_name": "Planning and Zoning Commission Meeting",
+      "meeting_date": "2027-06-21",
+      "title": "Planning and Zoning Commission Meeting",
+      "agenda_url": "https://craigco.portal.civicclerk.com/event/14/files",
+      "platform": "civicclerk",
+      "is_upcoming": true
+    },
+    {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:fort_collins",
       "jurisdiction_name": "Fort Collins City Council",
       "body_name": "Urban Renewal Authority",
       "meeting_date": "2027-06-24",
       "title": "Urban Renewal Authority",
       "agenda_url": "https://fortcollinsco.portal.civicclerk.com/event/2597/files",
+      "platform": "civicclerk",
+      "is_upcoming": true
+    },
+    {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:craig",
+      "jurisdiction_name": "Craig City Council",
+      "body_name": "Planning and Zoning Commission Meeting",
+      "meeting_date": "2027-07-19",
+      "title": "Planning and Zoning Commission Meeting",
+      "agenda_url": "https://craigco.portal.civicclerk.com/event/15/files",
       "platform": "civicclerk",
       "is_upcoming": true
     },

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22 01:02:50 UTC",
+  "generated_at": "2026-12-22 02:20:56 UTC",
   "guides": {
     "ocd-division/country:us/state:co/place:arvada": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -772,6 +772,108 @@
           "email": null,
           "phone": null,
           "website_url": null
+        }
+      ]
+    },
+    "ocd-division/country:us/state:co/place:craig": {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:craig",
+      "name": "Craig City Council",
+      "portal_url": "https://craigco.portal.civicclerk.com/",
+      "checklist": [
+        "Review the posted meeting agenda before the session to identify ordinances, budgets, or zoning items affecting your neighborhood.",
+        "Check the official portal for public comment sign-up rules, speaker time limits, or written correspondence deadlines.",
+        "Share concise, factual points with your district and at-large representatives.",
+        "Follow up after the vote to check the final roll call and implementation timeline."
+      ],
+      "upcoming_meetings": [],
+      "recent_agendas_and_docs": [
+        {
+          "meeting_date": "2026-12-08",
+          "doc_type": "agenda",
+          "title": "City Council Meeting (Agenda)",
+          "source_url": "https://craigco.portal.civicclerk.com/event/21/files"
+        },
+        {
+          "meeting_date": "2026-11-24",
+          "doc_type": "agenda",
+          "title": "City Council Meeting (Agenda)",
+          "source_url": "https://craigco.portal.civicclerk.com/event/32/files"
+        },
+        {
+          "meeting_date": "2026-11-24",
+          "doc_type": "minutes",
+          "title": "City Council Meeting (Minutes)",
+          "source_url": "https://craigco.portal.civicclerk.com/event/32/files#minutes"
+        },
+        {
+          "meeting_date": "2026-11-10",
+          "doc_type": "agenda",
+          "title": "City Council Meeting (Agenda)",
+          "source_url": "https://craigco.portal.civicclerk.com/event/20/files"
+        },
+        {
+          "meeting_date": "2026-11-10",
+          "doc_type": "minutes",
+          "title": "City Council Meeting (Minutes)",
+          "source_url": "https://craigco.portal.civicclerk.com/event/20/files#minutes"
+        }
+      ],
+      "representatives": [
+        {
+          "name": "Chris Nichols",
+          "role": "Mayor",
+          "district": "At-Large",
+          "email": null,
+          "phone": null,
+          "website_url": "https://craigco.portal.civicclerk.com/event/32/files#minutes"
+        },
+        {
+          "name": "Derek Duran",
+          "role": "Councilmember",
+          "district": "At-Large",
+          "email": null,
+          "phone": null,
+          "website_url": "https://craigco.portal.civicclerk.com/event/32/files#minutes"
+        },
+        {
+          "name": "Jnl Linsacum",
+          "role": "Councilmember",
+          "district": "At-Large",
+          "email": null,
+          "phone": null,
+          "website_url": "https://craigco.portal.civicclerk.com/event/32/files#minutes"
+        },
+        {
+          "name": "Joe Herod",
+          "role": "Councilmember",
+          "district": "At-Large",
+          "email": null,
+          "phone": null,
+          "website_url": "https://craigco.portal.civicclerk.com/event/32/files#minutes"
+        },
+        {
+          "name": "Luke Tucker",
+          "role": "Councilmember",
+          "district": "At-Large",
+          "email": null,
+          "phone": null,
+          "website_url": "https://craigco.portal.civicclerk.com/event/32/files#minutes"
+        },
+        {
+          "name": "Michelle Gottschall",
+          "role": "Councilmember",
+          "district": "At-Large",
+          "email": null,
+          "phone": null,
+          "website_url": "https://craigco.portal.civicclerk.com/event/32/files#minutes"
+        },
+        {
+          "name": "Randy Looper",
+          "role": "Councilmember",
+          "district": "At-Large",
+          "email": null,
+          "phone": null,
+          "website_url": "https://craigco.portal.civicclerk.com/event/32/files#minutes"
         }
       ]
     },

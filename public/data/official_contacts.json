@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0",
-  "generated_at": "2026-12-22 01:03:02 UTC",
+  "generated_at": "2026-12-22 02:21:10 UTC",
   "by_jurisdiction": {
     "ocd-division/country:us/state:co/place:arvada": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -468,6 +468,64 @@
           "name": "Susan Noble",
           "role": "Council Member",
           "district": "Ward 1",
+          "email": "",
+          "phone": ""
+        }
+      ]
+    },
+    "ocd-division/country:us/state:co/place:craig": {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:craig",
+      "jurisdiction_name": "Craig City Council",
+      "council_comment_email": "",
+      "clerk_url": "https://craigco.portal.civicclerk.com/",
+      "representative_emails": [],
+      "representatives": [
+        {
+          "name": "Chris Nichols",
+          "role": "Mayor",
+          "district": "At-Large",
+          "email": "",
+          "phone": ""
+        },
+        {
+          "name": "Derek Duran",
+          "role": "Councilmember",
+          "district": "At-Large",
+          "email": "",
+          "phone": ""
+        },
+        {
+          "name": "Jnl Linsacum",
+          "role": "Councilmember",
+          "district": "At-Large",
+          "email": "",
+          "phone": ""
+        },
+        {
+          "name": "Joe Herod",
+          "role": "Councilmember",
+          "district": "At-Large",
+          "email": "",
+          "phone": ""
+        },
+        {
+          "name": "Luke Tucker",
+          "role": "Councilmember",
+          "district": "At-Large",
+          "email": "",
+          "phone": ""
+        },
+        {
+          "name": "Michelle Gottschall",
+          "role": "Councilmember",
+          "district": "At-Large",
+          "email": "",
+          "phone": ""
+        },
+        {
+          "name": "Randy Looper",
+          "role": "Councilmember",
+          "district": "At-Large",
           "email": "",
           "phone": ""
         }

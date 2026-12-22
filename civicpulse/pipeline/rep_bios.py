@@ -237,7 +237,9 @@ def generate_all_rep_bios(
                                     rep["photo_url"] = meta_by_pid[rid]["photo_url"]
                                 changed = True
                 if changed:
-                    jf.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+                    from civicpulse.io_utils import safe_write_text
+
+                    safe_write_text(jf, json.dumps(payload, indent=2) + "\n")
                     patched_files += 1
             except Exception:
                 continue

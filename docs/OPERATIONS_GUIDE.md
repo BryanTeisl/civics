@@ -42,18 +42,16 @@ Set these **Windows User environment variables** once so both PowerShell and `sc
 Once scheduled, you should **only** need to open the Admin Console when an alert fires or when onboarding a new town.
 
 ### Automated Daily Run (`scripts/run_daily.ps1`)
-What happens in one command:
+What happens end-to-end in one command (all self-healing steps are capped and non-fatal so transient API blips never block publishing):
 1. **Online SQLite backup** of `core_civic.db` to OneDrive.
-2. **Schema migrations** (`civicpulse init`).
-3. **Portal polling** (`civicpulse watch`) with **exponential-backoff circuit breaker** (portals failing 3+ times in a row automatically back off `2d → 4d → 7d`) and automatic browser-header / 403 `Referer` retries across `legistar` and `gov_web`.
-4. **Priority-scored extraction** (`civicpulse work`): meetings from the **last 30 days always run first**; older backfill is interleaved round-robin across cities (capped at `2` docs/city/run). For any newly onboarded jurisdiction with `0` active `entities`, `worker.py` **automatically syncs the council roster before extraction** so roll-call votes match on the first run. Long minutes split cleanly across up to `3` legislative sections; HTTP `403` PDFs auto-retry with browser headers; scanned PDFs auto-trigger Vision OCR.
-5. **Normalization & QA calibration** (`normalize_db.py`, `calibrate_qa_trust.py`) using deterministic Formula v2.0.0 math and institutional/staff roster guardrails.
-6. **Quarantine-gated export & validation** (`dual_checklist.py`, `validate_exports.py`).
-7. **Closed-loop failure triage** (`failure_triage.py`): auto-resolves healed `triage:*` jobs and enqueues deduplicated repair tickets for any remaining gaps.
-8. **Health check & Dead-Man’s Switch** (`health_monitor.py`): writes `public/data/health_status.json` and pings `CIVICPULSE_HEARTBEAT_URL`.
-9. **Publish:**
-   - `-Push`: commits & pushes `public/` **only when on `main`** (throws on any git failure).
-   - `-DeployDirect`: deploys `public/` directly to Cloudflare Pages via `wrangler pages deploy public --project-name=civics --branch=main --commit-dirty=true` with zero Git history bloat (automatically resolves `wrangler.cmd` from `C:\Program Files\nodejs` and `%APPDATA%\npm`).
+2. **Schema migrations & quarterly roster sync** (`civicpulse init`, `civicpulse sync-rosters --max-age-days 90`).
+3. **Portal polling** (`civicpulse watch`) with **exponential-backoff circuit breaker** (`2d → 4d → 7d`) and automatic browser-header / 403 `Referer` retries across `legistar` and `gov_web`.
+4. **Scanned PDF Vision OCR recovery** (`pdf_vision.py --limit 5`): recovers `dead_letter` scanned minutes back to `pending` so they get extracted in the same run.
+5. **Priority-scored extraction** (`civicpulse work`): meetings from the **last 30 days always run first**; older backfill is interleaved round-robin (`2` docs/city/run). Jurisdictions with `0` active `entities` **auto-sync their council roster before extraction**.
+6. **Normalization, QA calibration & Vote Repair Judge** (`normalize_db.py`, `calibrate_qa_trust.py`, `vote_repair_judge.py --limit 10` → re-calibrate) using deterministic Formula v2.0.0 math and the `Local Ollama → Evaluator → Gemini Flash` ladder.
+7. **Quarantine-gated export & live agenda briefings** (`dual_checklist.py`, `rep_bios.py`, `export_enhancements.py`, `link_health.py`, `scale_agenda_previews.py --fetch-missing --use-ollama --max-fetch 10`, `v3_intelligence.py`, `early_warning.py`) using Windows-safe atomic writes (`civicpulse/io_utils.py`).
+8. **Schema & hygiene validation** (`validate_exports.py`).
+9. **Closed-loop failure triage, health check & publish** (`failure_triage.py`, `health_monitor.py` → `/api/health` + heartbeat, then `-DeployDirect` via `wrangler` or `-Push` on `main`).
 
 ### Recommended Commands
 ```powershell

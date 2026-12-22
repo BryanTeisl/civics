@@ -3,7 +3,10 @@
     [switch]$SkipWork,
     [switch]$Push,
     [switch]$DeployDirect,
-    [int]$WorkLimit = 10
+    [int]$WorkLimit = 10,
+    [int]$OcrLimit = 5,
+    [int]$RepairLimit = 10,
+    [int]$AgendaFetchLimit = 10
 )
 
 $ErrorActionPreference = "Stop"
@@ -41,6 +44,25 @@ function Invoke-Py {
     }
 }
 
+function Invoke-PySoft {
+    param(
+        [Parameter(ValueFromRemainingArguments = $true)]
+        [string[]]$PyArgs
+    )
+    $prev = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        & $PythonExe @PyArgs 2>&1 | Tee-Object -FilePath $LogFile -Append
+        $code = $LASTEXITCODE
+    }
+    finally {
+        $ErrorActionPreference = $prev
+    }
+    if ($code -ne 0) {
+        Write-Step "[WARN] Non-fatal self-heal step exited with code $code (continuing): $($PyArgs -join ' ')"
+    }
+}
+
 try {
     Write-Step "=== CivicPulse Daily Run Started (Repo: $RepoRoot | Python: $PythonExe) ==="
 
@@ -49,40 +71,53 @@ try {
     }
 
     if (Test-Path "core_civic.db") {
-        Write-Step "[1/7] Backing up core_civic.db to $BackupDir..."
+        Write-Step "[1/9] Backing up core_civic.db to $BackupDir..."
         New-Item -ItemType Directory -Force -Path $BackupDir | Out-Null
         $BackupPath = Join-Path $BackupDir "core_civic_$(Get-Date -Format 'yyyy-MM-dd').db"
         Invoke-Py -c "import sqlite3; src=sqlite3.connect('core_civic.db'); dst=sqlite3.connect(r'$BackupPath'); src.backup(dst); dst.close(); src.close(); print('Backup complete:', r'$BackupPath')"
     }
 
-    Write-Step "[2/7] Running schema migrations (civicpulse init)..."
+    Write-Step "[2/9] Running schema migrations & quarterly cadence-gated roster sync..."
     Invoke-Py -m civicpulse.cli init
+    if (-not $SkipWork) {
+        Invoke-PySoft -m civicpulse.cli sync-rosters --max-age-days 90
+    }
 
     if (-not $SkipWatch) {
-        Write-Step "[3/7] Polling active municipal/county/school portals..."
+        Write-Step "[3/9] Polling active municipal/county/school portals..."
         Invoke-Py -m civicpulse.cli watch
     }
     else {
-        Write-Step "[3/7] Skipping portal watch (-SkipWatch set)."
+        Write-Step "[3/9] Skipping portal watch (-SkipWatch set)."
     }
 
     if (-not $SkipWork) {
-        Write-Step "[4/7] Running local LLM extraction (limit=$WorkLimit)..."
+        if ($OcrLimit -gt 0 -and (Test-Path "civicpulse\pipeline\pdf_vision.py")) {
+            Write-Step "[4/9] Recovering scanned dead-letter PDFs via Vision OCR (limit=$OcrLimit)..."
+            Invoke-PySoft -m civicpulse.pipeline.pdf_vision --db core_civic.db --limit $OcrLimit
+        }
+        Write-Step "[5/9] Running local LLM extraction (limit=$WorkLimit)..."
         Invoke-Py -m civicpulse.cli work --doc-type minutes --limit $WorkLimit
     }
     else {
-        Write-Step "[4/7] Skipping LLM extraction (-SkipWork set)."
+        Write-Step "[4-5/9] Skipping Vision OCR & LLM extraction (-SkipWork set)."
     }
 
-    Write-Step "[5/7] Normalizing DB & calibrating QA trust..."
+    Write-Step "[6/9] Normalizing DB, calibrating QA trust & running QA Vote Repair Judge..."
     if (Test-Path "scripts\normalize_db.py") {
         Invoke-Py scripts\normalize_db.py --db core_civic.db --apply
     }
     if (Test-Path "scripts\calibrate_qa_trust.py") {
         Invoke-Py scripts\calibrate_qa_trust.py --db core_civic.db --apply
     }
+    if (-not $SkipWork -and $RepairLimit -gt 0 -and (Test-Path "civicpulse\agents\vote_repair_judge.py")) {
+        Invoke-PySoft -m civicpulse.agents.vote_repair_judge --db core_civic.db --limit $RepairLimit
+        if (Test-Path "scripts\calibrate_qa_trust.py") {
+            Invoke-Py scripts\calibrate_qa_trust.py --db core_civic.db --apply
+        }
+    }
 
-    Write-Step "[6/7] Exporting static JSON via staging quarantine gate..."
+    Write-Step "[7/9] Exporting static JSON via staging quarantine gate..."
     if (Test-Path "build\staging_data") {
         Remove-Item -Recurse -Force "build\staging_data"
     }
@@ -105,7 +140,12 @@ try {
         Invoke-Py -m civicpulse.pipeline.link_health --db core_civic.db --public-dir public --canonicalize-only
     }
     if (Test-Path "civicpulse\pipeline\scale_agenda_previews.py") {
-        Invoke-Py -m civicpulse.pipeline.scale_agenda_previews --db core_civic.db --out public\data\agenda_previews.json
+        if (-not $SkipWork -and $AgendaFetchLimit -gt 0) {
+            Invoke-PySoft -m civicpulse.pipeline.scale_agenda_previews --db core_civic.db --out public\data\agenda_previews.json --max-fetch $AgendaFetchLimit --fetch-missing --use-ollama
+        }
+        else {
+            Invoke-Py -m civicpulse.pipeline.scale_agenda_previews --db core_civic.db --out public\data\agenda_previews.json
+        }
     }
     if (Test-Path "civicpulse\pipeline\v3_intelligence.py") {
         Invoke-Py -m civicpulse.pipeline.v3_intelligence --db core_civic.db --public-dir public
@@ -114,13 +154,13 @@ try {
         Invoke-Py -m civicpulse.pipeline.early_warning --db core_civic.db --public-dir public
     }
 
-    Write-Step "[7/7] Validating public/data schema & hygiene..."
+    Write-Step "[8/9] Validating public/data schema & hygiene..."
     if (Test-Path "scripts\validate_exports.py") {
         Invoke-Py scripts\validate_exports.py --data-dir public\data
     }
 
     if (Test-Path "civicpulse\pipeline\failure_triage.py") {
-        Write-Step "[Triage] Auto-triaging failures into agent_jobs..."
+        Write-Step "[9/9] Auto-triaging failures & updating health heartbeat..."
         Invoke-Py -m civicpulse.pipeline.failure_triage --db core_civic.db --parity public\data\parity_report.json --out build\last_triage_report.json
     }
 

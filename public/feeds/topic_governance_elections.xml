@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0"><channel><title>CivicPulse Topic — Governance &amp; Elections</title><link>https://civics-d03.pages.dev</link><description>All tracked local government measures related to Governance &amp; Elections.</description><language>en-us</language><lastBuildDate>Tue, 22 Dec 2026 01:02:57 +0000</lastBuildDate><item><title>[Fort Collins City Council] Consideration and Approval of the Minutes of the November 24, 2026, Special Meeting and the December 1, 2026, Regular Meeting (Passed 7-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_1ddba3ae094f9d</link><guid isPermaLink="false">ev_1ddba3ae094f9d</guid><pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The council approved the minutes of two previous meetings.
+<rss version="2.0"><channel><title>CivicPulse Topic — Governance &amp; Elections</title><link>https://civics-d03.pages.dev</link><description>All tracked local government measures related to Governance &amp; Elections.</description><language>en-us</language><lastBuildDate>Tue, 22 Dec 2026 02:21:04 +0000</lastBuildDate><item><title>[Fort Collins City Council] Consideration and Approval of the Minutes of the November 24, 2026, Special Meeting and the December 1, 2026, Regular Meeting (Passed 7-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_1ddba3ae094f9d</link><guid isPermaLink="false">ev_1ddba3ae094f9d</guid><pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The council approved the minutes of two previous meetings.
 
 Topic: Governance &amp; Elections | Outcome: Passed | Tally: 7-0 | Impact Score: 45.0/100 | Source: ai_minutes_pdf
 
@@ -59,7 +59,11 @@ Official Document: https://fortcollinsco.portal.civicclerk.com/event/61/files#mi
 
 Topic: Governance &amp; Elections | Outcome: Passed | Tally: 6-0 | Impact Score: 37.1/100 | Source: ai_minutes_pdf
 
-Official Document: https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2411,plainText=false)</description></item><item><title>[Westminster City Council] Approve the Minutes of November 9, 2026 (Passed 7-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_af311c67c8516f</link><guid isPermaLink="false">ev_af311c67c8516f</guid><pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The minutes from the previous meeting were approved by all council members.
+Official Document: https://fortcollinsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2411,plainText=false)</description></item><item><title>[Craig City Council] Approval of Minutes from November 10, 2026 (Passed 7-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_a1be2c56de6205</link><guid isPermaLink="false">ev_a1be2c56de6205</guid><pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>Council approved the minutes from the previous meeting.
+
+Topic: Governance &amp; Elections | Outcome: Passed | Tally: 7-0 | Impact Score: 32.0/100 | Source: ai_minutes_pdf
+
+Official Document: https://craigco.portal.civicclerk.com/event/32/files#minutes</description></item><item><title>[Westminster City Council] Approve the Minutes of November 9, 2026 (Passed 7-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_af311c67c8516f</link><guid isPermaLink="false">ev_af311c67c8516f</guid><pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The minutes from the previous meeting were approved by all council members.
 
 Topic: Governance &amp; Elections | Outcome: Passed | Tally: 7-0 | Impact Score: 45.0/100 | Source: ai_minutes_pdf
 
@@ -95,7 +99,15 @@ Official Document: http://www.sterlingcolo.com/City Council/Agenda, Packet, Minu
 
 Topic: Governance &amp; Elections | Outcome: Passed | Tally: 6-0 | Impact Score: 42.1/100 | Source: ai_minutes_pdf
 
-Official Document: http://www.sterlingcolo.com/City Council/Agenda, Packet, Minutes/2026/11-10-2026 Packet.pdf?t=202611061304300</description></item><item><title>[Windsor Town Board] Proclamation for Colorado Law Enforcement Records Personnel Week (Passed 6-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_5ab64d3e5d1aca</link><guid isPermaLink="false">ev_5ab64d3e5d1aca</guid><pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>Mayor Pro Tem Hallett proclaimed November 9 through November 13, 2026 as Colorado Law Enforcement Records Personnel Week.
+Official Document: http://www.sterlingcolo.com/City Council/Agenda, Packet, Minutes/2026/11-10-2026 Packet.pdf?t=202611061304300</description></item><item><title>[Craig City Council] Approval of Minutes from October 27, 2026 (Passed 6-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_f6d8ace06126b2</link><guid isPermaLink="false">ev_f6d8ace06126b2</guid><pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The council approved the minutes from the October 27, 2026 meeting.
+
+Topic: Governance &amp; Elections | Outcome: Passed | Tally: 6-0 | Impact Score: 29.1/100 | Source: ai_minutes_pdf
+
+Official Document: https://craigco.portal.civicclerk.com/event/20/files#minutes</description></item><item><title>[Craig City Council] Approval of Appointment of Ashley Dishman to Board Member on EDAC (Passed 6-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_204744d06678c5</link><guid isPermaLink="false">ev_204744d06678c5</guid><pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The council approved the appointment of Ashley Dishman to serve as a board member on the Economic Development Advisory Committee (EDAC).
+
+Topic: Governance &amp; Elections | Outcome: Passed | Tally: 6-0 | Impact Score: 29.1/100 | Source: ai_minutes_pdf
+
+Official Document: https://craigco.portal.civicclerk.com/event/20/files#minutes</description></item><item><title>[Windsor Town Board] Proclamation for Colorado Law Enforcement Records Personnel Week (Passed 6-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_5ab64d3e5d1aca</link><guid isPermaLink="false">ev_5ab64d3e5d1aca</guid><pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>Mayor Pro Tem Hallett proclaimed November 9 through November 13, 2026 as Colorado Law Enforcement Records Personnel Week.
 
 Topic: Governance &amp; Elections | Outcome: Passed | Tally: 6-0 | Impact Score: 52.1/100 | Source: ai_minutes_pdf
 
@@ -131,7 +143,11 @@ Official Document: https://greeleyco.portal.civicclerk.com/event/3366/files#minu
 
 Topic: Governance &amp; Elections | Outcome: Passed | Tally: 6-0 | Impact Score: 29.1/100 | Source: ai_minutes_pdf
 
-Official Document: http://www.sterlingcolo.com/City Council/Agenda, Packet, Minutes/2026/10-27-2026 Council Minutes.pdf?t=202611121250530</description></item><item><title>[Westminster City Council] Consent Item Pulled: Councillor’s Bill No. 49 on second reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law (Tabled 1-4-2)</title><link>https://civics-d03.pages.dev/#/bill/ev_6af40582b71d51</link><guid isPermaLink="false">ev_6af40582b71d51</guid><pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The council voted to table the bill for continuing public business expenses.
+Official Document: http://www.sterlingcolo.com/City Council/Agenda, Packet, Minutes/2026/10-27-2026 Council Minutes.pdf?t=202611121250530</description></item><item><title>[Craig City Council] Approval of Minutes from October 13, 2026 (Passed 5-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_8a5b4449ec04a9</link><guid isPermaLink="false">ev_8a5b4449ec04a9</guid><pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The council approved the minutes from a previous meeting.
+
+Topic: Governance &amp; Elections | Outcome: Passed | Tally: 5-0 | Impact Score: 26.3/100 | Source: ai_minutes_pdf
+
+Official Document: https://craigco.portal.civicclerk.com/event/31/files#minutes</description></item><item><title>[Westminster City Council] Consent Item Pulled: Councillor’s Bill No. 49 on second reading making appropriations to pay the expense of continuing the public business for the year 2027 and other purposes required by the City Charter and by any other law (Tabled 1-4-2)</title><link>https://civics-d03.pages.dev/#/bill/ev_6af40582b71d51</link><guid isPermaLink="false">ev_6af40582b71d51</guid><pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The council voted to table the bill for continuing public business expenses.
 
 Topic: Governance &amp; Elections | Outcome: Tabled | Tally: 1-4-2 | Impact Score: 56.0/100 | Source: ai_minutes_pdf
 
@@ -183,20 +199,4 @@ Official Document: https://legistar2.granicus.com/coloradosprings/meetings/2026/
 
 Topic: Governance &amp; Elections | Outcome: Passed | Tally: 8-1 | Impact Score: 53.9/100 | Source: ai_minutes_pdf
 
-Official Document: https://legistar2.granicus.com/coloradosprings/meetings/2026/10/2763_M_City_Planning_Commission_26-10-14_Meeting_Minutes.pdf</description></item><item><title>[Colorado Springs City Council] Ordinance No. 26-56 Amending Multiple Sections of Article 3 (Code of Ethics) of Chapter 1 (Administration, Personnel and Finance) of the Code of the City of Colorado Springs 2001, as Amended (Passed 7-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_88c3e352925493</link><guid isPermaLink="false">ev_88c3e352925493</guid><pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>The council approved an ordinance amending the city's code of ethics.
-
-Topic: Governance &amp; Elections | Outcome: Passed | Tally: 7-0 | Impact Score: 50.6/100 | Source: ai_minutes_pdf
-
-Official Document: https://legistar2.granicus.com/coloradosprings/meetings/2026/10/2802_M_City_Council_26-10-13_Meeting_Minutes.pdf</description></item><item><title>[Denver City Council] Adoption of Proclamation in Observance of Indigenous Peoples' Day (Passed 12-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_2a774488f93315</link><guid isPermaLink="false">ev_2a774488f93315</guid><pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>Council adopted a proclamation recognizing Indigenous Peoples' Day.
-
-Topic: Governance &amp; Elections | Outcome: Passed | Tally: 12-0 | Impact Score: 43.5/100 | Source: ai_minutes_pdf
-
-Official Document: https://denver.legistar1.com/denver/meetings/2026/10/12987_M_City_Council_26-10-13_Council_Minutes.pdf</description></item><item><title>[Denver City Council] Adoption of Proclamation Recognizing the 2026 Veterans Stand Down and Honoring Those Who Serve Our Veterans (Passed 12-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_d7e0ca2e1354b6</link><guid isPermaLink="false">ev_d7e0ca2e1354b6</guid><pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>Council adopted a proclamation recognizing the Veterans Stand Down and honoring veterans.
-
-Topic: Governance &amp; Elections | Outcome: Passed | Tally: 12-0 | Impact Score: 43.5/100 | Source: ai_minutes_pdf
-
-Official Document: https://denver.legistar1.com/denver/meetings/2026/10/12987_M_City_Council_26-10-13_Council_Minutes.pdf</description></item><item><title>[Pueblo City Council] Motion to amend the agenda and approve the September 28, 2026 minutes (Passed 6-0)</title><link>https://civics-d03.pages.dev/#/bill/ev_0605d0e254d35a</link><guid isPermaLink="false">ev_0605d0e254d35a</guid><pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate><category>Governance &amp; Elections</category><description>Council members approved changes to the agenda and confirmed the September 28, 2026 minutes.
-
-Topic: Governance &amp; Elections | Outcome: Passed | Tally: 6-0 | Impact Score: 38.3/100 | Source: ai_minutes_pdf
-
-Official Document: https://puebloco.portal.civicclerk.com/event/1678/files#minutes</description></item></channel></rss>
+Official Document: https://legistar2.granicus.com/coloradosprings/meetings/2026/10/2763_M_City_Planning_Commission_26-10-14_Meeting_Minutes.pdf</description></item></channel></rss>

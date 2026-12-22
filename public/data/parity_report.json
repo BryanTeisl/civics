@@ -232,7 +232,7 @@
       "adapter": "civicclerk",
       "counts": {
         "reps": 7,
-        "bios": 0,
+        "bios": 7,
         "photos": 0,
         "events": 60,
         "votes": 113,
@@ -240,14 +240,14 @@
       },
       "checks": {
         "roster": "pass",
-        "rep_bios": "gap",
+        "rep_bios": "pass",
         "rep_contacts": "pass",
         "district_polygons": "gap",
         "events_extracted": "pass",
         "roll_call_votes": "pass",
         "upcoming_or_previews": "exempt"
       },
-      "parity_pct": 71,
+      "parity_pct": 86,
       "status": "needs_action",
       "is_at_large": false,
       "voice_vote_only": false,
@@ -255,7 +255,6 @@
         "No meetings posted in the current upcoming window on the official portal."
       ],
       "actionable_gaps": [
-        "Run rep_bios to generate legislative profile summaries.",
         "Sync municipal ward/council district polygons into boundaries.geojson."
       ]
     },
@@ -548,9 +547,9 @@
         "reps": 7,
         "bios": 7,
         "photos": 0,
-        "events": 279,
-        "votes": 1456,
-        "pending_minutes": 13
+        "events": 318,
+        "votes": 1651,
+        "pending_minutes": 0
       },
       "checks": {
         "roster": "pass",
@@ -662,7 +661,7 @@
       "actionable_gaps": []
     }
   ],
-  "dual_layer_generated_at": "2026-12-22T01:55:49Z",
+  "dual_layer_generated_at": "2026-12-22T02:20:58Z",
   "dual_layer_summary": {
     "total_active": 21,
     "internal_gate_passed": 21,
@@ -1703,7 +1702,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "279 events, 1456 individual roll-call votes."
+            "detail": "318 events, 1651 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "warn",

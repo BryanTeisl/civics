@@ -130,8 +130,10 @@ def shard_search_index(events: List[Dict[str, Any]], data_dir: Path) -> Dict[str
             key=lambda x: (x.get("meeting_date") or "", x.get("impact_score") or 0),
             reverse=True,
         )
+        from civicpulse.io_utils import safe_write_text
+
         chunk_file = chunks_dir / f"{qk}.json"
-        chunk_file.write_text(json.dumps(chunk_events, indent=2) + "\n", encoding="utf-8")
+        safe_write_text(chunk_file, json.dumps(chunk_events, indent=2) + "\n")
         manifest_chunks.append({
             "quarter": qk,
             "path": f"data/search_chunks/{qk}.json",
@@ -145,7 +147,9 @@ def shard_search_index(events: List[Dict[str, Any]], data_dir: Path) -> Dict[str
         "total_events": len(events),
         "chunks": manifest_chunks,
     }
-    (chunks_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    from civicpulse.io_utils import safe_write_text
+
+    safe_write_text(chunks_dir / "manifest.json", json.dumps(manifest, indent=2) + "\n")
     return manifest
 
 
@@ -218,7 +222,9 @@ def _sync_per_jurisdiction_json_files(
                 _new_qa = (norm.get("qa_status") or "verified").lower()
                 ev["qa_status"] = _cur_qa if _qa_rank.get(_cur_qa, 0) >= _qa_rank.get(_new_qa, 0) else _new_qa
 
-        jf.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        from civicpulse.io_utils import safe_write_text
+
+        safe_write_text(jf, json.dumps(payload, indent=2) + "\n")
         patched += 1
 
     return {"archived_files_removed": removed, "jurisdiction_files_synced": patched}
@@ -247,9 +253,11 @@ def run_export_enhancements(
         }
 
         upcoming = build_upcoming_meetings(conn, today_iso)
-        (data_dir / "upcoming_meetings.json").write_text(
+        from civicpulse.io_utils import safe_write_text
+
+        safe_write_text(
+            data_dir / "upcoming_meetings.json",
             json.dumps({"as_of": today_iso, "count": len(upcoming), "meetings": upcoming}, indent=2) + "\n",
-            encoding="utf-8",
         )
 
         ev_cols = _table_columns(conn, "events")
@@ -363,8 +371,9 @@ def run_export_enhancements(
 
         # 1. Write quarterly search shards + keep monolithic search_index.json normalized in sync
         shard_manifest = shard_search_index(normalized_events, data_dir)
-        (data_dir / "search_index.json").write_text(
-            json.dumps(normalized_events, indent=2) + "\n", encoding="utf-8"
+        safe_write_text(
+            data_dir / "search_index.json",
+            json.dumps(normalized_events, indent=2) + "\n",
         )
 
         # 2. Generate RSS feeds
@@ -403,7 +412,7 @@ def run_export_enhancements(
                 obj["as_of_date"] = today_iso
                 if "search_index" in obj:
                     obj["search_index"] = normalized_events
-            fpath.write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8")
+            safe_write_text(fpath, json.dumps(obj, indent=2) + "\n")
 
         # 4. Sync all per-jurisdiction JSONs & remove archived files
         sync_stats = _sync_per_jurisdiction_json_files(
