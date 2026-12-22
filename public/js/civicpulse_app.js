@@ -36,6 +36,8 @@ const AppState = {
   feedsIndex: null,
   patrons: null,
   officialContacts: {},
+  engagementGuides: {},
+  federalCo: {},
   siteConfig: null,
   searchRecords: null,
   repsIndex: [],
@@ -110,7 +112,8 @@ function jurIdOf(j) {
 function jurSlugFromId(ocdId) {
   return String(ocdId || "")
     .replace(/^ocd-division\//, "")
-    .replace(/[^a-z0-9]+/gi, "_")
+    .replace(/\//g, "__")
+    .replace(/[^a-z0-9_]+/gi, "_")
     .toLowerCase();
 }
 
@@ -184,12 +187,14 @@ function buildGithubRequestUrl({ name, ocdId = "", level = "city", portalUrl = "
   return `https://github.com/${GITHUB_REPO}/issues/new?${params.toString()}`;
 }
 
-function buildGithubErrorReportUrl({ eventId, jurName, title, sourceUrl }) {
+function buildGithubErrorReportUrl({ eventId, jurId = "", jurName, title, sourceUrl }) {
   const params = new URLSearchParams({
+    labels: "data-fix",
     title: `[Data Correction] ${jurName}: ${String(title || "").slice(0, 60)}`,
     body: [
       "### CivicPulse Record Correction",
       `- **Jurisdiction:** ${jurName}`,
+      jurId ? `- **OCD Division ID:** ${jurId}` : "",
       `- **Event ID:** ${eventId}`,
       `- **Title:** ${title}`,
       sourceUrl ? `- **Official Source:** ${sourceUrl}` : "",
@@ -326,6 +331,9 @@ function openModal(id) {
   if (id === "embedModal" && typeof window.renderEmbedModal === "function") {
     window.renderEmbedModal();
   }
+  if (id === "engageModal" && typeof window.renderEngageModal === "function") {
+    window.renderEngageModal();
+  }
   const el = document.getElementById(id);
   if (el) el.classList.remove("hidden");
 }
@@ -405,8 +413,9 @@ function resolvePoint(lat, lng, label) {
         }
 
         // Capture federal congressional district info
-        if (fType.includes("congress") || String(divId).includes("/cd:")) {
+        if (fType.includes("congress") || String(divId).includes("/cd:") || fType === "federal") {
           federalDistricts.push({
+            id: String(divId),
             name: p.name || divId,
             cd: p.cd || p.district_number || "",
           });
@@ -613,9 +622,20 @@ function renderResolvedPanel() {
     : "";
 
   const fedHtml = loc.federalDistricts.length
-    ? `<div class="text-xs text-[#142834]/75 pt-1">
-         Federal overlay: <strong>${esc(loc.federalDistricts.map((f) => f.name).join(", "))}</strong>
-         — <a href="https://www.congress.gov/members?q=%7B%22member-state%22%3A%22Colorado%22%7D" target="_blank" rel="noopener noreferrer" class="text-[#366a8a] font-semibold hover:underline">View on Congress.gov ↗</a>
+    ? `<div class="text-xs text-[#142834]/75 pt-1 space-y-1">
+         ${loc.federalDistricts
+           .map((f) => {
+             const info = AppState.federalCo?.[f.id] || {};
+             const label = info.district_label || f.name;
+             const repPart = info.representative_name
+               ? ` — Rep. <strong>${esc(info.representative_name)}</strong>${info.party ? ` (${esc(info.party)})` : ""}`
+               : "";
+             const linkUrl =
+               info.congress_url ||
+               "https://www.house.gov/representatives/find-your-representative";
+             return `<div>Federal overlay: <strong>${esc(label)}</strong>${repPart} — <a href="${esc(linkUrl)}" target="_blank" rel="noopener noreferrer" class="text-[#366a8a] font-semibold hover:underline">Find Your U.S. Rep ↗</a></div>`;
+           })
+           .join("")}
        </div>`
     : "";
 
@@ -1817,6 +1837,7 @@ async function openBillModal(jurId, eventId) {
   const chain = chains.find((c) => (c.stages || []).some((s) => String(s.event_id) === String(eventId)));
   const errUrl = buildGithubErrorReportUrl({
     eventId: ev.event_id,
+    jurId,
     jurName: jur.name || jurId,
     title: ev.title,
     sourceUrl: ev.source_url,
@@ -2066,7 +2087,12 @@ function openCommentComposer({ toEmail, recipientName, jurName, measureTitle }) 
   function syncMailto() {
     const s = document.getElementById("ccSubject").value;
     const b = document.getElementById("ccBody").value;
-    document.getElementById("ccMailtoBtn").href = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`;
+    const encodedRecipients = String(toEmail || "")
+      .split(",")
+      .map((addr) => encodeURIComponent(addr.trim()))
+      .filter(Boolean)
+      .join(",");
+    document.getElementById("ccMailtoBtn").href = `mailto:${encodedRecipients}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`;
   }
   syncMailto();
   body.querySelector("#ccSubject")?.addEventListener("input", syncMailto);
@@ -2423,6 +2449,7 @@ function populateUtilityModals() {
       </div>
 
       <form id="emailAlertsForm" class="space-y-4">
+        <input type="text" name="website_hp" id="alertWebsiteHp" tabindex="-1" autocomplete="off" style="display:none;" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="alertEmailInput" class="block text-xs font-bold text-[#1b3b4e] mb-1">Email Address</label>
@@ -2477,7 +2504,28 @@ function populateUtilityModals() {
           </button>
         </div>
       </form>
+      <div id="alertsRssSection" class="pt-3 border-t border-slate-200 space-y-2"></div>
     `;
+
+    const rssEl = aBody.querySelector("#alertsRssSection");
+    if (rssEl && AppState.feedsIndex) {
+      const feedJurs = AppState.feedsIndex.jurisdictions || {};
+      const selFeeds = Array.from(modalSelectedIds)
+        .map((id) => feedJurs[jurSlugFromId(id)])
+        .filter(Boolean);
+      const allFeedUrl = AppState.feedsIndex.all || "feeds/all.xml";
+      const pills = [
+        `<a href="${esc(allFeedUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#faf5eb] border border-[#1b3b4e]/20 hover:border-[#c67749] text-[11px] font-semibold text-[#1b3b4e]">All Colorado RSS ↗</a>`,
+        ...selFeeds.map(
+          (f) =>
+            `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-[#1b3b4e]/20 hover:border-[#c67749] text-[11px] font-semibold text-[#366a8a]">${esc(f.name)} RSS ↗</a>`
+        ),
+      ].join("");
+      rssEl.innerHTML = `
+        <div class="text-[11px] font-bold uppercase tracking-wider text-[#366a8a]">RSS 2.0 Feeds (Feedly, Slack, Teams, Zapier)</div>
+        <div class="flex flex-wrap gap-1.5">${pills}</div>
+      `;
+    }
 
     const chipsEl = aBody.querySelector("#alertSelectedChips");
     const metaEl = aBody.querySelector("#alertSelectedMeta");
@@ -2629,6 +2677,7 @@ function populateUtilityModals() {
       e.preventDefault();
       const email = (document.getElementById("alertEmailInput")?.value || "").trim();
       const frequency = document.getElementById("alertFreqSelect")?.value || "weekly";
+      const website_hp = (document.getElementById("alertWebsiteHp")?.value || "").trim();
       const jurisdiction_ids = Array.from(modalSelectedIds);
       const jurisdiction_names = jurisdiction_ids.map((id) => activeById.get(id)?.name || id);
       const fb = document.getElementById("emailAlertsFeedback");
@@ -2647,7 +2696,7 @@ function populateUtilityModals() {
         const res = await fetch("/api/subscribe", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, jurisdiction_ids, jurisdiction_names, frequency }),
+          body: JSON.stringify({ email, jurisdiction_ids, jurisdiction_names, frequency, website_hp }),
         });
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok) {
@@ -2691,6 +2740,43 @@ function populateUtilityModals() {
     eBody.querySelector("[data-close-modal]")?.addEventListener("click", () => closeModal("embedModal"));
   };
   window.renderEmbedModal();
+
+  // 3b. Tailored Public Comment Guide Modal (uses engagement_guides.json + official_contacts.json)
+  window.renderEngageModal = function renderEngageModal() {
+    const slot = document.getElementById("engageModalTailored");
+    if (!slot) return;
+    const selIds = Array.from(AppState.selectedJurIds || []);
+    if (!selIds.length) {
+      slot.innerHTML = "";
+      return;
+    }
+    const cards = selIds
+      .map((jid) => {
+        const g = AppState.engagementGuides?.[jid];
+        const oc = AppState.officialContacts?.[jid] || {};
+        const jm = getJurisdictionById(jid);
+        const name = g?.name || jm?.name || jid;
+        const portal = normalizeHumanPortalUrl(g?.portal_url || jm?.portal_url || "");
+        const commentEmail = oc.council_comment_email || oc.council_email || "";
+        const recentDoc = (g?.recent_agendas_and_docs || [])[0];
+        if (!portal && !commentEmail && !recentDoc) return "";
+        return `
+          <div class="p-3.5 rounded-xl bg-[#faf5eb] border border-[#1b3b4e]/15 space-y-1.5 text-xs">
+            <div class="font-bold text-[#1b3b4e]">${esc(name)}</div>
+            <div class="flex flex-wrap items-center gap-2">
+              ${commentEmail ? `<a href="mailto:${encodeURIComponent(commentEmail)}" class="px-2.5 py-1 rounded-lg bg-[#1b3b4e] text-[#faf5eb] font-semibold hover:bg-[#366a8a]">✉️ ${esc(commentEmail)}</a>` : ""}
+              ${portal ? `<a href="${esc(portal)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white border border-[#1b3b4e]/20 text-[#1b3b4e] font-semibold hover:border-[#c67749]">Official Portal ↗</a>` : ""}
+              ${recentDoc?.source_url ? `<a href="${esc(recentDoc.source_url)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white border border-[#1b3b4e]/20 text-[#366a8a] font-semibold hover:border-[#c67749]">Latest Agenda (${esc(recentDoc.meeting_date || "")}) ↗</a>` : ""}
+            </div>
+          </div>
+        `;
+      })
+      .filter(Boolean)
+      .join("");
+    slot.innerHTML = cards
+      ? `<div class="space-y-2"><div class="text-[11px] font-bold uppercase tracking-wider text-[#366a8a]">Quick Links for Your Selected Jurisdiction${selIds.length === 1 ? "" : "s"}</div>${cards}</div>`
+      : "";
+  };
 
   // 4. Patron / Voluntary Support Modal
   const pBody = document.getElementById("patronModalBody");
@@ -2772,7 +2858,7 @@ async function boot() {
   }
 
   // Parallel static JSON fetch ($0/mo Cloudflare Pages)
-  const [dirRaw, geo, upRaw, prevRaw, warnRaw, alignRaw, lifeRaw, scoreRaw, feedRaw, contactsRaw, siteCfg] =
+  const [dirRaw, geo, upRaw, prevRaw, warnRaw, alignRaw, lifeRaw, scoreRaw, feedRaw, contactsRaw, siteCfg, engageRaw, fedRaw] =
     await Promise.all([
       fetchJsonSafe("data/directory.json", null),
       fetchJsonSafe("geo/boundaries.geojson", null),
@@ -2785,6 +2871,8 @@ async function boot() {
       fetchJsonSafe("data/feeds_index.json", null),
       fetchJsonSafe("data/official_contacts.json", {}),
       fetchJsonSafe("data/site_config.json", null),
+      fetchJsonSafe("data/engagement_guides.json", {}),
+      fetchJsonSafe("data/federal_co.json", {}),
     ]);
 
   const dir = dirRaw || (await fetchJsonSafe("data/index.json", { jurisdictions: [] }));
@@ -2800,6 +2888,8 @@ async function boot() {
   AppState.scoringMethodology = scoreRaw;
   AppState.feedsIndex = feedRaw;
   AppState.officialContacts = contactsRaw?.by_jurisdiction || contactsRaw?.jurisdictions || contactsRaw || {};
+  AppState.engagementGuides = engageRaw?.guides || engageRaw || {};
+  AppState.federalCo = fedRaw?.districts || fedRaw || {};
   AppState.siteConfig = siteCfg || {};
   if (AppState.siteConfig?.cloudflare_analytics_token && !document.getElementById("cpCfBeacon")) {
     const s = document.createElement("script");

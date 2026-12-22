@@ -9,11 +9,12 @@
     "parent_division_id": "ocd-division/country:us/state:co/county:el_paso",
     "status": "active",
     "docs_since": "2026-08-11",
-    "last_updated": "2026-12-22 03:12:13 UTC",
+    "last_updated": "2026-12-22 15:15:52 UTC",
     "as_of_date": "2026-11-20",
     "stale_days": 32,
     "is_stale": true,
-    "formula_version": "2.0.0"
+    "formula_version": "2.0.0",
+    "health_status": "healthy"
   },
   "entities": [
     {
@@ -32,10 +33,10 @@
       "social_links": {},
       "bio_extra": {},
       "metrics": {
-        "attendance_rate": 88,
-        "present_votes": 38,
-        "total_votes": 43,
-        "avg_impact_score": 48.5,
+        "attendance_rate": 87,
+        "present_votes": 33,
+        "total_votes": 38,
+        "avg_impact_score": 48.0,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -52,66 +53,6 @@
           "is_pivotal": false,
           "impact_score": 45.0,
           "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_81c3c8097d2bee",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Bella's Bagels 2 LLC for a new Hotel and Restaurant Liquor License at 100 E Cheyenne Road, Suite 130",
-          "plain_summary": "The City Council approved the application for a new Hotel and Restaurant Liquor License at Bella's Bagels.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_ad60a798d4e8c4",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Chipotle Mexican Grill Inc for a new Beer and Wine License at 2760 S Academy Boulevard",
-          "plain_summary": "The City Council approved the application for a new Beer and Wine License at Chipotle Mexican Grill.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_077ebf038d9384",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Mendocino Farms LLC for a new Beer and Wine License at 1765 Briargate Parkway, Suite 807",
-          "plain_summary": "The City Council approved the application for a new Beer and Wine License at Mendocino Farms.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_4f79809923fdc8",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Liquid Wizard LLC for a new Tavern Liquor License at 334 E Colorado Avenue",
-          "plain_summary": "The City Council approved the application for a new Tavern Liquor License at Liquid Wizard.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_3af11a5a85da71",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Tacos El Amigo #5 LLC for a new Hotel and Restaurant Liquor License at 6050 N Carefree Circle",
-          "plain_summary": "The City Council approved the application for a new Hotel and Restaurant Liquor License at Tacos El Amigo #5.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
           "verbatim_quote": ""
         },
         {
@@ -558,7 +499,8 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Brandy Williams serves as Councilmember (At-Large) for Colorado Springs City Council, with 38 recorded roll-call votes (33 Yes, 0 No). Their recorded legislative activity has focused most frequently on Zoning & Land Use, Budget & Finance, and Permits & Licensing."
     },
     {
       "ocd_person_id": "ocd-person/cos-brian-risley",
@@ -577,9 +519,9 @@
       "bio_extra": {},
       "metrics": {
         "attendance_rate": 100,
-        "present_votes": 44,
-        "total_votes": 44,
-        "avg_impact_score": 48.8,
+        "present_votes": 39,
+        "total_votes": 39,
+        "avg_impact_score": 48.3,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -596,66 +538,6 @@
           "is_pivotal": false,
           "impact_score": 45.0,
           "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_81c3c8097d2bee",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Bella's Bagels 2 LLC for a new Hotel and Restaurant Liquor License at 100 E Cheyenne Road, Suite 130",
-          "plain_summary": "The City Council approved the application for a new Hotel and Restaurant Liquor License at Bella's Bagels.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_ad60a798d4e8c4",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Chipotle Mexican Grill Inc for a new Beer and Wine License at 2760 S Academy Boulevard",
-          "plain_summary": "The City Council approved the application for a new Beer and Wine License at Chipotle Mexican Grill.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_077ebf038d9384",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Mendocino Farms LLC for a new Beer and Wine License at 1765 Briargate Parkway, Suite 807",
-          "plain_summary": "The City Council approved the application for a new Beer and Wine License at Mendocino Farms.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_4f79809923fdc8",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Liquid Wizard LLC for a new Tavern Liquor License at 334 E Colorado Avenue",
-          "plain_summary": "The City Council approved the application for a new Tavern Liquor License at Liquid Wizard.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_3af11a5a85da71",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Tacos El Amigo #5 LLC for a new Hotel and Restaurant Liquor License at 6050 N Carefree Circle",
-          "plain_summary": "The City Council approved the application for a new Hotel and Restaurant Liquor License at Tacos El Amigo #5.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
           "verbatim_quote": ""
         },
         {
@@ -1114,7 +996,8 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Brian Risley serves as President Pro Tem (At-Large) for Colorado Springs City Council, with 39 recorded roll-call votes (39 Yes, 0 No). Their recorded legislative activity has focused most frequently on Zoning & Land Use, Budget & Finance, and Permits & Licensing."
     },
     {
       "ocd_person_id": "ocd-person/cos-dave-donelson",
@@ -1132,10 +1015,10 @@
       "social_links": {},
       "bio_extra": {},
       "metrics": {
-        "attendance_rate": 91,
-        "present_votes": 41,
-        "total_votes": 45,
-        "avg_impact_score": 48.7,
+        "attendance_rate": 90,
+        "present_votes": 36,
+        "total_votes": 40,
+        "avg_impact_score": 48.2,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -1152,66 +1035,6 @@
           "is_pivotal": false,
           "impact_score": 45.0,
           "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_81c3c8097d2bee",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Bella's Bagels 2 LLC for a new Hotel and Restaurant Liquor License at 100 E Cheyenne Road, Suite 130",
-          "plain_summary": "The City Council approved the application for a new Hotel and Restaurant Liquor License at Bella's Bagels.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_ad60a798d4e8c4",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Chipotle Mexican Grill Inc for a new Beer and Wine License at 2760 S Academy Boulevard",
-          "plain_summary": "The City Council approved the application for a new Beer and Wine License at Chipotle Mexican Grill.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_077ebf038d9384",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Mendocino Farms LLC for a new Beer and Wine License at 1765 Briargate Parkway, Suite 807",
-          "plain_summary": "The City Council approved the application for a new Beer and Wine License at Mendocino Farms.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_4f79809923fdc8",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Liquid Wizard LLC for a new Tavern Liquor License at 334 E Colorado Avenue",
-          "plain_summary": "The City Council approved the application for a new Tavern Liquor License at Liquid Wizard.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_3af11a5a85da71",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Tacos El Amigo #5 LLC for a new Hotel and Restaurant Liquor License at 6050 N Carefree Circle",
-          "plain_summary": "The City Council approved the application for a new Hotel and Restaurant Liquor License at Tacos El Amigo #5.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
           "verbatim_quote": ""
         },
         {
@@ -1682,7 +1505,8 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Dave Donelson serves as Councilmember (At-Large) for Colorado Springs City Council, with 40 recorded roll-call votes (35 Yes, 1 No). Their recorded legislative activity has focused most frequently on Zoning & Land Use, Budget & Finance, and Permits & Licensing. In official meeting records, they have weighed in on measures noting: \"Councilmember Donelson stated he supports this item due to longer revenue certainty, greater cumulative cash flow, and higher net present va.\""
     },
     {
       "ocd_person_id": "ocd-person/cos-david-leinweber",
@@ -1700,10 +1524,10 @@
       "social_links": {},
       "bio_extra": {},
       "metrics": {
-        "attendance_rate": 85,
-        "present_votes": 17,
-        "total_votes": 20,
-        "avg_impact_score": 49.9,
+        "attendance_rate": 80,
+        "present_votes": 12,
+        "total_votes": 15,
+        "avg_impact_score": 48.9,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -1720,66 +1544,6 @@
           "is_pivotal": false,
           "impact_score": 45.0,
           "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_81c3c8097d2bee",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Bella's Bagels 2 LLC for a new Hotel and Restaurant Liquor License at 100 E Cheyenne Road, Suite 130",
-          "plain_summary": "The City Council approved the application for a new Hotel and Restaurant Liquor License at Bella's Bagels.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_ad60a798d4e8c4",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Chipotle Mexican Grill Inc for a new Beer and Wine License at 2760 S Academy Boulevard",
-          "plain_summary": "The City Council approved the application for a new Beer and Wine License at Chipotle Mexican Grill.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_077ebf038d9384",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Mendocino Farms LLC for a new Beer and Wine License at 1765 Briargate Parkway, Suite 807",
-          "plain_summary": "The City Council approved the application for a new Beer and Wine License at Mendocino Farms.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_4f79809923fdc8",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Liquid Wizard LLC for a new Tavern Liquor License at 334 E Colorado Avenue",
-          "plain_summary": "The City Council approved the application for a new Tavern Liquor License at Liquid Wizard.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_3af11a5a85da71",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Tacos El Amigo #5 LLC for a new Hotel and Restaurant Liquor License at 6050 N Carefree Circle",
-          "plain_summary": "The City Council approved the application for a new Hotel and Restaurant Liquor License at Tacos El Amigo #5.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
           "verbatim_quote": ""
         },
         {
@@ -1950,7 +1714,8 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "David Leinweber serves as Councilmember (At-Large) for Colorado Springs City Council, with 15 recorded roll-call votes (12 Yes, 0 No). Their recorded legislative activity has focused most frequently on Zoning & Land Use, Permits & Licensing, and Housing & Development."
     },
     {
       "ocd_person_id": "ocd-person/cos-ken-casey",
@@ -1969,9 +1734,9 @@
       "bio_extra": {},
       "metrics": {
         "attendance_rate": 100,
-        "present_votes": 20,
-        "total_votes": 20,
-        "avg_impact_score": 48.1,
+        "present_votes": 15,
+        "total_votes": 15,
+        "avg_impact_score": 46.6,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -1988,66 +1753,6 @@
           "is_pivotal": false,
           "impact_score": 45.0,
           "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_81c3c8097d2bee",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Bella's Bagels 2 LLC for a new Hotel and Restaurant Liquor License at 100 E Cheyenne Road, Suite 130",
-          "plain_summary": "The City Council approved the application for a new Hotel and Restaurant Liquor License at Bella's Bagels.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_ad60a798d4e8c4",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Chipotle Mexican Grill Inc for a new Beer and Wine License at 2760 S Academy Boulevard",
-          "plain_summary": "The City Council approved the application for a new Beer and Wine License at Chipotle Mexican Grill.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_077ebf038d9384",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Mendocino Farms LLC for a new Beer and Wine License at 1765 Briargate Parkway, Suite 807",
-          "plain_summary": "The City Council approved the application for a new Beer and Wine License at Mendocino Farms.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_4f79809923fdc8",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Liquid Wizard LLC for a new Tavern Liquor License at 334 E Colorado Avenue",
-          "plain_summary": "The City Council approved the application for a new Tavern Liquor License at Liquid Wizard.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_3af11a5a85da71",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Tacos El Amigo #5 LLC for a new Hotel and Restaurant Liquor License at 6050 N Carefree Circle",
-          "plain_summary": "The City Council approved the application for a new Hotel and Restaurant Liquor License at Tacos El Amigo #5.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
           "verbatim_quote": ""
         },
         {
@@ -2218,7 +1923,8 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Ken Casey serves as Councilmember (At-Large) for Colorado Springs City Council, with 15 recorded roll-call votes (15 Yes, 0 No). Their recorded legislative activity has focused most frequently on Zoning & Land Use, Housing & Development, and Permits & Licensing."
     },
     {
       "ocd_person_id": "ocd-person/cos-kimberly-gold",
@@ -2237,9 +1943,9 @@
       "bio_extra": {},
       "metrics": {
         "attendance_rate": 95,
-        "present_votes": 42,
-        "total_votes": 44,
-        "avg_impact_score": 48.9,
+        "present_votes": 37,
+        "total_votes": 39,
+        "avg_impact_score": 48.4,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -2256,66 +1962,6 @@
           "is_pivotal": false,
           "impact_score": 45.0,
           "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_81c3c8097d2bee",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Bella's Bagels 2 LLC for a new Hotel and Restaurant Liquor License at 100 E Cheyenne Road, Suite 130",
-          "plain_summary": "The City Council approved the application for a new Hotel and Restaurant Liquor License at Bella's Bagels.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_ad60a798d4e8c4",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Chipotle Mexican Grill Inc for a new Beer and Wine License at 2760 S Academy Boulevard",
-          "plain_summary": "The City Council approved the application for a new Beer and Wine License at Chipotle Mexican Grill.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_077ebf038d9384",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Mendocino Farms LLC for a new Beer and Wine License at 1765 Briargate Parkway, Suite 807",
-          "plain_summary": "The City Council approved the application for a new Beer and Wine License at Mendocino Farms.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_4f79809923fdc8",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Liquid Wizard LLC for a new Tavern Liquor License at 334 E Colorado Avenue",
-          "plain_summary": "The City Council approved the application for a new Tavern Liquor License at Liquid Wizard.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_3af11a5a85da71",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Tacos El Amigo #5 LLC for a new Hotel and Restaurant Liquor License at 6050 N Carefree Circle",
-          "plain_summary": "The City Council approved the application for a new Hotel and Restaurant Liquor License at Tacos El Amigo #5.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
           "verbatim_quote": ""
         },
         {
@@ -2774,7 +2420,8 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Kimberly Gold serves as Councilmember (At-Large) for Colorado Springs City Council, with 39 recorded roll-call votes (37 Yes, 0 No). Their recorded legislative activity has focused most frequently on Zoning & Land Use, Budget & Finance, and Permits & Licensing. In official meeting records, they have weighed in on measures noting: \"Seconded by Councilmember Gold.\""
     },
     {
       "ocd_person_id": "ocd-person/cos-lynette-crow-iverson",
@@ -2793,9 +2440,9 @@
       "bio_extra": {},
       "metrics": {
         "attendance_rate": 100,
-        "present_votes": 41,
-        "total_votes": 41,
-        "avg_impact_score": 49.2,
+        "present_votes": 36,
+        "total_votes": 36,
+        "avg_impact_score": 48.7,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -2812,66 +2459,6 @@
           "is_pivotal": false,
           "impact_score": 45.0,
           "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_81c3c8097d2bee",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Bella's Bagels 2 LLC for a new Hotel and Restaurant Liquor License at 100 E Cheyenne Road, Suite 130",
-          "plain_summary": "The City Council approved the application for a new Hotel and Restaurant Liquor License at Bella's Bagels.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_ad60a798d4e8c4",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Chipotle Mexican Grill Inc for a new Beer and Wine License at 2760 S Academy Boulevard",
-          "plain_summary": "The City Council approved the application for a new Beer and Wine License at Chipotle Mexican Grill.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_077ebf038d9384",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Mendocino Farms LLC for a new Beer and Wine License at 1765 Briargate Parkway, Suite 807",
-          "plain_summary": "The City Council approved the application for a new Beer and Wine License at Mendocino Farms.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_4f79809923fdc8",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Liquid Wizard LLC for a new Tavern Liquor License at 334 E Colorado Avenue",
-          "plain_summary": "The City Council approved the application for a new Tavern Liquor License at Liquid Wizard.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_3af11a5a85da71",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Tacos El Amigo #5 LLC for a new Hotel and Restaurant Liquor License at 6050 N Carefree Circle",
-          "plain_summary": "The City Council approved the application for a new Hotel and Restaurant Liquor License at Tacos El Amigo #5.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
           "verbatim_quote": ""
         },
         {
@@ -3294,7 +2881,8 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Lynette Crow-Iverson serves as President (At-Large) for Colorado Springs City Council, with 36 recorded roll-call votes (36 Yes, 0 No). Their recorded legislative activity has focused most frequently on Zoning & Land Use, Permits & Licensing, and Budget & Finance."
     },
     {
       "ocd_person_id": "ocd-person/cos-nancy-henjum",
@@ -3312,10 +2900,10 @@
       "social_links": {},
       "bio_extra": {},
       "metrics": {
-        "attendance_rate": 98,
-        "present_votes": 42,
-        "total_votes": 43,
-        "avg_impact_score": 48.5,
+        "attendance_rate": 97,
+        "present_votes": 37,
+        "total_votes": 38,
+        "avg_impact_score": 48.0,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -3332,66 +2920,6 @@
           "is_pivotal": false,
           "impact_score": 45.0,
           "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_81c3c8097d2bee",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Bella's Bagels 2 LLC for a new Hotel and Restaurant Liquor License at 100 E Cheyenne Road, Suite 130",
-          "plain_summary": "The City Council approved the application for a new Hotel and Restaurant Liquor License at Bella's Bagels.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_ad60a798d4e8c4",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Chipotle Mexican Grill Inc for a new Beer and Wine License at 2760 S Academy Boulevard",
-          "plain_summary": "The City Council approved the application for a new Beer and Wine License at Chipotle Mexican Grill.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_077ebf038d9384",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Mendocino Farms LLC for a new Beer and Wine License at 1765 Briargate Parkway, Suite 807",
-          "plain_summary": "The City Council approved the application for a new Beer and Wine License at Mendocino Farms.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_4f79809923fdc8",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Liquid Wizard LLC for a new Tavern Liquor License at 334 E Colorado Avenue",
-          "plain_summary": "The City Council approved the application for a new Tavern Liquor License at Liquid Wizard.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_3af11a5a85da71",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Tacos El Amigo #5 LLC for a new Hotel and Restaurant Liquor License at 6050 N Carefree Circle",
-          "plain_summary": "The City Council approved the application for a new Hotel and Restaurant Liquor License at Tacos El Amigo #5.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
           "verbatim_quote": ""
         },
         {
@@ -3838,7 +3366,8 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Nancy Henjum serves as Councilmember (At-Large) for Colorado Springs City Council, with 38 recorded roll-call votes (37 Yes, 0 No). Their recorded legislative activity has focused most frequently on Zoning & Land Use, Budget & Finance, and Permits & Licensing."
     },
     {
       "ocd_person_id": "ocd-person/cos-roland-rainey",
@@ -3857,9 +3386,9 @@
       "bio_extra": {},
       "metrics": {
         "attendance_rate": 100,
-        "present_votes": 42,
-        "total_votes": 42,
-        "avg_impact_score": 48.5,
+        "present_votes": 37,
+        "total_votes": 37,
+        "avg_impact_score": 48.0,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -3876,66 +3405,6 @@
           "is_pivotal": false,
           "impact_score": 45.0,
           "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_81c3c8097d2bee",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Bella's Bagels 2 LLC for a new Hotel and Restaurant Liquor License at 100 E Cheyenne Road, Suite 130",
-          "plain_summary": "The City Council approved the application for a new Hotel and Restaurant Liquor License at Bella's Bagels.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_ad60a798d4e8c4",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Chipotle Mexican Grill Inc for a new Beer and Wine License at 2760 S Academy Boulevard",
-          "plain_summary": "The City Council approved the application for a new Beer and Wine License at Chipotle Mexican Grill.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_077ebf038d9384",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Mendocino Farms LLC for a new Beer and Wine License at 1765 Briargate Parkway, Suite 807",
-          "plain_summary": "The City Council approved the application for a new Beer and Wine License at Mendocino Farms.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_4f79809923fdc8",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Liquid Wizard LLC for a new Tavern Liquor License at 334 E Colorado Avenue",
-          "plain_summary": "The City Council approved the application for a new Tavern Liquor License at Liquid Wizard.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_3af11a5a85da71",
-          "meeting_date": "2026-11-20",
-          "title": "Application of Tacos El Amigo #5 LLC for a new Hotel and Restaurant Liquor License at 6050 N Carefree Circle",
-          "plain_summary": "The City Council approved the application for a new Hotel and Restaurant Liquor License at Tacos El Amigo #5.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.8,
-          "rationale_summary": "Voted in favor of approving the application.",
           "verbatim_quote": ""
         },
         {
@@ -4370,7 +3839,8 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Roland Rainey Jr. serves as Councilmember (At-Large) for Colorado Springs City Council, with 37 recorded roll-call votes (37 Yes, 0 No). Their recorded legislative activity has focused most frequently on Zoning & Land Use, Budget & Finance, and Permits & Licensing."
     }
   ],
   "events": [
@@ -4382,129 +3852,38 @@
       "plain_summary": "The City Council approved the application for a new Beer and Wine License at Chipotle Mexican Grill.",
       "diff_summary": "",
       "summary_details": {},
-      "qa_status": "needs_review",
+      "qa_status": "verified",
       "event_type": "ordinance",
       "topic": "Permits & Licensing",
       "outcome": "Passed",
-      "yes_count": 8,
+      "yes_count": 0,
       "no_count": 0,
       "abstain_count": 0,
       "absent_count": 0,
-      "vote_margin": 8,
-      "impact_score": 52.8,
+      "vote_margin": 0,
+      "impact_score": 35.0,
       "source_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/11/2739_M_Liquor_and_Beer_License_Hearings_26-11-20_Meeting_Minutes.pdf",
       "roster_size": 9,
-      "attendance_count": 8,
-      "attendance_rate": 89,
+      "attendance_count": 0,
+      "attendance_rate": 0,
       "sponsors": [],
-      "votes": [
-        {
-          "entity_id": "ocd-person/cos-dave-donelson",
-          "name": "Dave Donelson",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-ken-casey",
-          "name": "Ken Casey",
-          "district": "At-Large",
-          "elected_date": "Apr 2026",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-brandy-williams",
-          "name": "Brandy Williams",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-kimberly-gold",
-          "name": "Kimberly Gold",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-nancy-henjum",
-          "name": "Nancy Henjum",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-roland-rainey",
-          "name": "Roland Rainey Jr.",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-lynette-crow-iverson",
-          "name": "Lynette Crow-Iverson",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-brian-risley",
-          "name": "Brian Risley",
-          "district": "At-Large",
-          "elected_date": "Apr 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-david-leinweber",
-          "name": "David Leinweber",
-          "district": "At-Large",
-          "elected_date": "Apr 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        }
-      ],
+      "votes": [],
       "business_relevant": true,
       "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
+      "passage_method": "Unknown",
+      "tally": "",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 52.8,
+        "score": 35.0,
         "legal_weight": 35.0,
         "contestedness": 0.0,
-        "turnout": 17.8,
-        "votes_cast": 8,
+        "turnout": 0.0,
+        "votes_cast": 0,
         "expected_body_size": 9,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/9 (+17.8 pts) = 52.8/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 35 pts (ordinance) | No roll-call split recorded (+0 pts) | Turnout unavailable (+0.0 pts) = 35/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -4517,129 +3896,38 @@
       "plain_summary": "The City Council approved the application for a new Hotel and Restaurant Liquor License at Bella's Bagels.",
       "diff_summary": "",
       "summary_details": {},
-      "qa_status": "needs_review",
+      "qa_status": "verified",
       "event_type": "ordinance",
       "topic": "Permits & Licensing",
       "outcome": "Passed",
-      "yes_count": 8,
+      "yes_count": 0,
       "no_count": 0,
       "abstain_count": 0,
       "absent_count": 0,
-      "vote_margin": 8,
-      "impact_score": 52.8,
+      "vote_margin": 0,
+      "impact_score": 35.0,
       "source_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/11/2739_M_Liquor_and_Beer_License_Hearings_26-11-20_Meeting_Minutes.pdf",
       "roster_size": 9,
-      "attendance_count": 8,
-      "attendance_rate": 89,
+      "attendance_count": 0,
+      "attendance_rate": 0,
       "sponsors": [],
-      "votes": [
-        {
-          "entity_id": "ocd-person/cos-dave-donelson",
-          "name": "Dave Donelson",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-ken-casey",
-          "name": "Ken Casey",
-          "district": "At-Large",
-          "elected_date": "Apr 2026",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-brandy-williams",
-          "name": "Brandy Williams",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-kimberly-gold",
-          "name": "Kimberly Gold",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-nancy-henjum",
-          "name": "Nancy Henjum",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-roland-rainey",
-          "name": "Roland Rainey Jr.",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-lynette-crow-iverson",
-          "name": "Lynette Crow-Iverson",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-brian-risley",
-          "name": "Brian Risley",
-          "district": "At-Large",
-          "elected_date": "Apr 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-david-leinweber",
-          "name": "David Leinweber",
-          "district": "At-Large",
-          "elected_date": "Apr 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        }
-      ],
+      "votes": [],
       "business_relevant": true,
       "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
+      "passage_method": "Unknown",
+      "tally": "",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 52.8,
+        "score": 35.0,
         "legal_weight": 35.0,
         "contestedness": 0.0,
-        "turnout": 17.8,
-        "votes_cast": 8,
+        "turnout": 0.0,
+        "votes_cast": 0,
         "expected_body_size": 9,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/9 (+17.8 pts) = 52.8/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 35 pts (ordinance) | No roll-call split recorded (+0 pts) | Turnout unavailable (+0.0 pts) = 35/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -4652,129 +3940,38 @@
       "plain_summary": "The City Council approved the application for a new Tavern Liquor License at Liquid Wizard.",
       "diff_summary": "",
       "summary_details": {},
-      "qa_status": "needs_review",
+      "qa_status": "verified",
       "event_type": "ordinance",
       "topic": "Permits & Licensing",
       "outcome": "Passed",
-      "yes_count": 8,
+      "yes_count": 0,
       "no_count": 0,
       "abstain_count": 0,
       "absent_count": 0,
-      "vote_margin": 8,
-      "impact_score": 52.8,
+      "vote_margin": 0,
+      "impact_score": 35.0,
       "source_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/11/2739_M_Liquor_and_Beer_License_Hearings_26-11-20_Meeting_Minutes.pdf",
       "roster_size": 9,
-      "attendance_count": 8,
-      "attendance_rate": 89,
+      "attendance_count": 0,
+      "attendance_rate": 0,
       "sponsors": [],
-      "votes": [
-        {
-          "entity_id": "ocd-person/cos-dave-donelson",
-          "name": "Dave Donelson",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-ken-casey",
-          "name": "Ken Casey",
-          "district": "At-Large",
-          "elected_date": "Apr 2026",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-brandy-williams",
-          "name": "Brandy Williams",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-kimberly-gold",
-          "name": "Kimberly Gold",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-nancy-henjum",
-          "name": "Nancy Henjum",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-roland-rainey",
-          "name": "Roland Rainey Jr.",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-lynette-crow-iverson",
-          "name": "Lynette Crow-Iverson",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-brian-risley",
-          "name": "Brian Risley",
-          "district": "At-Large",
-          "elected_date": "Apr 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-david-leinweber",
-          "name": "David Leinweber",
-          "district": "At-Large",
-          "elected_date": "Apr 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        }
-      ],
+      "votes": [],
       "business_relevant": true,
       "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
+      "passage_method": "Unknown",
+      "tally": "",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 52.8,
+        "score": 35.0,
         "legal_weight": 35.0,
         "contestedness": 0.0,
-        "turnout": 17.8,
-        "votes_cast": 8,
+        "turnout": 0.0,
+        "votes_cast": 0,
         "expected_body_size": 9,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/9 (+17.8 pts) = 52.8/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 35 pts (ordinance) | No roll-call split recorded (+0 pts) | Turnout unavailable (+0.0 pts) = 35/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -4787,129 +3984,38 @@
       "plain_summary": "The City Council approved the application for a new Hotel and Restaurant Liquor License at Tacos El Amigo #5.",
       "diff_summary": "",
       "summary_details": {},
-      "qa_status": "needs_review",
+      "qa_status": "verified",
       "event_type": "ordinance",
       "topic": "Permits & Licensing",
       "outcome": "Passed",
-      "yes_count": 8,
+      "yes_count": 0,
       "no_count": 0,
       "abstain_count": 0,
       "absent_count": 0,
-      "vote_margin": 8,
-      "impact_score": 52.8,
+      "vote_margin": 0,
+      "impact_score": 35.0,
       "source_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/11/2739_M_Liquor_and_Beer_License_Hearings_26-11-20_Meeting_Minutes.pdf",
       "roster_size": 9,
-      "attendance_count": 8,
-      "attendance_rate": 89,
+      "attendance_count": 0,
+      "attendance_rate": 0,
       "sponsors": [],
-      "votes": [
-        {
-          "entity_id": "ocd-person/cos-dave-donelson",
-          "name": "Dave Donelson",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-ken-casey",
-          "name": "Ken Casey",
-          "district": "At-Large",
-          "elected_date": "Apr 2026",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-brandy-williams",
-          "name": "Brandy Williams",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-kimberly-gold",
-          "name": "Kimberly Gold",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-nancy-henjum",
-          "name": "Nancy Henjum",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-roland-rainey",
-          "name": "Roland Rainey Jr.",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-lynette-crow-iverson",
-          "name": "Lynette Crow-Iverson",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-brian-risley",
-          "name": "Brian Risley",
-          "district": "At-Large",
-          "elected_date": "Apr 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-david-leinweber",
-          "name": "David Leinweber",
-          "district": "At-Large",
-          "elected_date": "Apr 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        }
-      ],
+      "votes": [],
       "business_relevant": true,
       "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
+      "passage_method": "Unknown",
+      "tally": "",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 52.8,
+        "score": 35.0,
         "legal_weight": 35.0,
         "contestedness": 0.0,
-        "turnout": 17.8,
-        "votes_cast": 8,
+        "turnout": 0.0,
+        "votes_cast": 0,
         "expected_body_size": 9,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/9 (+17.8 pts) = 52.8/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 35 pts (ordinance) | No roll-call split recorded (+0 pts) | Turnout unavailable (+0.0 pts) = 35/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
@@ -4922,129 +4028,38 @@
       "plain_summary": "The City Council approved the application for a new Beer and Wine License at Mendocino Farms.",
       "diff_summary": "",
       "summary_details": {},
-      "qa_status": "needs_review",
+      "qa_status": "verified",
       "event_type": "ordinance",
       "topic": "Permits & Licensing",
       "outcome": "Passed",
-      "yes_count": 8,
+      "yes_count": 0,
       "no_count": 0,
       "abstain_count": 0,
       "absent_count": 0,
-      "vote_margin": 8,
-      "impact_score": 52.8,
+      "vote_margin": 0,
+      "impact_score": 35.0,
       "source_url": "https://legistar2.granicus.com/coloradosprings/meetings/2026/11/2739_M_Liquor_and_Beer_License_Hearings_26-11-20_Meeting_Minutes.pdf",
       "roster_size": 9,
-      "attendance_count": 8,
-      "attendance_rate": 89,
+      "attendance_count": 0,
+      "attendance_rate": 0,
       "sponsors": [],
-      "votes": [
-        {
-          "entity_id": "ocd-person/cos-dave-donelson",
-          "name": "Dave Donelson",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-ken-casey",
-          "name": "Ken Casey",
-          "district": "At-Large",
-          "elected_date": "Apr 2026",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-brandy-williams",
-          "name": "Brandy Williams",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-kimberly-gold",
-          "name": "Kimberly Gold",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-nancy-henjum",
-          "name": "Nancy Henjum",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-roland-rainey",
-          "name": "Roland Rainey Jr.",
-          "district": "At-Large",
-          "elected_date": "Apr 2025",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-lynette-crow-iverson",
-          "name": "Lynette Crow-Iverson",
-          "district": "At-Large",
-          "elected_date": "Apr 2021",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-brian-risley",
-          "name": "Brian Risley",
-          "district": "At-Large",
-          "elected_date": "Apr 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/cos-david-leinweber",
-          "name": "David Leinweber",
-          "district": "At-Large",
-          "elected_date": "Apr 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of approving the application.",
-          "verbatim_quote": ""
-        }
-      ],
+      "votes": [],
       "business_relevant": true,
       "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
+      "passage_method": "Unknown",
+      "tally": "",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 52.8,
+        "score": 35.0,
         "legal_weight": 35.0,
         "contestedness": 0.0,
-        "turnout": 17.8,
-        "votes_cast": 8,
+        "turnout": 0.0,
+        "votes_cast": 0,
         "expected_body_size": 9,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/9 (+17.8 pts) = 52.8/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 35 pts (ordinance) | No roll-call split recorded (+0 pts) | Turnout unavailable (+0.0 pts) = 35/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"

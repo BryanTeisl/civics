@@ -14,7 +14,7 @@
     "country_us__state_co__place_craig": {
       "name": "Craig City Council",
       "url": "feeds/jur_country_us__state_co__place_craig.xml",
-      "item_count": 60
+      "item_count": 61
     },
     "country_us__state_co__place_denver": {
       "name": "Denver City Council",
@@ -105,7 +105,7 @@
     },
     "Housing & Development": {
       "url": "feeds/topic_housing_development.xml",
-      "item_count": 127
+      "item_count": 128
     },
     "Infrastructure & Transit": {
       "url": "feeds/topic_infrastructure_transit.xml",

@@ -1,12 +1,12 @@
 {
   "schema_version": "3.0",
-  "generated_at": "2026-12-22 03:05:26 UTC",
+  "generated_at": "2026-12-22 14:53:16 UTC",
   "stats": {
-    "total_events": 1115,
+    "total_events": 1116,
     "total_split_votes": 136,
     "split_vote_pct": 12.2,
     "active_jurisdictions_with_events": 16,
-    "business_relevant_events": 540
+    "business_relevant_events": 541
   },
   "top_topics": [
     {
@@ -19,7 +19,7 @@
     },
     {
       "topic": "Housing & Development",
-      "count": 127
+      "count": 128
     },
     {
       "topic": "Contracts & Procurement",

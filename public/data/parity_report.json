@@ -173,7 +173,7 @@
         "bios": 9,
         "photos": 0,
         "events": 53,
-        "votes": 342,
+        "votes": 297,
         "pending_minutes": 0
       },
       "checks": {
@@ -234,8 +234,8 @@
         "reps": 7,
         "bios": 7,
         "photos": 0,
-        "events": 60,
-        "votes": 113,
+        "events": 61,
+        "votes": 119,
         "pending_minutes": 0
       },
       "checks": {
@@ -266,7 +266,7 @@
         "bios": 13,
         "photos": 0,
         "events": 102,
-        "votes": 794,
+        "votes": 785,
         "pending_minutes": 0
       },
       "checks": {
@@ -356,7 +356,7 @@
         "bios": 7,
         "photos": 0,
         "events": 30,
-        "votes": 65,
+        "votes": 62,
         "pending_minutes": 0
       },
       "checks": {
@@ -426,14 +426,15 @@
         "district_polygons": "gap",
         "events_extracted": "exempt",
         "roll_call_votes": "exempt",
-        "upcoming_or_previews": "pass"
+        "upcoming_or_previews": "exempt"
       },
       "parity_pct": 86,
       "status": "needs_action",
       "is_at_large": false,
       "voice_vote_only": false,
       "legitimate_reasons": [
-        "Portal (civicclerk) currently publishes agendas without archived text minutes; agenda tracking active."
+        "Portal (civicclerk) currently publishes agendas without archived text minutes; agenda tracking active.",
+        "No meetings posted in the current upcoming window on the official portal."
       ],
       "actionable_gaps": [
         "Sync municipal ward/council district polygons into boundaries.geojson."
@@ -616,14 +617,15 @@
         "district_polygons": "exempt",
         "events_extracted": "pass",
         "roll_call_votes": "pass",
-        "upcoming_or_previews": "pass"
+        "upcoming_or_previews": "exempt"
       },
       "parity_pct": 100,
       "status": "at_parity",
       "is_at_large": true,
       "voice_vote_only": false,
       "legitimate_reasons": [
-        "At-Large Council: all 7 Westminster councilmembers represent every resident citywide."
+        "At-Large Council: all 7 Westminster councilmembers represent every resident citywide.",
+        "No meetings posted in the current upcoming window on the official portal."
       ],
       "actionable_gaps": []
     },
@@ -659,7 +661,7 @@
       "actionable_gaps": []
     }
   ],
-  "dual_layer_generated_at": "2026-12-22T03:03:08Z",
+  "dual_layer_generated_at": "2026-12-22T15:15:53Z",
   "dual_layer_summary": {
     "total_active": 21,
     "internal_gate_passed": 21,
@@ -992,7 +994,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "53 events, 342 individual roll-call votes."
+            "detail": "53 events, 297 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
@@ -1110,7 +1112,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "60 events, 113 individual roll-call votes."
+            "detail": "61 events, 119 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
@@ -1169,13 +1171,13 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "102 events, 794 individual roll-call votes."
+            "detail": "102 events, 785 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "2 agenda preview(s), 0 meetings in 60d window."
+            "detail": "1 agenda preview(s), 0 meetings in 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "pass",
@@ -1346,13 +1348,13 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "30 events, 65 individual roll-call votes."
+            "detail": "30 events, 62 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "2 agenda preview(s), 0 meetings in 60d window."
+            "detail": "1 agenda preview(s), 0 meetings in 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "pass",
@@ -1411,7 +1413,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "13 agenda preview(s), 12 meetings in 60d window."
+            "detail": "12 agenda preview(s), 12 meetings in 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "pass",
@@ -1470,7 +1472,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "1 agenda preview(s), 0 meetings in 60d window."
+            "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "pass",
@@ -1647,7 +1649,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "2 agenda preview(s), 0 meetings in 60d window."
+            "detail": "1 agenda preview(s), 0 meetings in 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "pass",
@@ -1824,7 +1826,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "2 agenda preview(s), 0 meetings in 60d window."
+            "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "pass",
@@ -1883,7 +1885,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "2 agenda preview(s), 0 meetings in 60d window."
+            "detail": "No upcoming meetings inside 60d window."
           },
           "lifecycles_and_distribution": {
             "status": "pass",

@@ -6,6 +6,12 @@
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+async function sha256Hex(input) {
+  const bytes = new TextEncoder().encode(input);
+  const hash = await crypto.subtle.digest("SHA-256", bytes);
+  return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 function jsonResp(body, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -27,6 +33,11 @@ async function ensureSchema(db) {
       "active INTEGER NOT NULL DEFAULT 1," +
       "created_at TEXT NOT NULL DEFAULT (datetime('now'))," +
       "updated_at TEXT NOT NULL DEFAULT (datetime('now'))" +
+    ");" +
+    "CREATE TABLE IF NOT EXISTS subscribe_rate_log (" +
+      "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+      "ip_hash TEXT NOT NULL," +
+      "created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))" +
     ");"
   );
 }
@@ -50,6 +61,25 @@ export async function onRequestPost(context) {
     payload = await request.json();
   } catch {
     return jsonResp({ ok: false, error: "Invalid JSON payload." }, 400);
+  }
+
+  // Silent honeypot trap for bots
+  if (payload?.website_hp && String(payload.website_hp).trim() !== "") {
+    return jsonResp({ ok: true, subscribed_count: 1, message: "Subscribed!" }, 200);
+  }
+
+  if (env.TURNSTILE_SECRET_KEY) {
+    const tsToken = String(payload?.turnstile_token || "");
+    if (!tsToken) return jsonResp({ ok: false, error: "Verification token missing." }, 400);
+    const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ secret: env.TURNSTILE_SECRET_KEY, response: tsToken }),
+    });
+    const verifyJson = await verifyRes.json();
+    if (!verifyJson.success) {
+      return jsonResp({ ok: false, error: "Bot verification failed." }, 403);
+    }
   }
 
   const email = String(payload?.email || "").trim().toLowerCase();
@@ -80,6 +110,20 @@ export async function onRequestPost(context) {
 
   try {
     await ensureSchema(env.SUBSCRIBERS_DB);
+
+    const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
+    const ipHash = await sha256Hex(`${clientIp}|${env.IP_HASH_SALT || "civicpulse"}`);
+    const recent = await env.SUBSCRIBERS_DB.prepare(
+      "SELECT COUNT(*) AS cnt FROM subscribe_rate_log WHERE ip_hash = ? AND created_at >= strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 hour')"
+    )
+      .bind(ipHash)
+      .first();
+    if (recent && Number(recent.cnt) >= 10) {
+      return jsonResp({ ok: false, error: "Too many subscription requests. Please try again later." }, 429);
+    }
+    await env.SUBSCRIBERS_DB.prepare("INSERT INTO subscribe_rate_log (ip_hash) VALUES (?)")
+      .bind(ipHash)
+      .run();
 
     const existing = await env.SUBSCRIBERS_DB.prepare(
       "SELECT unsubscribe_token FROM subscribers WHERE email = ?"

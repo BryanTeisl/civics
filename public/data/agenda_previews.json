@@ -1,181 +1,5 @@
 [
   {
-    "doc_id": 9287,
-    "jurisdiction_id": "ocd-division/country:us/state:co/place:denver",
-    "jurisdiction_name": "Denver City Council",
-    "meeting_date": "2026-12-14",
-    "meeting_title": "City Council Agenda",
-    "source_url": "https://denver.legistar1.com/denver/meetings/2026/12/13100_A_City_Council_26-12-14_Council_Agenda.pdf",
-    "items": [
-      {
-        "title": "Community Planning and Housing Committee",
-        "plain_summary": "The agenda item on Community Planning and Housing will likely affect residents by potentially influencing policies and initiatives aimed at improving housing availability and community planning in Denver."
-      },
-      {
-        "title": "26-1830 A resolution approving a proposed Agreement between the City",
-        "plain_summary": "The upcoming Denver City Council agenda item 26-1830 will approve a proposed agreement between the City, likely affecting city services or partnerships, which residents can expect to see implemented or negotiated terms."
-      },
-      {
-        "title": "shelter, housing-focused case management, rapid resolution assistance,",
-        "plain_summary": "This upcoming Denver City Council agenda item provides information on how local residents can contact council members, watch meetings, and participate in public hearings."
-      },
-      {
-        "title": "achieve stable housing outcomes in Council District 8.",
-        "plain_summary": ""
-      }
-    ],
-    "has_extracted_items": true
-  },
-  {
-    "doc_id": 9100,
-    "jurisdiction_id": "ocd-division/country:us/state:co/place:windsor",
-    "jurisdiction_name": "Windsor Town Board",
-    "meeting_date": "2026-12-14",
-    "meeting_title": "Town Board Work Session (Agenda)",
-    "source_url": "https://windsorco.portal.civicclerk.com/event/3723/files",
-    "items": [
-      {
-        "title": "Multimodal Transportation Logistic Facilities Use \u2014 Proposed Ordinance - C. Malone,",
-        "plain_summary": "The proposed ordinance for multimodal transportation logistic facilities use will likely affect how the town manages and develops logistics infrastructure, potentially impacting residents' daily lives and the town's economic development."
-      },
-      {
-        "title": "Fee Update Discussion - K. Frawley, Town Clerk; B. Rowe, Public Works Director",
-        "plain_summary": "The Windsor Town Board will discuss potential fee updates, which may affect residents' costs for various town services."
-      }
-    ],
-    "has_extracted_items": true
-  },
-  {
-    "doc_id": 9099,
-    "jurisdiction_id": "ocd-division/country:us/state:co/place:windsor",
-    "jurisdiction_name": "Windsor Town Board",
-    "meeting_date": "2026-12-14",
-    "meeting_title": "Town Board Regular Meeting (Agenda)",
-    "source_url": "https://windsorco.portal.civicclerk.com/event/3689/files",
-    "items": [
-      {
-        "title": "\u2022 Town Board Member Peltz - Clearview Library Board, Housing Literate Leaders, Great",
-        "plain_summary": "Town Board Member Peltz will report on the Clearview Library Board and Housing Literate Leaders, potentially impacting residents' access to library resources and housing literacy programs."
-      },
-      {
-        "title": "\u2022 Town Board Member Klimek - Poudre River Trail Corridor Authority, Water and Sewer",
-        "plain_summary": "Town Board Member Klimek will discuss the Poudre River Trail Corridor Authority and Water and Sewer matters, which could affect residents' water and sewer services and trail usage."
-      },
-      {
-        "title": "Individuals wishing to speak during the Public Invited to be Heard or during Public Hearing",
-        "plain_summary": "Residents can speak during the Town Board meeting, allowing them to address and provide input on various topics."
-      },
-      {
-        "title": "Resolution No. 2026-71 - A Resolution Approving a Reimbursement Agreement between",
-        "plain_summary": ""
-      }
-    ],
-    "has_extracted_items": true
-  },
-  {
-    "doc_id": 9051,
-    "jurisdiction_id": "ocd-division/country:us/state:co/place:westminster",
-    "jurisdiction_name": "Westminster City Council",
-    "meeting_date": "2026-12-14",
-    "meeting_title": "City Council Meeting \u2014 HTML Packet",
-    "source_url": "https://cityofwestminster.primegov.com/Portal/Meeting?meetingTemplateId=11637",
-    "items": [],
-    "has_extracted_items": false
-  },
-  {
-    "doc_id": 9050,
-    "jurisdiction_id": "ocd-division/country:us/state:co/place:westminster",
-    "jurisdiction_name": "Westminster City Council",
-    "meeting_date": "2026-12-14",
-    "meeting_title": "City Council Post-Meeting Study Session \u2014 HTML Packet",
-    "source_url": "https://cityofwestminster.primegov.com/Portal/Meeting?meetingTemplateId=11643",
-    "items": [],
-    "has_extracted_items": false
-  },
-  {
-    "doc_id": 8978,
-    "jurisdiction_id": "ocd-division/country:us/state:co/place:pueblo",
-    "jurisdiction_name": "Pueblo City Council",
-    "meeting_date": "2026-12-14",
-    "meeting_title": "City Council Meeting (Agenda)",
-    "source_url": "https://puebloco.portal.civicclerk.com/event/1680/files",
-    "items": [
-      {
-        "title": "L1 Minutes of the Planning and Zoning Commission Meeting for 10/14/2026",
-        "plain_summary": "The agenda item for the minutes of the Planning and Zoning Commission Meeting on October 14, 2026, will be reviewed and approved, but it does not directly impact residents in the upcoming regular city council meeting."
-      },
-      {
-        "title": "RESOLUTIONS M1 A Resolution transferring funds in the amount of $100,000 from Project Account HUAN01,",
-        "plain_summary": "The agenda item involves transferring $100,000 from a project account to the general fund, which is a financial decision affecting the city's budget."
-      },
-      {
-        "title": "M2 A Resolution transferring funds in the amount of $62,719.65 from WW1402 to WW2608,",
-        "plain_summary": "The agenda item involves transferring $62,719.65 from WW1402 to WW2608, but does not directly affect residents' finances or services."
-      },
-      {
-        "title": "approving Contract Amendment No.1 in the amount of $77,050.00 to Tony J. Beltramo &",
-        "plain_summary": ""
-      }
-    ],
-    "has_extracted_items": true
-  },
-  {
-    "doc_id": 8906,
-    "jurisdiction_id": "ocd-division/country:us/state:co/place:lakewood",
-    "jurisdiction_name": "Lakewood City Council",
-    "meeting_date": "2026-12-14",
-    "meeting_title": "Regular City Council Meeting (Agenda)",
-    "source_url": "https://lakewoodco.portal.civicclerk.com/event/325/files",
-    "items": [
-      {
-        "title": "HAYDEN PARK PLAN TO GUIDE FUTURE OPERATIONAL AND PARK December 14, 2026",
-        "plain_summary": "The upcoming Lakewood City Council agenda item on the Hayden Park Plan will guide future operational and park management, benefiting residents by ensuring sustainable and improved park management."
-      },
-      {
-        "title": "ITEM B. \u2013 R-2026-77 \u2013 A RESOLUTION TO CERTIFY THE APPROPRIATE USE OF",
-        "plain_summary": "The upcoming Lakewood City Council agenda item will certify the appropriate use of land, ensuring residents' properties are used as intended and in compliance with regulations."
-      },
-      {
-        "title": "FEE PER CHAPTER 16 OF TITLE 14 OF THE LAKEWOOD MUNICIPAL",
-        "plain_summary": "The agenda item discusses a fee for Chapter 16 of Title 14 of the Lakewood Municipal Excerpts, but does not specify the exact implications for residents."
-      },
-      {
-        "title": "CODE RELATING TO REQUIREMENTS FOR PARK AND OPEN SPACE",
-        "plain_summary": ""
-      }
-    ],
-    "has_extracted_items": true
-  },
-  {
-    "doc_id": 8864,
-    "jurisdiction_id": "ocd-division/country:us/state:co/place:grand_junction",
-    "jurisdiction_name": "Grand Junction City Council",
-    "meeting_date": "2026-12-14",
-    "meeting_title": "City Council - 2026 - December 14 - Workshop (Agenda)",
-    "source_url": "https://grandjunctionco.portal.civicclerk.com/event/3817/files",
-    "items": [
-      {
-        "title": "a. A Discussion Regarding the Development and Funding Agreement for The",
-        "plain_summary": "The council will discuss the development and funding agreement for a new 144-unit apartment complex in the Salt Flats area."
-      },
-      {
-        "title": "Ascent, A 144-Unit Multifamily Development Planned for the Salt Flats",
-        "plain_summary": "The upcoming Grand Junction City Council agenda item discusses the development and funding agreement for a 144-unit multifamily development called The Ascent planned for the Salt Flats, which may impact local housing and infrastructure needs."
-      }
-    ],
-    "has_extracted_items": true
-  },
-  {
-    "doc_id": 767,
-    "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
-    "jurisdiction_name": "Greeley City Council",
-    "meeting_date": "2026-12-14",
-    "meeting_title": "Museum Advisory Board Facilitated Work Session",
-    "source_url": "https://greeleyco.portal.civicclerk.com/event/3750/files",
-    "items": [],
-    "has_extracted_items": false
-  },
-  {
     "doc_id": 9025,
     "jurisdiction_id": "ocd-division/country:us/state:co/place:thornton",
     "jurisdiction_name": "Thornton City Council",
@@ -205,11 +29,11 @@
     "items": [
       {
         "title": "\u2022 Persons wishing to speak on a specific Second Reading or Public Hearing",
-        "plain_summary": "Persons wishing to speak on specific Second Reading or Public Hearing items at the upcoming Longmont City Council meeting will have the opportunity to do so, affecting residents by potentially influencing decisions on those specific agenda items."
+        "plain_summary": "Persons wishing to speak on specific Second Reading or Public Hearing items at the upcoming Longmont City Council meeting will have the opportunity to do so during the session."
       },
       {
         "title": "Agenda Revision: Item 9K, O-2027-01, A Bill For An Ordinance Approving An",
-        "plain_summary": "The agenda item for approving an ordinance to approve an excise tax for public safety purposes will allow the city to fund additional police and fire services for residents."
+        "plain_summary": "The agenda item for approving an ordinance to approve an excise tax for public improvements will allow the city to fund necessary infrastructure projects benefiting residents."
       },
       {
         "title": "Economic Incentive Agreement With Ursa Major Technologies, A Limited",
@@ -260,7 +84,7 @@
       },
       {
         "title": "Inactive Status) 11. Resolution authorizing the city to enter into a contract for consulting services between the City of",
-        "plain_summary": "The upcoming Greeley City Council agenda item authorizes the city to enter into a contract for consulting services, providing residents with access to expert advice and potentially improving city operations."
+        "plain_summary": "The upcoming Greeley City Council agenda item will authorize the city to hire consulting services, potentially improving city operations and services for residents."
       },
       {
         "title": "Resolution authorizing the City to enter into a contract for professional services between the City of",
@@ -279,15 +103,15 @@
     "items": [
       {
         "title": "Park Advisory Committee Presentation",
-        "plain_summary": "The Arvada City Council will consider a presentation from the Park Advisory Committee, which may inform decisions on local parks and recreational areas for residents."
+        "plain_summary": "The Arvada City Council will consider a presentation from the Park Advisory Committee, which may inform decisions about local parks and recreational areas for residents."
       },
       {
         "title": "R26-093, A Resolution Authorizing an Employment Agreement Between the City of Arvada",
-        "plain_summary": "The Arvada City Council will consider approving a resolution authorizing an employment agreement, which could lead to potential changes in city staffing or services."
+        "plain_summary": "The Arvada City Council will consider approving a resolution authorizing an employment agreement, which could lead to potential new hires or changes in city staff roles."
       },
       {
         "title": "R26-094, A Resolution Authorizing an Employment Agreement Between the City of Arvada",
-        "plain_summary": "The Arvada City Council will approve a resolution authorizing an employment agreement, which could lead to a new city employee being hired."
+        "plain_summary": "The Arvada City Council will approve a resolution authorizing an employment agreement, which likely means residents' services may be managed by a new city employee under a contract."
       },
       {
         "title": "R26-095, A Resolution Authorizing an Employment Agreement Between the City of Arvada",
@@ -310,11 +134,11 @@
       },
       {
         "title": "12 of Title 24 of the Greeley Development Code (Poudre Heights Metropolitan Districts 1 \u2013 5",
-        "plain_summary": "The Greeley City Council agenda item related to the Greeley Development Code (Poudre Heights Metropolitan Districts 1-5) will likely affect residents by potentially influencing future development and land use policies in those areas."
+        "plain_summary": "The Greeley City Council agenda item related to the Greeley Development Code (Poudre Heights Metropolitan Districts 1-5) will likely affect residents by potentially influencing future development and planning within those districts."
       },
       {
         "title": "Inactive Status) 11. Resolution authorizing the city to enter into a contract for consulting services between the City of",
-        "plain_summary": "The upcoming Greeley City Council agenda item means the council may authorize entering into a contract for consulting services, which could lead to improvements in city operations or services."
+        "plain_summary": "The upcoming Greeley City Council agenda item means the city may enter into a contract for consulting services, which could lead to improvements in city operations or services."
       },
       {
         "title": "Resolution authorizing the City to enter into a contract for professional services between the City of",
@@ -337,11 +161,11 @@
       },
       {
         "title": "and grant assurance compliance associated with land development",
-        "plain_summary": "The agenda item on land development compliance will ensure that proposed developments adhere to relevant regulations, benefiting residents by maintaining community standards and safety."
+        "plain_summary": "The agenda item for grant assurance compliance associated with land development will likely affect how developers adhere to city regulations and standards for land use and construction."
       },
       {
         "title": "negotiation positions related to land development projects near the",
-        "plain_summary": "The upcoming Colorado Springs City Council agenda item related to land development projects will likely involve discussions and negotiations that could impact future residential and commercial growth in the area."
+        "plain_summary": "The upcoming Colorado Springs City Council agenda item related to land development projects will likely affect residents' access to and use of public spaces near the projects."
       }
     ],
     "has_extracted_items": true
@@ -356,7 +180,7 @@
     "items": [
       {
         "title": "i. Introduction of an Ordinance Authorizing a Ninety-Nine Year Lease of",
-        "plain_summary": "The upcoming agenda item means a potential lease agreement for a city property could be discussed, which could impact future use and development in the area."
+        "plain_summary": "The upcoming agenda item involves the Council considering an ordinance that would authorize a ninety-nine year lease, which could impact future development and property rights in the city."
       },
       {
         "title": "Development Authority for Affordable and Workforce Housing at the",
@@ -387,7 +211,7 @@
       },
       {
         "title": "Review and final certification of the update to the Boulder County Comprehensive Plan to include water supply and strategic growth elements as required by Colorado law by December ",
-        "plain_summary": "The Boulder County Board of Commissioners will review and finalize the update to the Comprehensive Plan to include water supply and strategic growth elements, as required by Colorado law, to be completed by December."
+        "plain_summary": ""
       }
     ],
     "has_extracted_items": true
@@ -406,11 +230,11 @@
       },
       {
         "title": "Water and Sewer office located at 1001 11th Avenue, 2nd Floor,",
-        "plain_summary": "The upcoming Greeley City Council agenda item for the Water and Sewer Board meeting will allow residents to attend in person, provide written comments, and submit public hearings, impacting their access to and input on water and sewer matters."
+        "plain_summary": "The upcoming Greeley City Council agenda item for the Water and Sewer Board meeting will allow residents to attend in person, provide comments during public hearings, and submit written comments via the Water and Sewer office or email."
       },
       {
         "title": "administrative team at 970-350-9801 or by email at wsadmin@greeleygov.com Water & Sewer Board",
-        "plain_summary": "The upcoming Greeley City Council Water and Sewer Board meeting will allow residents to attend in person, provide comments during public hearings, and submit written comments via email or mail."
+        "plain_summary": "The upcoming Greeley City Council agenda item for the Water and Sewer Board meeting will allow residents to attend in person, provide comments during public hearings, and submit written comments via email or mail."
       },
       {
         "title": "Approve Resolution of Board Member Vice Chairman Todd",
@@ -429,15 +253,15 @@
     "items": [
       {
         "title": "Consideration of a motion to adopt Resolution 323 correcting Resolution 319 approving",
-        "plain_summary": "The agenda item involves considering a motion to adopt Resolution 323 correcting Resolution 319, which is a procedural matter affecting city governance and does not directly impact residents."
+        "plain_summary": "The agenda item involves considering a motion to adopt Resolution 323 correcting Resolution 319, which is a procedural matter affecting the city's meeting minutes and does not directly impact residents."
       },
       {
         "title": "emergency measure Ordinance 8793, adopting Supplement 169, which codifies previously",
-        "plain_summary": "The upcoming Boulder City Council agenda item involves adopting an emergency measure to codify previously adopted policies, which will not directly affect residents financially or materially."
+        "plain_summary": "The upcoming Boulder City Council agenda item involves adopting an emergency measure to codify previously adopted policies, which will not directly affect residents financially but ensures the policies are legally binding."
       },
       {
         "title": "Consideration of a motion to adopt Resolution 1398 allowing the City of Boulder to be",
-        "plain_summary": "The upcoming Boulder City Council agenda item regarding Resolution 1398 allows the City of Boulder to proceed with adopting it, which is a procedural step for future city operations and policies."
+        "plain_summary": "The upcoming Boulder City Council agenda item regarding Resolution 1398 allows the City of Boulder to proceed with adopting it, which is a procedural step for the city's governance and operations."
       },
       {
         "title": "with senior housing. The proposal includes the demolition of the existing Boulder County",
@@ -466,7 +290,7 @@
     "items": [
       {
         "title": "Staff Presenter: Jeff Hiebert, Park Ranger",
-        "plain_summary": "The Boulder County Board of Commissioners will discuss plans to acquire a conservation easement for Fir Meadow and information about a resource protection K9 program, ensuring equal access to these programs for all residents."
+        "plain_summary": "The Boulder County Board of Commissioners will discuss plans to acquire a conservation easement for Fir Meadow and information about the Resource Protection K9 Program, ensuring equal access to these programs for all residents."
       }
     ],
     "has_extracted_items": true
@@ -481,7 +305,7 @@
     "items": [
       {
         "title": "Melissa Cook, Director Department of Housing & Citizen Services",
-        "plain_summary": "The upcoming agenda item involves Melissa Cook presenting updates on the Department of Housing and Citizen Services, which will provide residents with information about city services and developments."
+        "plain_summary": "The upcoming agenda item involves Melissa Cook presenting updates on the Department of Housing and Citizen Services, which will provide residents with information about city services and initiatives."
       },
       {
         "title": "Sarah Habib - Housing Redevelopment Program Manager 15 minute presentation",
@@ -489,7 +313,7 @@
       },
       {
         "title": "PUEBLO MOUNTAIN PARK UPDATE 6:55 PM",
-        "plain_summary": "The Pueblo City Council will discuss updates on Pueblo Mountain Park at the upcoming City Council meeting, which may include plans, maintenance, or future development proposals affecting residents."
+        "plain_summary": "The Pueblo City Council will discuss updates on Pueblo Mountain Park at the upcoming City Council meeting, which may affect residents' access and use of the park."
       }
     ],
     "has_extracted_items": true
@@ -504,11 +328,11 @@
     "items": [
       {
         "title": "26-1708 A resolution approving a proposed Agreement between the City",
-        "plain_summary": "The upcoming Denver City Council agenda item 26-1708 will approve a proposed agreement between the City, affecting specific city services or policies, without specifying the exact impact on residents."
+        "plain_summary": "The upcoming Denver City Council agenda item 26-1708 will approve a proposed agreement between the City, affecting specific city services or policies, though the exact details are not specified in the given text."
       },
       {
         "title": "Approves a contract with Summit Street Group, Inc. (\u201cConsultant\u201d) for $925,000.00",
-        "plain_summary": "The Denver City Council approves a contract with Summit Street Group, Inc. for $925,000, which will likely fund consulting services for the city."
+        "plain_summary": "The Denver City Council has approved a contract with Summit Street Group, Inc. for $925,000, which will likely result in additional services or improvements for residents."
       },
       {
         "title": "26-1846 A resolution levying taxes for the year 2026 upon all taxable",
@@ -531,11 +355,11 @@
     "items": [
       {
         "title": "Join the Zoom webinar (link above). During the public hearing, members of the public may address",
-        "plain_summary": "Residents can participate in the public hearing for the Historic Preservation Commission agenda item via the Zoom webinar, where they can address the commission."
+        "plain_summary": "Residents can participate in the public hearing for the Historic Preservation Commission agenda item via a Zoom webinar, allowing them to address the commission in real time."
       },
       {
         "title": "Historic Preservation Public Hearing Procedure",
-        "plain_summary": "The City Council will hold a public hearing for the Historic Preservation Commission, allowing residents to voice their opinions on historic preservation procedures."
+        "plain_summary": "The City Council will hold a public hearing for the Historic Preservation Commission to discuss procedures, which will affect how historic preservation matters are handled in the city."
       },
       {
         "title": "Chair introduce public hearing item",
@@ -628,7 +452,7 @@
     "items": [
       {
         "title": "Meeting: Water & Sewer Board",
-        "plain_summary": "The Water & Sewer Board meeting will address improvements and maintenance plans for the city's water and sewer systems, affecting all residents."
+        "plain_summary": "The Water & Sewer Board meeting will likely affect residents by potentially discussing and approving infrastructure improvements or rate changes for water and sewer services."
       }
     ],
     "has_extracted_items": true

@@ -56,6 +56,7 @@
       }
 
       var host =
+        document.getElementById("workspaceSection") ||
         document.getElementById("workspace-section") ||
         document.getElementById("workspace-content") ||
         document.querySelector("main") ||

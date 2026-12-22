@@ -1,0 +1,32 @@
+{
+  "kind": "onboarding_first_look",
+  "generated_at": "2026-12-22T15:13:20.199737+00:00",
+  "jurisdiction_id": "ocd-division/country:us/state:co/place:ca_on",
+  "name": "Cañon City City Council",
+  "state": "CO",
+  "level": "city",
+  "readiness": "needs_operator_action",
+  "blockers": [
+    "no_portal_found",
+    "missing_roster_source"
+  ],
+  "findings": {
+    "portal_url": "",
+    "detected_adapter": "unclaimed",
+    "is_structured": false,
+    "minutes_count": 0,
+    "agenda_count": 0,
+    "sample_doc_title": "",
+    "roster_url": "",
+    "active_entities": 0,
+    "fetch_error": ""
+  },
+  "operator_actions": [
+    "Find the official meeting minutes/agendas portal URL for Cañon City City Council (CivicClerk, PrimeGov, Legistar, eSCRIBE, or municipal meetings page).",
+    "No active officials or council roster webpage detected yet for Cañon City City Council. Supply the official Mayor/Council webpage URL so roll-call votes can match."
+  ],
+  "suggested_commands": [
+    ".\\.venv\\Scripts\\python.exe -m civicpulse.cli onboard --name \"Cañon City City Council\" --state CO --level city --portal-url \"<PORTAL_URL>\" --run-pipeline",
+    ".\\.venv\\Scripts\\python.exe -m civicpulse.cli sync-rosters --jurisdiction \"ocd-division/country:us/state:co/place:ca_on\" --roster-url \"<ROSTER_URL>\" --force"
+  ]
+}

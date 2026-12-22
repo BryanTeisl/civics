@@ -9,11 +9,12 @@
     "parent_division_id": null,
     "status": "active",
     "docs_since": "2026-08-14",
-    "last_updated": "2026-12-22 03:12:13 UTC",
+    "last_updated": "2026-12-22 15:15:52 UTC",
     "as_of_date": "2026-11-24",
     "stale_days": 28,
     "is_stale": true,
-    "formula_version": "2.0.0"
+    "formula_version": "2.0.0",
+    "health_status": "healthy"
   },
   "entities": [
     {
@@ -33,9 +34,9 @@
       "bio_extra": {},
       "metrics": {
         "attendance_rate": 100,
-        "present_votes": 12,
-        "total_votes": 12,
-        "avg_impact_score": 33.4,
+        "present_votes": 13,
+        "total_votes": 13,
+        "avg_impact_score": 34.3,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -185,8 +186,21 @@
           "impact_score": 29.1,
           "rationale_summary": "",
           "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_883ac48e5bf929",
+          "meeting_date": "2026-08-14",
+          "title": "Resolution on Community Garden Funding",
+          "plain_summary": "The council passed a resolution allocating funds for community garden projects, with one abstention and two members absent.",
+          "event_type": "resolution",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 45.0,
+          "rationale_summary": "",
+          "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Chris Nichols serves as Mayor (At-Large) for Craig City Council, with 13 recorded roll-call votes (13 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Permits & Licensing, and Housing & Development."
     },
     {
       "ocd_person_id": "ocd-person/co-craig-derek-duran",
@@ -205,9 +219,9 @@
       "bio_extra": {},
       "metrics": {
         "attendance_rate": 100,
-        "present_votes": 19,
-        "total_votes": 19,
-        "avg_impact_score": 36.2,
+        "present_votes": 20,
+        "total_votes": 20,
+        "avg_impact_score": 36.6,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -441,8 +455,21 @@
           "impact_score": 34.3,
           "rationale_summary": "Voted in favor of adjourning the meeting.",
           "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_883ac48e5bf929",
+          "meeting_date": "2026-08-14",
+          "title": "Resolution on Community Garden Funding",
+          "plain_summary": "The council passed a resolution allocating funds for community garden projects, with one abstention and two members absent.",
+          "event_type": "resolution",
+          "vote": "No",
+          "is_pivotal": false,
+          "impact_score": 45.0,
+          "rationale_summary": "",
+          "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Derek Duran serves as Councilmember (At-Large) for Craig City Council, with 20 recorded roll-call votes (18 Yes, 2 No). Their recorded legislative activity has focused most frequently on Housing & Development, Permits & Licensing, and Governance & Elections. Notable dissenting votes include Approval of the Economic Development Advisory Committee (EDAC) recommendation for the Powder Mo."
     },
     {
       "ocd_person_id": "ocd-person/co-craig-jnl-linsacum",
@@ -461,9 +488,9 @@
       "bio_extra": {},
       "metrics": {
         "attendance_rate": 100,
-        "present_votes": 21,
-        "total_votes": 21,
-        "avg_impact_score": 34.8,
+        "present_votes": 22,
+        "total_votes": 22,
+        "avg_impact_score": 35.3,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -721,8 +748,21 @@
           "impact_score": 29.1,
           "rationale_summary": "",
           "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_883ac48e5bf929",
+          "meeting_date": "2026-08-14",
+          "title": "Resolution on Community Garden Funding",
+          "plain_summary": "The council passed a resolution allocating funds for community garden projects, with one abstention and two members absent.",
+          "event_type": "resolution",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 45.0,
+          "rationale_summary": "",
+          "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Jnl Linsacum serves as Councilmember (At-Large) for Craig City Council, with 22 recorded roll-call votes (22 Yes, 0 No). Their recorded legislative activity has focused most frequently on Housing & Development, Governance & Elections, and Permits & Licensing."
     },
     {
       "ocd_person_id": "ocd-person/co-craig-joe-herod",
@@ -741,9 +781,9 @@
       "bio_extra": {},
       "metrics": {
         "attendance_rate": 100,
-        "present_votes": 13,
-        "total_votes": 13,
-        "avg_impact_score": 33.5,
+        "present_votes": 14,
+        "total_votes": 14,
+        "avg_impact_score": 34.3,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -905,8 +945,21 @@
           "impact_score": 29.1,
           "rationale_summary": "",
           "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_883ac48e5bf929",
+          "meeting_date": "2026-08-14",
+          "title": "Resolution on Community Garden Funding",
+          "plain_summary": "The council passed a resolution allocating funds for community garden projects, with one abstention and two members absent.",
+          "event_type": "resolution",
+          "vote": "Abstain",
+          "is_pivotal": false,
+          "impact_score": 45.0,
+          "rationale_summary": "",
+          "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Joe Herod serves as Councilmember (At-Large) for Craig City Council, with 14 recorded roll-call votes (13 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Permits & Licensing, and Housing & Development."
     },
     {
       "ocd_person_id": "ocd-person/co-craig-luke-tucker",
@@ -1150,7 +1203,8 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Luke Tucker serves as Councilmember (At-Large) for Craig City Council, with 18 recorded roll-call votes (17 Yes, 1 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Permits & Licensing, and Housing & Development. Notable dissenting votes include Approval of the Economic Development Advisory Committee (EDAC) recommendation for the Powder Mo."
     },
     {
       "ocd_person_id": "ocd-person/co-craig-michelle-gottschall",
@@ -1169,9 +1223,9 @@
       "bio_extra": {},
       "metrics": {
         "attendance_rate": 94,
-        "present_votes": 16,
-        "total_votes": 17,
-        "avg_impact_score": 33.4,
+        "present_votes": 17,
+        "total_votes": 18,
+        "avg_impact_score": 34.1,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -1381,8 +1435,21 @@
           "impact_score": 29.1,
           "rationale_summary": "",
           "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_883ac48e5bf929",
+          "meeting_date": "2026-08-14",
+          "title": "Resolution on Community Garden Funding",
+          "plain_summary": "The council passed a resolution allocating funds for community garden projects, with one abstention and two members absent.",
+          "event_type": "resolution",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 45.0,
+          "rationale_summary": "",
+          "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Michelle Gottschall serves as Councilmember (At-Large) for Craig City Council, with 18 recorded roll-call votes (16 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Permits & Licensing, and Housing & Development."
     },
     {
       "ocd_person_id": "ocd-person/co-craig-randy-looper",
@@ -1400,10 +1467,10 @@
       "social_links": {},
       "bio_extra": {},
       "metrics": {
-        "attendance_rate": 69,
+        "attendance_rate": 64,
         "present_votes": 9,
-        "total_votes": 13,
-        "avg_impact_score": 33.5,
+        "total_votes": 14,
+        "avg_impact_score": 34.3,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -1565,8 +1632,21 @@
           "impact_score": 29.1,
           "rationale_summary": "",
           "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_883ac48e5bf929",
+          "meeting_date": "2026-08-14",
+          "title": "Resolution on Community Garden Funding",
+          "plain_summary": "The council passed a resolution allocating funds for community garden projects, with one abstention and two members absent.",
+          "event_type": "resolution",
+          "vote": "Absent",
+          "is_pivotal": false,
+          "impact_score": 45.0,
+          "rationale_summary": "",
+          "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Randy Looper serves as Councilmember (At-Large) for Craig City Council, with 14 recorded roll-call votes (9 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Permits & Licensing, and Housing & Development."
     }
   ],
   "events": [
@@ -5361,6 +5441,111 @@
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
         "plain_english": "Legal weight: 12 pts (consent) | Unanimous (6-0, +0.0 split pts) | Full-body turnout 6/7 (+17.1 pts) = 29.1/100 (Formula v2.0.0)"
+      },
+      "formula_version": "2.0.0",
+      "capture_method": "ai_minutes_pdf"
+    },
+    {
+      "event_id": "ev_883ac48e5bf929",
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:craig",
+      "meeting_date": "2026-08-14",
+      "title": "Resolution on Community Garden Funding",
+      "plain_summary": "The council passed a resolution allocating funds for community garden projects, with one abstention and two members absent.",
+      "diff_summary": "",
+      "summary_details": {},
+      "qa_status": "needs_review",
+      "event_type": "resolution",
+      "topic": "Housing & Development",
+      "outcome": "Passed",
+      "yes_count": 6,
+      "no_count": 0,
+      "abstain_count": 1,
+      "absent_count": 2,
+      "vote_margin": 6,
+      "impact_score": 45.0,
+      "source_url": "https://craigco.portal.civicclerk.com/event/300/files#minutes",
+      "roster_size": 7,
+      "attendance_count": 7,
+      "attendance_rate": 100,
+      "sponsors": [],
+      "votes": [
+        {
+          "entity_id": "ocd-person/co-craig-chris-nichols",
+          "name": "Chris Nichols",
+          "district": "At-Large",
+          "elected_date": "Active Term",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "rationale_summary": "",
+          "verbatim_quote": ""
+        },
+        {
+          "entity_id": "ocd-person/co-craig-michelle-gottschall",
+          "name": "Michelle Gottschall",
+          "district": "At-Large",
+          "elected_date": "Active Term",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "rationale_summary": "",
+          "verbatim_quote": ""
+        },
+        {
+          "entity_id": "ocd-person/co-craig-jnl-linsacum",
+          "name": "Jnl Linsacum",
+          "district": "At-Large",
+          "elected_date": "Active Term",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "rationale_summary": "",
+          "verbatim_quote": ""
+        },
+        {
+          "entity_id": "ocd-person/co-craig-derek-duran",
+          "name": "Derek Duran",
+          "district": "At-Large",
+          "elected_date": "Active Term",
+          "vote": "No",
+          "is_pivotal": false,
+          "rationale_summary": "",
+          "verbatim_quote": ""
+        },
+        {
+          "entity_id": "ocd-person/co-craig-randy-looper",
+          "name": "Randy Looper",
+          "district": "At-Large",
+          "elected_date": "Active Term",
+          "vote": "Absent",
+          "is_pivotal": false,
+          "rationale_summary": "",
+          "verbatim_quote": ""
+        },
+        {
+          "entity_id": "ocd-person/co-craig-joe-herod",
+          "name": "Joe Herod",
+          "district": "At-Large",
+          "elected_date": "Active Term",
+          "vote": "Abstain",
+          "is_pivotal": false,
+          "rationale_summary": "",
+          "verbatim_quote": ""
+        }
+      ],
+      "business_relevant": true,
+      "outcome_status": "Passed",
+      "passage_method": "Roll Call",
+      "tally": "6-0-1",
+      "body_type": "full_body",
+      "impact_breakdown": {
+        "score": 45.0,
+        "legal_weight": 25.0,
+        "contestedness": 0.0,
+        "turnout": 20.0,
+        "votes_cast": 7,
+        "expected_body_size": 7,
+        "body_type": "full_body",
+        "formula_version": "2.0.0",
+        "formula_hash": "292922f52a39",
+        "plain_english": "Legal weight: 25 pts (resolution) | Unanimous (6-0, +0.0 split pts) | Full-body turnout 7/7 (+20.0 pts) = 45/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"

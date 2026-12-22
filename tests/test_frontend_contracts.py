@@ -131,3 +131,32 @@ def test_p1_export_enhancements_emits_reps_index_quotes_and_filters_bad_dates(tm
     )
     errs = validate_data_dir(data)
     assert any("non-ISO meeting_date" in e for e in errs)
+
+
+def test_p2_coverage_drawer_targets_workspace_section():
+    drawer_js = (REPO_ROOT / "public" / "js" / "coverage_drawer.js").read_text(encoding="utf-8")
+    assert 'document.getElementById("workspaceSection")' in drawer_js
+
+
+def test_p2_mailto_preserves_commas_and_error_report_uses_data_fix_label():
+    assert '.split(",")' in APP_JS and '.join(",")' in APP_JS
+    assert 'labels: "data-fix"' in APP_JS
+    assert 'jurId ? `- **OCD Division ID:** ${jurId}` : ""' in APP_JS
+
+
+def test_p2_rss_engagement_guides_and_federal_co_are_wired():
+    assert 'fetchJsonSafe("data/engagement_guides.json"' in APP_JS
+    assert 'fetchJsonSafe("data/federal_co.json"' in APP_JS
+    assert 'id="alertsRssSection"' in APP_JS
+    assert 'window.renderEngageModal' in APP_JS
+    assert 'AppState.federalCo' in APP_JS
+    assert '.replace(/\\//g, "__")' in APP_JS
+
+
+def test_p2_subscribe_endpoint_has_honeypot_and_rate_limiting():
+    sub_js = (REPO_ROOT / "functions" / "api" / "subscribe.js").read_text(encoding="utf-8")
+    assert "website_hp" in sub_js
+    assert "subscribe_rate_log" in sub_js
+    assert "TURNSTILE_SECRET_KEY" in sub_js
+    assert "429" in sub_js
+

@@ -9,11 +9,12 @@
     "parent_division_id": null,
     "status": "active",
     "docs_since": "2026-09-16",
-    "last_updated": "2026-12-22 03:12:13 UTC",
+    "last_updated": "2026-12-22 15:15:52 UTC",
     "as_of_date": "2026-12-02",
     "stale_days": 20,
     "is_stale": true,
-    "formula_version": "2.0.0"
+    "formula_version": "2.0.0",
+    "health_status": "healthy"
   },
   "entities": [
     {
@@ -162,7 +163,8 @@
           "rationale_summary": "Supported the purpose of the executive session and seconded Councilmember Nguyen's motion to adjourn.",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Anna Stout serves as Councilmember (At-Large) for Grand Junction City Council, with 10 recorded roll-call votes (10 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Zoning & Land Use, and Housing & Development."
     },
     {
       "ocd_person_id": "ocd-person/co-grand-junction-ben-van-dyke",
@@ -180,10 +182,10 @@
       "social_links": {},
       "bio_extra": {},
       "metrics": {
-        "attendance_rate": 64,
-        "present_votes": 7,
-        "total_votes": 11,
-        "avg_impact_score": 48.0,
+        "attendance_rate": 60,
+        "present_votes": 6,
+        "total_votes": 10,
+        "avg_impact_score": 47.6,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
         "sponsored_count": 0
@@ -275,18 +277,6 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_fc9c6551f12933",
-          "meeting_date": "2026-11-18",
-          "title": "Appointment to Downtown Development Authority/Downtown Business Improvement District",
-          "plain_summary": "Council appointed Nicole Wolf and Jeff Franklin to the Downtown Development Authority/Downtown Business Improvement District for partial terms.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 52.1,
-          "rationale_summary": "Voted in favor of appointing Nicole Wolf and Jeff Franklin.",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_afe3adf2669cb7",
           "meeting_date": "2026-11-18",
           "title": "Resolution Adopting Rates, Fees, and Charges Effective January 1, 2027",
@@ -322,7 +312,8 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Ben Van Dyke serves as Council President Pro Tem (At-Large) for Grand Junction City Council, with 10 recorded roll-call votes (6 Yes, 0 No). Their recorded legislative activity has focused most frequently on Budget & Finance, Zoning & Land Use, and Housing & Development."
     },
     {
       "ocd_person_id": "ocd-person/co-grand-junction-cody-kennedy",
@@ -470,7 +461,8 @@
           "rationale_summary": "Seconded Councilmember Nguyen's motion to convene in Executive Session.",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Cody Kennedy serves as Councilmember (At-Large) for Grand Junction City Council, with 10 recorded roll-call votes (10 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections, Zoning & Land Use, and Housing & Development."
     },
     {
       "ocd_person_id": "ocd-person/co-grand-junction-jason-nguyen",
@@ -488,9 +480,182 @@
       "social_links": {},
       "bio_extra": {},
       "metrics": {
-        "attendance_rate": 77,
+        "attendance_rate": 83,
         "present_votes": 10,
-        "total_votes": 13,
+        "total_votes": 12,
+        "avg_impact_score": 47.2,
+        "pivotal_votes": 0,
+        "pivotal_rate": 0,
+        "sponsored_count": 0
+      },
+      "sponsored_items": [],
+      "votes": [
+        {
+          "event_id": "ev_878322ab5932d6",
+          "meeting_date": "2026-12-02",
+          "title": "Introduction of an Ordinance Amending the Comprehensive Plan Land Use Map",
+          "plain_summary": "The council approved an ordinance to change the land use map for a residential medium area to mixed-use.",
+          "event_type": "ordinance",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 55.0,
+          "rationale_summary": "",
+          "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_b6a3de6a6e1f27",
+          "meeting_date": "2026-12-02",
+          "title": "Introduction of an Ordinance Zoning the 2911 D 1/2 Road Annexation to MU-2",
+          "plain_summary": "The council approved an ordinance to change the zoning for a residential medium area to mixed-use.",
+          "event_type": "ordinance",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 55.0,
+          "rationale_summary": "",
+          "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_b442a72e635568",
+          "meeting_date": "2026-12-02",
+          "title": "Introduction of an Ordinance for a Circulation Plan Amendment",
+          "plain_summary": "The council approved an ordinance to change the circulation plan for a residential medium area.",
+          "event_type": "ordinance",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 55.0,
+          "rationale_summary": "",
+          "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_3a8025d5663a99",
+          "meeting_date": "2026-12-02",
+          "title": "An Ordinance for Supplemental Appropriation",
+          "plain_summary": "The council approved an ordinance to provide spending authority for various expenses.",
+          "event_type": "ordinance",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 55.0,
+          "rationale_summary": "",
+          "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_a6c283f1d7d203",
+          "meeting_date": "2026-11-30",
+          "title": "Workshop Guidelines",
+          "plain_summary": "The council approved guidelines for city workshops, balancing efficiency with transparency.",
+          "event_type": "resolution",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 45.0,
+          "rationale_summary": "",
+          "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_180ab71f5c59da",
+          "meeting_date": "2026-11-30",
+          "title": "Next Workshop Topics",
+          "plain_summary": "The council decided on the topics for future workshops.",
+          "event_type": "resolution",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 45.0,
+          "rationale_summary": "",
+          "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_dc5e2c715de3db",
+          "meeting_date": "2026-11-30",
+          "title": "Resolution Naming a Finalist for the Position of City Attorney and Authorizing Employment",
+          "plain_summary": "The council approved a resolution naming Jeremiah Boies as the finalist for the City Attorney position and authorizing his hiring.",
+          "event_type": "resolution",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 45.0,
+          "rationale_summary": "Voted in favor of approving the resolution to name Jeremiah Boies as the finalist for the City Attorney position.",
+          "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_afe3adf2669cb7",
+          "meeting_date": "2026-11-18",
+          "title": "Resolution Adopting Rates, Fees, and Charges Effective January 1, 2027",
+          "plain_summary": "Council adopted rates, fees, and charges for various city services.",
+          "event_type": "resolution",
+          "vote": "Absent",
+          "is_pivotal": false,
+          "impact_score": 42.1,
+          "rationale_summary": "Present but not participating in the vote as he was virtual.",
+          "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_43c48d133ac0d2",
+          "meeting_date": "2026-11-18",
+          "title": "Presentation, Second Reading, and Public Hearing of the Appropriation Ordinance for the 2027 Budget",
+          "plain_summary": "Council considered and approved the budget for the upcoming year.",
+          "event_type": "motion",
+          "vote": "Absent",
+          "is_pivotal": false,
+          "impact_score": 37.1,
+          "rationale_summary": "Present but not participating in the vote as he was virtual.",
+          "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_48f2746e6751fb",
+          "meeting_date": "2026-11-16",
+          "title": "HomewardBound Funding Request",
+          "plain_summary": "The City Council approved a resolution regarding the funding request for HomewardBound, addressing concerns and requesting additional information.",
+          "event_type": "resolution",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 42.1,
+          "rationale_summary": "",
+          "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_e4351e4d70345e",
+          "meeting_date": "2026-11-05",
+          "title": "Convene into Executive Session for Personnel Matters",
+          "plain_summary": "The council voted to convene an executive session for personnel matters related to city attorney applicant interviews.",
+          "event_type": "resolution",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 45.0,
+          "rationale_summary": "Supports the purpose of the executive session.",
+          "verbatim_quote": ""
+        },
+        {
+          "event_id": "ev_1a97bbd6714f96",
+          "meeting_date": "2026-11-05",
+          "title": "Adjourn Executive Session",
+          "plain_summary": "The council voted to adjourn the executive session for personnel matters.",
+          "event_type": "resolution",
+          "vote": "Yes",
+          "is_pivotal": false,
+          "impact_score": 45.0,
+          "rationale_summary": "Seconded Councilmember Stout's motion to adjourn the executive session.",
+          "verbatim_quote": ""
+        }
+      ],
+      "bio_summary": "Jason Nguyen serves as Councilmember (At-Large) for Grand Junction City Council, with 12 recorded roll-call votes (10 Yes, 0 No). Their recorded legislative activity has focused most frequently on Budget & Finance, Governance & Elections, and Zoning & Land Use."
+    },
+    {
+      "ocd_person_id": "ocd-person/co-grand-junction-scott-beilfuss",
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:grand_junction",
+      "name": "Scott Beilfuss",
+      "entity_type": "legislator",
+      "role": "Councilmember",
+      "district": "At-Large",
+      "elected_date": "Active Term",
+      "website_url": "https://grandjunctionco.portal.civicclerk.com/event/3826/files#minutes",
+      "portal_url": "https://grandjunctionco.portal.civicclerk.com/",
+      "party": "Nonpartisan",
+      "phone": "",
+      "email": "",
+      "social_links": {},
+      "bio_extra": {},
+      "metrics": {
+        "attendance_rate": 100,
+        "present_votes": 10,
+        "total_votes": 10,
         "avg_impact_score": 47.6,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
@@ -583,202 +748,6 @@
           "verbatim_quote": ""
         },
         {
-          "event_id": "ev_fc9c6551f12933",
-          "meeting_date": "2026-11-18",
-          "title": "Appointment to Downtown Development Authority/Downtown Business Improvement District",
-          "plain_summary": "Council appointed Nicole Wolf and Jeff Franklin to the Downtown Development Authority/Downtown Business Improvement District for partial terms.",
-          "event_type": "ordinance",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 52.1,
-          "rationale_summary": "Present but not participating in the vote as he was virtual.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_afe3adf2669cb7",
-          "meeting_date": "2026-11-18",
-          "title": "Resolution Adopting Rates, Fees, and Charges Effective January 1, 2027",
-          "plain_summary": "Council adopted rates, fees, and charges for various city services.",
-          "event_type": "resolution",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 42.1,
-          "rationale_summary": "Present but not participating in the vote as he was virtual.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_43c48d133ac0d2",
-          "meeting_date": "2026-11-18",
-          "title": "Presentation, Second Reading, and Public Hearing of the Appropriation Ordinance for the 2027 Budget",
-          "plain_summary": "Council considered and approved the budget for the upcoming year.",
-          "event_type": "motion",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 37.1,
-          "rationale_summary": "Present but not participating in the vote as he was virtual.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_48f2746e6751fb",
-          "meeting_date": "2026-11-16",
-          "title": "HomewardBound Funding Request",
-          "plain_summary": "The City Council approved a resolution regarding the funding request for HomewardBound, addressing concerns and requesting additional information.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 42.1,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_e4351e4d70345e",
-          "meeting_date": "2026-11-05",
-          "title": "Convene into Executive Session for Personnel Matters",
-          "plain_summary": "The council voted to convene an executive session for personnel matters related to city attorney applicant interviews.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "Supports the purpose of the executive session.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_1a97bbd6714f96",
-          "meeting_date": "2026-11-05",
-          "title": "Adjourn Executive Session",
-          "plain_summary": "The council voted to adjourn the executive session for personnel matters.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "Seconded Councilmember Stout's motion to adjourn the executive session.",
-          "verbatim_quote": ""
-        }
-      ]
-    },
-    {
-      "ocd_person_id": "ocd-person/co-grand-junction-scott-beilfuss",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:grand_junction",
-      "name": "Scott Beilfuss",
-      "entity_type": "legislator",
-      "role": "Councilmember",
-      "district": "At-Large",
-      "elected_date": "Active Term",
-      "website_url": "https://grandjunctionco.portal.civicclerk.com/event/3826/files#minutes",
-      "portal_url": "https://grandjunctionco.portal.civicclerk.com/",
-      "party": "Nonpartisan",
-      "phone": "",
-      "email": "",
-      "social_links": {},
-      "bio_extra": {},
-      "metrics": {
-        "attendance_rate": 100,
-        "present_votes": 11,
-        "total_votes": 11,
-        "avg_impact_score": 48.0,
-        "pivotal_votes": 0,
-        "pivotal_rate": 0,
-        "sponsored_count": 0
-      },
-      "sponsored_items": [],
-      "votes": [
-        {
-          "event_id": "ev_878322ab5932d6",
-          "meeting_date": "2026-12-02",
-          "title": "Introduction of an Ordinance Amending the Comprehensive Plan Land Use Map",
-          "plain_summary": "The council approved an ordinance to change the land use map for a residential medium area to mixed-use.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_b6a3de6a6e1f27",
-          "meeting_date": "2026-12-02",
-          "title": "Introduction of an Ordinance Zoning the 2911 D 1/2 Road Annexation to MU-2",
-          "plain_summary": "The council approved an ordinance to change the zoning for a residential medium area to mixed-use.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_b442a72e635568",
-          "meeting_date": "2026-12-02",
-          "title": "Introduction of an Ordinance for a Circulation Plan Amendment",
-          "plain_summary": "The council approved an ordinance to change the circulation plan for a residential medium area.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_3a8025d5663a99",
-          "meeting_date": "2026-12-02",
-          "title": "An Ordinance for Supplemental Appropriation",
-          "plain_summary": "The council approved an ordinance to provide spending authority for various expenses.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 55.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_a6c283f1d7d203",
-          "meeting_date": "2026-11-30",
-          "title": "Workshop Guidelines",
-          "plain_summary": "The council approved guidelines for city workshops, balancing efficiency with transparency.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_180ab71f5c59da",
-          "meeting_date": "2026-11-30",
-          "title": "Next Workshop Topics",
-          "plain_summary": "The council decided on the topics for future workshops.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_dc5e2c715de3db",
-          "meeting_date": "2026-11-30",
-          "title": "Resolution Naming a Finalist for the Position of City Attorney and Authorizing Employment",
-          "plain_summary": "The council approved a resolution naming Jeremiah Boies as the finalist for the City Attorney position and authorizing his hiring.",
-          "event_type": "resolution",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 45.0,
-          "rationale_summary": "Voted in favor of approving the resolution to name Jeremiah Boies as the finalist for the City Attorney position.",
-          "verbatim_quote": ""
-        },
-        {
-          "event_id": "ev_fc9c6551f12933",
-          "meeting_date": "2026-11-18",
-          "title": "Appointment to Downtown Development Authority/Downtown Business Improvement District",
-          "plain_summary": "Council appointed Nicole Wolf and Jeff Franklin to the Downtown Development Authority/Downtown Business Improvement District for partial terms.",
-          "event_type": "ordinance",
-          "vote": "No",
-          "is_pivotal": false,
-          "impact_score": 52.1,
-          "rationale_summary": "Not present for the vote due to being virtual.",
-          "verbatim_quote": ""
-        },
-        {
           "event_id": "ev_afe3adf2669cb7",
           "meeting_date": "2026-11-18",
           "title": "Resolution Adopting Rates, Fees, and Charges Effective January 1, 2027",
@@ -814,7 +783,8 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Scott Beilfuss serves as Councilmember (At-Large) for Grand Junction City Council, with 10 recorded roll-call votes (8 Yes, 2 No). Their recorded legislative activity has focused most frequently on Budget & Finance, Zoning & Land Use, and Housing & Development. Notable dissenting votes include Resolution Adopting Rates, Fees, and Charges Effective January 1, 2027."
     },
     {
       "ocd_person_id": "ocd-person/co-grand-junction-laurel-lutz",
@@ -878,7 +848,8 @@
           "rationale_summary": "Voted in favor of approving the resolution to name Jeremiah Boies as the finalist for the City Attorney position.",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Laurel Lutz serves as Council President Pro Tem (virtual) (At-Large (virtual)) for Grand Junction City Council, with 3 recorded roll-call votes (3 Yes, 0 No). Their recorded legislative activity has focused most frequently on Governance & Elections."
     },
     {
       "ocd_person_id": "ocd-person/co-grand-junction-robert-ballard",
@@ -990,7 +961,8 @@
           "rationale_summary": "Voted in favor of approving the resolution to name Jeremiah Boies as the finalist for the City Attorney position.",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Robert Ballard serves as Councilmember (virtual) (At-Large (virtual)) for Grand Junction City Council, with 7 recorded roll-call votes (7 Yes, 0 No). Their recorded legislative activity has focused most frequently on Zoning & Land Use, Housing & Development, and Budget & Finance."
     }
   ],
   "events": [
@@ -1767,14 +1739,14 @@
       "plain_summary": "Council appointed Nicole Wolf and Jeff Franklin to the Downtown Development Authority/Downtown Business Improvement District for partial terms.",
       "diff_summary": "",
       "summary_details": {},
-      "qa_status": "needs_review",
+      "qa_status": "verified",
       "event_type": "ordinance",
       "topic": "Education & Schools",
       "outcome": "Passed",
       "yes_count": 6,
       "no_count": 0,
       "abstain_count": 0,
-      "absent_count": 1,
+      "absent_count": 0,
       "vote_margin": 6,
       "impact_score": 52.1,
       "source_url": "https://grandjunctionco.portal.civicclerk.com/event/3827/files#minutes",
@@ -1782,41 +1754,10 @@
       "attendance_count": 6,
       "attendance_rate": 86,
       "sponsors": [],
-      "votes": [
-        {
-          "entity_id": "ocd-person/co-grand-junction-ben-van-dyke",
-          "name": "Ben Van Dyke",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of appointing Nicole Wolf and Jeff Franklin.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-grand-junction-scott-beilfuss",
-          "name": "Scott Beilfuss",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "No",
-          "is_pivotal": false,
-          "rationale_summary": "Not present for the vote due to being virtual.",
-          "verbatim_quote": ""
-        },
-        {
-          "entity_id": "ocd-person/co-grand-junction-jason-nguyen",
-          "name": "Jason Nguyen",
-          "district": "At-Large",
-          "elected_date": "Active Term",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "Present but not participating in the vote as he was virtual.",
-          "verbatim_quote": ""
-        }
-      ],
+      "votes": [],
       "business_relevant": false,
       "outcome_status": "Passed",
-      "passage_method": "Roll Call",
+      "passage_method": "Unanimous",
       "tally": "6-0",
       "body_type": "full_body",
       "impact_breakdown": {

@@ -9,11 +9,12 @@
     "parent_division_id": null,
     "status": "active",
     "docs_since": "2026-09-28",
-    "last_updated": "2026-12-22 03:12:13 UTC",
+    "last_updated": "2026-12-22 15:15:52 UTC",
     "as_of_date": "2026-12-07",
     "stale_days": 15,
     "is_stale": true,
-    "formula_version": "2.0.0"
+    "formula_version": "2.0.0",
+    "health_status": "healthy"
   },
   "entities": [
     {
@@ -41,7 +42,8 @@
         "sponsored_count": 0
       },
       "sponsored_items": [],
-      "votes": []
+      "votes": [],
+      "bio_summary": "Sarah Parady serves as Council member (At-Large) for Denver City Council. Roll-call vote breakdowns and meeting comments for this term are currently pending ingestion."
     },
     {
       "ocd_person_id": "ocd-person/denver-serena-gonzales-gutierrez",
@@ -60,8 +62,8 @@
       "bio_extra": {},
       "metrics": {
         "attendance_rate": 100,
-        "present_votes": 59,
-        "total_votes": 59,
+        "present_votes": 58,
+        "total_votes": 58,
         "avg_impact_score": 48.4,
         "pivotal_votes": 2,
         "pivotal_rate": 3,
@@ -222,18 +224,6 @@
           "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 52.3,
-          "rationale_summary": "Voted in favor of the contract.",
-          "verbatim_quote": "Voted in favor of the contract."
-        },
-        {
-          "event_id": "ev_ad102e0217d2bb",
-          "meeting_date": "2026-11-18",
-          "title": "Approval of Contract with The Empowerment Program, Inc.",
-          "plain_summary": "The council approved a contract for $1,614,718 to provide community corrections case management services.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 47.3,
           "rationale_summary": "Voted in favor of the contract.",
           "verbatim_quote": "Voted in favor of the contract."
         },
@@ -777,7 +767,8 @@
           "rationale_summary": "Seconded the motion and voted in favor.",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Serena Gonzales-Gutierrez serves as Council member (At-Large) for Denver City Council, with 58 recorded roll-call votes (44 Yes, 14 No, including 2 deciding pivotal votes). Their recorded legislative activity has focused most frequently on Contracts & Procurement, Housing & Development, and Budget & Finance. In official meeting records, they have weighed in on measures noting: \"Voted in favor of the contract.\""
     },
     {
       "ocd_person_id": "ocd-person/denver-amanda-sandoval",
@@ -795,9 +786,9 @@
       "social_links": {},
       "bio_extra": {},
       "metrics": {
-        "attendance_rate": 88,
+        "attendance_rate": 89,
         "present_votes": 57,
-        "total_votes": 65,
+        "total_votes": 64,
         "avg_impact_score": 48.7,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
@@ -994,18 +985,6 @@
           "vote": "Absent",
           "is_pivotal": false,
           "impact_score": 52.3,
-          "rationale_summary": "Voted absent due to absence.",
-          "verbatim_quote": "Voted absent due to absence."
-        },
-        {
-          "event_id": "ev_ad102e0217d2bb",
-          "meeting_date": "2026-11-18",
-          "title": "Approval of Contract with The Empowerment Program, Inc.",
-          "plain_summary": "The council approved a contract for $1,614,718 to provide community corrections case management services.",
-          "event_type": "ordinance",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 47.3,
           "rationale_summary": "Voted absent due to absence.",
           "verbatim_quote": "Voted absent due to absence."
         },
@@ -1585,7 +1564,8 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Amanda Sandoval serves as Council member (District 1) for Denver City Council, with 64 recorded roll-call votes (53 Yes, 4 No). Their recorded legislative activity has focused most frequently on Housing & Development, Contracts & Procurement, and Budget & Finance. In official meeting records, they have weighed in on measures noting: \"Voted absent due to absence.\""
     },
     {
       "ocd_person_id": "ocd-person/denver-chris-hinds",
@@ -2525,7 +2505,8 @@
           "rationale_summary": "Voted in favor of the resolution.",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Chris Hinds serves as Council member (District 10) for Denver City Council, with 76 recorded roll-call votes (70 Yes, 6 No, including 2 deciding pivotal votes). Their recorded legislative activity has focused most frequently on Contracts & Procurement, Housing & Development, and Budget & Finance. In official meeting records, they have weighed in on measures noting: \"Voted in favor of the amendment and rejection of Ordinance No. 0819, Series of 2017.\""
     },
     {
       "ocd_person_id": "ocd-person/denver-stacie-gilmore",
@@ -2543,9 +2524,9 @@
       "social_links": {},
       "bio_extra": {},
       "metrics": {
-        "attendance_rate": 88,
+        "attendance_rate": 89,
         "present_votes": 50,
-        "total_votes": 57,
+        "total_votes": 56,
         "avg_impact_score": 48.2,
         "pivotal_votes": 2,
         "pivotal_rate": 4,
@@ -2730,18 +2711,6 @@
           "vote": "Absent",
           "is_pivotal": false,
           "impact_score": 52.3,
-          "rationale_summary": "Voted absent due to absence.",
-          "verbatim_quote": "Voted absent due to absence."
-        },
-        {
-          "event_id": "ev_ad102e0217d2bb",
-          "meeting_date": "2026-11-18",
-          "title": "Approval of Contract with The Empowerment Program, Inc.",
-          "plain_summary": "The council approved a contract for $1,614,718 to provide community corrections case management services.",
-          "event_type": "ordinance",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 47.3,
           "rationale_summary": "Voted absent due to absence.",
           "verbatim_quote": "Voted absent due to absence."
         },
@@ -3237,7 +3206,8 @@
           "rationale_summary": "Voted in favor of the resolution.",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Stacie Gilmore serves as Council member (District 11) for Denver City Council, with 56 recorded roll-call votes (39 Yes, 11 No, including 2 deciding pivotal votes). Their recorded legislative activity has focused most frequently on Contracts & Procurement, Governance & Elections, and Housing & Development. In official meeting records, they have weighed in on measures noting: \"Voted absent due to absence.\""
     },
     {
       "ocd_person_id": "ocd-person/denver-kevin-flynn",
@@ -3256,11 +3226,11 @@
       "bio_extra": {},
       "metrics": {
         "attendance_rate": 100,
-        "present_votes": 80,
-        "total_votes": 80,
+        "present_votes": 79,
+        "total_votes": 79,
         "avg_impact_score": 48.5,
         "pivotal_votes": 2,
-        "pivotal_rate": 2,
+        "pivotal_rate": 3,
         "sponsored_count": 0
       },
       "sponsored_items": [],
@@ -3466,18 +3436,6 @@
           "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 52.3,
-          "rationale_summary": "Voted in favor of the contract.",
-          "verbatim_quote": "Voted in favor of the contract."
-        },
-        {
-          "event_id": "ev_ad102e0217d2bb",
-          "meeting_date": "2026-11-18",
-          "title": "Approval of Contract with The Empowerment Program, Inc.",
-          "plain_summary": "The council approved a contract for $1,614,718 to provide community corrections case management services.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 47.3,
           "rationale_summary": "Voted in favor of the contract.",
           "verbatim_quote": "Voted in favor of the contract."
         },
@@ -4225,7 +4183,8 @@
           "rationale_summary": "Seconded the motion and called out the item for postponement.",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Kevin Flynn serves as Council member (District 2) for Denver City Council, with 79 recorded roll-call votes (65 Yes, 14 No, including 2 deciding pivotal votes). Their recorded legislative activity has focused most frequently on Contracts & Procurement, Housing & Development, and Governance & Elections. In official meeting records, they have weighed in on measures noting: \"Voted in favor of the contract.\""
     },
     {
       "ocd_person_id": "ocd-person/denver-jamie-torres",
@@ -4244,8 +4203,8 @@
       "bio_extra": {},
       "metrics": {
         "attendance_rate": 100,
-        "present_votes": 62,
-        "total_votes": 62,
+        "present_votes": 61,
+        "total_votes": 61,
         "avg_impact_score": 47.7,
         "pivotal_votes": 1,
         "pivotal_rate": 2,
@@ -4406,18 +4365,6 @@
           "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 52.3,
-          "rationale_summary": "Voted in favor of the contract.",
-          "verbatim_quote": "Voted in favor of the contract."
-        },
-        {
-          "event_id": "ev_ad102e0217d2bb",
-          "meeting_date": "2026-11-18",
-          "title": "Approval of Contract with The Empowerment Program, Inc.",
-          "plain_summary": "The council approved a contract for $1,614,718 to provide community corrections case management services.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 47.3,
           "rationale_summary": "Voted in favor of the contract.",
           "verbatim_quote": "Voted in favor of the contract."
         },
@@ -4997,7 +4944,8 @@
           "rationale_summary": "Voted in favor of the resolution.",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Jamie Torres serves as Council member (District 3) for Denver City Council, with 61 recorded roll-call votes (57 Yes, 4 No, including 1 deciding pivotal vote). Their recorded legislative activity has focused most frequently on Housing & Development, Contracts & Procurement, and Governance & Elections. In official meeting records, they have weighed in on measures noting: \"Voted in favor of the contract.\""
     },
     {
       "ocd_person_id": "ocd-person/denver-diana-romero-campbell",
@@ -5016,8 +4964,8 @@
       "bio_extra": {},
       "metrics": {
         "attendance_rate": 95,
-        "present_votes": 73,
-        "total_votes": 77,
+        "present_votes": 72,
+        "total_votes": 76,
         "avg_impact_score": 47.5,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
@@ -5226,18 +5174,6 @@
           "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 52.3,
-          "rationale_summary": "Voted in favor of the contract.",
-          "verbatim_quote": "Voted in favor of the contract."
-        },
-        {
-          "event_id": "ev_ad102e0217d2bb",
-          "meeting_date": "2026-11-18",
-          "title": "Approval of Contract with The Empowerment Program, Inc.",
-          "plain_summary": "The council approved a contract for $1,614,718 to provide community corrections case management services.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 47.3,
           "rationale_summary": "Voted in favor of the contract.",
           "verbatim_quote": "Voted in favor of the contract."
         },
@@ -5949,7 +5885,8 @@
           "rationale_summary": "Voted in favor of the resolution.",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Diana Romero Campbell serves as Chair (District 4) for Denver City Council, with 76 recorded roll-call votes (67 Yes, 5 No). Their recorded legislative activity has focused most frequently on Contracts & Procurement, Housing & Development, and Governance & Elections. In official meeting records, they have weighed in on measures noting: \"Voted in favor of the contract.\""
     },
     {
       "ocd_person_id": "ocd-person/denver-amanda-sawyer",
@@ -5967,9 +5904,9 @@
       "social_links": {},
       "bio_extra": {},
       "metrics": {
-        "attendance_rate": 95,
+        "attendance_rate": 97,
         "present_votes": 59,
-        "total_votes": 62,
+        "total_votes": 61,
         "avg_impact_score": 47.5,
         "pivotal_votes": 1,
         "pivotal_rate": 2,
@@ -6070,18 +6007,6 @@
           "vote": "Absent",
           "is_pivotal": false,
           "impact_score": 52.3,
-          "rationale_summary": "Voted absent due to absence.",
-          "verbatim_quote": "Voted absent due to absence."
-        },
-        {
-          "event_id": "ev_ad102e0217d2bb",
-          "meeting_date": "2026-11-18",
-          "title": "Approval of Contract with The Empowerment Program, Inc.",
-          "plain_summary": "The council approved a contract for $1,614,718 to provide community corrections case management services.",
-          "event_type": "ordinance",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 47.3,
           "rationale_summary": "Voted absent due to absence.",
           "verbatim_quote": "Voted absent due to absence."
         },
@@ -6721,7 +6646,8 @@
           "rationale_summary": "",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Amanda Sawyer serves as Council member (District 5) for Denver City Council, with 61 recorded roll-call votes (51 Yes, 8 No, including 1 deciding pivotal vote). Their recorded legislative activity has focused most frequently on Contracts & Procurement, Housing & Development, and Budget & Finance. In official meeting records, they have weighed in on measures noting: \"Voted absent due to absence.\""
     },
     {
       "ocd_person_id": "ocd-person/co-denver-paul-kashmann",
@@ -7241,7 +7167,8 @@
           "rationale_summary": "Voted in favor of the resolution.",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Paul Kashmann serves as Council member (District 6) for Denver City Council, with 41 recorded roll-call votes (39 Yes, 2 No, including 1 deciding pivotal vote). Their recorded legislative activity has focused most frequently on Contracts & Procurement, Governance & Elections, and Budget & Finance. Notable dissenting votes include Ordinance to amend Section 39-121 of the Revised Municipal Code regarding the Schedule for Use ."
     },
     {
       "ocd_person_id": "ocd-person/denver-flor-alvidrez",
@@ -8265,7 +8192,8 @@
           "rationale_summary": "Voted in favor of the resolution.",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Flor Alvidrez serves as Council member (District 7) for Denver City Council, with 83 recorded roll-call votes (77 Yes, 5 No, including 2 deciding pivotal votes). Their recorded legislative activity has focused most frequently on Contracts & Procurement, Housing & Development, and Governance & Elections. In official meeting records, they have weighed in on measures noting: \"Voted in favor of the amendment and rejection of Ordinance No. 0819, Series of 2017.\""
     },
     {
       "ocd_person_id": "ocd-person/denver-shontel-lewis",
@@ -8283,9 +8211,9 @@
       "social_links": {},
       "bio_extra": {},
       "metrics": {
-        "attendance_rate": 94,
+        "attendance_rate": 96,
         "present_votes": 68,
-        "total_votes": 72,
+        "total_votes": 71,
         "avg_impact_score": 45.7,
         "pivotal_votes": 2,
         "pivotal_rate": 3,
@@ -8470,18 +8398,6 @@
           "vote": "Absent",
           "is_pivotal": false,
           "impact_score": 52.3,
-          "rationale_summary": "Voted absent due to absence.",
-          "verbatim_quote": "Voted absent due to absence."
-        },
-        {
-          "event_id": "ev_ad102e0217d2bb",
-          "meeting_date": "2026-11-18",
-          "title": "Approval of Contract with The Empowerment Program, Inc.",
-          "plain_summary": "The council approved a contract for $1,614,718 to provide community corrections case management services.",
-          "event_type": "ordinance",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "impact_score": 47.3,
           "rationale_summary": "Voted absent due to absence.",
           "verbatim_quote": "Voted absent due to absence."
         },
@@ -9157,7 +9073,8 @@
           "rationale_summary": "Called out the item for postponement.",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Shontel Lewis serves as Council member (District 8) for Denver City Council, with 71 recorded roll-call votes (50 Yes, 18 No, including 2 deciding pivotal votes). Their recorded legislative activity has focused most frequently on Contracts & Procurement, Housing & Development, and Governance & Elections. In official meeting records, they have weighed in on measures noting: \"Voted absent due to absence.\""
     },
     {
       "ocd_person_id": "ocd-person/denver-darrell-watson",
@@ -9176,8 +9093,8 @@
       "bio_extra": {},
       "metrics": {
         "attendance_rate": 100,
-        "present_votes": 60,
-        "total_votes": 60,
+        "present_votes": 59,
+        "total_votes": 59,
         "avg_impact_score": 47.9,
         "pivotal_votes": 0,
         "pivotal_rate": 0,
@@ -9326,18 +9243,6 @@
           "vote": "Yes",
           "is_pivotal": false,
           "impact_score": 52.3,
-          "rationale_summary": "Voted in favor of the contract.",
-          "verbatim_quote": "Voted in favor of the contract."
-        },
-        {
-          "event_id": "ev_ad102e0217d2bb",
-          "meeting_date": "2026-11-18",
-          "title": "Approval of Contract with The Empowerment Program, Inc.",
-          "plain_summary": "The council approved a contract for $1,614,718 to provide community corrections case management services.",
-          "event_type": "ordinance",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "impact_score": 47.3,
           "rationale_summary": "Voted in favor of the contract.",
           "verbatim_quote": "Voted in favor of the contract."
         },
@@ -9905,7 +9810,8 @@
           "rationale_summary": "Voted in favor of the resolution.",
           "verbatim_quote": ""
         }
-      ]
+      ],
+      "bio_summary": "Darrell Watson serves as Council member (District 9) for Denver City Council, with 59 recorded roll-call votes (57 Yes, 2 No). Their recorded legislative activity has focused most frequently on Contracts & Procurement, Housing & Development, and Budget & Finance. In official meeting records, they have weighed in on measures noting: \"Voted in favor of the contract.\""
     }
   ],
   "events": [
@@ -12312,129 +12218,38 @@
       "plain_summary": "The council approved a contract for $1,614,718 to provide community corrections case management services.",
       "diff_summary": "",
       "summary_details": {},
-      "qa_status": "needs_review",
+      "qa_status": "verified",
       "event_type": "ordinance",
       "topic": "Contracts & Procurement",
       "outcome": "Passed",
-      "yes_count": 8,
+      "yes_count": 0,
       "no_count": 0,
       "abstain_count": 0,
-      "absent_count": 2,
-      "vote_margin": 8,
-      "impact_score": 47.3,
+      "absent_count": 0,
+      "vote_margin": 0,
+      "impact_score": 35.0,
       "source_url": "https://denver.legistar1.com/denver/meetings/2026/11/13054_M_Health_and_Safety_26-11-18_Committee_Minutes.pdf",
       "roster_size": 13,
-      "attendance_count": 8,
-      "attendance_rate": 62,
+      "attendance_count": 0,
+      "attendance_rate": 0,
       "sponsors": [],
-      "votes": [
-        {
-          "entity_id": "ocd-person/denver-kevin-flynn",
-          "name": "Kevin Flynn",
-          "district": "District 2",
-          "elected_date": "Jul 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of the contract.",
-          "verbatim_quote": "Voted in favor of the contract."
-        },
-        {
-          "entity_id": "ocd-person/denver-serena-gonzales-gutierrez",
-          "name": "Serena Gonzales-Gutierrez",
-          "district": "At-Large",
-          "elected_date": "Jul 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of the contract.",
-          "verbatim_quote": "Voted in favor of the contract."
-        },
-        {
-          "entity_id": "ocd-person/denver-diana-romero-campbell",
-          "name": "Diana Romero Campbell",
-          "district": "District 4",
-          "elected_date": "Jul 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of the contract.",
-          "verbatim_quote": "Voted in favor of the contract."
-        },
-        {
-          "entity_id": "ocd-person/denver-jamie-torres",
-          "name": "Jamie Torres",
-          "district": "District 3",
-          "elected_date": "Jul 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of the contract.",
-          "verbatim_quote": "Voted in favor of the contract."
-        },
-        {
-          "entity_id": "ocd-person/denver-darrell-watson",
-          "name": "Darrell Watson",
-          "district": "District 9",
-          "elected_date": "Jul 2023",
-          "vote": "Yes",
-          "is_pivotal": false,
-          "rationale_summary": "Voted in favor of the contract.",
-          "verbatim_quote": "Voted in favor of the contract."
-        },
-        {
-          "entity_id": "ocd-person/denver-amanda-sandoval",
-          "name": "Amanda Sandoval",
-          "district": "District 1",
-          "elected_date": "Jul 2023",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "Voted absent due to absence.",
-          "verbatim_quote": "Voted absent due to absence."
-        },
-        {
-          "entity_id": "ocd-person/denver-stacie-gilmore",
-          "name": "Stacie Gilmore",
-          "district": "District 11",
-          "elected_date": "Jul 2023",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "Voted absent due to absence.",
-          "verbatim_quote": "Voted absent due to absence."
-        },
-        {
-          "entity_id": "ocd-person/denver-shontel-lewis",
-          "name": "Shontel Lewis",
-          "district": "District 8",
-          "elected_date": "Jul 2023",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "Voted absent due to absence.",
-          "verbatim_quote": "Voted absent due to absence."
-        },
-        {
-          "entity_id": "ocd-person/denver-amanda-sawyer",
-          "name": "Amanda Sawyer",
-          "district": "District 5",
-          "elected_date": "Jul 2023",
-          "vote": "Absent",
-          "is_pivotal": false,
-          "rationale_summary": "Voted absent due to absence.",
-          "verbatim_quote": "Voted absent due to absence."
-        }
-      ],
+      "votes": [],
       "business_relevant": true,
       "outcome_status": "Passed",
-      "passage_method": "Roll Call",
-      "tally": "8-0",
+      "passage_method": "Unknown",
+      "tally": "",
       "body_type": "full_body",
       "impact_breakdown": {
-        "score": 47.3,
+        "score": 35.0,
         "legal_weight": 35.0,
         "contestedness": 0.0,
-        "turnout": 12.3,
-        "votes_cast": 8,
+        "turnout": 0.0,
+        "votes_cast": 0,
         "expected_body_size": 13,
         "body_type": "full_body",
         "formula_version": "2.0.0",
         "formula_hash": "292922f52a39",
-        "plain_english": "Legal weight: 35 pts (ordinance) | Unanimous (8-0, +0.0 split pts) | Full-body turnout 8/13 (+12.3 pts) = 47.3/100 (Formula v2.0.0)"
+        "plain_english": "Legal weight: 35 pts (ordinance) | No roll-call split recorded (+0 pts) | Turnout unavailable (+0.0 pts) = 35/100 (Formula v2.0.0)"
       },
       "formula_version": "2.0.0",
       "capture_method": "ai_minutes_pdf"
