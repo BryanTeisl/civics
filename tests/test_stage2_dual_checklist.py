@@ -155,3 +155,29 @@ def test_quarantine_gate_enqueues_agent_job_and_preserves_good_shard(tmp_path: P
     res = apply_quarantine_gate(staging_dir, live_dir, rep)
     assert res["quarantined"] == [jid]
     assert json.loads((live_dir / fname).read_text(encoding="utf-8"))["status"] == "last_known_good"
+
+
+def test_safe_copy_file_retries_transient_winerror_1224(tmp_path: Path, monkeypatch):
+    import os
+    from civicpulse.pipeline.dual_checklist import _safe_copy_file
+
+    src = tmp_path / "staged.json"
+    dst = tmp_path / "live.json"
+    src.write_text('{"ok": true}', encoding="utf-8")
+    dst.write_text('{"ok": false}', encoding="utf-8")
+
+    real_replace = os.replace
+    calls = {"n": 0}
+
+    def flaky_replace(a, b):
+        calls["n"] += 1
+        if calls["n"] < 3:
+            err = OSError("user-mapped section open")
+            err.winerror = 1224
+            raise err
+        return real_replace(a, b)
+
+    monkeypatch.setattr(os, "replace", flaky_replace)
+    _safe_copy_file(src, dst, attempts=5)
+    assert calls["n"] == 3
+    assert json.loads(dst.read_text(encoding="utf-8")) == {"ok": True}

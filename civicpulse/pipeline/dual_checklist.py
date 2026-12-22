@@ -2,8 +2,10 @@
 
 import argparse
 import json
+import os
 import shutil
 import sqlite3
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -541,6 +543,41 @@ def build_dual_layer_report(
     return base_report
 
 
+def _safe_copy_file(src: Path, dst: Path, attempts: int = 6) -> None:
+    """Windows-safe atomic copy that survives transient WinError 1224/32/5 reader locks
+    (e.g., Windows Defender, OneDrive, or local dashboard reading public/data/*.json).
+    """
+    payload = src.read_bytes()
+    tmp_path = dst.with_name(f".{dst.name}.{os.getpid()}.tmp")
+    last_exc: Optional[Exception] = None
+    try:
+        for attempt in range(1, attempts + 1):
+            try:
+                tmp_path.write_bytes(payload)
+                os.replace(tmp_path, dst)
+                return
+            except (PermissionError, OSError) as exc:
+                last_exc = exc
+                winerr = getattr(exc, "winerror", None)
+                if winerr not in (5, 32, 1224, None) and attempt >= 2:
+                    raise
+                time.sleep(0.15 * attempt)
+        # Final fallback: write in-place if atomic replace remained locked
+        try:
+            dst.write_bytes(payload)
+            return
+        except Exception:
+            if last_exc is not None:
+                raise last_exc
+            raise
+    finally:
+        try:
+            if tmp_path.exists():
+                tmp_path.unlink()
+        except OSError:
+            pass
+
+
 def apply_quarantine_gate(
     staging_data_dir: Path,
     live_data_dir: Path,
@@ -564,14 +601,14 @@ def apply_quarantine_gate(
             quarantined.append(jid)
             continue
         if staged_file.exists():
-            shutil.copy2(staged_file, live_file)
+            _safe_copy_file(staged_file, live_file)
             promoted.append(jid)
 
     known_shards = {info["shard_file"] for info in dual.values()}
     if staging_data_dir.exists():
         for f in staging_data_dir.glob("*.json"):
             if f.name not in known_shards:
-                shutil.copy2(f, live_data_dir / f.name)
+                _safe_copy_file(f, live_data_dir / f.name)
 
     return {"promoted": promoted, "quarantined": quarantined}
 
