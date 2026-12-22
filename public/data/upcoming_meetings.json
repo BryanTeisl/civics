@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-20",
-  "count": 79,
+  "as_of": "2026-12-21",
+  "count": 80,
   "meetings": [
     {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:denver",
@@ -22,6 +22,17 @@
       "doc_type": "agenda",
       "agenda_url": "https://greeleyco.portal.civicclerk.com/event/3480/files",
       "portal_url": "https://greeleyco.portal.civicclerk.com/",
+      "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
+    },
+    {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:pueblo",
+      "jurisdiction_name": "Pueblo City Council",
+      "level": "city",
+      "meeting_date": "2026-12-21",
+      "title": "City Council Work Session (Agenda)",
+      "doc_type": "agenda",
+      "agenda_url": "https://puebloco.portal.civicclerk.com/event/1664/files",
+      "portal_url": "https://puebloco.portal.civicclerk.com/",
       "public_comment_note": "Check the official agenda packet for exact sign-up cutoff (most Front Range councils close written/online public comment 2-24 hours before gavel)."
     },
     {

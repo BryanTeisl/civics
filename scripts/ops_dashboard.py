@@ -1674,6 +1674,7 @@ function ensureAdminShell() {
         </div>
         <div style="display:flex;gap:8px;">
           <button id="btn-run-stop" class="btn-danger btn-sm hidden">Stop Selected</button>
+          <button id="btn-run-copy" class="btn-primary btn-sm">Copy Logs</button>
           <button id="btn-run-clear" class="btn-sm">Clear Finished</button>
           <button id="btn-run-refresh" class="btn-sm">Refresh Logs</button>
         </div>
@@ -1728,6 +1729,19 @@ function ensureAdminShell() {
     await postJson("/api/tasks/stop", { run_id: selectedRunId });
     showToast("Stop signal sent.");
     loadTaskRuns();
+  });
+  document.getElementById("btn-run-copy").addEventListener("click", async () => {
+    const txt = document.getElementById("runner-log-box")?.textContent || "";
+    if (!txt) return;
+    try {
+      await navigator.clipboard.writeText(txt);
+      const btn = document.getElementById("btn-run-copy");
+      btn.textContent = "Copied!";
+      showToast("Logs copied to clipboard.");
+      setTimeout(() => { btn.textContent = "Copy Logs"; }, 1500);
+    } catch (e) {
+      showToast("Copy failed: " + e.message, true);
+    }
   });
   document.getElementById("btn-run-clear").addEventListener("click", async () => {
     await postJson("/api/tasks/clear", {});

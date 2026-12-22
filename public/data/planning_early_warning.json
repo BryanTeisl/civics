@@ -1,9 +1,9 @@
 {
   "schema_version": "3.1",
-  "as_of_date": "2026-12-20",
+  "as_of_date": "2026-12-21",
   "lookback_days": 30,
-  "upcoming_count": 27,
-  "total_count": 31,
+  "upcoming_count": 31,
+  "total_count": 35,
   "hearings": [
     {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
@@ -126,6 +126,16 @@
       "is_upcoming": true
     },
     {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
+      "jurisdiction_name": "Greeley City Council",
+      "body_name": "Planning Commission Meeting",
+      "meeting_date": "2027-11-09",
+      "title": "Planning Commission Meeting",
+      "agenda_url": "https://greeleyco.portal.civicclerk.com/event/3854/files",
+      "platform": "civicclerk",
+      "is_upcoming": true
+    },
+    {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:grand_junction",
       "jurisdiction_name": "Grand Junction City Council",
       "body_name": "Planning Commission - 2027 - November 18 - Workshop",
@@ -142,6 +152,16 @@
       "meeting_date": "2027-11-23",
       "title": "Planning Commission - 2027 - November 23 - Regular Meeting",
       "agenda_url": "https://grandjunctionco.portal.civicclerk.com/event/3914/files",
+      "platform": "civicclerk",
+      "is_upcoming": true
+    },
+    {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
+      "jurisdiction_name": "Greeley City Council",
+      "body_name": "Planning Commission Meeting",
+      "meeting_date": "2027-11-23",
+      "title": "Planning Commission Meeting",
+      "agenda_url": "https://greeleyco.portal.civicclerk.com/event/3855/files",
       "platform": "civicclerk",
       "is_upcoming": true
     },
@@ -216,6 +236,16 @@
       "is_upcoming": true
     },
     {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
+      "jurisdiction_name": "Greeley City Council",
+      "body_name": "Planning Commission Meeting",
+      "meeting_date": "2027-12-14",
+      "title": "Planning Commission Meeting",
+      "agenda_url": "https://greeleyco.portal.civicclerk.com/event/3856/files",
+      "platform": "civicclerk",
+      "is_upcoming": true
+    },
+    {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
       "jurisdiction_name": "Arvada City Council",
       "body_name": "Planning Commission Meeting",
@@ -262,6 +292,16 @@
       "meeting_date": "2027-12-28",
       "title": "Planning Commission - 2027 - December 28 - Regular Meeting",
       "agenda_url": "https://grandjunctionco.portal.civicclerk.com/event/3915/files",
+      "platform": "civicclerk",
+      "is_upcoming": true
+    },
+    {
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:greeley",
+      "jurisdiction_name": "Greeley City Council",
+      "body_name": "Planning Commission Meeting",
+      "meeting_date": "2027-12-28",
+      "title": "Planning Commission Meeting",
+      "agenda_url": "https://greeleyco.portal.civicclerk.com/event/3857/files",
       "platform": "civicclerk",
       "is_upcoming": true
     },

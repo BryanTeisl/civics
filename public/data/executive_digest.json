@@ -1,53 +1,53 @@
 {
   "schema_version": "3.0",
-  "generated_at": "2026-12-20 19:44:32 UTC",
+  "generated_at": "2026-12-21 23:45:08 UTC",
   "stats": {
-    "total_events": 810,
-    "total_split_votes": 125,
-    "split_vote_pct": 15.4,
+    "total_events": 921,
+    "total_split_votes": 131,
+    "split_vote_pct": 14.2,
     "active_jurisdictions_with_events": 15,
-    "business_relevant_events": 391
+    "business_relevant_events": 443
   },
   "top_topics": [
     {
       "topic": "General",
-      "count": 205
+      "count": 232
     },
     {
       "topic": "Governance & Elections",
-      "count": 137
+      "count": 154
     },
     {
       "topic": "Housing & Development",
-      "count": 87
-    },
-    {
-      "topic": "Budget & Finance",
-      "count": 85
+      "count": 98
     },
     {
       "topic": "Contracts & Procurement",
-      "count": 84
+      "count": 98
+    },
+    {
+      "topic": "Budget & Finance",
+      "count": 87
     },
     {
       "topic": "Zoning & Land Use",
-      "count": 57
+      "count": 72
     },
     {
       "topic": "Permits & Licensing",
-      "count": 48
+      "count": 57
     },
     {
       "topic": "Taxes, Fees & Utilities",
-      "count": 30
+      "count": 31
     },
     {
       "topic": "Education & Schools",
-      "count": 26
+      "count": 31
     },
     {
       "topic": "Public Safety",
-      "count": 22
+      "count": 26
     }
   ],
   "top_impact_decisions": [
@@ -132,6 +132,54 @@
       "qa_status": "verified"
     },
     {
+      "event_id": "ev_1b7820f034960c",
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:sterling",
+      "jurisdiction_name": "Sterling City Council",
+      "meeting_date": "2026-03-24",
+      "title": "Interview and possible appointment for Council Vacancy",
+      "topic": "Governance & Elections",
+      "outcome": "Failed",
+      "yes_count": 3,
+      "no_count": 3,
+      "is_split": true,
+      "impact_score": 82,
+      "plain_summary": "The appointment of Dana Lyons to the vacant City Council Ward 2 position failed due to a tie vote.",
+      "source_url": "http://www.sterlingcolo.com/City Council/Agenda, Packet, Minutes/2026/03-24-2026 Packet.pdf?t=202607141608510",
+      "qa_status": "verified"
+    },
+    {
+      "event_id": "ev_fc1773b22bf9fd",
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:sterling",
+      "jurisdiction_name": "Sterling City Council",
+      "meeting_date": "2026-03-24",
+      "title": "Interview and possible appointment for Council Vacancy (continued)",
+      "topic": "Governance & Elections",
+      "outcome": "Failed",
+      "yes_count": 3,
+      "no_count": 3,
+      "is_split": true,
+      "impact_score": 82,
+      "plain_summary": "The appointment of Tom Trout to the vacant City Council Ward 2 position failed due to a tie vote.",
+      "source_url": "http://www.sterlingcolo.com/City Council/Agenda, Packet, Minutes/2026/03-24-2026 Packet.pdf?t=202607141608510",
+      "qa_status": "verified"
+    },
+    {
+      "event_id": "ev_0dd19464bb198c",
+      "jurisdiction_id": "ocd-division/country:us/state:co/place:sterling",
+      "jurisdiction_name": "Sterling City Council",
+      "meeting_date": "2026-03-24",
+      "title": "Direct the clerk to repost the vacancy for the City Council Ward 2 position with an application expiration date of April 8, 2026.",
+      "topic": "Housing & Development",
+      "outcome": "Failed",
+      "yes_count": 3,
+      "no_count": 3,
+      "is_split": true,
+      "impact_score": 82,
+      "plain_summary": "The clerk was directed to repost the vacancy for the City Council Ward 2 position with an application expiration date of April 8, 2026.",
+      "source_url": "http://www.sterlingcolo.com/City Council/Agenda, Packet, Minutes/2026/03-24-2026 Packet.pdf?t=202607141608510",
+      "qa_status": "verified"
+    },
+    {
       "event_id": "ev_7ab660d0ec9386",
       "jurisdiction_id": "ocd-division/country:us/state:co/place:denver",
       "jurisdiction_name": "Denver City Council",
@@ -193,54 +241,6 @@
       "impact_score": 74,
       "plain_summary": "The motion to approve the Petitions for Inclusion in the Foster Farm Business Improvement District was approved by a majority vote.",
       "source_url": "https://www.westminsterco.gov/DocumentCenter/View/7899/11092026-Vote-Tracking-PDF",
-      "qa_status": "needs_review"
-    },
-    {
-      "event_id": "ev_c55ab770f023a7",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:westminster",
-      "jurisdiction_name": "Westminster City Council",
-      "meeting_date": "2026-11-09",
-      "title": "Pass Councillor\u2019s Bill No. 53 on first reading to execute three separate one-year leases, renewable automatically on an annual basis for four additional one-year terms, for one single-family home, one trailer pad/mobile home site, and one agricultural lease at the City's Strasburg Natural Resources Farm",
-      "topic": "Contracts & Procurement",
-      "outcome": "Passed",
-      "yes_count": 4,
-      "no_count": 3,
-      "is_split": true,
-      "impact_score": 74,
-      "plain_summary": "The motion to execute the leases for housing and development was approved by a majority vote.",
-      "source_url": "https://www.westminsterco.gov/DocumentCenter/View/7899/11092026-Vote-Tracking-PDF",
-      "qa_status": "needs_review"
-    },
-    {
-      "event_id": "ev_5b6617a1fbc2e8",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:westminster",
-      "jurisdiction_name": "Westminster City Council",
-      "meeting_date": "2026-07-13",
-      "title": "Approve Councillor\u2019s Bill No. 22 on first reading for the Comp Plan Amendment for Mandalay Gardens, Tract 10, Lot 2, to change the current land use designation from Commercial to Service Commercial with condition of the location of the building and the condition of the signage of freight traffic.",
-      "topic": "Zoning & Land Use",
-      "outcome": "Passed",
-      "yes_count": 4,
-      "no_count": 3,
-      "is_split": true,
-      "impact_score": 74,
-      "plain_summary": "The motion to approve the land use designation change for Mandalay Gardens was passed with some conditions.",
-      "source_url": "https://www.westminsterco.gov/DocumentCenter/View/7180/07132026-Vote-Tracking-PDF",
-      "qa_status": "needs_review"
-    },
-    {
-      "event_id": "ev_892f734faab97f",
-      "jurisdiction_id": "ocd-division/country:us/state:co/place:westminster",
-      "jurisdiction_name": "Westminster City Council",
-      "meeting_date": "2026-07-13",
-      "title": "Pass Councillor\u2019s Bill No. 28 on first reading, adding Section 20 to Chapter 1 of Title X to the Westminster Municipal Code to provide for traffic regulation through the use of automated vehicle identifications systems conditioned on the use of the funds going toward traffic safety.",
-      "topic": "Infrastructure & Transit",
-      "outcome": "Passed",
-      "yes_count": 4,
-      "no_count": 3,
-      "is_split": true,
-      "impact_score": 74,
-      "plain_summary": "The motion to approve the bill for traffic regulation was passed with some conditions.",
-      "source_url": "https://www.westminsterco.gov/DocumentCenter/View/7180/07132026-Vote-Tracking-PDF",
       "qa_status": "needs_review"
     }
   ],
@@ -387,7 +387,7 @@
       "impact_score": 65,
       "plain_summary": "The Boulder Valley School District's Board of Education passed a resolution supporting Proposition 73, which was part of the district's equity work and strategic plan.",
       "source_url": "https://resources.finalsite.net/images/v1564584019/bvsdorg/cpr0mz4rvekqqjwty641/2018-09-04Minutes.pdf",
-      "qa_status": "needs_review"
+      "qa_status": "verified"
     },
     {
       "event_id": "ev_e1aa92958f096b",

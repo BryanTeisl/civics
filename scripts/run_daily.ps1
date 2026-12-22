@@ -134,13 +134,26 @@ try {
 
     $PushStatus = "skipped (neither -Push nor -DeployDirect set)"
     if ($DeployDirect) {
+        $NodeDir = "C:\Program Files\nodejs"
+        $NpmBin = Join-Path $env:APPDATA "npm"
+        if ((Test-Path $NodeDir) -and ($env:PATH -notlike "*$NodeDir*")) { $env:PATH = "$NodeDir;$env:PATH" }
+        if ((Test-Path $NpmBin) -and ($env:PATH -notlike "*$NpmBin*")) { $env:PATH = "$NpmBin;$env:PATH" }
+
         $WranglerCmd = Get-Command wrangler -ErrorAction SilentlyContinue
+        if (-not $WranglerCmd) {
+            $FallbackWrangler = Join-Path $NpmBin "wrangler.cmd"
+            if (Test-Path $FallbackWrangler) { $WranglerCmd = $FallbackWrangler }
+        }
         if (-not $WranglerCmd) {
             throw "wrangler CLI not found. Install with 'npm install -g wrangler' and run 'wrangler login' to use -DeployDirect."
         }
         Write-Step "[Deploy] Deploying public/ directly to Cloudflare Pages via wrangler (no Git bloat)..."
-        & wrangler pages deploy public --project-name=civics --branch=main --commit-dirty=true 2>&1 | Tee-Object -FilePath $LogFile -Append
-        if ($LASTEXITCODE -ne 0) { throw "wrangler pages deploy failed (exit=$LASTEXITCODE)" }
+        $prevEap = $ErrorActionPreference
+        $ErrorActionPreference = "Continue"
+        & $WranglerCmd pages deploy public --project-name=civics --branch=main --commit-dirty=true 2>&1 | Tee-Object -FilePath $LogFile -Append
+        $wCode = $LASTEXITCODE
+        $ErrorActionPreference = $prevEap
+        if ($wCode -ne 0) { throw "wrangler pages deploy failed (exit=$wCode)" }
         $PushStatus = "deployed directly via wrangler"
     }
     elseif ($Push) {

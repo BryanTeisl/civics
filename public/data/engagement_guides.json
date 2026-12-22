@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20 19:44:23 UTC",
+  "generated_at": "2026-12-21 23:45:00 UTC",
   "guides": {
     "ocd-division/country:us/state:co/place:arvada": {
       "jurisdiction_id": "ocd-division/country:us/state:co/place:arvada",
@@ -1677,7 +1677,13 @@
         "Share concise, factual points with your district and at-large representatives.",
         "Follow up after the vote to check the final roll call and implementation timeline."
       ],
-      "upcoming_meetings": [],
+      "upcoming_meetings": [
+        {
+          "date": "2026-12-21",
+          "title": "City Council Work Session (Agenda)",
+          "portal_url": "https://puebloco.portal.civicclerk.com/event/1664/files"
+        }
+      ],
       "recent_agendas_and_docs": [
         {
           "meeting_date": "2026-12-14",

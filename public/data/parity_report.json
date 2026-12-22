@@ -108,9 +108,9 @@
         "reps": 3,
         "bios": 3,
         "photos": 0,
-        "events": 55,
-        "votes": 68,
-        "pending_minutes": 7
+        "events": 70,
+        "votes": 83,
+        "pending_minutes": 5
       },
       "checks": {
         "roster": "pass",
@@ -141,7 +141,7 @@
         "bios": 8,
         "photos": 0,
         "events": 23,
-        "votes": 81,
+        "votes": 62,
         "pending_minutes": 0
       },
       "checks": {
@@ -296,7 +296,7 @@
         "bios": 7,
         "photos": 0,
         "events": 29,
-        "votes": 171,
+        "votes": 164,
         "pending_minutes": 0
       },
       "checks": {
@@ -514,9 +514,9 @@
         "reps": 7,
         "bios": 7,
         "photos": 0,
-        "events": 142,
-        "votes": 770,
-        "pending_minutes": 16
+        "events": 238,
+        "votes": 1216,
+        "pending_minutes": 4
       },
       "checks": {
         "roster": "pass",
@@ -628,7 +628,7 @@
       "actionable_gaps": []
     }
   ],
-  "dual_layer_generated_at": "2026-12-20T19:44:25Z",
+  "dual_layer_generated_at": "2026-12-21T23:45:01Z",
   "dual_layer_summary": {
     "total_active": 20,
     "internal_gate_passed": 20,
@@ -686,7 +686,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Exact District Lookup",
         "votes_badge": "Ingestion Pending",
-        "last_synced": "2026-12-20",
+        "last_synced": "2026-12-21",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:arvada",
@@ -745,7 +745,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Exact District Lookup",
         "votes_badge": "Ingestion Pending",
-        "last_synced": "2026-12-20",
+        "last_synced": "2026-12-21",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:aurora",
@@ -804,7 +804,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "At-Large / Countywide",
         "votes_badge": "Ingestion Pending",
-        "last_synced": "2026-12-20",
+        "last_synced": "2026-12-21",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:boulder",
@@ -843,7 +843,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "55 events, 68 individual roll-call votes."
+            "detail": "70 events, 83 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
@@ -863,7 +863,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "At-Large / Countywide",
         "votes_badge": "Auditable Roll Calls",
-        "last_synced": "2026-12-20",
+        "last_synced": "2026-12-21",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/county:boulder",
@@ -902,7 +902,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "23 events, 81 individual roll-call votes."
+            "detail": "23 events, 62 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
@@ -922,7 +922,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "At-Large / Countywide",
         "votes_badge": "Auditable Roll Calls",
-        "last_synced": "2026-12-20",
+        "last_synced": "2026-12-21",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/school_district:boulder_valley_re2",
@@ -955,7 +955,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "62 docs in last 90d (legistar)."
+            "detail": "58 docs in last 90d (legistar)."
           },
           "votes_and_impact": {
             "status": "pass",
@@ -981,7 +981,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Exact District Lookup",
         "votes_badge": "Auditable Roll Calls",
-        "last_synced": "2026-12-20",
+        "last_synced": "2026-12-21",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:colorado_springs",
@@ -1040,7 +1040,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Exact District Lookup",
         "votes_badge": "Ingestion Pending",
-        "last_synced": "2026-12-20",
+        "last_synced": "2026-12-21",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:commerce_city",
@@ -1099,7 +1099,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Exact District Lookup",
         "votes_badge": "Auditable Roll Calls",
-        "last_synced": "2026-12-20",
+        "last_synced": "2026-12-21",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:denver",
@@ -1158,7 +1158,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Exact District Lookup",
         "votes_badge": "Voice-Vote Council \u2014 individual roll calls not published by city",
-        "last_synced": "2026-12-20",
+        "last_synced": "2026-12-21",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:erie",
@@ -1197,7 +1197,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "29 events, 171 individual roll-call votes."
+            "detail": "29 events, 164 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "pass",
@@ -1217,7 +1217,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Exact District Lookup",
         "votes_badge": "Auditable Roll Calls",
-        "last_synced": "2026-12-20",
+        "last_synced": "2026-12-21",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:fort_collins",
@@ -1276,7 +1276,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Exact District Lookup",
         "votes_badge": "Auditable Roll Calls",
-        "last_synced": "2026-12-20",
+        "last_synced": "2026-12-21",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:grand_junction",
@@ -1335,7 +1335,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Citywide Lookup Only",
         "votes_badge": "Auditable Roll Calls",
-        "last_synced": "2026-12-20",
+        "last_synced": "2026-12-21",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:greeley",
@@ -1368,7 +1368,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "8 docs in last 90d (civicclerk)."
+            "detail": "7 docs in last 90d (civicclerk)."
           },
           "votes_and_impact": {
             "status": "warn",
@@ -1394,7 +1394,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Exact District Lookup",
         "votes_badge": "Ingestion Pending",
-        "last_synced": "2026-12-20",
+        "last_synced": "2026-12-21",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:lakewood",
@@ -1427,7 +1427,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "32 docs in last 90d (primegov)."
+            "detail": "31 docs in last 90d (primegov)."
           },
           "votes_and_impact": {
             "status": "pass",
@@ -1453,7 +1453,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Citywide Lookup Only",
         "votes_badge": "Voice-Vote Council \u2014 individual roll calls not published by city",
-        "last_synced": "2026-12-20",
+        "last_synced": "2026-12-21",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:longmont",
@@ -1512,7 +1512,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "At-Large / Countywide",
         "votes_badge": "Auditable Roll Calls",
-        "last_synced": "2026-12-20",
+        "last_synced": "2026-12-21",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/school_district:poudre_r1",
@@ -1571,7 +1571,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Exact District Lookup",
         "votes_badge": "Voice-Vote Council \u2014 individual roll calls not published by city",
-        "last_synced": "2026-12-20",
+        "last_synced": "2026-12-21",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:pueblo",
@@ -1610,7 +1610,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "142 events, 770 individual roll-call votes."
+            "detail": "238 events, 1216 individual roll-call votes."
           },
           "before_the_vote": {
             "status": "warn",
@@ -1630,7 +1630,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Citywide Lookup Only",
         "votes_badge": "Auditable Roll Calls",
-        "last_synced": "2026-12-20",
+        "last_synced": "2026-12-21",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:sterling",
@@ -1689,7 +1689,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "Exact District Lookup",
         "votes_badge": "Auditable Roll Calls",
-        "last_synced": "2026-12-20",
+        "last_synced": "2026-12-21",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:thornton",
@@ -1722,7 +1722,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "24 docs in last 90d (primegov)."
+            "detail": "23 docs in last 90d (primegov)."
           },
           "votes_and_impact": {
             "status": "pass",
@@ -1748,7 +1748,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "At-Large / Countywide",
         "votes_badge": "Auditable Roll Calls",
-        "last_synced": "2026-12-20",
+        "last_synced": "2026-12-21",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:westminster",
@@ -1781,7 +1781,7 @@
             "status": "pass",
             "severity": "info",
             "recommended_agent": null,
-            "detail": "47 docs in last 90d (civicclerk)."
+            "detail": "46 docs in last 90d (civicclerk)."
           },
           "votes_and_impact": {
             "status": "pass",
@@ -1807,7 +1807,7 @@
         "roster_badge": "Verified Official Roster",
         "district_badge": "At-Large / Countywide",
         "votes_badge": "Auditable Roll Calls",
-        "last_synced": "2026-12-20",
+        "last_synced": "2026-12-21",
         "intake_payload": {
           "requestType": "data_fix",
           "jurisdictionId": "ocd-division/country:us/state:co/place:windsor",
